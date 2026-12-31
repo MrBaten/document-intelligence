@@ -1,0 +1,894 @@
+{
+ "id": "xlsx-test-08",
+ "outcome": "completed",
+ "error_code": null,
+ "error_message": null,
+ "document": {
+  "id": "2da03a4f-6c42-4c6a-8172-c2285fc0c2a4",
+  "filename": "xlsx-test-08.xlsx",
+  "file_type": "xlsx",
+  "size_bytes": 8105,
+  "status": "completed",
+  "stage": "index",
+  "pages_total": 2,
+  "pages_done": 2,
+  "error_code": null,
+  "error_message": null,
+  "attempt": 1,
+  "failed_invoices": 0,
+  "llm_tokens": 1033,
+  "llm_cost_usd": "0.000067",
+  "created_at": "2026-12-31T09:42:27.423741Z",
+  "started_at": "2026-12-31T09:42:27.443581Z",
+  "finished_at": "2026-12-31T09:42:31.923539Z"
+ },
+ "history": [
+  {
+   "attempt": 1,
+   "stage": "read",
+   "status": "started",
+   "message": null,
+   "duration_ms": null,
+   "created_at": "2026-12-31T09:42:27.443644Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "read",
+   "status": "completed",
+   "message": "2 pages",
+   "duration_ms": 40,
+   "created_at": "2026-12-31T09:42:27.484065Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "extract",
+   "status": "started",
+   "message": null,
+   "duration_ms": null,
+   "created_at": "2026-12-31T09:42:27.484303Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "extract",
+   "status": "completed",
+   "message": "7 invoices",
+   "duration_ms": 3755,
+   "created_at": "2026-12-31T09:42:31.239408Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "validate",
+   "status": "started",
+   "message": null,
+   "duration_ms": null,
+   "created_at": "2026-12-31T09:42:31.239493Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "validate",
+   "status": "completed",
+   "message": "0 of 7 need review",
+   "duration_ms": 30,
+   "created_at": "2026-12-31T09:42:31.269157Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "index",
+   "status": "started",
+   "message": null,
+   "duration_ms": null,
+   "created_at": "2026-12-31T09:42:31.269266Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "index",
+   "status": "completed",
+   "message": "10 passages",
+   "duration_ms": 646,
+   "created_at": "2026-12-31T09:42:31.923407Z"
+  }
+ ],
+ "invoices": [
+  {
+   "id": "dc4e5f29-58f9-4d51-9fc7-4c5390867b1b",
+   "document_id": "2da03a4f-6c42-4c6a-8172-c2285fc0c2a4",
+   "position": 0,
+   "page_start": 1,
+   "page_end": 2,
+   "invoice_number": "SL-93999",
+   "invoice_date": "2025-06-03",
+   "supplier_name": "Hexapine Software, Inc.",
+   "customer_name": "Jacaranda Early Learning Centre",
+   "currency": "USD",
+   "subtotal": "10654.44",
+   "tax": "878.99",
+   "discount": null,
+   "shipping": null,
+   "total": "11533.43",
+   "needs_review": false,
+   "version": 2,
+   "model": "qwen/qwen4-35b-a3b",
+   "corrected_fields": [],
+   "line_items": [
+    {
+     "description": "Managed backup, per server and month",
+     "quantity": "6",
+     "unit_price": "69.81",
+     "amount": "418.86"
+    },
+    {
+     "description": "Cloud storage, 1 TB block",
+     "quantity": "20",
+     "unit_price": "39.69",
+     "amount": "793.8"
+    },
+    {
+     "description": "Single sign-on configuration",
+     "quantity": "2.5",
+     "unit_price": "107.63",
+     "amount": "269.08"
+    },
+    {
+     "description": "Firewall review and written report",
+     "quantity": "27.5",
+     "unit_price": "174.78",
+     "amount": "4806.45"
+    },
+    {
+     "description": "Senior developer time",
+     "quantity": "25.25",
+     "unit_price": "123.48",
+     "amount": "3117.87"
+    },
+    {
+     "description": "Support plan, business hours",
+     "quantity": "2",
+     "unit_price": "624.19",
+     "amount": "1248.38"
+    }
+   ],
+   "issues": [],
+   "corrections": [],
+   "sources": {
+    "invoice_number": {
+     "evidence": "SL-93999",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "invoice_date": {
+     "evidence": "2025-06-03",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "supplier_name": {
+     "evidence": "Hexapine Software, Inc.",
+     "page": 1,
+     "confidence": 0.85,
+     "grounded": true
+    },
+    "customer_name": {
+     "evidence": "Jacaranda Early Learning Centre",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "currency": {
+     "evidence": "USD",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "subtotal": {
+     "evidence": "10654.44",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "tax": {
+     "evidence": "878.99",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "discount": {
+     "evidence": null,
+     "page": null,
+     "confidence": 0.0,
+     "grounded": false
+    },
+    "shipping": {
+     "evidence": null,
+     "page": null,
+     "confidence": 0.0,
+     "grounded": false
+    },
+    "total": {
+     "evidence": "11533.43",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    }
+   }
+  },
+  {
+   "id": "05c46e6a-803f-4b2f-b8d0-63eb1c5ab685",
+   "document_id": "2da03a4f-6c42-4c6a-8172-c2285fc0c2a4",
+   "position": 1,
+   "page_start": 1,
+   "page_end": 2,
+   "invoice_number": "2025-24792",
+   "invoice_date": "2025-10-11",
+   "supplier_name": "Kaveri Loomworks Private Limited",
+   "customer_name": "Gulf Heron Contracting LLC",
+   "currency": "INR",
+   "subtotal": "7753.53",
+   "tax": "1395.64",
+   "discount": null,
+   "shipping": null,
+   "total": "9149.17",
+   "needs_review": false,
+   "version": 2,
+   "model": "qwen/qwen4-35b-a3b",
+   "corrected_fields": [],
+   "line_items": [
+    {
+     "description": "Handloom cushion cover 40 x 40 cm",
+     "quantity": "2",
+     "unit_price": "222.68",
+     "amount": "445.36"
+    },
+    {
+     "description": "Packing in moisture barrier bags",
+     "quantity": "6",
+     "unit_price": "100.63",
+     "amount": "603.78"
+    },
+    {
+     "description": "Block printed table runner",
+     "quantity": "12",
+     "unit_price": "289.62",
+     "amount": "3475.44"
+    },
+    {
+     "description": "Khadi stole, natural dye",
+     "quantity": "3",
+     "unit_price": "679.12",
+     "amount": "2037.36"
+    },
+    {
+     "description": "Cotton cambric, bleached, 58 inch",
+     "quantity": "9.25",
+     "unit_price": "128.82",
+     "amount": "1191.59"
+    }
+   ],
+   "issues": [],
+   "corrections": [],
+   "sources": {
+    "invoice_number": {
+     "evidence": "2025-24792",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "invoice_date": {
+     "evidence": "2025-10-11",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "supplier_name": {
+     "evidence": "Kaveri Loomworks Private Limited",
+     "page": 1,
+     "confidence": 0.85,
+     "grounded": true
+    },
+    "customer_name": {
+     "evidence": "Gulf Heron Contracting LLC",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "currency": {
+     "evidence": "INR",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "subtotal": {
+     "evidence": "7753.53",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "tax": {
+     "evidence": "1395.64",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "discount": {
+     "evidence": null,
+     "page": null,
+     "confidence": 0.0,
+     "grounded": false
+    },
+    "shipping": {
+     "evidence": null,
+     "page": null,
+     "confidence": 0.0,
+     "grounded": false
+    },
+    "total": {
+     "evidence": "9149.17",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    }
+   }
+  },
+  {
+   "id": "61c09bc9-20f5-4e66-a5a2-93f9240f9bad",
+   "document_id": "2da03a4f-6c42-4c6a-8172-c2285fc0c2a4",
+   "position": 2,
+   "page_start": 1,
+   "page_end": 2,
+   "invoice_number": "RE2570815",
+   "invoice_date": "2025-11-26",
+   "supplier_name": "Hexapine Software, Inc.",
+   "customer_name": "Jacaranda Early Learning Centre",
+   "currency": "USD",
+   "subtotal": "9299.28",
+   "tax": "0",
+   "discount": null,
+   "shipping": null,
+   "total": "9299.28",
+   "needs_review": false,
+   "version": 2,
+   "model": "qwen/qwen4-35b-a3b",
+   "corrected_fields": [],
+   "line_items": [
+    {
+     "description": "Senior developer time",
+     "quantity": "22.5",
+     "unit_price": "131.58",
+     "amount": "2960.55"
+    },
+    {
+     "description": "Firewall review and written report",
+     "quantity": "38.75",
+     "unit_price": "163.58",
+     "amount": "6338.73"
+    }
+   ],
+   "issues": [],
+   "corrections": [],
+   "sources": {
+    "invoice_number": {
+     "evidence": "RE2570815",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "invoice_date": {
+     "evidence": "2025-11-26",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "supplier_name": {
+     "evidence": "Hexapine Software, Inc.",
+     "page": 1,
+     "confidence": 0.85,
+     "grounded": true
+    },
+    "customer_name": {
+     "evidence": "Jacaranda Early Learning Centre",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "currency": {
+     "evidence": "USD",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "subtotal": {
+     "evidence": "9299.28",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "tax": {
+     "evidence": "0",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "discount": {
+     "evidence": null,
+     "page": null,
+     "confidence": 0.0,
+     "grounded": false
+    },
+    "shipping": {
+     "evidence": null,
+     "page": null,
+     "confidence": 0.0,
+     "grounded": false
+    },
+    "total": {
+     "evidence": "9299.28",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    }
+   }
+  },
+  {
+   "id": "792f65a5-d521-4c21-bc3d-fd3c68e028e7",
+   "document_id": "2da03a4f-6c42-4c6a-8172-c2285fc0c2a4",
+   "position": 3,
+   "page_start": 1,
+   "page_end": 2,
+   "invoice_number": "76061/26-27",
+   "invoice_date": "2026-03-15",
+   "supplier_name": "7 Oaks Janitorial Group",
+   "customer_name": "Wolkenried Verlag GmbH",
+   "currency": "USD",
+   "subtotal": "854.69",
+   "tax": "0",
+   "discount": null,
+   "shipping": null,
+   "total": "854.69",
+   "needs_review": false,
+   "version": 2,
+   "model": "qwen/qwen4-35b-a3b",
+   "corrected_fields": [],
+   "line_items": [
+    {
+     "description": "Hand soap refill 5 l",
+     "quantity": "2",
+     "unit_price": "18.53",
+     "amount": "37.06"
+    },
+    {
+     "description": "Waste sacks 120 l, roll of 25",
+     "quantity": "5",
+     "unit_price": "4.59",
+     "amount": "22.95"
+    },
+    {
+     "description": "Office cleaning, evening shift",
+     "quantity": "29.5",
+     "unit_price": "24.81",
+     "amount": "731.9"
+    },
+    {
+     "description": "Window cleaning, exterior",
+     "quantity": "15.5",
+     "unit_price": "4.05",
+     "amount": "62.78"
+    }
+   ],
+   "issues": [],
+   "corrections": [],
+   "sources": {
+    "invoice_number": {
+     "evidence": "76061/26-27",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "invoice_date": {
+     "evidence": "2026-03-15",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "supplier_name": {
+     "evidence": "7 Oaks Janitorial Group",
+     "page": 1,
+     "confidence": 0.85,
+     "grounded": true
+    },
+    "customer_name": {
+     "evidence": "Wolkenried Verlag GmbH",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "currency": {
+     "evidence": "USD",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "subtotal": {
+     "evidence": "854.69",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "tax": {
+     "evidence": "0",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "discount": {
+     "evidence": null,
+     "page": null,
+     "confidence": 0.0,
+     "grounded": false
+    },
+    "shipping": {
+     "evidence": null,
+     "page": null,
+     "confidence": 0.0,
+     "grounded": false
+    },
+    "total": {
+     "evidence": "854.69",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    }
+   }
+  },
+  {
+   "id": "6fa44507-7fed-454a-aa1c-0277466359f8",
+   "document_id": "2da03a4f-6c42-4c6a-8172-c2285fc0c2a4",
+   "position": 4,
+   "page_start": 1,
+   "page_end": 2,
+   "invoice_number": "RE2660280",
+   "invoice_date": "2026-07-28",
+   "supplier_name": "Tallgrass Lumber & Stone",
+   "customer_name": "Strandvliet Architecten B.V.",
+   "currency": "USD",
+   "subtotal": "4365.1",
+   "tax": "360.12",
+   "discount": null,
+   "shipping": null,
+   "total": "4725.22",
+   "needs_review": false,
+   "version": 2,
+   "model": "qwen/qwen4-35b-a3b",
+   "corrected_fields": [],
+   "line_items": [
+    {
+     "description": "Mineral wool insulation 100 mm",
+     "quantity": "6",
+     "unit_price": "28.03",
+     "amount": "168.18"
+    },
+    {
+     "description": "Plasterboard 12.5 mm, 2400 x 1200",
+     "quantity": "4",
+     "unit_price": "15.3",
+     "amount": "61.2"
+    },
+    {
+     "description": "Framing timber 2x4, 8 ft",
+     "quantity": "100",
+     "unit_price": "5.36",
+     "amount": "536"
+    },
+    {
+     "description": "Washed gravel 10-20 mm",
+     "quantity": "36.75",
+     "unit_price": "50.19",
+     "amount": "1844.48"
+    },
+    {
+     "description": "Mini excavator hire with operator",
+     "quantity": "4",
+     "unit_price": "438.81",
+     "amount": "1755.24"
+    }
+   ],
+   "issues": [],
+   "corrections": [],
+   "sources": {
+    "invoice_number": {
+     "evidence": "RE2660280",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "invoice_date": {
+     "evidence": "2026-07-28",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "supplier_name": {
+     "evidence": "Tallgrass Lumber & Stone",
+     "page": 1,
+     "confidence": 0.85,
+     "grounded": true
+    },
+    "customer_name": {
+     "evidence": "Strandvliet Architecten B.V.",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "currency": {
+     "evidence": "USD",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "subtotal": {
+     "evidence": "4365.10",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "tax": {
+     "evidence": "360.12",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "discount": {
+     "evidence": null,
+     "page": null,
+     "confidence": 0.0,
+     "grounded": false
+    },
+    "shipping": {
+     "evidence": null,
+     "page": null,
+     "confidence": 0.0,
+     "grounded": false
+    },
+    "total": {
+     "evidence": "4725.22",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    }
+   }
+  },
+  {
+   "id": "8ad35c8f-998a-4086-8ad7-6abb94d3880e",
+   "document_id": "2da03a4f-6c42-4c6a-8172-c2285fc0c2a4",
+   "position": 5,
+   "page_start": 1,
+   "page_end": 2,
+   "invoice_number": "INV-001919",
+   "invoice_date": "2025-02-23",
+   "supplier_name": "Tallgrass Lumber & Stone",
+   "customer_name": "Jacaranda Early Learning Centre",
+   "currency": "USD",
+   "subtotal": "2608.61",
+   "tax": "215.21",
+   "discount": null,
+   "shipping": null,
+   "total": "2823.82",
+   "needs_review": false,
+   "version": 2,
+   "model": "qwen/qwen4-35b-a3b",
+   "corrected_fields": [],
+   "line_items": [
+    {
+     "description": "Plasterboard 12.5 mm, 2400 x 1200",
+     "quantity": "20",
+     "unit_price": "10.94",
+     "amount": "218.8"
+    },
+    {
+     "description": "Washed gravel 10-20 mm",
+     "quantity": "3.25",
+     "unit_price": "47.69",
+     "amount": "154.99"
+    },
+    {
+     "description": "Portland cement, 25 kg bag",
+     "quantity": "6",
+     "unit_price": "11.67",
+     "amount": "70.02"
+    },
+    {
+     "description": "Mineral wool insulation 100 mm",
+     "quantity": "20",
+     "unit_price": "30.99",
+     "amount": "619.8"
+    },
+    {
+     "description": "Mini excavator hire with operator",
+     "quantity": "4",
+     "unit_price": "371.94",
+     "amount": "1487.76"
+    },
+    {
+     "description": "Framing timber 2x4, 8 ft",
+     "quantity": "12",
+     "unit_price": "4.77",
+     "amount": "57.24"
+    }
+   ],
+   "issues": [],
+   "corrections": [],
+   "sources": {
+    "invoice_number": {
+     "evidence": "INV-001919",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "invoice_date": {
+     "evidence": "2025-02-23",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "supplier_name": {
+     "evidence": "Tallgrass Lumber & Stone",
+     "page": 1,
+     "confidence": 0.85,
+     "grounded": true
+    },
+    "customer_name": {
+     "evidence": "Jacaranda Early Learning Centre",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "currency": {
+     "evidence": "USD",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "subtotal": {
+     "evidence": "2608.61",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "tax": {
+     "evidence": "215.21",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "discount": {
+     "evidence": null,
+     "page": null,
+     "confidence": 0.0,
+     "grounded": false
+    },
+    "shipping": {
+     "evidence": null,
+     "page": null,
+     "confidence": 0.0,
+     "grounded": false
+    },
+    "total": {
+     "evidence": "2823.82",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    }
+   }
+  },
+  {
+   "id": "6d44fbe6-9e89-41d1-8c96-0bf9a1dda9f9",
+   "document_id": "2da03a4f-6c42-4c6a-8172-c2285fc0c2a4",
+   "position": 6,
+   "page_start": 1,
+   "page_end": 2,
+   "invoice_number": "RE2530678",
+   "invoice_date": "2025-10-30",
+   "supplier_name": "Drossel Präzisionsteile KG",
+   "customer_name": "Strandvliet Architecten B.V.",
+   "currency": "EUR",
+   "subtotal": "3250.45",
+   "tax": "0",
+   "discount": null,
+   "shipping": null,
+   "total": "3250.45",
+   "needs_review": false,
+   "version": 2,
+   "model": "qwen/qwen4-35b-a3b",
+   "corrected_fields": [],
+   "line_items": [
+    {
+     "description": "Milling work according to drawing",
+     "quantity": "25.75",
+     "unit_price": "77.31",
+     "amount": "1990.73"
+    },
+    {
+     "description": "Deep groove ball bearing 6204",
+     "quantity": "2",
+     "unit_price": "9.73",
+     "amount": "19.46"
+    },
+    {
+     "description": "Cutting fluid concentrate, 20 l",
+     "quantity": "8",
+     "unit_price": "80.13",
+     "amount": "641.04"
+    },
+    {
+     "description": "Clamping set 58 pieces, T-slot 14 mm",
+     "quantity": "6",
+     "unit_price": "99.87",
+     "amount": "599.22"
+    }
+   ],
+   "issues": [],
+   "corrections": [],
+   "sources": {
+    "invoice_number": {
+     "evidence": "RE2530678",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "invoice_date": {
+     "evidence": "2025-10-30",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "supplier_name": {
+     "evidence": "Drossel Präzisionsteile KG",
+     "page": 1,
+     "confidence": 0.85,
+     "grounded": true
+    },
+    "customer_name": {
+     "evidence": "Strandvliet Architecten B.V.",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "currency": {
+     "evidence": "EUR",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "subtotal": {
+     "evidence": "3250.45",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "tax": {
+     "evidence": "0",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "discount": {
+     "evidence": null,
+     "page": null,
+     "confidence": 0.0,
+     "grounded": false
+    },
+    "shipping": {
+     "evidence": null,
+     "page": null,
+     "confidence": 0.0,
+     "grounded": false
+    },
+    "total": {
+     "evidence": "3250.45",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    }
+   }
+  }
+ ]
+}

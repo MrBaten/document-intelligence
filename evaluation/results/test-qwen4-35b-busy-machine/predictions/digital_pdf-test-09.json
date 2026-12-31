@@ -1,0 +1,702 @@
+{
+ "id": "digital_pdf-test-09",
+ "outcome": "completed",
+ "error_code": null,
+ "error_message": null,
+ "document": {
+  "id": "ed48858d-67bf-4bee-812d-93f1b065fe25",
+  "filename": "digital_pdf-test-09.pdf",
+  "file_type": "pdf",
+  "size_bytes": 9808,
+  "status": "completed",
+  "stage": "index",
+  "pages_total": 5,
+  "pages_done": 5,
+  "error_code": null,
+  "error_message": null,
+  "attempt": 1,
+  "failed_invoices": 0,
+  "llm_tokens": 14711,
+  "llm_cost_usd": "0.001598",
+  "created_at": "2026-12-31T08:50:37.286302Z",
+  "started_at": "2026-12-31T08:50:39.065912Z",
+  "finished_at": "2026-12-31T08:51:16.582468Z"
+ },
+ "history": [
+  {
+   "attempt": 1,
+   "stage": "read",
+   "status": "started",
+   "message": null,
+   "duration_ms": null,
+   "created_at": "2026-12-31T08:50:39.066422Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "read",
+   "status": "completed",
+   "message": "5 pages",
+   "duration_ms": 882,
+   "created_at": "2026-12-31T08:50:39.948735Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "extract",
+   "status": "started",
+   "message": null,
+   "duration_ms": null,
+   "created_at": "2026-12-31T08:50:39.949016Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "extract",
+   "status": "completed",
+   "message": "5 invoices",
+   "duration_ms": 19078,
+   "created_at": "2026-12-31T08:50:59.027400Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "validate",
+   "status": "started",
+   "message": null,
+   "duration_ms": null,
+   "created_at": "2026-12-31T08:50:59.027704Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "validate",
+   "status": "completed",
+   "message": "0 of 5 need review",
+   "duration_ms": 1528,
+   "created_at": "2026-12-31T08:51:00.556078Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "index",
+   "status": "started",
+   "message": null,
+   "duration_ms": null,
+   "created_at": "2026-12-31T08:51:00.556219Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "index",
+   "status": "completed",
+   "message": "13 passages",
+   "duration_ms": 15940,
+   "created_at": "2026-12-31T08:51:16.582225Z"
+  }
+ ],
+ "invoices": [
+  {
+   "id": "d2f21527-198f-4c36-b463-662142fc2b24",
+   "document_id": "ed48858d-67bf-4bee-812d-93f1b065fe25",
+   "position": 0,
+   "page_start": 1,
+   "page_end": 1,
+   "invoice_number": "2025-33350",
+   "invoice_date": "2025-06-15",
+   "supplier_name": "Drossel Präzisionsteile KG",
+   "customer_name": "Møllebakken Eiendom AB",
+   "currency": "EUR",
+   "subtotal": "1318.44",
+   "tax": "237.98",
+   "discount": "65.92",
+   "shipping": null,
+   "total": "1490.5",
+   "needs_review": false,
+   "version": 2,
+   "model": "qwen/qwen4-35b-a3b",
+   "corrected_fields": [],
+   "line_items": [
+    {
+     "description": "Clamping set 58 pieces, T-slot 14 mm",
+     "quantity": "8",
+     "unit_price": "97.41",
+     "amount": "779.28"
+    },
+    {
+     "description": "Hex bolt M10 x 60, zinc plated",
+     "quantity": "12",
+     "unit_price": "0.46",
+     "amount": "5.52"
+    },
+    {
+     "description": "Carbide end mill 8 mm, 4 flute",
+     "quantity": "12",
+     "unit_price": "44.47",
+     "amount": "533.64"
+    }
+   ],
+   "issues": [],
+   "corrections": [],
+   "sources": {
+    "invoice_number": {
+     "evidence": "2025-33350",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "invoice_date": {
+     "evidence": "Billing date 15.06.2025",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "supplier_name": {
+     "evidence": "Drossel Präzisionsteile KG",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "customer_name": {
+     "evidence": "Invoiced to Møllebakken Eiendom AB",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "currency": {
+     "evidence": "Net value 1.318,44 €",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "subtotal": {
+     "evidence": "Net value 1.318,44 €",
+     "page": 1,
+     "confidence": 0.995,
+     "grounded": true
+    },
+    "tax": {
+     "evidence": "VAT 19% 237,98 €",
+     "page": 1,
+     "confidence": 0.995,
+     "grounded": true
+    },
+    "discount": {
+     "evidence": "Trade discount -65,92 €",
+     "page": 1,
+     "confidence": 0.995,
+     "grounded": true
+    },
+    "shipping": {
+     "evidence": null,
+     "page": null,
+     "confidence": 0.0,
+     "grounded": false
+    },
+    "total": {
+     "evidence": "Invoice total 1.490,50 €",
+     "page": 1,
+     "confidence": 0.995,
+     "grounded": true
+    }
+   }
+  },
+  {
+   "id": "c8f9b9b9-78c6-44ee-8b3e-3780652042b4",
+   "document_id": "ed48858d-67bf-4bee-812d-93f1b065fe25",
+   "position": 1,
+   "page_start": 2,
+   "page_end": 2,
+   "invoice_number": "64320/25-26",
+   "invoice_date": "2025-03-02",
+   "supplier_name": "Mistral Vallée Équipements SA",
+   "customer_name": "Tarn Hows Brewing Company",
+   "currency": "CHF",
+   "subtotal": "5141.33",
+   "tax": "416.45",
+   "discount": null,
+   "shipping": null,
+   "total": "5557.78",
+   "needs_review": false,
+   "version": 2,
+   "model": "qwen/qwen4-35b-a3b",
+   "corrected_fields": [],
+   "line_items": [
+    {
+     "description": "Cutting fluid concentrate, 20 l, grade 2",
+     "quantity": "1",
+     "unit_price": "134.15",
+     "amount": "134.15"
+    },
+    {
+     "description": "Cutting fluid concentrate, 20 l, small",
+     "quantity": "4",
+     "unit_price": "111.19",
+     "amount": "444.76"
+    },
+    {
+     "description": "Cutting fluid concentrate, 20 l, ref. 4875",
+     "quantity": "1",
+     "unit_price": "125.6",
+     "amount": "125.6"
+    },
+    {
+     "description": "Carbide end mill 8 mm, 4 flute",
+     "quantity": "2",
+     "unit_price": "42.71",
+     "amount": "85.42"
+    },
+    {
+     "description": "Clamping set 58 pieces, T-slot 14 mm, grade 2",
+     "quantity": "1",
+     "unit_price": "132.69",
+     "amount": "132.69"
+    },
+    {
+     "description": "Cutting fluid concentrate, 20 l, type A",
+     "quantity": "6",
+     "unit_price": "78.66",
+     "amount": "471.96"
+    },
+    {
+     "description": "Milling work according to drawing, week 15",
+     "quantity": "3.75",
+     "unit_price": "78.57",
+     "amount": "294.64"
+    },
+    {
+     "description": "Clamping set 58 pieces, T-slot 14 mm, type B",
+     "quantity": "1",
+     "unit_price": "138.6",
+     "amount": "138.6"
+    },
+    {
+     "description": "Deep groove ball bearing 6204, small",
+     "quantity": "20",
+     "unit_price": "11.08",
+     "amount": "221.6"
+    },
+    {
+     "description": "Carbide end mill 8 mm, 4 flute, ref. 2210",
+     "quantity": "8",
+     "unit_price": "45.38",
+     "amount": "363.04"
+    },
+    {
+     "description": "Milling work according to drawing, week 14",
+     "quantity": "31.75",
+     "unit_price": "83.2",
+     "amount": "2641.6"
+    },
+    {
+     "description": "Carbide end mill 8 mm, 4 flute, type A",
+     "quantity": "3",
+     "unit_price": "29.09",
+     "amount": "87.27"
+    }
+   ],
+   "issues": [],
+   "corrections": [],
+   "sources": {
+    "invoice_number": {
+     "evidence": "64320/25-26",
+     "page": 2,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "invoice_date": {
+     "evidence": "2 March 2025",
+     "page": 2,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "supplier_name": {
+     "evidence": "Mistral Vallée Équipements SA Tax Invoice",
+     "page": 2,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "customer_name": {
+     "evidence": "Tarn Hows Brewing Company",
+     "page": 2,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "currency": {
+     "evidence": "CHF 5'141.33",
+     "page": 2,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "subtotal": {
+     "evidence": "Subtotal CHF 5'141.33",
+     "page": 2,
+     "confidence": 0.995,
+     "grounded": true
+    },
+    "tax": {
+     "evidence": "VAT 8.1% CHF 416.45",
+     "page": 2,
+     "confidence": 0.995,
+     "grounded": true
+    },
+    "discount": {
+     "evidence": null,
+     "page": null,
+     "confidence": 0.0,
+     "grounded": false
+    },
+    "shipping": {
+     "evidence": null,
+     "page": null,
+     "confidence": 0.0,
+     "grounded": false
+    },
+    "total": {
+     "evidence": "Balance due CHF 5'557.78",
+     "page": 2,
+     "confidence": 0.995,
+     "grounded": true
+    }
+   }
+  },
+  {
+   "id": "c4c567b5-070e-4ae2-b6d2-909a55c44ca5",
+   "document_id": "ed48858d-67bf-4bee-812d-93f1b065fe25",
+   "position": 2,
+   "page_start": 3,
+   "page_end": 3,
+   "invoice_number": "14052175",
+   "invoice_date": "2025-02-27",
+   "supplier_name": "Ravensmoor Lighting PLC",
+   "customer_name": "Ashgrove & Tarrant Solicitors",
+   "currency": "GBP",
+   "subtotal": "1170.45",
+   "tax": "234.09",
+   "discount": null,
+   "shipping": null,
+   "total": "1404.54",
+   "needs_review": false,
+   "version": 2,
+   "model": "qwen/qwen4-35b-a3b",
+   "corrected_fields": [],
+   "line_items": [
+    {
+     "description": "Miniature circuit breaker 32 A type B",
+     "quantity": "25",
+     "unit_price": "4.05",
+     "amount": "101.25"
+    },
+    {
+     "description": "Surface pattress box, 2 gang",
+     "quantity": "250",
+     "unit_price": "1.53",
+     "amount": "382.5"
+    },
+    {
+     "description": "Cable ties 300 mm, pack of 100",
+     "quantity": "48",
+     "unit_price": "4.21",
+     "amount": "202.08"
+    },
+    {
+     "description": "Emergency exit luminaire, self test",
+     "quantity": "6",
+     "unit_price": "80.77",
+     "amount": "484.62"
+    }
+   ],
+   "issues": [],
+   "corrections": [],
+   "sources": {
+    "invoice_number": {
+     "evidence": "Inv. No. Ravensmoor Lighting PLC 14052175",
+     "page": 3,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "invoice_date": {
+     "evidence": "Dated Leeds LS1 0ZZ 27 Feb 2025",
+     "page": 3,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "supplier_name": {
+     "evidence": "Exporter Inv. No. Ravensmoor Lighting PLC 14052175",
+     "page": 3,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "customer_name": {
+     "evidence": "Consignee Terms of delivery Ashgrove & Tarrant Solicitors FCA, Incoterms 2020",
+     "page": 3,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "currency": {
+     "evidence": "Goods total £1,170.45",
+     "page": 3,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "subtotal": {
+     "evidence": "Goods total £1,170.45",
+     "page": 3,
+     "confidence": 0.995,
+     "grounded": true
+    },
+    "tax": {
+     "evidence": "VAT 20% £234.09",
+     "page": 3,
+     "confidence": 0.995,
+     "grounded": true
+    },
+    "discount": {
+     "evidence": null,
+     "page": null,
+     "confidence": 0.0,
+     "grounded": false
+    },
+    "shipping": {
+     "evidence": null,
+     "page": null,
+     "confidence": 0.0,
+     "grounded": false
+    },
+    "total": {
+     "evidence": "Total £1,404.54",
+     "page": 3,
+     "confidence": 0.995,
+     "grounded": true
+    }
+   }
+  },
+  {
+   "id": "adf2c368-8b6a-4079-932e-c097ed295322",
+   "document_id": "ed48858d-67bf-4bee-812d-93f1b065fe25",
+   "position": 3,
+   "page_start": 4,
+   "page_end": 4,
+   "invoice_number": "14779661",
+   "invoice_date": "2026-04-24",
+   "supplier_name": "Wexcombe Stationers & Sons",
+   "customer_name": "Gulf Heron Contracting LLC",
+   "currency": "GBP",
+   "subtotal": "5856.36",
+   "tax": "1171.27",
+   "discount": null,
+   "shipping": null,
+   "total": "7027.63",
+   "needs_review": false,
+   "version": 2,
+   "model": "qwen/qwen4-35b-a3b",
+   "corrected_fields": [],
+   "line_items": [
+    {
+     "description": "Adjustable monitor stand with cable tray, small",
+     "quantity": "20",
+     "unit_price": "43.1",
+     "amount": "862"
+    },
+    {
+     "description": "Whiteboard 120 x 90 cm, magnetic, recycled",
+     "quantity": "3",
+     "unit_price": "52.71",
+     "amount": "158.13"
+    },
+    {
+     "description": "Toner cartridge, black, high yield, type A",
+     "quantity": "1",
+     "unit_price": "126.24",
+     "amount": "126.24"
+    },
+    {
+     "description": "Gel pens, medium point, pack of 12, ref. 4875",
+     "quantity": "6",
+     "unit_price": "9.77",
+     "amount": "58.62"
+    },
+    {
+     "description": "Gel pens, medium point, pack of 12",
+     "quantity": "250",
+     "unit_price": "6.31",
+     "amount": "1577.5"
+    },
+    {
+     "description": "Adjustable monitor stand with cable tray",
+     "quantity": "3",
+     "unit_price": "60.49",
+     "amount": "181.47"
+    },
+    {
+     "description": "Self-seal envelopes C5, box of 500, ref. 4875",
+     "quantity": "100",
+     "unit_price": "19.16",
+     "amount": "1916"
+    },
+    {
+     "description": "Toner cartridge, black, high yield",
+     "quantity": "10",
+     "unit_price": "97.64",
+     "amount": "976.4"
+    }
+   ],
+   "issues": [],
+   "corrections": [],
+   "sources": {
+    "invoice_number": {
+     "evidence": "Sales Invoice 14779661",
+     "page": 4,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "invoice_date": {
+     "evidence": "Issued on 24 Apr 2026",
+     "page": 4,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "supplier_name": {
+     "evidence": "Wexcombe Stationers & Sons · 39 Osier Street · Cardiff CF10 0ZZ",
+     "page": 4,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "customer_name": {
+     "evidence": "Gulf Heron Contracting LLC",
+     "page": 4,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "currency": {
+     "evidence": "Subtotal £5,856.36",
+     "page": 4,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "subtotal": {
+     "evidence": "Subtotal £5,856.36",
+     "page": 4,
+     "confidence": 0.995,
+     "grounded": true
+    },
+    "tax": {
+     "evidence": "VAT 20% £1,171.27",
+     "page": 4,
+     "confidence": 0.995,
+     "grounded": true
+    },
+    "discount": {
+     "evidence": null,
+     "page": null,
+     "confidence": 0.0,
+     "grounded": false
+    },
+    "shipping": {
+     "evidence": null,
+     "page": null,
+     "confidence": 0.0,
+     "grounded": false
+    },
+    "total": {
+     "evidence": "Amount payable £7,027.63",
+     "page": 4,
+     "confidence": 0.995,
+     "grounded": true
+    }
+   }
+  },
+  {
+   "id": "eb44d367-1cb4-4b50-9365-a944033d2b0f",
+   "document_id": "ed48858d-67bf-4bee-812d-93f1b065fe25",
+   "position": 4,
+   "page_start": 5,
+   "page_end": 5,
+   "invoice_number": "38095935",
+   "invoice_date": "2025-02-16",
+   "supplier_name": "Deccan Spark Electricals LLP",
+   "customer_name": "Jacaranda Early Learning Centre",
+   "currency": "INR",
+   "subtotal": "1115.1",
+   "tax": "180.65",
+   "discount": "111.51",
+   "shipping": null,
+   "total": "1184.24",
+   "needs_review": false,
+   "version": 2,
+   "model": "qwen/qwen4-35b-a3b",
+   "corrected_fields": [],
+   "line_items": [
+    {
+     "description": "Cable ties 300 mm, pack of 100",
+     "quantity": "2",
+     "unit_price": "4.3",
+     "amount": "8.6"
+    },
+    {
+     "description": "Emergency exit luminaire, self test",
+     "quantity": "25",
+     "unit_price": "44.26",
+     "amount": "1106.5"
+    }
+   ],
+   "issues": [],
+   "corrections": [],
+   "sources": {
+    "invoice_number": {
+     "evidence": "Our reference : 38095935",
+     "page": 5,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "invoice_date": {
+     "evidence": "Invoice date : 16-02-2025",
+     "page": 5,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "supplier_name": {
+     "evidence": "Deccan Spark Electricals LLP",
+     "page": 5,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "customer_name": {
+     "evidence": "Client Place of supply Jacaranda Early Learning Centre",
+     "page": 5,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "currency": {
+     "evidence": "Subtotal INR 1,115.10",
+     "page": 5,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "subtotal": {
+     "evidence": "Subtotal INR 1,115.10",
+     "page": 5,
+     "confidence": 0.995,
+     "grounded": true
+    },
+    "tax": {
+     "evidence": "Total GST INR 180.65",
+     "page": 5,
+     "confidence": 0.995,
+     "grounded": true
+    },
+    "discount": {
+     "evidence": "Rebate -INR 111.51",
+     "page": 5,
+     "confidence": 0.995,
+     "grounded": true
+    },
+    "shipping": {
+     "evidence": null,
+     "page": null,
+     "confidence": 0.0,
+     "grounded": false
+    },
+    "total": {
+     "evidence": "Invoice total INR 1,184.24",
+     "page": 5,
+     "confidence": 0.995,
+     "grounded": true
+    }
+   }
+  }
+ ]
+}

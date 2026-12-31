@@ -1,0 +1,829 @@
+{
+ "id": "digital_pdf-test-19",
+ "outcome": "needs_review",
+ "error_code": null,
+ "error_message": null,
+ "document": {
+  "id": "f9f84aa6-e377-44fa-94a7-00afd4106c6e",
+  "filename": "digital_pdf-test-19.pdf",
+  "file_type": "pdf",
+  "size_bytes": 12031,
+  "status": "needs_review",
+  "stage": "index",
+  "pages_total": 6,
+  "pages_done": 6,
+  "error_code": null,
+  "error_message": null,
+  "attempt": 1,
+  "failed_invoices": 0,
+  "llm_tokens": 20753,
+  "llm_cost_usd": "0.002486",
+  "created_at": "2026-12-31T08:51:25.918308Z",
+  "started_at": "2026-12-31T08:51:26.134175Z",
+  "finished_at": "2026-12-31T08:52:02.164595Z"
+ },
+ "history": [
+  {
+   "attempt": 1,
+   "stage": "read",
+   "status": "started",
+   "message": null,
+   "duration_ms": null,
+   "created_at": "2026-12-31T08:51:26.134455Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "read",
+   "status": "completed",
+   "message": "6 pages",
+   "duration_ms": 772,
+   "created_at": "2026-12-31T08:51:26.907012Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "extract",
+   "status": "started",
+   "message": null,
+   "duration_ms": null,
+   "created_at": "2026-12-31T08:51:26.907179Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "extract",
+   "status": "completed",
+   "message": "6 invoices",
+   "duration_ms": 12912,
+   "created_at": "2026-12-31T08:51:39.818851Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "validate",
+   "status": "started",
+   "message": null,
+   "duration_ms": null,
+   "created_at": "2026-12-31T08:51:39.819245Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "validate",
+   "status": "completed",
+   "message": "2 of 6 need review",
+   "duration_ms": 7448,
+   "created_at": "2026-12-31T08:51:47.266852Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "index",
+   "status": "started",
+   "message": null,
+   "duration_ms": null,
+   "created_at": "2026-12-31T08:51:47.267002Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "index",
+   "status": "completed",
+   "message": "15 passages",
+   "duration_ms": 14615,
+   "created_at": "2026-12-31T08:52:02.164258Z"
+  }
+ ],
+ "invoices": [
+  {
+   "id": "709dd719-c8d8-47cb-8e2d-3b0dad7f63e3",
+   "document_id": "f9f84aa6-e377-44fa-94a7-00afd4106c6e",
+   "position": 0,
+   "page_start": 1,
+   "page_end": 1,
+   "invoice_number": "CL-84988",
+   "invoice_date": "2026-05-20",
+   "supplier_name": "Sahyadri Office Systems",
+   "customer_name": "Jacaranda Early Learning Centre",
+   "currency": "INR",
+   "subtotal": "12031.08",
+   "tax": "1949.03",
+   "discount": "1203.11",
+   "shipping": null,
+   "total": "12777",
+   "needs_review": false,
+   "version": 2,
+   "model": "qwen/qwen4-35b-a3b",
+   "corrected_fields": [],
+   "line_items": [
+    {
+     "description": "Lever arch file, 75 mm spine",
+     "quantity": "48",
+     "unit_price": "4.1",
+     "amount": "196.8"
+    },
+    {
+     "description": "Gel pens, medium point, pack of 12",
+     "quantity": "12",
+     "unit_price": "11.63",
+     "amount": "139.56"
+    },
+    {
+     "description": "Toner cartridge, black, high yield",
+     "quantity": "4",
+     "unit_price": "93.43",
+     "amount": "373.72"
+    },
+    {
+     "description": "Whiteboard 120 x 90 cm, magnetic",
+     "quantity": "100",
+     "unit_price": "90.35",
+     "amount": "9035"
+    },
+    {
+     "description": "A4 copier paper 80 g/m2, box of 5 reams",
+     "quantity": "6",
+     "unit_price": "31.9",
+     "amount": "191.4"
+    },
+    {
+     "description": "Adjustable monitor stand with cable tray",
+     "quantity": "48",
+     "unit_price": "42.1",
+     "amount": "2020.8"
+    },
+    {
+     "description": "Self-seal envelopes C5, box of 500",
+     "quantity": "4",
+     "unit_price": "18.45",
+     "amount": "73.8"
+    }
+   ],
+   "issues": [],
+   "corrections": [],
+   "sources": {
+    "invoice_number": {
+     "evidence": "Our reference : CL-84988",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "invoice_date": {
+     "evidence": "Issued on : 20-05-2026",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "supplier_name": {
+     "evidence": "Sahyadri Office Systems Our reference : CL-84988",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "customer_name": {
+     "evidence": "Billed to Place of supply Jacaranda Early Learning Centre Hobart TAS 7000",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "currency": {
+     "evidence": "Goods total INR 12,031.08",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "subtotal": {
+     "evidence": "Goods total INR 12,031.08",
+     "page": 1,
+     "confidence": 0.995,
+     "grounded": true
+    },
+    "tax": {
+     "evidence": "Total GST INR 1,949.03",
+     "page": 1,
+     "confidence": 0.995,
+     "grounded": true
+    },
+    "discount": {
+     "evidence": "Trade discount -INR 1,203.11",
+     "page": 1,
+     "confidence": 0.995,
+     "grounded": true
+    },
+    "shipping": {
+     "evidence": null,
+     "page": null,
+     "confidence": 0.0,
+     "grounded": false
+    },
+    "total": {
+     "evidence": "Total INR 12,777.00",
+     "page": 1,
+     "confidence": 0.995,
+     "grounded": true
+    }
+   }
+  },
+  {
+   "id": "40f9fd49-dfff-4739-90ca-73d3da7eca07",
+   "document_id": "f9f84aa6-e377-44fa-94a7-00afd4106c6e",
+   "position": 1,
+   "page_start": 2,
+   "page_end": 2,
+   "invoice_number": "RE2650962",
+   "invoice_date": "2026-02-22",
+   "supplier_name": "Nordkap Renhold & Drift AB",
+   "customer_name": "Jacaranda Early Learning Centre",
+   "currency": "SEK",
+   "subtotal": "874.32",
+   "tax": "218.58",
+   "discount": null,
+   "shipping": null,
+   "total": "1092.9",
+   "needs_review": false,
+   "version": 2,
+   "model": "qwen/qwen4-35b-a3b",
+   "corrected_fields": [],
+   "line_items": [
+    {
+     "description": "Carpet shampoo treatment",
+     "quantity": "6",
+     "unit_price": "6.42",
+     "amount": "38.52"
+    },
+    {
+     "description": "Microfibre mop heads, pack of 10",
+     "quantity": "20",
+     "unit_price": "39.21",
+     "amount": "784.2"
+    },
+    {
+     "description": "Waste sacks 120 l, roll of 25",
+     "quantity": "10",
+     "unit_price": "5.16",
+     "amount": "51.6"
+    }
+   ],
+   "issues": [],
+   "corrections": [],
+   "sources": {
+    "invoice_number": {
+     "evidence": "Bill number: RE2650962",
+     "page": 2,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "invoice_date": {
+     "evidence": "Dated: 2026-02-22",
+     "page": 2,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "supplier_name": {
+     "evidence": "Nordkap Renhold & Drift AB INVOICE",
+     "page": 2,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "customer_name": {
+     "evidence": "Jacaranda Early Learning Centre",
+     "page": 2,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "currency": {
+     "evidence": "Goods total 874,32 SEK",
+     "page": 2,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "subtotal": {
+     "evidence": "Goods total 874,32 SEK",
+     "page": 2,
+     "confidence": 0.995,
+     "grounded": true
+    },
+    "tax": {
+     "evidence": "VAT 25% 218,58 SEK",
+     "page": 2,
+     "confidence": 0.995,
+     "grounded": true
+    },
+    "discount": {
+     "evidence": null,
+     "page": null,
+     "confidence": 0.0,
+     "grounded": false
+    },
+    "shipping": {
+     "evidence": null,
+     "page": null,
+     "confidence": 0.0,
+     "grounded": false
+    },
+    "total": {
+     "evidence": "Total 1 092,90 SEK",
+     "page": 2,
+     "confidence": 0.995,
+     "grounded": true
+    }
+   }
+  },
+  {
+   "id": "ebbea267-865d-4444-aab6-492a45082bd6",
+   "document_id": "f9f84aa6-e377-44fa-94a7-00afd4106c6e",
+   "position": 2,
+   "page_start": 3,
+   "page_end": 3,
+   "invoice_number": "50341463",
+   "invoice_date": "2025-05-24",
+   "supplier_name": "Cinderwick IT Consulting",
+   "customer_name": "Ptarmigan Outdoor Gear Ltd",
+   "currency": "CAD",
+   "subtotal": "24800.33",
+   "tax": "1143.12",
+   "discount": "1984.03",
+   "shipping": "46.16",
+   "total": "24005.58",
+   "needs_review": true,
+   "version": 1,
+   "model": "qwen/qwen4-35b-a3b",
+   "corrected_fields": [],
+   "line_items": [
+    {
+     "description": "Single sign-on configuration, week",
+     "quantity": "37",
+     "unit_price": "125.63",
+     "amount": "4648.31"
+    },
+    {
+     "description": "Managed backup, per server and month, week 14",
+     "quantity": "12",
+     "unit_price": "66.1",
+     "amount": "793.2"
+    },
+    {
+     "description": "Firewall review and written report, week 14",
+     "quantity": "13.75",
+     "unit_price": "158.63",
+     "amount": "2181.16"
+    },
+    {
+     "description": "Single sign-on configuration",
+     "quantity": "2.25",
+     "unit_price": "96.61",
+     "amount": "217.37"
+    },
+    {
+     "description": "Cloud storage, 1 TB block, small",
+     "quantity": "5",
+     "unit_price": "24.56",
+     "amount": "122.8"
+    },
+    {
+     "description": "Single sign-on configuration, week",
+     "quantity": "25.5",
+     "unit_price": "128.98",
+     "amount": "3288.99"
+    },
+    {
+     "description": "Senior developer time, week 15",
+     "quantity": "18",
+     "unit_price": "151.3",
+     "amount": "2723.4"
+    },
+    {
+     "description": "Senior developer time, week 20",
+     "quantity": "35.25",
+     "unit_price": "145.77",
+     "amount": "5138.39"
+    },
+    {
+     "description": "Cloud storage, 1 TB block, ref.",
+     "quantity": "8",
+     "unit_price": "36.15",
+     "amount": "289.2"
+    },
+    {
+     "description": "Firewall review and written report, week 17",
+     "quantity": "24",
+     "unit_price": "143.74",
+     "amount": "3449.76"
+    },
+    {
+     "description": "Firewall review and written report, week 15",
+     "quantity": "12.5",
+     "unit_price": "115.09",
+     "amount": "1438.63"
+    },
+    {
+     "description": "Support plan, business hours, week 16",
+     "quantity": "1",
+     "unit_price": "509.12",
+     "amount": "509.12"
+    }
+   ],
+   "issues": [
+    {
+     "key": "1ab9b9d4eb8104b5",
+     "accepted": false,
+     "code": "ungrounded_line_items",
+     "severity": "warning",
+     "field": "line_items",
+     "message": "Line items could not be confirmed against the document text: 2, 11.",
+     "expected": null,
+     "actual": null
+    }
+   ],
+   "corrections": [],
+   "sources": {
+    "invoice_number": {
+     "evidence": "50341463",
+     "page": 3,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "invoice_date": {
+     "evidence": "May 24,2025",
+     "page": 3,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "supplier_name": {
+     "evidence": "Cinderwick IT Consulting",
+     "page": 3,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "customer_name": {
+     "evidence": "Ptarmigan Outdoor Gear Ltd",
+     "page": 3,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "currency": {
+     "evidence": "Total before tax CAD 24,800.33",
+     "page": 3,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "subtotal": {
+     "evidence": "Total before tax CAD 24,800.33",
+     "page": 3,
+     "confidence": 0.995,
+     "grounded": true
+    },
+    "tax": {
+     "evidence": "GST 5% CAD 1,143.12",
+     "page": 3,
+     "confidence": 0.995,
+     "grounded": true
+    },
+    "discount": {
+     "evidence": "Trade discount -CAD 1,984.03",
+     "page": 3,
+     "confidence": 0.995,
+     "grounded": true
+    },
+    "shipping": {
+     "evidence": "Shipping CAD 46.16",
+     "page": 3,
+     "confidence": 0.995,
+     "grounded": true
+    },
+    "total": {
+     "evidence": "Total payable CAD 24,005.58",
+     "page": 3,
+     "confidence": 0.995,
+     "grounded": true
+    }
+   }
+  },
+  {
+   "id": "0d58a90b-9437-43d6-a2fc-ed10219c0260",
+   "document_id": "f9f84aa6-e377-44fa-94a7-00afd4106c6e",
+   "position": 3,
+   "page_start": 4,
+   "page_end": 4,
+   "invoice_number": "98640381",
+   "invoice_date": "2026-04-22",
+   "supplier_name": "Imprimerie Castelroux",
+   "customer_name": "Fondation Marbeuil",
+   "currency": "EUR",
+   "subtotal": "1529.15",
+   "tax": "291.68",
+   "discount": "76.46",
+   "shipping": "5.7",
+   "total": "1750.07",
+   "needs_review": false,
+   "version": 2,
+   "model": "qwen/qwen4-35b-a3b",
+   "corrected_fields": [],
+   "line_items": [
+    {
+     "description": "Window lettering, cut vinyl",
+     "quantity": "25.75",
+     "unit_price": "54.99",
+     "amount": "1415.99"
+    },
+    {
+     "description": "Business cards, matt laminated",
+     "quantity": "3",
+     "unit_price": "37.72",
+     "amount": "113.16"
+    }
+   ],
+   "issues": [],
+   "corrections": [],
+   "sources": {
+    "invoice_number": {
+     "evidence": "98640381",
+     "page": 4,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "invoice_date": {
+     "evidence": "22/04/2026",
+     "page": 4,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "supplier_name": {
+     "evidence": "Imprimerie Castelroux Tax Invoice",
+     "page": 4,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "customer_name": {
+     "evidence": "Fondation Marbeuil",
+     "page": 4,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "currency": {
+     "evidence": "Goods total 1 529,15 EUR",
+     "page": 4,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "subtotal": {
+     "evidence": "Goods total 1 529,15 EUR",
+     "page": 4,
+     "confidence": 0.995,
+     "grounded": true
+    },
+    "tax": {
+     "evidence": "VAT 20% 291,68 EUR",
+     "page": 4,
+     "confidence": 0.995,
+     "grounded": true
+    },
+    "discount": {
+     "evidence": "Discount -76,46 EUR",
+     "page": 4,
+     "confidence": 0.995,
+     "grounded": true
+    },
+    "shipping": {
+     "evidence": "Freight 5,70 EUR",
+     "page": 4,
+     "confidence": 0.995,
+     "grounded": true
+    },
+    "total": {
+     "evidence": "Invoice total 1 750,07 EUR",
+     "page": 4,
+     "confidence": 0.995,
+     "grounded": true
+    }
+   }
+  },
+  {
+   "id": "7c43c3ed-d4d2-4ace-a4a4-48b335464b1c",
+   "document_id": "f9f84aa6-e377-44fa-94a7-00afd4106c6e",
+   "position": 4,
+   "page_start": 5,
+   "page_end": 5,
+   "invoice_number": "34059452",
+   "invoice_date": "2026-04-20",
+   "supplier_name": "7 Oaks Janitorial Group",
+   "customer_name": "Kestrel Point Marina",
+   "currency": "USD",
+   "subtotal": "20.93",
+   "tax": "1.73",
+   "discount": null,
+   "shipping": null,
+   "total": "22.66",
+   "needs_review": false,
+   "version": 2,
+   "model": "qwen/qwen4-35b-a3b",
+   "corrected_fields": [],
+   "line_items": [
+    {
+     "description": "Window cleaning, exterior",
+     "quantity": "6.75",
+     "unit_price": "3.1",
+     "amount": "20.93"
+    }
+   ],
+   "issues": [],
+   "corrections": [],
+   "sources": {
+    "invoice_number": {
+     "evidence": "34059452",
+     "page": 5,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "invoice_date": {
+     "evidence": "04/20/2026",
+     "page": 5,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "supplier_name": {
+     "evidence": "Exporter Invoice No. 7 Oaks Janitorial Group 34059452",
+     "page": 5,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "customer_name": {
+     "evidence": "Consignee Terms of delivery Kestrel Point Marina FCA, Incoterms 2020",
+     "page": 5,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "currency": {
+     "evidence": "Total before tax USD 20.93",
+     "page": 5,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "subtotal": {
+     "evidence": "Total before tax USD 20.93",
+     "page": 5,
+     "confidence": 0.995,
+     "grounded": true
+    },
+    "tax": {
+     "evidence": "Sales tax 8.25% USD 1.73",
+     "page": 5,
+     "confidence": 0.995,
+     "grounded": true
+    },
+    "discount": {
+     "evidence": null,
+     "page": null,
+     "confidence": 0.0,
+     "grounded": false
+    },
+    "shipping": {
+     "evidence": null,
+     "page": null,
+     "confidence": 0.0,
+     "grounded": false
+    },
+    "total": {
+     "evidence": "Invoice total USD 22.66",
+     "page": 5,
+     "confidence": 0.995,
+     "grounded": true
+    }
+   }
+  },
+  {
+   "id": "1c89377c-a904-4467-84b5-9066a6bd8dcb",
+   "document_id": "f9f84aa6-e377-44fa-94a7-00afd4106c6e",
+   "position": 5,
+   "page_start": 6,
+   "page_end": 6,
+   "invoice_number": "CL-84988",
+   "invoice_date": "2026-05-20",
+   "supplier_name": "Sahyadri Office Systems",
+   "customer_name": "Jacaranda Early Learning Centre",
+   "currency": "INR",
+   "subtotal": "12031.08",
+   "tax": "1949.03",
+   "discount": "1203.11",
+   "shipping": null,
+   "total": "12777",
+   "needs_review": true,
+   "version": 1,
+   "model": "qwen/qwen4-35b-a3b",
+   "corrected_fields": [],
+   "line_items": [
+    {
+     "description": "Lever arch file, 75 mm spine",
+     "quantity": "48",
+     "unit_price": "4.1",
+     "amount": "196.8"
+    },
+    {
+     "description": "Gel pens, medium point, pack of 12",
+     "quantity": "12",
+     "unit_price": "11.63",
+     "amount": "139.56"
+    },
+    {
+     "description": "Toner cartridge, black, high yield",
+     "quantity": "4",
+     "unit_price": "93.43",
+     "amount": "373.72"
+    },
+    {
+     "description": "Whiteboard 120 x 90 cm, magnetic",
+     "quantity": "100",
+     "unit_price": "90.35",
+     "amount": "9035"
+    },
+    {
+     "description": "A4 copier paper 80 g/m2, box of 5 reams",
+     "quantity": "6",
+     "unit_price": "31.9",
+     "amount": "191.4"
+    },
+    {
+     "description": "Adjustable monitor stand with cable tray",
+     "quantity": "48",
+     "unit_price": "42.1",
+     "amount": "2020.8"
+    },
+    {
+     "description": "Self-seal envelopes C5, box of 500",
+     "quantity": "4",
+     "unit_price": "18.45",
+     "amount": "73.8"
+    }
+   ],
+   "issues": [
+    {
+     "key": "45008923ce4c321d",
+     "accepted": false,
+     "code": "duplicate_invoice",
+     "severity": "error",
+     "field": "invoice_number",
+     "message": "This supplier's invoice number already exists in digital_pdf-test-19.pdf.",
+     "expected": null,
+     "actual": null
+    }
+   ],
+   "corrections": [],
+   "sources": {
+    "invoice_number": {
+     "evidence": "Our reference : CL-84988",
+     "page": 6,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "invoice_date": {
+     "evidence": "Issued on : 20-05-2026",
+     "page": 6,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "supplier_name": {
+     "evidence": "Sahyadri Office Systems Our reference : CL-84988",
+     "page": 6,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "customer_name": {
+     "evidence": "Billed to Place of supply Jacaranda Early Learning Centre Hobart TAS 7000",
+     "page": 6,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "currency": {
+     "evidence": "Goods total INR 12,031.08",
+     "page": 6,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "subtotal": {
+     "evidence": "Goods total INR 12,031.08",
+     "page": 6,
+     "confidence": 0.995,
+     "grounded": true
+    },
+    "tax": {
+     "evidence": "Total GST INR 1,949.03",
+     "page": 6,
+     "confidence": 0.995,
+     "grounded": true
+    },
+    "discount": {
+     "evidence": "Trade discount -INR 1,203.11",
+     "page": 6,
+     "confidence": 0.995,
+     "grounded": true
+    },
+    "shipping": {
+     "evidence": null,
+     "page": null,
+     "confidence": 0.0,
+     "grounded": false
+    },
+    "total": {
+     "evidence": "Total INR 12,777.00",
+     "page": 6,
+     "confidence": 0.995,
+     "grounded": true
+    }
+   }
+  }
+ ]
+}

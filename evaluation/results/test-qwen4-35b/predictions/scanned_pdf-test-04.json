@@ -1,0 +1,222 @@
+{
+ "id": "scanned_pdf-test-04",
+ "outcome": "completed",
+ "error_code": null,
+ "error_message": null,
+ "document": {
+  "id": "21b1807b-3ff0-4435-9689-4afb6f16bf88",
+  "filename": "scanned_pdf-test-04.pdf",
+  "file_type": "pdf",
+  "size_bytes": 134412,
+  "status": "completed",
+  "stage": "index",
+  "pages_total": 1,
+  "pages_done": 1,
+  "error_code": null,
+  "error_message": null,
+  "attempt": 1,
+  "failed_invoices": 0,
+  "llm_tokens": 6242,
+  "llm_cost_usd": "0.00057",
+  "created_at": "2026-12-31T09:38:28.264581Z",
+  "started_at": "2026-12-31T09:38:28.365872Z",
+  "finished_at": "2026-12-31T09:39:51.796610Z"
+ },
+ "history": [
+  {
+   "attempt": 1,
+   "stage": "read",
+   "status": "started",
+   "message": null,
+   "duration_ms": null,
+   "created_at": "2026-12-31T09:38:28.366069Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "read",
+   "status": "completed",
+   "message": "1 page, 1 by OCR",
+   "duration_ms": 67122,
+   "created_at": "2026-12-31T09:39:35.488015Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "extract",
+   "status": "started",
+   "message": null,
+   "duration_ms": null,
+   "created_at": "2026-12-31T09:39:35.488413Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "extract",
+   "status": "completed",
+   "message": "1 invoice",
+   "duration_ms": 16062,
+   "created_at": "2026-12-31T09:39:51.550483Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "validate",
+   "status": "started",
+   "message": null,
+   "duration_ms": null,
+   "created_at": "2026-12-31T09:39:51.550681Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "validate",
+   "status": "completed",
+   "message": "0 of 1 need review",
+   "duration_ms": 28,
+   "created_at": "2026-12-31T09:39:51.579089Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "index",
+   "status": "started",
+   "message": null,
+   "duration_ms": null,
+   "created_at": "2026-12-31T09:39:51.579224Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "index",
+   "status": "completed",
+   "message": "3 passages",
+   "duration_ms": 212,
+   "created_at": "2026-12-31T09:39:51.796523Z"
+  }
+ ],
+ "invoices": [
+  {
+   "id": "3a680bdb-97e2-4882-91fb-992509de0001",
+   "document_id": "21b1807b-3ff0-4435-9689-4afb6f16bf88",
+   "position": 0,
+   "page_start": 1,
+   "page_end": 1,
+   "invoice_number": "98616/26-27",
+   "invoice_date": "2026-04-08",
+   "supplier_name": "Al Noor Meridian Trading LLC",
+   "customer_name": "Fondation Marbeuil",
+   "currency": "AED",
+   "subtotal": "2638.6",
+   "tax": "131.93",
+   "discount": null,
+   "shipping": null,
+   "total": "2770.53",
+   "needs_review": false,
+   "version": 2,
+   "model": "qwen/qwen4-35b-a3b",
+   "corrected_fields": [],
+   "line_items": [
+    {
+     "description": "LED panel 600 x 600, 36 W, 4000 K, ref. 4875",
+     "quantity": "10",
+     "unit_price": "23.4",
+     "amount": "234"
+    },
+    {
+     "description": "Miniature circuit breaker 32 A type B, type B",
+     "quantity": "8",
+     "unit_price": "4.67",
+     "amount": "37.36"
+    },
+    {
+     "description": "Emergency exit luminaire, self test, type A",
+     "quantity": "10",
+     "unit_price": "71.98",
+     "amount": "719.8"
+    },
+    {
+     "description": "Miniature circuit breaker 32 A type B",
+     "quantity": "6",
+     "unit_price": "7.79",
+     "amount": "46.74"
+    },
+    {
+     "description": "Twin and earth cable 2.5 mm2, 100 m drum, large",
+     "quantity": "10",
+     "unit_price": "95.47",
+     "amount": "954.7"
+    },
+    {
+     "description": "Miniature circuit breaker 32 A type B, type A",
+     "quantity": "100",
+     "unit_price": "5.07",
+     "amount": "507"
+    },
+    {
+     "description": "LED panel 600 x 600, 36 W, 4000 K, large",
+     "quantity": "4",
+     "unit_price": "34.75",
+     "amount": "139"
+    }
+   ],
+   "issues": [],
+   "corrections": [],
+   "sources": {
+    "invoice_number": {
+     "evidence": "98616/26-27",
+     "page": 1,
+     "confidence": 0.937,
+     "grounded": true
+    },
+    "invoice_date": {
+     "evidence": "08 Apr 2026",
+     "page": 1,
+     "confidence": 0.937,
+     "grounded": true
+    },
+    "supplier_name": {
+     "evidence": "Al Noor Meridian Trading LLC",
+     "page": 1,
+     "confidence": 0.937,
+     "grounded": true
+    },
+    "customer_name": {
+     "evidence": "Fondation Marbeuil",
+     "page": 1,
+     "confidence": 0.937,
+     "grounded": true
+    },
+    "currency": {
+     "evidence": "Subtotal AED 2,638.60",
+     "page": 1,
+     "confidence": 0.937,
+     "grounded": true
+    },
+    "subtotal": {
+     "evidence": "Subtotal AED 2,638.60",
+     "page": 1,
+     "confidence": 0.969,
+     "grounded": true
+    },
+    "tax": {
+     "evidence": "VAT 5% AED 131.93",
+     "page": 1,
+     "confidence": 0.969,
+     "grounded": true
+    },
+    "discount": {
+     "evidence": null,
+     "page": null,
+     "confidence": 0.0,
+     "grounded": false
+    },
+    "shipping": {
+     "evidence": null,
+     "page": null,
+     "confidence": 0.0,
+     "grounded": false
+    },
+    "total": {
+     "evidence": "Balance due AED 2,770.53",
+     "page": 1,
+     "confidence": 0.969,
+     "grounded": true
+    }
+   }
+  }
+ ]
+}

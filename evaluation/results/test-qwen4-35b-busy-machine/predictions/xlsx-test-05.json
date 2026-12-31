@@ -1,0 +1,204 @@
+{
+ "id": "xlsx-test-05",
+ "outcome": "completed",
+ "error_code": null,
+ "error_message": null,
+ "document": {
+  "id": "66daff7f-e999-42c2-a9fb-98abd8019b6a",
+  "filename": "xlsx-test-05.xlsx",
+  "file_type": "xlsx",
+  "size_bytes": 5525,
+  "status": "completed",
+  "stage": "index",
+  "pages_total": 1,
+  "pages_done": 1,
+  "error_code": null,
+  "error_message": null,
+  "attempt": 1,
+  "failed_invoices": 0,
+  "llm_tokens": 2112,
+  "llm_cost_usd": "0.000207",
+  "created_at": "2026-12-31T09:06:29.135724Z",
+  "started_at": "2026-12-31T09:06:29.216272Z",
+  "finished_at": "2026-12-31T09:06:34.428478Z"
+ },
+ "history": [
+  {
+   "attempt": 1,
+   "stage": "read",
+   "status": "started",
+   "message": null,
+   "duration_ms": null,
+   "created_at": "2026-12-31T09:06:29.216634Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "read",
+   "status": "completed",
+   "message": "1 page",
+   "duration_ms": 114,
+   "created_at": "2026-12-31T09:06:29.331180Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "extract",
+   "status": "started",
+   "message": null,
+   "duration_ms": null,
+   "created_at": "2026-12-31T09:06:29.331428Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "extract",
+   "status": "completed",
+   "message": "1 invoice",
+   "duration_ms": 3553,
+   "created_at": "2026-12-31T09:06:32.884141Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "validate",
+   "status": "started",
+   "message": null,
+   "duration_ms": null,
+   "created_at": "2026-12-31T09:06:32.884368Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "validate",
+   "status": "completed",
+   "message": "0 of 1 need review",
+   "duration_ms": 215,
+   "created_at": "2026-12-31T09:06:33.099422Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "index",
+   "status": "started",
+   "message": null,
+   "duration_ms": null,
+   "created_at": "2026-12-31T09:06:33.099542Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "index",
+   "status": "completed",
+   "message": "2 passages",
+   "duration_ms": 1269,
+   "created_at": "2026-12-31T09:06:34.428225Z"
+  }
+ ],
+ "invoices": [
+  {
+   "id": "da998a21-916d-448f-aa2e-b1741fbd6e45",
+   "document_id": "66daff7f-e999-42c2-a9fb-98abd8019b6a",
+   "position": 0,
+   "page_start": 1,
+   "page_end": 1,
+   "invoice_number": "70109750",
+   "invoice_date": "2026-05-04",
+   "supplier_name": "Coolabah Site Services Pty Ltd",
+   "customer_name": "Fondation Marbeuil",
+   "currency": "AUD",
+   "subtotal": "4350.78",
+   "tax": "435.08",
+   "discount": null,
+   "shipping": null,
+   "total": "4785.86",
+   "needs_review": false,
+   "version": 2,
+   "model": "qwen/qwen4-35b-a3b",
+   "corrected_fields": [],
+   "line_items": [
+    {
+     "description": "Mineral wool insulation 100 mm",
+     "quantity": null,
+     "unit_price": null,
+     "amount": "367.36"
+    },
+    {
+     "description": "Portland cement, 25 kg bag",
+     "quantity": null,
+     "unit_price": null,
+     "amount": "2705"
+    },
+    {
+     "description": "Mini excavator hire with operator",
+     "quantity": null,
+     "unit_price": null,
+     "amount": "836.42"
+    },
+    {
+     "description": "Framing timber 2x4, 8 ft",
+     "quantity": null,
+     "unit_price": null,
+     "amount": "442"
+    }
+   ],
+   "issues": [],
+   "corrections": [],
+   "sources": {
+    "invoice_number": {
+     "evidence": "Bill number 70109750",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "invoice_date": {
+     "evidence": "Invoice date 2026-05-04",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "supplier_name": {
+     "evidence": "Coolabah Site Services Pty Ltd SALES INVOICE",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "customer_name": {
+     "evidence": "Fondation Marbeuil",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "currency": {
+     "evidence": "Currency AUD",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "subtotal": {
+     "evidence": "Total before tax 4350.78",
+     "page": 1,
+     "confidence": 0.995,
+     "grounded": true
+    },
+    "tax": {
+     "evidence": "GST 10% 435.08",
+     "page": 1,
+     "confidence": 0.995,
+     "grounded": true
+    },
+    "discount": {
+     "evidence": null,
+     "page": null,
+     "confidence": 0.0,
+     "grounded": false
+    },
+    "shipping": {
+     "evidence": null,
+     "page": null,
+     "confidence": 0.0,
+     "grounded": false
+    },
+    "total": {
+     "evidence": "Total payable 4785.86",
+     "page": 1,
+     "confidence": 0.995,
+     "grounded": true
+    }
+   }
+  }
+ ]
+}

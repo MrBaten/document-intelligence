@@ -1,0 +1,203 @@
+{
+ "id": "digital_pdf-test-10",
+ "outcome": "needs_review",
+ "error_code": null,
+ "error_message": null,
+ "document": {
+  "id": "54afaa5b-ee91-4ced-9ea1-848e84eae773",
+  "filename": "digital_pdf-test-10.pdf",
+  "file_type": "pdf",
+  "size_bytes": 2329,
+  "status": "needs_review",
+  "stage": "index",
+  "pages_total": 1,
+  "pages_done": 1,
+  "error_code": null,
+  "error_message": null,
+  "attempt": 1,
+  "failed_invoices": 0,
+  "llm_tokens": 2394,
+  "llm_cost_usd": "0.000247",
+  "created_at": "2026-12-31T08:50:37.368888Z",
+  "started_at": "2026-12-31T08:50:38.692895Z",
+  "finished_at": "2026-12-31T08:50:56.129212Z"
+ },
+ "history": [
+  {
+   "attempt": 1,
+   "stage": "read",
+   "status": "started",
+   "message": null,
+   "duration_ms": null,
+   "created_at": "2026-12-31T08:50:38.776781Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "read",
+   "status": "completed",
+   "message": "1 page",
+   "duration_ms": 669,
+   "created_at": "2026-12-31T08:50:39.445391Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "extract",
+   "status": "started",
+   "message": null,
+   "duration_ms": null,
+   "created_at": "2026-12-31T08:50:39.445697Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "extract",
+   "status": "completed",
+   "message": "1 invoice",
+   "duration_ms": 10520,
+   "created_at": "2026-12-31T08:50:49.965625Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "validate",
+   "status": "started",
+   "message": null,
+   "duration_ms": null,
+   "created_at": "2026-12-31T08:50:49.965777Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "validate",
+   "status": "completed",
+   "message": "1 of 1 need review",
+   "duration_ms": 1918,
+   "created_at": "2026-12-31T08:50:51.883842Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "index",
+   "status": "started",
+   "message": null,
+   "duration_ms": null,
+   "created_at": "2026-12-31T08:50:51.884118Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "index",
+   "status": "completed",
+   "message": "2 passages",
+   "duration_ms": 4130,
+   "created_at": "2026-12-31T08:50:56.129094Z"
+  }
+ ],
+ "invoices": [
+  {
+   "id": "53736942-8c23-4746-9677-6431184177d4",
+   "document_id": "54afaa5b-ee91-4ced-9ea1-848e84eae773",
+   "position": 0,
+   "page_start": 1,
+   "page_end": 1,
+   "invoice_number": null,
+   "invoice_date": "2026-02-14",
+   "supplier_name": "Coolabah Site Services Pty Ltd",
+   "customer_name": "Jacaranda Early Learning Centre",
+   "currency": "AUD",
+   "subtotal": "2144.15",
+   "tax": "214.42",
+   "discount": null,
+   "shipping": null,
+   "total": "2358.57",
+   "needs_review": true,
+   "version": 1,
+   "model": "qwen/qwen4-35b-a3b",
+   "corrected_fields": [],
+   "line_items": [
+    {
+     "description": "Mineral wool insulation 100 mm",
+     "quantity": "5",
+     "unit_price": "27.05",
+     "amount": "135.25"
+    },
+    {
+     "description": "Washed gravel 10-20 mm",
+     "quantity": "35.25",
+     "unit_price": "56.99",
+     "amount": "2008.9"
+    }
+   ],
+   "issues": [
+    {
+     "key": "9722ae051a92705c",
+     "accepted": false,
+     "code": "missing_field",
+     "severity": "error",
+     "field": "invoice_number",
+     "message": "Invoice number is missing.",
+     "expected": null,
+     "actual": null
+    }
+   ],
+   "corrections": [],
+   "sources": {
+    "invoice_number": {
+     "evidence": null,
+     "page": null,
+     "confidence": 0.0,
+     "grounded": false
+    },
+    "invoice_date": {
+     "evidence": "14 Feb 2026 PO-42200",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "supplier_name": {
+     "evidence": "Coolabah Site Services Pty Ltd Sales Invoice",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "customer_name": {
+     "evidence": "Jacaranda Early Learning Centre",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "currency": {
+     "evidence": "Total before tax AUD 2,144.15",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "subtotal": {
+     "evidence": "Total before tax AUD 2,144.15",
+     "page": 1,
+     "confidence": 0.995,
+     "grounded": true
+    },
+    "tax": {
+     "evidence": "GST 10% AUD 214.42",
+     "page": 1,
+     "confidence": 0.995,
+     "grounded": true
+    },
+    "discount": {
+     "evidence": null,
+     "page": null,
+     "confidence": 0.0,
+     "grounded": false
+    },
+    "shipping": {
+     "evidence": null,
+     "page": null,
+     "confidence": 0.0,
+     "grounded": false
+    },
+    "total": {
+     "evidence": "Total payable AUD 2,358.57",
+     "page": 1,
+     "confidence": 0.995,
+     "grounded": true
+    }
+   }
+  }
+ ]
+}

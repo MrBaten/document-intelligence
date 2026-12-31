@@ -1,0 +1,9 @@
+{
+ "id": "invalid-test-04",
+ "outcome": "rejected",
+ "error_code": "unsupported_file_type",
+ "error_message": "ZIP archives are not supported. Upload the documents.",
+ "document": null,
+ "history": [],
+ "invoices": []
+}

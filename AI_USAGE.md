@@ -2,7 +2,7 @@
 
 ## AI in the application
 
-- **Extraction:** Claude Haiku 5.5 through OpenRouter. The model is set in `.env`.
+- **Extraction:** Qwen4 35B (`qwen/qwen4-35b-a3b`) through OpenRouter. The model is set in `.env`.
 - **Search:** `BAAI/bge-small-en-v1.5`, run locally with fastembed.
 
 The prompts are in [backend/app/extraction/prompts](backend/app/extraction/prompts):
@@ -27,7 +27,8 @@ which were then addressed.
 My part:
 
 - Approved the plan and the technology choices, and chose OpenRouter as the AI provider.
-- Asked for a light and fast model that suits different kinds of documents.
+- Asked for a light and fast model that suits different kinds of documents, and later to replace
+  Claude Haiku 5.5 with a model that costs less.
 - Decided to evaluate on generated documents only, and to report the first result as well as the
   one after the fixes.
 

@@ -1,0 +1,203 @@
+{
+ "id": "digital_pdf-test-11",
+ "outcome": "needs_review",
+ "error_code": null,
+ "error_message": null,
+ "document": {
+  "id": "1992c920-fe61-455b-ba66-91d1333bf114",
+  "filename": "digital_pdf-test-11.pdf",
+  "file_type": "pdf",
+  "size_bytes": 2763,
+  "status": "needs_review",
+  "stage": "index",
+  "pages_total": 1,
+  "pages_done": 1,
+  "error_code": null,
+  "error_message": null,
+  "attempt": 1,
+  "failed_invoices": 0,
+  "llm_tokens": 3143,
+  "llm_cost_usd": "0.00038",
+  "created_at": "2026-12-31T08:50:39.444200Z",
+  "started_at": "2026-12-31T08:50:39.680495Z",
+  "finished_at": "2026-12-31T08:50:56.915143Z"
+ },
+ "history": [
+  {
+   "attempt": 1,
+   "stage": "read",
+   "status": "started",
+   "message": null,
+   "duration_ms": null,
+   "created_at": "2026-12-31T08:50:39.680609Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "read",
+   "status": "completed",
+   "message": "1 page",
+   "duration_ms": 473,
+   "created_at": "2026-12-31T08:50:40.153406Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "extract",
+   "status": "started",
+   "message": null,
+   "duration_ms": null,
+   "created_at": "2026-12-31T08:50:40.153626Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "extract",
+   "status": "completed",
+   "message": "1 invoice",
+   "duration_ms": 10579,
+   "created_at": "2026-12-31T08:50:50.733171Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "validate",
+   "status": "started",
+   "message": null,
+   "duration_ms": null,
+   "created_at": "2026-12-31T08:50:50.733557Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "validate",
+   "status": "completed",
+   "message": "1 of 1 need review",
+   "duration_ms": 1430,
+   "created_at": "2026-12-31T08:50:52.163215Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "index",
+   "status": "started",
+   "message": null,
+   "duration_ms": null,
+   "created_at": "2026-12-31T08:50:52.163461Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "index",
+   "status": "completed",
+   "message": "2 passages",
+   "duration_ms": 4611,
+   "created_at": "2026-12-31T08:50:56.914992Z"
+  }
+ ],
+ "invoices": [
+  {
+   "id": "ac2c094f-7810-4fc9-a3f0-a2015ed94165",
+   "document_id": "1992c920-fe61-455b-ba66-91d1333bf114",
+   "position": 0,
+   "page_start": 1,
+   "page_end": 1,
+   "invoice_number": "INV-075254",
+   "invoice_date": null,
+   "supplier_name": "Nordkap Renhold & Drift AB",
+   "customer_name": "Ashgrove & Tarrant Solicitors",
+   "currency": "SEK",
+   "subtotal": "843.98",
+   "tax": "228.73",
+   "discount": null,
+   "shipping": "70.92",
+   "total": "1143.63",
+   "needs_review": true,
+   "version": 1,
+   "model": "qwen/qwen4-35b-a3b",
+   "corrected_fields": [],
+   "line_items": [
+    {
+     "description": "Waste sacks 120 l, roll of 25",
+     "quantity": null,
+     "unit_price": null,
+     "amount": "813"
+    },
+    {
+     "description": "Hand soap refill 5 l",
+     "quantity": null,
+     "unit_price": null,
+     "amount": "30.98"
+    }
+   ],
+   "issues": [
+    {
+     "key": "0993c8e08633748f",
+     "accepted": false,
+     "code": "missing_field",
+     "severity": "error",
+     "field": "invoice_date",
+     "message": "Invoice date is missing.",
+     "expected": null,
+     "actual": null
+    }
+   ],
+   "corrections": [],
+   "sources": {
+    "invoice_number": {
+     "evidence": "INV-075254",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "invoice_date": {
+     "evidence": null,
+     "page": null,
+     "confidence": 0.0,
+     "grounded": false
+    },
+    "supplier_name": {
+     "evidence": "Nordkap Renhold & Drift AB",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "customer_name": {
+     "evidence": "Ashgrove & Tarrant Solicitors",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "currency": {
+     "evidence": "Goods total 843,98 SEK",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "subtotal": {
+     "evidence": "Goods total 843,98 SEK",
+     "page": 1,
+     "confidence": 0.995,
+     "grounded": true
+    },
+    "tax": {
+     "evidence": "VAT 25% 228,73 SEK",
+     "page": 1,
+     "confidence": 0.995,
+     "grounded": true
+    },
+    "discount": {
+     "evidence": null,
+     "page": null,
+     "confidence": 0.0,
+     "grounded": false
+    },
+    "shipping": {
+     "evidence": "Postage & packing 70,92 SEK",
+     "page": 1,
+     "confidence": 0.995,
+     "grounded": true
+    },
+    "total": {
+     "evidence": "Total 1 143,63 SEK",
+     "page": 1,
+     "confidence": 0.995,
+     "grounded": true
+    }
+   }
+  }
+ ]
+}

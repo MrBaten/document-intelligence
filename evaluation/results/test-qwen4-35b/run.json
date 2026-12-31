@@ -1,0 +1,15 @@
+{
+ "name": "test-qwen4-35b",
+ "dataset": "evaluation/dataset/synthetic",
+ "split": "test",
+ "documents": 84,
+ "concurrency": 6,
+ "started_at": "2026-12-31T09:37:31+00:00",
+ "commit": "6372fee1f14a4b45a34adcc83c2ffe6ff1c2e219",
+ "uncommitted_changes": true,
+ "machine": "Darwin arm64, 8 CPUs, Python 3.12.16",
+ "models": [
+  "qwen/qwen4-35b-a3b"
+ ],
+ "incomplete": 0
+}
