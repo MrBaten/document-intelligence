@@ -1,13 +1,18 @@
-from collections import defaultdict
 from collections.abc import Sequence
 from typing import Any
 from uuid import UUID
 
-from sqlalchemy import Row, or_, select, tuple_
-from sqlalchemy.orm import Session
+from sqlalchemy import Row, Subquery, func, select, tuple_
+from sqlalchemy.dialects.postgresql import distinct_on
+from sqlalchemy.orm import InstrumentedAttribute, Session, aliased
 
 from app.db.models import Document, DocumentStatus, Invoice
 from app.schemas.pipeline import Issue, Severity
+
+type Columns = tuple[InstrumentedAttribute[Any], ...]
+
+NUMBER: Columns = (Invoice.supplier_key, Invoice.number_key)
+AMOUNT: Columns = (Invoice.supplier_key, Invoice.invoice_date, Invoice.total)
 
 
 def find_duplicates(
@@ -29,11 +34,10 @@ def find_duplicates(
         issue = Issue(code="duplicate_file", severity=Severity.ERROR, message=message)
         return {invoice.id: [issue] for invoice in invoices}
 
-    same_number: dict[tuple, list[Row]] = defaultdict(list)
-    same_amount: dict[tuple, list[Row]] = defaultdict(list)
-    for row in _similar(db, invoices):
-        same_number[(row.supplier_key, row.number_key)].append(row)
-        same_amount[_amount_key(row)].append(row)
+    # A correction checks one invoice, and most documents have only one: that is a plain lookup.
+    only = invoices[0] if len(invoices) == 1 else None
+    same_number = _earliest(db, _matches(document, NUMBER, only), NUMBER)
+    same_amount = _earliest(db, _matches(document, AMOUNT, only), (*AMOUNT, Invoice.currency))
 
     found: dict[UUID, list[Issue]] = {}
     for invoice in invoices:
@@ -48,67 +52,76 @@ def find_duplicates(
 
 def later_documents(db: Session, document: Document) -> list[UUID]:
     """Finished documents uploaded after this one that may hold copies of its invoices."""
-    rows = [
-        row.document_id
-        for row in _similar(db, document.invoices)
-        if (row.created_at, row.document_id) > (document.created_at, document.id)
-    ]
-    copies = db.scalars(
-        select(Document.id).where(
-            Document.sha256 == document.sha256,
-            tuple_(Document.created_at, Document.id) > tuple_(document.created_at, document.id),
-        )
+    own = tuple_(document.created_at, document.id)
+    copies = select(Document.id).where(
+        Document.sha256 == document.sha256, tuple_(Document.created_at, Document.id) > own
     )
-    return sorted({*rows, *copies})
+    found = set(db.scalars(copies))
+    first = db.scalars(select(Invoice).where(Invoice.document_id == document.id).limit(2)).all()
+    only = first[0] if len(first) == 1 else None
+    for columns in (NUMBER, AMOUNT):
+        rows = _matches(document, columns, only).c
+        later = tuple_(rows.created_at, rows.document_id) > own
+        found.update(db.scalars(select(rows.document_id).where(later).distinct()))
+    return sorted(found)
 
 
-def _similar(db: Session, invoices: Sequence[Invoice]) -> Sequence[Row]:
-    """Stored invoices that share supplier and number, or supplier, date and total."""
-    numbers = {(i.supplier_key, i.number_key) for i in invoices if i.supplier_key and i.number_key}
-    amounts = {
-        (i.supplier_key, i.invoice_date, i.total)
-        for i in invoices
-        if i.supplier_key and i.invoice_date and i.total
-    }
-    conditions = []
-    if numbers:
-        conditions.append(tuple_(Invoice.supplier_key, Invoice.number_key).in_(numbers))
-    if amounts:
-        columns = tuple_(Invoice.supplier_key, Invoice.invoice_date, Invoice.total)
-        conditions.append(columns.in_(amounts))
-    if not conditions:
-        return []
-    return db.execute(
-        select(
-            Invoice.document_id,
-            Invoice.position,
-            Invoice.invoice_number,
-            Invoice.supplier_key,
-            Invoice.number_key,
-            Invoice.invoice_date,
-            Invoice.total,
-            Invoice.currency,
-            Document.filename,
-            Document.created_at,
-        )
-        .join(Document)
-        .where(or_(*conditions))
-        .order_by(Document.created_at, Document.id, Invoice.position)
-    ).all()
+def _matches(document: Document, columns: Columns, only: Invoice | None) -> Subquery:
+    """Stored invoices that share the columns with the document, or with the given invoice of it.
+
+    The database looks up the values of the document itself. Sending them made a statement that
+    grew with the document, and a long register used up the memory of the server."""
+    rows = select(
+        Invoice.document_id,
+        Invoice.position,
+        Invoice.invoice_number,
+        Invoice.supplier_key,
+        Invoice.number_key,
+        Invoice.invoice_date,
+        Invoice.total,
+        Invoice.currency,
+        Document.filename,
+        Document.created_at,
+    ).join(Document)
+    if columns is AMOUNT:
+        rows = rows.where(Invoice.invoice_date.is_not(None), Invoice.total != 0)
+    if only:
+        values = tuple(getattr(only, column.key) for column in columns)
+        return rows.where(tuple_(*columns).in_([values])).subquery()
+
+    own = aliased(Invoice)
+    if columns is NUMBER:
+        numbers = select(own.supplier_key, own.number_key).where(own.document_id == document.id)
+        return rows.where(tuple_(*columns).in_(numbers)).subquery()
+
+    # No index covers supplier, date and total, so a join could compare every invoice of a supplier
+    # with every other one. This reads them once and marks the groups the document is part of.
+    suppliers = select(own.supplier_key).where(own.document_id == document.id).distinct().subquery()
+    shared = func.bool_or(Invoice.document_id == document.id).over(partition_by=columns)
+    marked = (
+        rows.add_columns(shared.label("shared"))
+        .join(suppliers, suppliers.c.supplier_key == Invoice.supplier_key)
+        .subquery()
+    )
+    return select(marked).where(marked.c.shared).subquery()
 
 
-def _amount_key(item: Any) -> tuple:
-    return (item.supplier_key, item.invoice_date, item.total, item.currency)
+def _earliest(db: Session, matches: Subquery, columns: Columns) -> dict[tuple, Row]:
+    """The first match for each key. If it is not before a given invoice, no match is."""
+    key = [matches.c[column.key] for column in columns]
+    order = (matches.c.created_at, matches.c.document_id, matches.c.position)
+    rows = db.execute(select(matches).ext(distinct_on(*key)).order_by(*key, *order))
+    return {tuple(getattr(row, column.key) for column in columns): row for row in rows}
 
 
-def _first_before(rows: Sequence[Row], own: tuple) -> Row | None:
-    return next((r for r in rows if (r.created_at, r.document_id, r.position) < own), None)
+def _before(row: Row | None, own: tuple) -> Row | None:
+    return row if row and (row.created_at, row.document_id, row.position) < own else None
 
 
-def _duplicate_number(invoice: Invoice, own: tuple, known: dict[tuple, list[Row]]) -> Issue | None:
+def _duplicate_number(invoice: Invoice, own: tuple, known: dict[tuple, Row]) -> Issue | None:
     if not (invoice.supplier_key and invoice.number_key):
         return None
-    row = _first_before(known[(invoice.supplier_key, invoice.number_key)], own)
+    row = _before(known.get((invoice.supplier_key, invoice.number_key)), own)
     if row is None:
         return None
     return Issue(
@@ -119,10 +132,11 @@ def _duplicate_number(invoice: Invoice, own: tuple, known: dict[tuple, list[Row]
     )
 
 
-def _duplicate_amount(invoice: Invoice, own: tuple, known: dict[tuple, list[Row]]) -> Issue | None:
+def _duplicate_amount(invoice: Invoice, own: tuple, known: dict[tuple, Row]) -> Issue | None:
     if not (invoice.supplier_key and invoice.invoice_date and invoice.total):
         return None
-    row = _first_before(known[_amount_key(invoice)], own)
+    key = (invoice.supplier_key, invoice.invoice_date, invoice.total, invoice.currency)
+    row = _before(known.get(key), own)
     if row is None:
         return None
     name = row.invoice_number or "without a number"
