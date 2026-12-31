@@ -1,12 +1,14 @@
 from fastapi import FastAPI, Request
 from fastapi.responses import JSONResponse
 
-from app.api import auth
+from app.api import auth, documents, invoices, reconciliations, search, system
+from app.core.body_limit import BodyLimitMiddleware
 from app.core.config import get_settings
 
 SAFE_METHODS = {"GET", "HEAD", "OPTIONS"}
 
 app = FastAPI(title="Document Intelligence API", version="1.0.0")
+app.add_middleware(BodyLimitMiddleware, max_bytes=get_settings().max_request_bytes)
 
 
 @app.middleware("http")
@@ -25,4 +27,5 @@ async def check_origin_and_set_headers(request: Request, call_next):
     return response
 
 
-app.include_router(auth.router, prefix="/api/v1")
+for module in (auth, documents, invoices, search, reconciliations, system):
+    app.include_router(module.router, prefix="/api/v1")
