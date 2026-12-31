@@ -10,9 +10,10 @@ import time
 from collections.abc import Iterable, Iterator
 from contextlib import contextmanager
 from datetime import UTC, datetime
+from typing import Any
 from uuid import UUID
 
-from sqlalchemy import delete, func, select
+from sqlalchemy import ColumnElement, and_, delete, func, select, update
 from sqlalchemy.dialects.postgresql import insert
 from sqlalchemy.orm import Session
 
@@ -34,7 +35,8 @@ from app.schemas.pipeline import (
     SheetTable,
 )
 from app.search.indexing import index_document
-from app.validation.service import failed_invoice, new_invoice, validate_stored
+from app.validation.duplicates import later_documents
+from app.validation.service import failed_invoice, new_invoice, validate_document
 from app.workers.celery_app import celery
 
 logger = logging.getLogger(__name__)
@@ -44,6 +46,7 @@ INVOICE_ERRORS = frozenset(
     {"llm_invalid_response", "llm_refused", "llm_truncated", "llm_too_large"}
 )
 VISION_IMAGE_SIDE = 2000
+REVIEWABLE = (DocumentStatus.COMPLETED, DocumentStatus.NEEDS_REVIEW)
 
 
 @contextmanager
@@ -115,6 +118,34 @@ def fail_document(document_id: UUID, attempt: int, error: DocumentError) -> None
         document.finished_at = datetime.now(UTC)
         add_event(db, document, document.stage or Stage.READ, "failed", error.message)
     logger.warning("Document %s failed: %s", document_id, error.code)
+
+
+class MeteredClient:
+    """Records the cost of every model call as it is made, even if the step fails later.
+    It also shows that a long invoice is still being worked on."""
+
+    def __init__(self, client: LlmClient, document_id: UUID) -> None:
+        self._client = client
+        self._document_id = document_id
+
+    def complete(self, **request: Any) -> tuple[Any, LlmUsage]:
+        try:
+            reply, usage = self._client.complete(**request)
+        except LlmError as error:
+            self._record(error.usage)
+            raise
+        self._record(usage)
+        return reply, usage
+
+    def _record(self, usage: LlmUsage | None) -> None:
+        values: dict[str, Any] = {"progress_at": datetime.now(UTC)}
+        if usage is not None:
+            tokens = usage.prompt_tokens + usage.completion_tokens
+            values["llm_tokens"] = Document.llm_tokens + tokens
+            values["llm_cost_usd"] = Document.llm_cost_usd + usage.cost_usd
+        with SessionLocal() as db:
+            db.execute(update(Document).where(Document.id == self._document_id).values(**values))
+            db.commit()
 
 
 def send(name: str, document_id: UUID, attempt: int, *args: object) -> None:
@@ -332,15 +363,13 @@ def extract_segment(
         if page.needs_vision
     }
     try:
-        extracted, usage = extract_invoice(pages, images, client)
+        extracted, usage = extract_invoice(pages, images, MeteredClient(client, document_id))
         invoice = new_invoice(position, extracted, usage.model or None)
     except LlmError as error:
         if error.code not in INVOICE_ERRORS or error.transient:
-            add_usage_to_document(document_id, attempt, error.usage)
             raise
-        usage = error.usage
         invoice = failed_invoice(position, first, last, error.code, error.message)
-    store_invoices(document_id, attempt, [invoice], usage)
+    store_invoices(document_id, attempt, [invoice])
 
 
 def extract_sheets(document_id: UUID, attempt: int, client: LlmClient | None) -> None:
@@ -349,7 +378,8 @@ def extract_sheets(document_id: UUID, attempt: int, client: LlmClient | None) ->
         if document is None or document.attempt != attempt:
             return
         path, file_type = stored_path(document.stored_name), FileType(document.file_type)
-    extracted, usage = extract_tables(read_tables(path, file_type), client)
+    metered = MeteredClient(client, document_id) if client else None
+    extracted, usage = extract_tables(read_tables(path, file_type), metered)
     if not extracted:
         raise DocumentError("no_invoices_found", "No invoices were recognised in the spreadsheet.")
     model = usage.model if usage else None
@@ -358,30 +388,13 @@ def extract_sheets(document_id: UUID, attempt: int, client: LlmClient | None) ->
         if document is None:
             return
         document.segments_total = len(invoices)
-    store_invoices(document_id, attempt, invoices, usage)
+    store_invoices(document_id, attempt, invoices)
 
 
-def add_usage_to_document(document_id: UUID, attempt: int, usage: LlmUsage | None) -> None:
-    if usage is None:
-        return
-    with locked_document(document_id, attempt) as (_, document):
-        if document is not None:
-            record_usage(document, usage)
-
-
-def record_usage(document: Document, usage: LlmUsage | None) -> None:
-    if usage is not None:
-        document.llm_tokens += usage.prompt_tokens + usage.completion_tokens
-        document.llm_cost_usd += usage.cost_usd
-
-
-def store_invoices(
-    document_id: UUID, attempt: int, invoices: Iterable[Invoice], usage: LlmUsage | None
-) -> None:
+def store_invoices(document_id: UUID, attempt: int, invoices: Iterable[Invoice]) -> None:
     with locked_document(document_id, attempt) as (db, document):
         if document is None:
             return
-        record_usage(document, usage)
         taken = set(db.scalars(select(Invoice.position).where(Invoice.document_id == document_id)))
         for invoice in invoices:
             if invoice.position not in taken:
@@ -390,13 +403,19 @@ def store_invoices(
     complete_extraction(document_id, attempt)
 
 
+def extraction_failed() -> ColumnElement[bool]:
+    """Invoices that could not be extracted and that nobody has filled in by hand."""
+    return and_(
+        Invoice.extraction.has_key("error"), func.jsonb_array_length(Invoice.corrected_fields) == 0
+    )
+
+
 def complete_extraction(document_id: UUID, attempt: int) -> None:
     with locked_document(document_id, attempt) as (db, document):
         if document is None or document.stage != Stage.EXTRACT:
             return
-        extractions = Invoice.extraction.has_key("error")
         total, failed = db.execute(
-            select(func.count(), func.count().filter(extractions)).where(
+            select(func.count(), func.count().filter(extraction_failed())).where(
                 Invoice.document_id == document_id
             )
         ).one()
@@ -422,9 +441,7 @@ def complete_extraction(document_id: UUID, attempt: int) -> None:
 
 def remove_failed_invoices(db: Session, document_id: UUID) -> int:
     return db.execute(
-        delete(Invoice).where(
-            Invoice.document_id == document_id, Invoice.extraction.has_key("error")
-        )
+        delete(Invoice).where(Invoice.document_id == document_id, extraction_failed())
     ).rowcount
 
 
@@ -436,11 +453,7 @@ def finish(document_id: UUID, attempt: int) -> None:
         if document is None or document.stage not in (Stage.VALIDATE, Stage.INDEX):
             return
         enter_stage(db, document, Stage.VALIDATE)
-        invoices = db.scalars(
-            select(Invoice).where(Invoice.document_id == document_id).order_by(Invoice.position)
-        ).all()
-        for invoice in invoices:
-            validate_stored(db, invoice)
+        invoices = validate_document(db, document)
         flagged = sum(invoice.needs_review for invoice in invoices)
         end_stage(db, document, f"{flagged} of {len(invoices)} need review")
         enter_stage(db, document, Stage.INDEX)
@@ -455,14 +468,33 @@ def finish(document_id: UUID, attempt: int) -> None:
         if document is None:
             return
         add_event(db, document, Stage.INDEX, "completed", f"{chunks} passages", elapsed)
-        set_final_status(db, document)
         document.finished_at = datetime.now(UTC)
+        document.status = DocumentStatus.COMPLETED
+        set_review_status(db, document)
+    check_later_copies(document_id)
 
 
-def set_final_status(db: Session, document: Document) -> None:
+def check_later_copies(document_id: UUID) -> None:
+    """A later upload may have finished first and found nothing, so it is checked again."""
+    with SessionLocal() as db:
+        document = db.get(Document, document_id)
+        later = later_documents(db, document) if document else []
+    for other_id in later:
+        # One document at a time, so that two finishing documents cannot block each other.
+        with SessionLocal() as db:
+            other = db.scalar(select(Document).where(Document.id == other_id).with_for_update())
+            if other is not None and other.status in REVIEWABLE:
+                validate_document(db, other)
+                set_review_status(db, other)
+            db.commit()
+
+
+def set_review_status(db: Session, document: Document) -> None:
+    """Only for documents that were processed to the end: a failed one stays failed."""
+    if document.status not in REVIEWABLE:
+        return
+    db.flush()
     flagged = db.scalar(
-        select(func.count())
-        .select_from(Invoice)
-        .where(Invoice.document_id == document.id, Invoice.needs_review)
+        select(Invoice.id).where(Invoice.document_id == document.id, Invoice.needs_review).limit(1)
     )
     document.status = DocumentStatus.NEEDS_REVIEW if flagged else DocumentStatus.COMPLETED

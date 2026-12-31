@@ -5,7 +5,7 @@ from sqlalchemy import select
 
 from app.api.deps import CurrentUser, Db
 from app.db.models import Document, Invoice
-from app.schemas.api import InvoiceSummary, SearchHit
+from app.schemas.api import InvoiceSummary, SearchHit, Text
 from app.search.filters import InvoiceFilters
 from app.search.query import Mode, search_chunks
 
@@ -15,7 +15,7 @@ SNIPPET_CHARACTERS = 240
 
 
 class SearchParams(InvoiceFilters):
-    q: Annotated[str, Query(min_length=1, max_length=500)]
+    q: Annotated[Text, Query(min_length=1, max_length=500)]
     mode: Mode = "keyword"
     limit: Annotated[int, Query(ge=1, le=100)] = 20
 

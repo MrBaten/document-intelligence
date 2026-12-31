@@ -94,7 +94,9 @@ def test_failed_document_resumes_and_keeps_finished_pages(client, db, isolated):
 def test_finished_document_starts_over(client, db):
     document = make_document(db, pages=2)
     make_invoice(db, document)
-    body = client.post(f"{URL}/{document.id}/reprocess").json()
+    url = f"{URL}/{document.id}/reprocess"
+    assert client.post(url).status_code == 409
+    body = client.post(url, params={"from_start": True}).json()
     assert body["pages_done"] == 0
     invoices = client.get("/api/v1/invoices", params={"document_id": document.id})
     assert invoices.json()["total"] == 0

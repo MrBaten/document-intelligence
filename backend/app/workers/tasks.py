@@ -2,16 +2,18 @@ import logging
 from collections.abc import Callable
 from datetime import UTC, datetime, timedelta
 from functools import lru_cache
+from typing import Any
 from uuid import UUID
 
 import redis
 from celery import Task
-from celery.exceptions import SoftTimeLimitExceeded
+from celery.exceptions import SoftTimeLimitExceeded, TimeLimitExceeded
+from celery.signals import worker_process_init
 from sqlalchemy import update
 
 from app.core.config import get_settings
 from app.db.models import Document, DocumentStatus
-from app.db.session import SessionLocal
+from app.db.session import SessionLocal, engine
 from app.extraction.llm import LlmClient, LlmError
 from app.schemas.pipeline import DocumentError
 from app.workers import pipeline
@@ -22,6 +24,8 @@ settings = get_settings()
 
 RETRY_DELAYS = (15, 60, 180, 300)
 MAX_DELIVERIES = 3
+MAX_RESTARTS = 3
+BUSY_PATIENCE = 4
 SOFT_LIMIT = settings.parser_timeout_seconds
 HARD_LIMIT = SOFT_LIMIT + 30
 TOO_SLOW = DocumentError("processing_timeout", "The document took too long to process.")
@@ -37,6 +41,39 @@ def llm_client() -> LlmClient:
 @lru_cache
 def redis_client() -> redis.Redis:
     return redis.Redis.from_url(settings.redis_url)
+
+
+@worker_process_init.connect
+def forget_parent_connections(**_: object) -> None:
+    """A forked process must not use the database connections of its parent."""
+    engine.dispose(close=False)
+
+
+class DocumentTask(Task):
+    """The soft limit cannot stop a parser stuck in native code. At the hard limit the process
+    is killed and this hook runs in the parent, so the document is never left hanging."""
+
+    def on_failure(self, exc: Exception, task_id: str, args: Any, kwargs: Any, einfo: Any) -> None:
+        if isinstance(exc, TimeLimitExceeded):
+            self.on_hang(UUID(args[0]), *args[1:])
+
+    def on_hang(self, document_id: UUID, attempt: int, *args: Any) -> None:
+        pipeline.fail_document(document_id, attempt, TOO_SLOW)
+
+
+class ReadBatchTask(DocumentTask):
+    def on_hang(self, document_id: UUID, attempt: int, *args: Any) -> None:
+        give_up_on_batch(document_id, attempt, *args)
+
+
+def give_up_on_batch(document_id: UUID, attempt: int, first: int, last: int) -> None:
+    """One bad page must not cost the others: read them singly, then skip the bad one."""
+    if first < last:
+        for number in range(first, last + 1):
+            pipeline.send("read_batch", document_id, attempt, number, number)
+    else:
+        message = "This page could not be read in the time allowed."
+        pipeline.skip_page(document_id, attempt, first, message)
 
 
 def delivered_too_often(task: Task) -> bool:
@@ -66,13 +103,25 @@ def guarded(task: Task, document_id: UUID, attempt: int, step: Callable[[], None
         pipeline.fail_document(document_id, attempt, UNEXPECTED)
 
 
-@celery.task(bind=True, name="start_document", soft_time_limit=SOFT_LIMIT, time_limit=HARD_LIMIT)
+@celery.task(
+    bind=True,
+    base=DocumentTask,
+    name="start_document",
+    soft_time_limit=SOFT_LIMIT,
+    time_limit=HARD_LIMIT,
+)
 def start_document(self: Task, document_id: str, attempt: int) -> None:
     key = UUID(document_id)
     guarded(self, key, attempt, lambda: pipeline.start(key, attempt))
 
 
-@celery.task(bind=True, name="read_batch", soft_time_limit=SOFT_LIMIT, time_limit=HARD_LIMIT)
+@celery.task(
+    bind=True,
+    base=ReadBatchTask,
+    name="read_batch",
+    soft_time_limit=SOFT_LIMIT,
+    time_limit=HARD_LIMIT,
+)
 def read_batch(self: Task, document_id: str, attempt: int, first: int, last: int) -> None:
     key = UUID(document_id)
 
@@ -82,13 +131,7 @@ def read_batch(self: Task, document_id: str, attempt: int, first: int, last: int
                 raise SoftTimeLimitExceeded
             pipeline.read_batch(key, attempt, first, last)
         except SoftTimeLimitExceeded:
-            # One bad page must not cost the others: read them singly, then give up on it.
-            if first < last:
-                for number in range(first, last + 1):
-                    pipeline.send("read_batch", key, attempt, number, number)
-            else:
-                message = "This page could not be read in the time allowed."
-                pipeline.skip_page(key, attempt, first, message)
+            give_up_on_batch(key, attempt, first, last)
 
     try:
         step()
@@ -99,7 +142,13 @@ def read_batch(self: Task, document_id: str, attempt: int, first: int, last: int
         pipeline.fail_document(key, attempt, UNEXPECTED)
 
 
-@celery.task(bind=True, name="plan_extraction", soft_time_limit=SOFT_LIMIT, time_limit=HARD_LIMIT)
+@celery.task(
+    bind=True,
+    base=DocumentTask,
+    name="plan_extraction",
+    soft_time_limit=SOFT_LIMIT,
+    time_limit=HARD_LIMIT,
+)
 def plan_extraction(self: Task, document_id: str, attempt: int) -> None:
     key = UUID(document_id)
     guarded(self, key, attempt, lambda: pipeline.plan_extraction(key, attempt))
@@ -134,21 +183,28 @@ def finish_document(self: Task, document_id: str, attempt: int) -> None:
 
 @celery.task(name="requeue_stalled")
 def requeue_stalled() -> None:
-    """Restarts documents whose messages were lost, for example when a machine went down."""
-    if any(redis_client().llen(queue) for queue in ("cpu", "llm")):
-        return
-    limit = datetime.now(UTC) - timedelta(seconds=settings.stalled_after_seconds)
+    """Restarts documents whose messages were lost, for example when a machine went down.
+
+    While other work is waiting, a quiet document is probably just in the queue. It is then
+    given more time, and the restart does not count against it: repeated steps do no harm.
+    """
+    idle = not any(redis_client().llen(queue) for queue in ("cpu", "llm"))
+    now = datetime.now(UTC)
+    patience = settings.stalled_after_seconds * (1 if idle else BUSY_PATIENCE)
     with SessionLocal() as db:
         stalled = db.execute(
             update(Document)
             .where(
                 Document.status.in_([DocumentStatus.QUEUED, DocumentStatus.PROCESSING]),
-                Document.progress_at < limit,
+                Document.progress_at < now - timedelta(seconds=patience),
             )
-            .values(progress_at=datetime.now(UTC))
-            .returning(Document.id, Document.attempt)
+            .values(progress_at=now, restarts=Document.restarts + (1 if idle else 0))
+            .returning(Document.id, Document.attempt, Document.restarts)
         ).all()
         db.commit()
-    for document_id, attempt in stalled:
-        logger.warning("Document %s stalled, starting it again", document_id)
-        enqueue_document(document_id, attempt)
+    for document_id, attempt, restarts in stalled:
+        if restarts > MAX_RESTARTS:
+            pipeline.fail_document(document_id, attempt, CRASHED)
+        else:
+            logger.warning("Document %s stalled, starting it again", document_id)
+            enqueue_document(document_id, attempt)

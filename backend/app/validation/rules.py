@@ -40,7 +40,16 @@ REQUIRED_FIELDS = ("invoice_number", "invoice_date", "supplier_name", "currency"
 EXPECTED_FIELDS = ("customer_name", "subtotal", "tax")
 
 DUPLICATE_CODES = frozenset({"duplicate_file", "duplicate_invoice", "possible_duplicate"})
-REVIEW_CODES = frozenset({"low_confidence", "ungrounded_value", "ungrounded_line_items"})
+REVIEW_CODES = frozenset(
+    {
+        "low_confidence",
+        "ungrounded_value",
+        "ungrounded_line_items",
+        "missing_line_amount",
+        "tax_included",
+        "possible_duplicate",
+    }
+)
 
 _LABELS = {
     "invoice_number": "Invoice number",
@@ -89,6 +98,7 @@ class InvoiceValues(BaseModel):
     total: Decimal | None = None
     line_items: list[LineValues] = []
     date_ambiguous: bool = False
+    several_invoices: bool = False
     # How each extracted field was read. A field without an entry counts as confirmed.
     checks: dict[str, FieldCheck] = {}
     confirmed: frozenset[str] = frozenset()
@@ -109,6 +119,7 @@ class InvoiceValues(BaseModel):
                 for line in invoice.line_items
             ],
             date_ambiguous=invoice.date_ambiguous,
+            several_invoices=invoice.several_invoices,
             checks={
                 name: FieldCheck(
                     confidence=field.confidence, grounded=field.grounded, evidence=field.evidence
@@ -148,6 +159,7 @@ def needs_review(issues: Iterable[Issue]) -> bool:
 
 def validate_invoice(values: InvoiceValues) -> list[Issue]:
     return [
+        *_several(values),
         *_presence(values),
         *_confidence(values),
         *_currency(values),
@@ -169,6 +181,13 @@ def _warning(code: str, field: str | None, message: str, **values: str) -> Issue
 
 def _present(value: object) -> bool:
     return bool(value.strip()) if isinstance(value, str) else value is not None
+
+
+def _several(values: InvoiceValues) -> list[Issue]:
+    if not values.several_invoices:
+        return []
+    message = "More than one invoice number was found here. Some invoices may be missing."
+    return [_error("several_invoices", None, message)]
 
 
 def _presence(values: InvoiceValues) -> list[Issue]:

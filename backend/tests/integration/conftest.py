@@ -10,6 +10,8 @@ from app.core.security import hash_password
 from app.db.models import Base, User
 from app.db.session import SessionLocal, engine
 from app.main import app
+from app.workers import pipeline
+from tests.integration.harness import FakeClient, Queue
 
 EMAIL = "reviewer@example.com"
 PASSWORD = "correct-horse"
@@ -68,3 +70,16 @@ def client(user):
     response = signed_in.post("/api/v1/auth/login", json={"email": EMAIL, "password": PASSWORD})
     assert response.status_code == 200
     return signed_in
+
+
+@pytest.fixture
+def client_llm():
+    return FakeClient()
+
+
+@pytest.fixture
+def queue(tmp_path, monkeypatch, client_llm):
+    queue = Queue(client_llm)
+    monkeypatch.setattr(get_settings(), "storage_dir", tmp_path)
+    monkeypatch.setattr(pipeline, "send", queue.send)
+    return queue

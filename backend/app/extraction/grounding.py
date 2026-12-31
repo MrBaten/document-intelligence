@@ -52,6 +52,14 @@ _MAX_INVOICE_NUMBER = 128
 _NOTHING = frozenset({"", "-", "--", "n/a", "na", "none", "null", "nil", "unknown", "not found"})
 
 
+_CODE = r"(?<![^\W\d_])(?:[A-Z]{3}|US ?\$|[ACS]\$|NZ\$|HK\$)(?![^\W\d_])"
+_CURRENCY_USE = re.compile(
+    rf"{_CODE}[ \t]*-?\$?[ \t]*\d[\d,. ']*[.,]\d{{2}}(?!\d)"
+    rf"|(?<![\d.,])\d[\d,. ']*[.,]\d{{2}}[ \t]*{_CODE}"
+    rf"|(?i:currency|amounts?|prices?|payable|payment|total)\b[^\n\d]{{0,20}}?{_CODE}"
+)
+
+
 @dataclass(frozen=True)
 class Match:
     """The page's own copy of the evidence. Wide gaps between words are tabs."""
@@ -71,6 +79,7 @@ class SourcePage:
         else:
             self.confidence = _DIGITAL_CONFIDENCE
         # Same length as `flat`, so that a position in one is a position in the other.
+        self.lines = [line for line in clean_text(page.text).splitlines() if line.strip()]
         self.shown = _mark_gaps(clean_text(page.text))
         self.flat = _lower(self.shown.replace("\t", " "))
 
@@ -99,6 +108,16 @@ class SourcePage:
         start, end = self._widen(*span)
         text = self.shown[start:end]
         return Match(_repair_marks(text) if self.scanned else text, exact)
+
+    def lines_with(self, evidence: str) -> list[str]:
+        """Lines that hold the evidence. A line without words is given with the one above it."""
+        needle = _squeeze(_lower(_mark_gaps(clean_text(evidence)).replace("\t", " ")))[0]
+        found = []
+        for i, line in enumerate(self.lines):
+            if needle and needle in _squeeze(_lower(line.replace("\t", " ")))[0]:
+                has_words = any(ch.isalpha() for ch in line)
+                found.append(line if has_words or i == 0 else f"{self.lines[i - 1]}\n{line}")
+        return found
 
     def _find_similar(self, needle: str) -> tuple[int, int] | None:
         if len(needle) < _MIN_FUZZY_LENGTH:
@@ -244,6 +263,11 @@ class Sources:
             return None
         return self.pages[page].locate(evidence)
 
+    def lines_with(self, evidence: str | None, page: int | None) -> list[str]:
+        if evidence is None or page not in self.pages:
+            return []
+        return self.pages[page].lines_with(evidence) or [evidence]
+
     def confidence(self, page: int | None, match: Match | None, supported: bool) -> float:
         """`supported` means that the value can be read from the matched text."""
         minimum = get_settings().field_min_confidence
@@ -339,20 +363,22 @@ def ground_currency(reply: FieldReply, sources: Sources) -> ExtractedField[str]:
 
 
 def _settle_currency(symbols: set[str], sources: Sources) -> ExtractedField[str] | None:
-    """A bare `$` is settled only if exactly one dollar currency is named in the invoice."""
+    """A bare `$` is settled only if the invoice uses exactly one dollar code as a currency:
+    beside an amount or after a word such as `currency`. `CAD drawings` does not count."""
     if len(symbols) != 1:
         return None
     possible = currencies_for_symbol(next(iter(symbols)))
     named = [
-        (page.number, printed, currency)
+        (page.number, match.group().strip(), currency)
         for page in sources.pages.values()
-        for printed, currency in currency_marks(page.shown)
+        for match in _CURRENCY_USE.finditer(page.shown)
+        for _, currency in currency_marks(match.group())
         if currency in possible
     ]
     if len({currency for _, _, currency in named}) != 1:
         return None
-    page, printed, currency = named[0]
-    reply = FieldReply(value=currency, evidence=printed, page=page)
+    page, evidence, currency = named[0]
+    reply = FieldReply(value=currency, evidence=evidence, page=page)
     return _ground(reply, sources, currency, lambda text: True)
 
 

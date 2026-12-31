@@ -423,3 +423,23 @@ def test_ten_thousand_rows():
     assert len(invoices) == 5000
     assert sum(len(i.line_items) for i in invoices) == 10_000
     assert invoices[-1].line_items[-1].description == "Part 9999"
+
+
+def test_the_most_specific_heading_wins():
+    rows = [
+        ["Document No", "Date", "Invoice No", "Invoice Date", "Supplier", "Amount Due", "Total"],
+        ["5100001", "2026-04-30", "INV-77", "2026-03-14", "Northwind", "40.00", "120.00"],
+    ]
+    [invoice] = read(rows)
+    assert invoice.invoice_number.value == "INV-77"
+    assert invoice.invoice_date.value.isoformat() == "2026-03-14"
+    assert str(invoice.total.value) == "120.00"
+    assert invoice.total.grounded
+
+
+def test_unclear_headings_with_different_values_go_to_review():
+    header = ["Invoice No", "Date", "Supplier", "Amount Due", "Balance Due"]
+    [differs] = read([header, ["INV-1", "2026-03-14", "Northwind", "40.00", "120.00"]])
+    [same] = read([header, ["INV-1", "2026-03-14", "Northwind", "40.00", "40.00"]])
+    assert not differs.total.grounded
+    assert same.total.grounded

@@ -3,11 +3,21 @@ from decimal import Decimal
 from typing import Annotated, Any, Literal
 from uuid import UUID
 
-from pydantic import BaseModel, ConfigDict, EmailStr, Field, PlainSerializer
+from pydantic import AfterValidator, BaseModel, ConfigDict, EmailStr, Field, PlainSerializer
 
 DocumentStatusName = Literal["queued", "processing", "completed", "needs_review", "failed"]
 # Money goes over the wire as a string so that browsers never round it.
 Amount = Annotated[Decimal, PlainSerializer(lambda v: format(v.normalize(), "f"), return_type=str)]
+
+
+def without_nul(value: str) -> str:
+    if "\x00" in value:
+        raise ValueError("must not contain NUL characters")
+    return value
+
+
+Text = Annotated[str, AfterValidator(without_nul)]
+AmountInput = Annotated[Decimal, Field(max_digits=18, decimal_places=4)]
 
 
 class ApiModel(BaseModel):
@@ -43,6 +53,7 @@ class DocumentOut(ApiModel):
     error_code: str | None
     error_message: str | None
     attempt: int
+    failed_invoices: int
     llm_tokens: int
     llm_cost_usd: Amount
     created_at: datetime
@@ -87,7 +98,16 @@ class LineItemValues(ApiModel):
     amount: Amount | None = None
 
 
+class LineItemInput(BaseModel):
+    description: Text | None = Field(default=None, max_length=2000)
+    quantity: AmountInput | None = None
+    unit_price: AmountInput | None = None
+    amount: AmountInput | None = None
+
+
 class IssueOut(ApiModel):
+    key: str
+    accepted: bool
     code: str
     severity: Literal["error", "warning"]
     field: str | None
@@ -145,17 +165,21 @@ class InvoicePatch(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
     version: int
-    invoice_number: str | None = Field(default=None, max_length=128)
+    invoice_number: Text | None = Field(default=None, max_length=128)
     invoice_date: date | None = None
-    supplier_name: str | None = Field(default=None, max_length=500)
-    customer_name: str | None = Field(default=None, max_length=500)
+    supplier_name: Text | None = Field(default=None, max_length=500)
+    customer_name: Text | None = Field(default=None, max_length=500)
     currency: str | None = Field(default=None, pattern=r"^[A-Z]{3}$")
-    subtotal: Decimal | None = Field(default=None, max_digits=18, decimal_places=4)
-    tax: Decimal | None = Field(default=None, max_digits=18, decimal_places=4)
-    discount: Decimal | None = Field(default=None, max_digits=18, decimal_places=4)
-    shipping: Decimal | None = Field(default=None, max_digits=18, decimal_places=4)
-    total: Decimal | None = Field(default=None, max_digits=18, decimal_places=4)
-    line_items: list[LineItemValues] | None = Field(default=None, max_length=5000)
+    subtotal: AmountInput | None = None
+    tax: AmountInput | None = None
+    discount: AmountInput | None = None
+    shipping: AmountInput | None = None
+    total: AmountInput | None = None
+    line_items: list[LineItemInput] | None = Field(default=None, max_length=5000)
+    # Keys of all issues the user accepts; replaces the previous list.
+    accepted_issues: list[Annotated[Text, Field(max_length=16)]] | None = Field(
+        default=None, max_length=500
+    )
 
 
 class SearchHit(BaseModel):
@@ -175,10 +199,14 @@ class ReconciliationRequest(BaseModel):
 class ReconciliationItemOut(BaseModel):
     result: Literal["matched", "mismatched", "missing_left", "missing_right"]
     matched_by: str | None
+    # The invoices as they were when compared.
     left: InvoiceSummary | None
     right: InvoiceSummary | None
+    left_available: bool
+    right_available: bool
     # {"total": {"left": "10.00", "right": "12.00"}}
     differences: dict[str, Any]
+    not_compared: list[str]
 
 
 class ReconciliationOut(BaseModel):

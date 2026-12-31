@@ -1,5 +1,6 @@
 """Data passed between the processing stages. No database or framework types here."""
 
+import hashlib
 from datetime import date
 from decimal import Decimal
 from enum import StrEnum
@@ -76,6 +77,8 @@ class ExtractedInvoice(BaseModel):
     line_items: list[ExtractedLineItem] = []
     used_vision: bool = False
     date_ambiguous: bool = False
+    # More than one invoice number was found, so several invoices may have been read as one.
+    several_invoices: bool = False
 
 
 class Severity(StrEnum):
@@ -90,6 +93,12 @@ class Issue(BaseModel):
     message: str
     expected: str | None = None
     actual: str | None = None
+
+    @property
+    def key(self) -> str:
+        """Changes with the numbers, so accepting one problem never hides a different one."""
+        parts = (self.code, self.field, self.message, self.expected, self.actual)
+        return hashlib.sha256("\x1f".join(part or "" for part in parts).encode()).hexdigest()[:16]
 
 
 class LlmUsage(BaseModel):

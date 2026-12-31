@@ -52,11 +52,11 @@ def index_document(db: Session, document_id: UUID) -> int:
     invoices = db.scalars(
         select(Invoice).where(Invoice.document_id == document_id).order_by(Invoice.position)
     ).all()
-    owner = {
-        page: invoice.id
-        for invoice in reversed(invoices)
-        for page in range(invoice.page_start, invoice.page_end + 1)
-    }
+    owner: dict[int, UUID | None] = {}
+    for invoice in invoices:
+        for page in range(invoice.page_start, invoice.page_end + 1):
+            # A page shared by several invoices, such as a register, belongs to none of them.
+            owner[page] = None if page in owner else invoice.id
     rows: list[tuple[UUID | None, int, bool, str]] = [
         (invoice.id, invoice.page_start, True, text)
         for invoice in invoices

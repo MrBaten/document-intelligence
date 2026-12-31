@@ -44,6 +44,7 @@ def make_invoice(db, document, position=0, page=1, **values) -> Invoice:
         "total": Decimal("120"),
         **values,
     }
+    data.setdefault("needs_review", False)
     extraction = {
         name: {
             "value": str(data[name]) if data.get(name) is not None else None,
@@ -53,7 +54,7 @@ def make_invoice(db, document, position=0, page=1, **values) -> Invoice:
             "grounded": data.get(name) is not None,
         }
         for name in FIELDS
-    }
+    } | {"page_start": page, "page_end": page}
     invoice = Invoice(
         document_id=document.id,
         position=position,

@@ -1,6 +1,8 @@
 import time
 
-from app.extraction.segment import segment_pages
+import pytest
+
+from app.extraction.segment import names_several_invoices, segment_pages
 from app.schemas.pipeline import PageContent, ReadMethod
 
 
@@ -125,3 +127,27 @@ def test_long_document_with_many_invoices():
     started = time.process_time()
     assert segment_pages(document) == expected
     assert time.process_time() - started < 60
+
+
+@pytest.mark.parametrize(
+    "heading",
+    [
+        "Inv. No.   {0}\nDate: 2026-04-03",
+        "Northwind Traders          Invoice\nRef  {0}",
+        "Northwind Traders\nSales Invoice {0}",
+        "Northwind Traders\nOur reference {0}\nDated 3 April 2026\nInvoiced to   Contoso",
+    ],
+)
+def test_common_ways_to_start_an_invoice(heading):
+    texts = [f"{heading.format(f'L-{n}')}\nWidget 1 10.00 10.00\nTotal 10.00" for n in (101, 102)]
+    assert segment_pages(pages(*texts)) == [(1, 1), (2, 2)]
+
+
+def test_two_numbers_on_one_page_are_noticed():
+    two = page(1, FIRST.format("INV-1") + "Total 10.00\n" + FIRST.format("INV-2"))
+    credit = page(1, FIRST.format("INV-1") + "Original invoice no: INV-0")
+    assert names_several_invoices([two])
+    assert not names_several_invoices([credit])
+    assert not names_several_invoices(
+        [page(1, FIRST.format("INV-1")), page(2, "Invoice No: INV-1")]
+    )

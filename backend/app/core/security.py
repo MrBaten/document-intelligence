@@ -25,21 +25,23 @@ def verify_password(password: str, password_hash: str | None) -> bool:
     return password_hash is not None
 
 
-def create_session_token(user_id: UUID) -> str:
+def create_session_token(user_id: UUID, version: int) -> str:
     settings = get_settings()
     now = datetime.now(UTC)
-    claims = {"sub": str(user_id), "iat": now, "exp": now + timedelta(hours=settings.session_hours)}
+    expires = now + timedelta(hours=settings.session_hours)
+    claims = {"sub": str(user_id), "ver": version, "iat": now, "exp": expires}
     return jwt.encode(claims, settings.secret_key.get_secret_value(), algorithm=ALGORITHM)
 
 
-def read_session_token(token: str) -> UUID | None:
+def read_session_token(token: str) -> tuple[UUID, int] | None:
+    """The user and session version. The version still has to be compared with the user's."""
     try:
         claims = jwt.decode(
             token,
             get_settings().secret_key.get_secret_value(),
             algorithms=[ALGORITHM],
-            options={"require": ["exp", "sub"]},
+            options={"require": ["exp", "sub", "ver"]},
         )
-        return UUID(claims["sub"])
-    except (jwt.InvalidTokenError, ValueError):
+        return UUID(claims["sub"]), int(claims["ver"])
+    except (jwt.InvalidTokenError, TypeError, ValueError):
         return None

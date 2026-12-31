@@ -18,9 +18,10 @@ from sqlalchemy import (
     Text,
     UniqueConstraint,
     func,
+    select,
 )
 from sqlalchemy.dialects.postgresql import JSONB, TSVECTOR
-from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column, relationship
+from sqlalchemy.orm import DeclarativeBase, Mapped, column_property, mapped_column, relationship
 
 EMBEDDING_DIMENSIONS = 384
 Money = Numeric(18, 4)
@@ -67,6 +68,8 @@ class User(Base):
     id: Mapped[UUID] = primary_key()
     email: Mapped[str] = mapped_column(String(320), unique=True)
     password_hash: Mapped[str] = mapped_column(Text)
+    # Part of every session token. Raising it signs the user out everywhere.
+    session_version: Mapped[int] = mapped_column(default=1, server_default="1")
     created_at: Mapped[datetime] = created_timestamp()
 
 
@@ -99,6 +102,8 @@ class Document(Base):
     error_message: Mapped[str | None] = mapped_column(Text)
     # Raised on every run so that late tasks from an older run can be ignored.
     attempt: Mapped[int] = mapped_column(default=1)
+    # Times this run was started again because it had stalled.
+    restarts: Mapped[int] = mapped_column(default=0, server_default="0")
     uploaded_by: Mapped[UUID | None] = mapped_column(ForeignKey("users.id", ondelete="SET NULL"))
     created_at: Mapped[datetime] = created_timestamp()
     started_at: Mapped[datetime | None]
@@ -107,13 +112,16 @@ class Document(Base):
     progress_at: Mapped[datetime] = mapped_column(server_default=func.now())
 
     pages: Mapped[list["Page"]] = relationship(
-        cascade="all, delete-orphan", order_by="Page.page_number"
+        cascade="all, delete-orphan", passive_deletes=True, order_by="Page.page_number"
     )
     invoices: Mapped[list["Invoice"]] = relationship(
-        back_populates="document", cascade="all, delete-orphan", order_by="Invoice.position"
+        back_populates="document",
+        cascade="all, delete-orphan",
+        passive_deletes=True,
+        order_by="Invoice.position",
     )
     events: Mapped[list["ProcessingEvent"]] = relationship(
-        cascade="all, delete-orphan", order_by="ProcessingEvent.created_at"
+        cascade="all, delete-orphan", passive_deletes=True, order_by="ProcessingEvent.created_at"
     )
 
 
@@ -160,10 +168,12 @@ class Invoice(Base):
     # Normalised forms used for duplicate detection and matching.
     supplier_key: Mapped[str | None] = mapped_column(Text)
     number_key: Mapped[str | None] = mapped_column(String(128))
-    needs_review: Mapped[bool] = mapped_column(default=False, index=True)
+    # True until the rules have run, so an unchecked invoice never looks approved.
+    needs_review: Mapped[bool] = mapped_column(default=True, index=True)
     # The extraction as first returned, with evidence. Never updated by corrections.
     extraction: Mapped[dict[str, Any]]
     corrected_fields: Mapped[list[str]] = mapped_column(default=list)
+    accepted_issues: Mapped[list[str]] = mapped_column(default=list, server_default="[]")
     model: Mapped[str | None] = mapped_column(String(128))
     version: Mapped[int] = mapped_column(default=1)
     created_at: Mapped[datetime] = created_timestamp()
@@ -179,6 +189,19 @@ class Invoice(Base):
     corrections: Mapped[list["Correction"]] = relationship(
         cascade="all, delete-orphan", order_by="Correction.created_at"
     )
+
+
+# Extractions that failed and that nobody has filled in by hand since.
+Document.failed_invoices = column_property(
+    select(func.count(Invoice.id))
+    .where(
+        Invoice.document_id == Document.id,
+        Invoice.extraction.has_key("error"),
+        func.jsonb_array_length(Invoice.corrected_fields) == 0,
+    )
+    .correlate_except(Invoice)
+    .scalar_subquery()
+)
 
 
 class LineItem(Base):
@@ -205,6 +228,9 @@ class ValidationIssue(Base):
     message: Mapped[str] = mapped_column(Text)
     expected: Mapped[str | None] = mapped_column(Text)
     actual: Mapped[str | None] = mapped_column(Text)
+    # Identifies the issue together with its numbers; see Issue.key.
+    key: Mapped[str] = mapped_column(String(16), default="", server_default="")
+    accepted: Mapped[bool] = mapped_column(default=False, server_default="false")
 
 
 class Correction(Base):
@@ -279,9 +305,13 @@ class ReconciliationItem(Base):
     result: Mapped[str] = mapped_column(String(16))
     matched_by: Mapped[str | None] = mapped_column(String(32))
     left_invoice_id: Mapped[UUID | None] = mapped_column(
-        ForeignKey("invoices.id", ondelete="CASCADE")
+        ForeignKey("invoices.id", ondelete="SET NULL"), index=True
     )
     right_invoice_id: Mapped[UUID | None] = mapped_column(
-        ForeignKey("invoices.id", ondelete="CASCADE")
+        ForeignKey("invoices.id", ondelete="SET NULL"), index=True
     )
+    # The invoices as they were when compared; they may change or be deleted later.
+    left_values: Mapped[dict[str, Any] | None]
+    right_values: Mapped[dict[str, Any] | None]
     differences: Mapped[dict[str, Any]] = mapped_column(default=dict)
+    not_compared: Mapped[list[str]] = mapped_column(default=list, server_default="[]")

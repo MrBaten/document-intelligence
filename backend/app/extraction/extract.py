@@ -25,7 +25,7 @@ from app.extraction.grounding import (
 from app.extraction.llm import LlmClient, LlmError, add_usage
 from app.extraction.prompts import load_prompt
 from app.extraction.replies import FieldsReply, InvoiceReply, LineItemsReply, LineReply
-from app.extraction.segment import has_total
+from app.extraction.segment import has_total, names_several_invoices
 from app.schemas.pipeline import (
     ExtractedField,
     ExtractedInvoice,
@@ -50,6 +50,11 @@ _NOT_AN_ITEM = re.compile(
     r"|amount due|carried|brought|zwischensumme|summe|gesamt|mwst|tva|iva)\b",
     re.IGNORECASE,
 )
+_NOT_THE_TOTAL = re.compile(
+    r"\b(?:cash|change|tendered|paid|rounding|sub\s*-?\s*total|net|previous|statement|rückgeld|bar)\b",
+    re.IGNORECASE,
+)
+UNSURE_CONFIDENCE = 0.6
 _COLUMN_WORDS = re.compile(
     r"\b(?:description|item|product|service|qty|quantity|unit|price|rate|amount|total"
     r"|beschreibung|menge|preis|betrag|désignation|quantité|prix|montant|descripción|cantidad"
@@ -313,7 +318,10 @@ def _check(
     if discount.value is not None:
         base = amounts["subtotal"].value or amounts["total"].value
         discount.value = signed_discount(discount.value, base)
-    _apply_agreement(amounts, lines, currency.value)
+    supported = _apply_agreement(amounts, lines, currency.value)
+    if not supported and not _is_labelled_total(amounts["total"], sources):
+        # The number is on the page, but nothing shows that it is the total.
+        amounts["total"].confidence = min(amounts["total"].confidence, UNSURE_CONFIDENCE)
 
     fields = {
         "invoice_number": ground_invoice_number(header.invoice_number, sources),
@@ -330,6 +338,7 @@ def _check(
         line_items=lines,
         used_vision=bool(image_pages),
         date_ambiguous=date_ambiguous,
+        several_invoices=names_several_invoices(pages),
     )
 
 
@@ -343,14 +352,15 @@ def _apply_agreement(
     amounts: dict[str, ExtractedField[Decimal]],
     lines: Sequence[ExtractedLineItem],
     currency: str | None,
-) -> None:
-    """Amounts that add up support each other; amounts that do not cast doubt on all."""
+) -> bool:
+    """Amounts that add up support each other; amounts that do not cast doubt on all.
+    Returns whether they add up."""
     total = amounts["total"].value
     base = amounts["subtotal"].value
     if base is None:
         base = line_sum([line.amount for line in lines])
     if total is None or base is None:
-        return
+        return False
     result = check_total(
         base,
         amounts["discount"].value,
@@ -359,10 +369,21 @@ def _apply_agreement(
         total,
         total_tolerance(currency),
     )
+    adds_up = result is TotalCheck.MATCHES or (
+        result is TotalCheck.TAX_INCLUDED and amounts["subtotal"].value is None
+    )
     for field in amounts.values():
         if not field.grounded:
             continue
-        if result is TotalCheck.MISMATCH:
-            field.confidence = round(field.confidence * 0.85, 3)
-        else:
+        if adds_up:
             field.confidence = round(1 - (1 - field.confidence) / 2, 3)
+        else:
+            field.confidence = round(field.confidence * 0.85, 3)
+    return adds_up
+
+
+def _is_labelled_total(total: ExtractedField[Decimal], sources: Sources) -> bool:
+    return total.value is None or any(
+        has_total(line) and not _NOT_THE_TOTAL.search(line)
+        for line in sources.lines_with(total.evidence, total.page)
+    )

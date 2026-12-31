@@ -8,7 +8,7 @@ from app.core.config import get_settings
 SAFE_METHODS = {"GET", "HEAD", "OPTIONS"}
 
 app = FastAPI(title="Document Intelligence API", version="1.0.0")
-app.add_middleware(BodyLimitMiddleware, max_bytes=get_settings().max_request_bytes)
+app.add_middleware(BodyLimitMiddleware)
 
 
 @app.middleware("http")

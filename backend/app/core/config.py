@@ -36,7 +36,8 @@ class Settings(BaseSettings):
 
     max_upload_bytes: int = 200 * 1024 * 1024
     max_files_per_upload: int = 50
-    max_request_bytes: int = 2 * 1024 * 1024 * 1024
+    max_upload_request_bytes: int = 256 * 1024 * 1024
+    max_request_bytes: int = 10 * 1024 * 1024
     max_pdf_pages: int = 2000
     max_image_pixels: int = 80_000_000
     max_unpacked_bytes: int = 500 * 1024 * 1024

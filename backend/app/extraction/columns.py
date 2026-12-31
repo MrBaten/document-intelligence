@@ -137,6 +137,26 @@ def field_for(heading: str) -> str | None:
     return None
 
 
+_RANK = {name: rank for names in _NAMES.values() for rank, name in enumerate(_entries(names))}
+_CLEAR = {
+    "total": frozenset({"total", "total amount", "grand total", "invoice total", "invoice amount"}),
+    "subtotal": frozenset({"subtotal", "sub total"}),
+    "tax": frozenset({"tax", "tax amount", "total tax", "tax total"}),
+}
+
+
+def heading_rank(heading: str) -> int:
+    """Lower is a better name for its field, so `Invoice No` wins over `Document No`."""
+    return min(_RANK.get(name, len(_RANK)) for name in _spellings(heading))
+
+
+def is_clear(field: str, heading: str) -> bool:
+    """Whether the heading can be trusted when another column also fits the field."""
+    if field in ("invoice_number", "invoice_date"):
+        return any("invoice" in name.split() for name in _spellings(heading))
+    return any(name in _CLEAR.get(field, ()) for name in _spellings(heading))
+
+
 def is_ignored(heading: str) -> bool:
     return any(not name or name in _IGNORED_NAMES for name in _spellings(heading))
 

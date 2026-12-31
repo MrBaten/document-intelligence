@@ -24,6 +24,7 @@ class NumberFormat(NamedTuple):
 
 
 GENERAL = NumberFormat()
+MIN_KEPT_DECIMALS = 2
 
 
 @lru_cache(maxsize=1024)
@@ -68,7 +69,8 @@ def format_number(value: int | float, code: str = "General") -> str:
     if style.max_decimals is None:
         text = _strip_zeros(f"{abs(number):f}", 0)
     else:
-        step = Decimal(1).scaleb(-style.max_decimals)
+        # Cents hidden by a format such as #,##0 are kept: the sum on the sheet includes them.
+        step = Decimal(1).scaleb(-max(style.max_decimals, MIN_KEPT_DECIMALS))
         if abs(number) < Decimal(10) ** 15:
             number = number.quantize(step, rounding=ROUND_HALF_UP)
         text = _strip_zeros(f"{abs(number):f}", style.min_decimals)

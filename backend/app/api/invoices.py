@@ -23,8 +23,8 @@ from app.schemas.api import (
 )
 from app.search.filters import InvoiceFilters
 from app.search.indexing import index_summary
-from app.validation.service import make_line_items, update_keys, validate_stored
-from app.workers.pipeline import set_final_status
+from app.validation.service import make_line_items, update_keys, validate_document
+from app.workers.pipeline import set_review_status
 
 router = APIRouter(prefix="/invoices", tags=["invoices"])
 
@@ -163,7 +163,7 @@ def as_text(value: object) -> str | None:
 
 def apply_changes(invoice: Invoice, patch: InvoicePatch, user_id: UUID) -> None:
     """Sending a field confirms it, even when its value stays the same."""
-    names = patch.model_fields_set - {"version"}
+    names = patch.model_fields_set - {"version", "accepted_issues"}
     for name in sorted(names):
         old, new = getattr(invoice, name), getattr(patch, name)
         if name == "line_items":
@@ -182,6 +182,18 @@ def apply_changes(invoice: Invoice, patch: InvoicePatch, user_id: UUID) -> None:
                 Correction(user_id=user_id, field=name, old_value=old_text, new_value=new_text)
             )
     invoice.corrected_fields = sorted({*invoice.corrected_fields, *names})
+    if "accepted_issues" in patch.model_fields_set:
+        accepted = set(patch.accepted_issues or [])
+        for issue in invoice.issues:
+            if (issue.key in accepted) != issue.accepted:
+                before, after = ("accepted", "open") if issue.accepted else ("open", "accepted")
+                note = f"{issue.message} ({after})"
+                invoice.corrections.append(
+                    Correction(
+                        user_id=user_id, field="accepted_issues", old_value=before, new_value=note
+                    )
+                )
+        invoice.accepted_issues = sorted(accepted)
 
 
 @router.patch("/{invoice_id}", response_model=InvoiceDetail)
@@ -191,10 +203,13 @@ def correct_invoice(
     conflict = HTTPException(
         status.HTTP_409_CONFLICT, "Someone else changed this invoice. Load the latest version."
     )
+    # Everything about one document changes under its lock, as in the workers.
+    owner = select(Invoice.document_id).where(Invoice.id == invoice_id).scalar_subquery()
+    document = db.scalar(select(Document).where(Document.id == owner).with_for_update())
     invoice = load_invoice(db, invoice_id)
     if invoice.version != patch.version:
         raise conflict
-    if invoice.document.status in (DocumentStatus.QUEUED, DocumentStatus.PROCESSING):
+    if document.status in (DocumentStatus.QUEUED, DocumentStatus.PROCESSING):
         raise HTTPException(status.HTTP_409_CONFLICT, "The document is being processed.")
     if not patch.model_fields_set - {"version"}:
         return to_detail(invoice)
@@ -206,9 +221,8 @@ def correct_invoice(
             invoice.line_items = make_line_items(patch.line_items or [])
         update_keys(invoice)
         db.flush()
-        validate_stored(db, invoice)
-        db.flush()
-        set_final_status(db, invoice.document)
+        validate_document(db, document, [invoice])
+        set_review_status(db, document)
         index_summary(db, invoice)
         db.commit()
     except StaleDataError as error:

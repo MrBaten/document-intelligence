@@ -1,7 +1,8 @@
 """Splits the pages of a document into invoices, using only text patterns.
 
 A page starts a new invoice when it says so: its own "page 1 of n", a different invoice
-number, or an invoice heading after the previous invoice showed its total.
+number, a date together with a customer or a number, or an invoice heading after the
+previous invoice showed its total.
 
 When there is no such signal the page continues the current invoice, so terms, annexes and
 long tables stay together. The exception is a scanned page whose text cannot be read: it
@@ -13,7 +14,7 @@ come at the start. Several invoices on one page are not separated.
 """
 
 import re
-from collections.abc import Sequence
+from collections.abc import Iterator, Sequence
 from dataclasses import dataclass
 
 from app.extraction.parsing import clean_text, find_dates
@@ -22,7 +23,7 @@ from app.schemas.pipeline import PageContent, ReadMethod
 _DOCUMENT_WORDS = (
     r"(?:tax |vat |sales |commercial |proforma |pro forma |pro-forma )?(?:invoice|bill|receipt)"
     r"|credit (?:note|memo|invoice)|debit note"
-    r"|rechnung|gutschrift|facture|avoir|factura|recibo|fattura|ricevuta|fatura|factuur"
+    r"|inv\.?|rechnung|gutschrift|facture|avoir|factura|recibo|fattura|ricevuta|fatura|factuur"
 )
 _NUMBER_WORDS = r"(?:no|nos|nr|num|number|nummer|numero|número|numéro|n°|nº|n|#|id|ref|reference)"
 _NUMBER_LABEL = re.compile(
@@ -33,6 +34,15 @@ _NUMBER_LABEL = re.compile(
 _GLUED_LABEL = re.compile(r"\b(?:rechnungs|factuur)-?(?:nummer|nr)\b\.?[ \t]*[:#]*", re.IGNORECASE)
 _HASH_LABEL = re.compile(
     rf"(?:^|\n|[ \t]{{2}})[ \t]*(?:{_DOCUMENT_WORDS})[ \t]*[#:][ \t]*", re.IGNORECASE
+)
+# A title with the number beside it: `Sales Invoice L000082`.
+_TITLE_LABEL = re.compile(
+    rf"(?:^|\n|[ \t]{{2}})[ \t]*(?:{_DOCUMENT_WORDS})[ \t]+(?=[A-Z0-9./\-]*\d)", re.IGNORECASE
+)
+_PARTY_LABEL = re.compile(
+    r"(?:^|\n|[ \t]{2})[ \t]*(?:bill(?:ed)? to|sold to|invoiced? to|customer|client|buyer|consignee"
+    r"|kunde|rechnung an|client|cliente|factur[ée]e? [àa]|acheteur)\b",
+    re.IGNORECASE,
 )
 _OTHER_INVOICE = re.compile(
     r"\b(?:original|related|previous|against|for|ref|reference|your|credited|corrects?"
@@ -75,6 +85,7 @@ class _PageSignals:
     heading: bool
     has_total: bool
     has_date: bool
+    has_party: bool
     counter: tuple[int, int] | None
 
 
@@ -136,6 +147,9 @@ class _Current:
                 return False
         if not page.readable or not self.last_readable:
             return True
+        # An invoice states who is billed, or its number, once: beside its date, at the top.
+        if page.has_date and (page.has_party or page.number):
+            return True
         if not self.total_seen:
             return False
         return page.heading or page.number is not None or (page.has_total and page.has_date)
@@ -150,7 +164,12 @@ def _read_signals(page: PageContent) -> _PageSignals:
     counter = _PAGE_OF.search(text)
     lines = [line for line in text.splitlines() if line.strip()]
     number = _find_number(text, scanned=page.method is ReadMethod.OCR)
-    heading = any(is_document_title(line) for line in lines[:_HEADING_LINES])
+    # A title may share its line with the company name, in a column of its own.
+    heading = any(
+        is_document_title(part)
+        for line in lines[:_HEADING_LINES]
+        for part in re.split(r"\t|\s{2,}", line.strip())
+    )
     total = has_total(text)
     return _PageSignals(
         # Poor OCR text counts only if a pattern was recognised in it.
@@ -159,6 +178,7 @@ def _read_signals(page: PageContent) -> _PageSignals:
         heading=heading,
         has_total=total,
         has_date=bool(find_dates(text)),
+        has_party=bool(_PARTY_LABEL.search(text)),
         counter=(int(counter[1]), int(counter[2])) if counter else None,
     )
 
@@ -179,15 +199,29 @@ def _drop_file_counter(pages: Sequence[PageContent], signals: Sequence[_PageSign
 
 
 def _find_number(text: str, *, scanned: bool) -> _Number | None:
-    for pattern in (_NUMBER_LABEL, _GLUED_LABEL, _HASH_LABEL):
+    return next(_labelled_numbers(text, scanned=scanned), None)
+
+
+def _labelled_numbers(text: str, *, scanned: bool) -> Iterator[_Number]:
+    for pattern in (_NUMBER_LABEL, _GLUED_LABEL, _HASH_LABEL, _TITLE_LABEL):
         for match in pattern.finditer(text):
             if "before" in match.groupdict() and _OTHER_INVOICE.search(match["before"]):
                 continue
             number = _number_after(text, match.end())
             if number:
                 key = "".join(ch for ch in number.upper() if ch.isalnum())
-                return _Number(key, scanned)
-    return None
+                yield _Number(key, scanned)
+
+
+def names_several_invoices(pages: Sequence[PageContent]) -> bool:
+    """Whether the labels on these pages give different numbers for the invoice itself."""
+    found: list[_Number] = []
+    for page in pages:
+        text = clean_text(page.text)
+        for number in _labelled_numbers(text, scanned=page.method is ReadMethod.OCR):
+            if not any(number.same_as(known) for known in found):
+                found.append(number)
+    return len(found) > 1
 
 
 def _number_after(text: str, position: int) -> str | None:

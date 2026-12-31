@@ -2,7 +2,6 @@ from collections import Counter
 from uuid import UUID
 
 from fastapi import APIRouter, HTTPException, status
-from sqlalchemy import select
 
 from app.api.deps import CurrentUser, Db
 from app.api.documents import get_document
@@ -22,19 +21,21 @@ FINISHED = {DocumentStatus.COMPLETED, DocumentStatus.NEEDS_REVIEW}
 RESULTS = ("matched", "mismatched", "missing_left", "missing_right")
 
 
+def snapshot(invoice: Invoice | None) -> dict | None:
+    return InvoiceSummary.model_validate(invoice).model_dump(mode="json") if invoice else None
+
+
 def to_response(db: Db, record: Reconciliation) -> ReconciliationOut:
-    ids = {i for item in record.items for i in (item.left_invoice_id, item.right_invoice_id) if i}
-    invoices = {
-        invoice.id: InvoiceSummary.model_validate(invoice)
-        for invoice in db.scalars(select(Invoice).where(Invoice.id.in_(ids)))
-    }
     items = [
         ReconciliationItemOut(
             result=item.result,
             matched_by=item.matched_by,
-            left=invoices.get(item.left_invoice_id),
-            right=invoices.get(item.right_invoice_id),
+            left=item.left_values,
+            right=item.right_values,
+            left_available=item.left_invoice_id is not None,
+            right_available=item.right_invoice_id is not None,
             differences=item.differences,
+            not_compared=item.not_compared,
         )
         for item in record.items
     ]
@@ -68,7 +69,10 @@ def create_reconciliation(
             matched_by=match.matched_by,
             left_invoice_id=match.left.id if match.left else None,
             right_invoice_id=match.right.id if match.right else None,
+            left_values=snapshot(match.left),
+            right_values=snapshot(match.right),
             differences=match.differences,
+            not_compared=match.not_compared,
         )
         for match in match_invoices(documents[0].invoices, documents[1].invoices)
     ]

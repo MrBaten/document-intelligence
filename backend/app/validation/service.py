@@ -1,11 +1,13 @@
 """Applies the validation rules to stored invoices."""
 
+from collections.abc import Sequence
 from decimal import Decimal
 from typing import Any
 
-from sqlalchemy.orm import Session
+from sqlalchemy import select
+from sqlalchemy.orm import Session, selectinload
 
-from app.db.models import Invoice, LineItem, ValidationIssue
+from app.db.models import Document, Invoice, LineItem, Page, ValidationIssue
 from app.schemas.pipeline import ExtractedInvoice, Issue, Severity
 from app.validation.duplicates import find_duplicates
 from app.validation.normalize import number_key, supplier_key
@@ -70,16 +72,49 @@ def current_values(invoice: Invoice) -> InvoiceValues:
     return values.corrected(corrected) if corrected else values
 
 
-def validate_stored(db: Session, invoice: Invoice) -> None:
-    """Replaces the issues of an invoice and sets whether it needs review."""
+def validate_document(
+    db: Session, document: Document, invoices: Sequence[Invoice] | None = None
+) -> list[Invoice]:
+    """Runs the rules on the given invoices, or on all of them, and stores the issues."""
+    if invoices is None:
+        invoices = db.scalars(
+            select(Invoice)
+            .where(Invoice.document_id == document.id)
+            .order_by(Invoice.position)
+            .options(selectinload(Invoice.line_items), selectinload(Invoice.issues))
+        ).all()
+    duplicates = find_duplicates(db, document, invoices)
+    unreadable = db.scalars(
+        select(Page.page_number).where(Page.document_id == document.id, Page.error.is_not(None))
+    ).all()
+    for invoice in invoices:
+        pages = [n for n in unreadable if invoice.page_start <= n <= invoice.page_end]
+        issues = [*_page_issues(pages), *_rule_issues(invoice), *duplicates.get(invoice.id, [])]
+        _store_issues(invoice, issues)
+    return list(invoices)
+
+
+def _page_issues(pages: Sequence[int]) -> list[Issue]:
+    if not pages:
+        return []
+    numbers = ", ".join(map(str, pages))
+    which = f"Page {numbers}" if len(pages) == 1 else f"Pages {numbers}"
+    message = f"{which} could not be read. Data or a whole invoice may be missing."
+    return [Issue(code="unreadable_page", severity=Severity.ERROR, message=message)]
+
+
+def _rule_issues(invoice: Invoice) -> list[Issue]:
     failure = invoice.extraction.get("error")
     if failure and not invoice.corrected_fields:
-        issues = [
-            Issue(code="extraction_failed", severity=Severity.ERROR, message=failure["message"])
-        ]
-    else:
-        issues = [*validate_invoice(current_values(invoice)), *find_duplicates(db, invoice)]
-    invoice.issues = [ValidationIssue(**issue.model_dump()) for issue in issues]
-    invoice.needs_review = needs_review(issues) or any(
-        issue.code == "possible_duplicate" for issue in issues
-    )
+        message = failure["message"]
+        return [Issue(code="extraction_failed", severity=Severity.ERROR, message=message)]
+    return validate_invoice(current_values(invoice))
+
+
+def _store_issues(invoice: Invoice, issues: Sequence[Issue]) -> None:
+    accepted = set(invoice.accepted_issues or [])
+    invoice.issues = [
+        ValidationIssue(**issue.model_dump(), key=issue.key, accepted=issue.key in accepted)
+        for issue in issues
+    ]
+    invoice.needs_review = needs_review(issue for issue in issues if issue.key not in accepted)

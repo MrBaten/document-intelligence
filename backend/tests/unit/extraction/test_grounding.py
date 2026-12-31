@@ -191,7 +191,9 @@ def test_bare_dollar_is_not_us_dollars():
 
 def test_dollar_settled_by_one_code_elsewhere():
     field = ground_currency(reply("$", "$5.00"), on("Total $5.00\nAll prices in CAD"))
-    assert (field.value, field.evidence, field.grounded) == ("CAD", "CAD", True)
+    assert (field.value, field.evidence, field.grounded) == ("CAD", "prices in CAD", True)
+    drawings = on("CAD drawings, 2 sheets  $5.00\nTotal $5.00")
+    assert ground_currency(reply("$", "Total $5.00"), drawings).value is None
     both = on("Total $5.00\nPay in CAD or USD")
     assert ground_currency(reply("$", "$5.00"), both).value is None
 

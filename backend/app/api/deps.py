@@ -11,11 +11,19 @@ SESSION_COOKIE = "session"
 Db = Annotated[Session, Depends(get_db)]
 
 
+def find_user(db: Session, token: str | None) -> User | None:
+    claims = read_session_token(token) if token else None
+    if claims is None:
+        return None
+    user_id, version = claims
+    user = db.get(User, user_id)
+    return user if user and user.session_version == version else None
+
+
 def get_current_user(
     db: Db, session: Annotated[str | None, Cookie(alias=SESSION_COOKIE)] = None
 ) -> User:
-    user_id = read_session_token(session) if session else None
-    user = db.get(User, user_id) if user_id else None
+    user = find_user(db, session)
     if user is None:
         raise HTTPException(status.HTTP_401_UNAUTHORIZED, "Sign in to continue.")
     return user

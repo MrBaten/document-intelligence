@@ -332,3 +332,31 @@ def test_part_that_cannot_be_split_further_fails(client, route):
     with pytest.raises(LlmError) as caught:
         extract_invoice([digital(1, "Total 5.00")], {}, client)
     assert caught.value.code == "llm_truncated"
+
+
+RECEIPT = """Corner Shop
+Receipt No: R-77
+Date: 3 April 2026
+EUR
+Total 12.00
+Cash 50.00
+Change 38.00
+"""
+
+
+@pytest.mark.parametrize(
+    ("value", "evidence", "review"),
+    [("12.00", "Total 12.00", False), ("50.00", "Cash 50.00", True), ("50.00", "50.00", True)],
+)
+def test_total_that_nothing_supports_needs_its_label(client, route, value, evidence, review):
+    route.return_value = answer(
+        invoice_reply(
+            invoice_number=field("R-77", "Receipt No: R-77"),
+            invoice_date=field("3 April 2026", "Date: 3 April 2026"),
+            supplier_name=field("Corner Shop"),
+            currency=field("EUR"),
+            total=field(value, evidence),
+        )
+    )
+    invoice, _ = extract_invoice([digital(1, RECEIPT)], {}, client)
+    assert needs_review(issues_of(invoice)) is review

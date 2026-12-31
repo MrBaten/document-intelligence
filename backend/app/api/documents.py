@@ -1,14 +1,15 @@
+from datetime import UTC, datetime
 from typing import Annotated
 from uuid import UUID
 
-from fastapi import APIRouter, File, HTTPException, Query, Response, UploadFile, status
-from sqlalchemy import func, select, update
+from fastapi import APIRouter, File, HTTPException, Path, Query, Response, UploadFile, status
+from sqlalchemy import delete, func, select
 
 from app.api.deps import CurrentUser, Db
 from app.core import storage
 from app.core.config import get_settings
 from app.core.rate_limit import enforce
-from app.db.models import Document, DocumentStatus, Page, ProcessingEvent
+from app.db.models import Document, DocumentStatus, Invoice, Page, ProcessingEvent
 from app.ingestion.detect import detect_file_type
 from app.ingestion.reader import render_page
 from app.schemas.api import (
@@ -18,6 +19,7 @@ from app.schemas.api import (
     ListPage,
     PageOut,
     RejectedFile,
+    Text,
     UploadResult,
 )
 from app.schemas.pipeline import DocumentError, FileType
@@ -28,6 +30,7 @@ router = APIRouter(prefix="/documents", tags=["documents"])
 
 ACTIVE = (DocumentStatus.QUEUED, DocumentStatus.PROCESSING)
 SPREADSHEETS = {FileType.XLSX, FileType.XLS, FileType.CSV}
+PageNumber = Annotated[int, Path(ge=1, le=1_000_000)]
 
 
 def get_document(db: Db, document_id: UUID) -> Document:
@@ -99,7 +102,7 @@ def list_documents(
     db: Db,
     user: CurrentUser,
     status: DocumentStatusName | None = None,
-    q: Annotated[str | None, Query(max_length=200)] = None,
+    q: Annotated[Text | None, Query(max_length=200)] = None,
     limit: Annotated[int, Query(ge=1, le=200)] = 50,
     offset: Annotated[int, Query(ge=0)] = 0,
 ) -> dict:
@@ -137,7 +140,7 @@ def delete_document(document_id: UUID, db: Db, user: CurrentUser) -> None:
 
 
 @router.get("/{document_id}/pages/{page_number}", response_model=PageOut)
-def read_page(document_id: UUID, page_number: int, db: Db, user: CurrentUser) -> Page:
+def read_page(document_id: UUID, page_number: PageNumber, db: Db, user: CurrentUser) -> Page:
     page = db.scalar(
         select(Page).where(Page.document_id == document_id, Page.page_number == page_number)
     )
@@ -147,7 +150,9 @@ def read_page(document_id: UUID, page_number: int, db: Db, user: CurrentUser) ->
 
 
 @router.get("/{document_id}/pages/{page_number}/image")
-def read_page_image(document_id: UUID, page_number: int, db: Db, user: CurrentUser) -> Response:
+def read_page_image(
+    document_id: UUID, page_number: PageNumber, db: Db, user: CurrentUser
+) -> Response:
     document = get_document(db, document_id)
     file_type = FileType(document.file_type)
     if file_type in SPREADSHEETS or not 1 <= page_number <= document.pages_total:
@@ -170,31 +175,28 @@ def read_history(document_id: UUID, db: Db, user: CurrentUser) -> list[Processin
     "/{document_id}/reprocess", status_code=status.HTTP_202_ACCEPTED, response_model=DocumentOut
 )
 def reprocess(document_id: UUID, db: Db, user: CurrentUser, from_start: bool = False) -> Document:
-    document = get_document(db, document_id)
-    was_failed = document.status == DocumentStatus.FAILED
-    claimed = db.execute(
-        update(Document)
-        .where(Document.id == document_id, Document.status.not_in(ACTIVE))
-        .values(
-            status=DocumentStatus.QUEUED,
-            attempt=Document.attempt + 1,
-            stage=None,
-            error_code=None,
-            error_message=None,
-            finished_at=None,
-            progress_at=func.now(),
-        )
-    )
-    if claimed.rowcount == 0:
+    document = db.scalar(select(Document).where(Document.id == document_id).with_for_update())
+    if document is None:
+        raise HTTPException(status.HTTP_404_NOT_FOUND, "Document not found.")
+    if document.status in ACTIVE:
         raise HTTPException(status.HTTP_409_CONFLICT, "The document is already being processed.")
     removed = remove_failed_invoices(db, document_id)
-    db.refresh(document)
-    # A finished document with every invoice extracted has nothing to resume.
-    if from_start or not (was_failed or removed):
-        document.pages.clear()
-        document.invoices.clear()
+    if from_start:
+        db.execute(delete(Page).where(Page.document_id == document_id))
+        db.execute(delete(Invoice).where(Invoice.document_id == document_id))
         document.pages_done = 0
+        document.pages_total = 0
         document.segments_total = 0
+    elif document.status != DocumentStatus.FAILED and not removed:
+        raise HTTPException(status.HTTP_409_CONFLICT, "There is nothing to retry. Start over.")
+    document.status = DocumentStatus.QUEUED
+    document.attempt += 1
+    document.restarts = 0
+    document.stage = None
+    document.error_code = None
+    document.error_message = None
+    document.finished_at = None
+    document.progress_at = datetime.now(UTC)
     db.commit()
     db.refresh(document)
     enqueue_document(document.id, document.attempt)

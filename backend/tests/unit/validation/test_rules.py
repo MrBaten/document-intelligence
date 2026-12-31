@@ -244,11 +244,11 @@ def test_unread_tax_shows_up_as_a_total_mismatch():
     assert codes(invoice(tax=None)) == ["missing_field", "total_mismatch"]
 
 
-def test_subtotal_that_includes_tax_is_only_a_warning():
+def test_subtotal_that_seems_to_include_tax_needs_review():
     values = invoice(subtotal=D("120.00"), line_items=[line("1", "120.00", "120.00")])
     issues = validate_invoice(values)
     assert [i.code for i in issues] == ["tax_included"]
-    assert not needs_review(issues)
+    assert needs_review(issues)
 
 
 def test_credit_note_with_negative_amounts():

@@ -7,12 +7,13 @@ from pydantic import BaseModel, Field
 from sqlalchemy import ColumnElement
 
 from app.db.models import Invoice
+from app.schemas.api import Text
 
 
 class InvoiceFilters(BaseModel):
-    supplier: str | None = Field(default=None, max_length=200)
-    customer: str | None = Field(default=None, max_length=200)
-    invoice_number: str | None = Field(default=None, max_length=128)
+    supplier: Text | None = Field(default=None, max_length=200)
+    customer: Text | None = Field(default=None, max_length=200)
+    invoice_number: Text | None = Field(default=None, max_length=128)
     currency: str | None = Field(default=None, pattern=r"^[A-Za-z]{3}$")
     date_from: date | None = None
     date_to: date | None = None

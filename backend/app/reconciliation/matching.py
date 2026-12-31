@@ -36,6 +36,7 @@ class Match:
     right: InvoiceLike | None = None
     matched_by: str | None = None
     differences: dict[str, dict[str, str | None]] = field(default_factory=dict)
+    not_compared: list[str] = field(default_factory=list)
 
 
 def supplier_similarity(left: InvoiceLike, right: InvoiceLike) -> float | None:
@@ -67,7 +68,7 @@ def closeness(left: InvoiceLike, right: InvoiceLike) -> tuple[bool, bool, float]
 
 
 def find_differences(left: InvoiceLike, right: InvoiceLike) -> dict[str, dict[str, str | None]]:
-    """A value missing on one side counts only for the total; registers often omit the rest."""
+    """A missing value counts only for the total; registers often omit the rest."""
     differing: list[str] = []
     for name in ("invoice_date", "currency"):
         a, b = getattr(left, name), getattr(right, name)
@@ -75,8 +76,6 @@ def find_differences(left: InvoiceLike, right: InvoiceLike) -> dict[str, dict[st
             differing.append(name)
     for name in AMOUNT_FIELDS:
         a, b = getattr(left, name), getattr(right, name)
-        if a is None and b is None:
-            continue
         if a is None or b is None:
             if name == "total":
                 differing.append(name)
@@ -88,6 +87,11 @@ def find_differences(left: InvoiceLike, right: InvoiceLike) -> dict[str, dict[st
     if similarity is not None and similarity < SAME_SUPPLIER:
         differing.append("supplier_name")
     return {name: {"left": _text(left, name), "right": _text(right, name)} for name in differing}
+
+
+def find_not_compared(left: InvoiceLike, right: InvoiceLike) -> list[str]:
+    names = ("invoice_date", "currency", "subtotal", "tax")
+    return [n for n in names if getattr(left, n) is None or getattr(right, n) is None]
 
 
 def _text(invoice: InvoiceLike, name: str) -> str | None:
@@ -147,6 +151,6 @@ def match_invoices(left: Sequence[InvoiceLike], right: Sequence[InvoiceLike]) ->
         b, reason = pairs[a.id]
         differences = find_differences(a, b)
         result = "mismatched" if differences else "matched"
-        matches.append(Match(result, a, b, reason, differences))
+        matches.append(Match(result, a, b, reason, differences, find_not_compared(a, b)))
     matches.extend(Match("missing_left", right=b) for b in right if b.id not in used)
     return matches

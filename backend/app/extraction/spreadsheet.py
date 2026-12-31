@@ -21,6 +21,8 @@ from app.extraction.columns import (
     LINE_FIELDS,
     ask_for_columns,
     field_for,
+    heading_rank,
+    is_clear,
     is_ignored,
     is_summary,
 )
@@ -80,6 +82,7 @@ class _Draft:
     conflicts: set[str] = field(default_factory=set)
     lines: list[ExtractedLineItem] = field(default_factory=list)
     pages: set[int] = field(default_factory=set)
+    several: bool = False
 
     def add(self, name: str, cell: _Cell) -> None:
         known = self.cells.setdefault(name, cell)
@@ -104,6 +107,8 @@ class _Sheet:
     header: int | None = None
     columns: dict[int, str] = field(default_factory=dict)
     model_columns: frozenset[int] = frozenset()
+    # Other columns that could be meant for a field whose own heading is not clear.
+    rivals: dict[int, str] = field(default_factory=dict)
 
     @property
     def fields(self) -> set[str]:
@@ -130,6 +135,15 @@ class _Sheet:
         return detect_day_first(
             "\n".join(row[dates[0]] for row in self.data if dates[0] < len(row))
         )
+
+    def disputed(self, row: Sequence[str]) -> set[str]:
+        """Fields for which another column of this row holds a different value."""
+        own = {name: row[i] for i, name in self.columns.items() if i < len(row)}
+        return {
+            name
+            for i, name in self.rivals.items()
+            if i < len(row) and row[i] and row[i] != own.get(name)
+        }
 
     def cells(self, row: Sequence[str]) -> dict[str, _Cell]:
         found = {}
@@ -193,12 +207,25 @@ def _find_columns(sheet: _Sheet, client: LlmClient | None) -> LlmUsage | None:
             return None
     headings = {i: text for i, text in enumerate(sheet.rows[sheet.header]) if text}
     unknown = {}
+    candidates: dict[str, list[int]] = {}
     for i, text in headings.items():
         name = field_for(text)
-        if name is not None and name not in sheet.columns.values():
-            sheet.columns[i] = name
-        elif name is None and not is_ignored(text):
+        if name is not None:
+            candidates.setdefault(name, []).append(i)
+        elif not is_ignored(text):
             unknown[i] = text
+    for name, columns in candidates.items():
+        best = min(columns, key=lambda i: heading_rank(headings[i]))
+        sheet.columns[best] = name
+        same = [i for i in columns if i != best]
+        clear = is_clear(name, headings[best])
+        sheet.rivals.update(
+            {
+                i: name
+                for i in same
+                if not clear or heading_rank(headings[i]) == heading_rank(headings[best])
+            }
+        )
     _settle_amount_columns(sheet)
 
     usage = None
@@ -337,6 +364,7 @@ def _read_register(sheet: _Sheet) -> list[_Draft]:
             continue
         draft = _Draft(sheet.page, pages={sheet.page})
         draft.cells = {name: cell for name, cell in cells.items() if name not in LINE_FIELDS}
+        draft.conflicts = sheet.disputed(row)
         drafts.append(draft)
     return drafts
 
@@ -367,6 +395,7 @@ def _read_line_rows(sheet: _Sheet) -> list[_Draft]:
         for name, cell in cells.items():
             if name not in LINE_FIELDS and not summary:
                 current.add(name, cell)
+        current.conflicts |= sheet.disputed(row)
         if _add_summary_value(current, cells):
             continue
         if not summary and cells.keys() & LINE_FIELDS:
@@ -430,6 +459,16 @@ def _label_pairs(rows: Sequence[Sequence[str]]) -> dict[str, tuple[str, str]]:
     return found
 
 
+def _has_several_numbers(rows: Sequence[Sequence[str]]) -> bool:
+    """Two forms on one sheet show as two different invoice numbers."""
+    numbers = set()
+    for row in rows:
+        found = _label_pairs([row]).get("invoice_number")
+        if found:
+            numbers.add(number_key(found[1]))
+    return len(numbers) > 1
+
+
 def _value_beside(name: str, cells: Sequence[str]) -> str:
     """The first filled cell before the next label. For amounts the last one, since a rate
     or a count may come first."""
@@ -459,7 +498,7 @@ def _suits(name: str, value: str) -> bool:
 
 
 def _read_form(sheet: _Sheet) -> _Draft:
-    draft = _Draft(sheet.page, pages={sheet.page})
+    draft = _Draft(sheet.page, pages={sheet.page}, several=_has_several_numbers(sheet.rows))
     if sheet.header is None:
         pairs = _label_pairs(sheet.rows)
     else:
@@ -592,6 +631,7 @@ def _finish(draft: _Draft, sheets: Mapping[int, _Sheet]) -> ExtractedInvoice:
         **{name: found.model_dump() for name, found in fields.items()},
         line_items=draft.lines,
         date_ambiguous=date_ambiguous,
+        several_invoices=draft.several,
     )
 
 
