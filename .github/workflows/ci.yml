@@ -1,0 +1,105 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  backend:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    services:
+      db:
+        image: pgvector/pgvector:pg17
+        env:
+          POSTGRES_USER: docintel
+          POSTGRES_PASSWORD: ci-only
+          POSTGRES_DB: docintel
+        ports: ["5433:5432"]
+        options: --health-cmd "pg_isready -U docintel" --health-interval 3s --health-retries 20
+      redis:
+        image: redis:8-alpine
+        ports: ["6380:6379"]
+    env:
+      POSTGRES_PASSWORD: ci-only
+      FASTEMBED_CACHE_PATH: /tmp/fastembed
+    defaults:
+      run:
+        working-directory: backend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with:
+          enable-cache: true
+          cache-dependency-glob: backend/uv.lock
+      - uses: actions/cache@v4
+        with:
+          path: /tmp/fastembed
+          key: bge-small-en-v1.5
+      - run: sudo apt-get update && sudo apt-get install -y --no-install-recommends tesseract-ocr
+      - run: uv sync --frozen
+      - run: uv run ruff check . ../evaluation && uv run ruff format --check . ../evaluation
+      - run: uv run pytest -q
+      - run: uv run pytest -q ../evaluation/tests
+
+  frontend:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - run: npm ci --no-audit --no-fund
+      - run: npm run lint
+      - run: npm run typecheck
+      - run: npm test
+      - run: npm run build
+
+  whole-system:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Create .env as the README describes
+        run: |
+          sed -e "s/^SECRET_KEY=.*/SECRET_KEY=$(openssl rand -hex 32)/" \
+              -e "s/^POSTGRES_PASSWORD=.*/POSTGRES_PASSWORD=$(openssl rand -hex 16)/" \
+              -e "s/^ADMIN_PASSWORD=.*/ADMIN_PASSWORD=$(openssl rand -hex 16)/" .env.example > .env
+      - run: docker compose up --build --detach
+      - name: Process a spreadsheet through the web server
+        run: |
+          curl --silent --fail --retry 60 --retry-delay 2 --retry-all-errors \
+            http://localhost:3000/api/v1/health
+          set -a && . ./.env && set +a
+          api=http://localhost:3000/api/v1
+          jq -n '{email: env.ADMIN_EMAIL, password: env.ADMIN_PASSWORD}' |
+            curl --silent --fail --cookie-jar cookies --json @- "$api/auth/login" > /dev/null
+          id=$(curl --silent --fail --cookie cookies \
+            --form files=@evaluation/dataset/synthetic/dev/csv-dev-02.csv "$api/documents" |
+            jq --raw-output '.accepted[0].id')
+          for _ in $(seq 60); do
+            status=$(curl --silent --fail --cookie cookies "$api/documents/$id" | jq -r .status)
+            [ "$status" = completed ] && break
+            sleep 2
+          done
+          echo "status: $status"
+          [ "$status" = completed ]
+          found=$(curl --silent --fail --cookie cookies "$api/invoices?document_id=$id" | jq .total)
+          echo "invoices: $found"
+          [ "$found" = 7 ]
+      - if: failure()
+        run: docker compose logs --no-color --tail 100
