@@ -1,3 +1,4 @@
+from collections.abc import Callable
 from uuid import UUID
 
 from sqlalchemy import delete, select
@@ -48,7 +49,9 @@ def describe_invoice(invoice: Invoice) -> str:
     return "\n".join(lines)[: CHUNK_CHARACTERS * 2]
 
 
-def index_document(db: Session, document_id: UUID) -> int:
+def index_document(
+    db: Session, document_id: UUID, on_progress: Callable[[], None] | None = None
+) -> int:
     invoices = db.scalars(
         select(Invoice).where(Invoice.document_id == document_id).order_by(Invoice.position)
     ).all()
@@ -70,7 +73,7 @@ def index_document(db: Session, document_id: UUID) -> int:
     for number, text in pages:
         rows.extend((owner.get(number), number, False, chunk) for chunk in split_text(text))
 
-    vectors = embed_passages([text for *_, text in rows])
+    vectors = embed_passages([text for *_, text in rows], on_progress)
     db.execute(delete(Chunk).where(Chunk.document_id == document_id))
     db.add_all(
         Chunk(
