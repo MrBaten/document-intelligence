@@ -1,6 +1,6 @@
 x-backend: &backend
   image: document-intelligence-backend
-  build: ./backend
+  pull_policy: never
   env_file: ./.env
   environment: &backend-env
     POSTGRES_HOST: db
@@ -39,8 +39,11 @@ services:
       interval: 3s
       retries: 20
 
+  # The only service that builds the image: with `build` in the shared block, every backend service
+  # would export the same image again.
   migrate:
     <<: *backend
+    build: ./backend
     command: sh -c "alembic upgrade head && python -m app.seed"
     restart: on-failure
     depends_on:

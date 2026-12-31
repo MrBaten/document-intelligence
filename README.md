@@ -90,6 +90,13 @@ cd backend && uv run pytest ../evaluation/tests
 cd frontend && npm ci && npm test
 ```
 
+`docker compose up --build` picks up every change. To rebuild only the backend, build `migrate`; the
+other backend services use its image, so `docker compose build api` builds nothing:
+
+```bash
+docker compose build migrate && docker compose up -d
+```
+
 To repeat the evaluation against a running system (it costs about $0.05 in AI calls), set
 `EVAL_EMAIL` and `EVAL_PASSWORD` to your login and run:
 
