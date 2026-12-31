@@ -1,0 +1,197 @@
+{
+ "id": "digital_pdf-test-01",
+ "outcome": "needs_review",
+ "error_code": null,
+ "error_message": null,
+ "document": {
+  "id": "32196829-e6df-4f49-8da5-2095d5a39c1f",
+  "filename": "digital_pdf-test-01.pdf",
+  "file_type": "pdf",
+  "size_bytes": 2419,
+  "status": "needs_review",
+  "stage": "index",
+  "pages_total": 1,
+  "pages_done": 1,
+  "error_code": null,
+  "error_message": null,
+  "attempt": 1,
+  "failed_invoices": 0,
+  "llm_tokens": 2651,
+  "llm_cost_usd": "0.000291",
+  "created_at": "2026-12-31T09:37:32.390938Z",
+  "started_at": "2026-12-31T09:37:33.979617Z",
+  "finished_at": "2026-12-31T09:37:48.981900Z"
+ },
+ "history": [
+  {
+   "attempt": 1,
+   "stage": "read",
+   "status": "started",
+   "message": null,
+   "duration_ms": null,
+   "created_at": "2026-12-31T09:37:33.991608Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "read",
+   "status": "completed",
+   "message": "1 page",
+   "duration_ms": 755,
+   "created_at": "2026-12-31T09:37:34.746206Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "extract",
+   "status": "started",
+   "message": null,
+   "duration_ms": null,
+   "created_at": "2026-12-31T09:37:34.746375Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "extract",
+   "status": "completed",
+   "message": "1 invoice",
+   "duration_ms": 7773,
+   "created_at": "2026-12-31T09:37:42.518936Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "validate",
+   "status": "started",
+   "message": null,
+   "duration_ms": null,
+   "created_at": "2026-12-31T09:37:42.519130Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "validate",
+   "status": "completed",
+   "message": "1 of 1 need review",
+   "duration_ms": 1920,
+   "created_at": "2026-12-31T09:37:44.438702Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "index",
+   "status": "started",
+   "message": null,
+   "duration_ms": null,
+   "created_at": "2026-12-31T09:37:44.440173Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "index",
+   "status": "completed",
+   "message": "2 passages",
+   "duration_ms": 4222,
+   "created_at": "2026-12-31T09:37:48.981692Z"
+  }
+ ],
+ "invoices": [
+  {
+   "id": "561d6925-7e40-4023-b006-d210a7eada86",
+   "document_id": "32196829-e6df-4f49-8da5-2095d5a39c1f",
+   "position": 0,
+   "page_start": 1,
+   "page_end": 1,
+   "invoice_number": "96449/25-26",
+   "invoice_date": "2025-05-04",
+   "supplier_name": "Kaveri Loomworks Private Limited",
+   "customer_name": "Indigo Fort Hospitality Pvt Ltd",
+   "currency": null,
+   "subtotal": "1532.58",
+   "tax": "248.28",
+   "discount": "153.26",
+   "shipping": null,
+   "total": "1627.6",
+   "needs_review": true,
+   "version": 1,
+   "model": "qwen/qwen4-35b-a3b",
+   "corrected_fields": [],
+   "line_items": [
+    {
+     "description": "Khadi stole, natural dye",
+     "quantity": null,
+     "unit_price": null,
+     "amount": "1532.58"
+    }
+   ],
+   "issues": [
+    {
+     "key": "bcd9c04485204007",
+     "accepted": false,
+     "code": "currency_ambiguous",
+     "severity": "error",
+     "field": "currency",
+     "message": "The currency symbol is used by more than one currency.",
+     "expected": null,
+     "actual": "Total before tax Rs. 1,532.58"
+    }
+   ],
+   "corrections": [],
+   "sources": {
+    "invoice_number": {
+     "evidence": "Document no. : 96449/25-26",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "invoice_date": {
+     "evidence": "Issued on : 04-May-25",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "supplier_name": {
+     "evidence": "Kaveri Loomworks Private Limited",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "customer_name": {
+     "evidence": "Indigo Fort Hospitality Pvt Ltd",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "currency": {
+     "evidence": "Total before tax Rs. 1,532.58",
+     "page": 1,
+     "confidence": 0.0,
+     "grounded": false
+    },
+    "subtotal": {
+     "evidence": "Total before tax Rs. 1,532.58",
+     "page": 1,
+     "confidence": 0.995,
+     "grounded": true
+    },
+    "tax": {
+     "evidence": "Total GST Rs. 248.28",
+     "page": 1,
+     "confidence": 0.995,
+     "grounded": true
+    },
+    "discount": {
+     "evidence": "Rebate -Rs. 153.26",
+     "page": 1,
+     "confidence": 0.995,
+     "grounded": true
+    },
+    "shipping": {
+     "evidence": null,
+     "page": null,
+     "confidence": 0.0,
+     "grounded": false
+    },
+    "total": {
+     "evidence": "Balance due Rs. 1,627.60",
+     "page": 1,
+     "confidence": 0.995,
+     "grounded": true
+    }
+   }
+  }
+ ]
+}

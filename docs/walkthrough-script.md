@@ -20,7 +20,7 @@ About 8 minutes. Before recording: start the system, sign in once, and put these
 | 4:30 | Search | An exact invoice number, then a description in other words with semantic search, then a filter. |
 | 5:15 | Compare | Two documents: matched, different and missing invoices. |
 | 6:00 | `docs/test-results.md` | 1000 pages, and what happens when a worker is killed. |
-| 6:45 | `docs/evaluation-report.md` | 94.4% on unseen documents, what went wrong, and 98.2% after the fixes. Say that no real documents were tested. |
+| 6:45 | `docs/evaluation-report.md` | 94.4% on unseen documents, what went wrong, and 98.5% now. Why the cheaper model was chosen. Say that no real documents were tested. |
 | 7:30 | README, known limits | What you would do next. |
 
 ## Questions to be ready for
@@ -29,6 +29,6 @@ About 8 minutes. Before recording: start the system, sign in once, and put these
 - How do you know that a value was not made up? (evidence check, OCR against image)
 - What happens if a worker dies halfway? (stored pages and invoices, stage lock, scheduler)
 - Why does `$` go to review?
-- Why report 94.4% when you have 98.2%?
+- Why report 94.4% when you have 98.5%?
 - How would you run this for thousands of documents a day? (more workers, shared storage)
 - Which part did AI write, and what did you check yourself?

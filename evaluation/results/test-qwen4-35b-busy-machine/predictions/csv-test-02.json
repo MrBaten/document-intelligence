@@ -1,0 +1,1180 @@
+{
+ "id": "csv-test-02",
+ "outcome": "needs_review",
+ "error_code": null,
+ "error_message": null,
+ "document": {
+  "id": "10328f9f-4f7f-4405-a033-761491b775df",
+  "filename": "csv-test-02.csv",
+  "file_type": "csv",
+  "size_bytes": 1346,
+  "status": "needs_review",
+  "stage": "index",
+  "pages_total": 1,
+  "pages_done": 1,
+  "error_code": null,
+  "error_message": null,
+  "attempt": 1,
+  "failed_invoices": 0,
+  "llm_tokens": 0,
+  "llm_cost_usd": "0",
+  "created_at": "2026-12-31T09:07:00.060248Z",
+  "started_at": "2026-12-31T09:07:00.148886Z",
+  "finished_at": "2026-12-31T09:07:04.903456Z"
+ },
+ "history": [
+  {
+   "attempt": 1,
+   "stage": "read",
+   "status": "started",
+   "message": null,
+   "duration_ms": null,
+   "created_at": "2026-12-31T09:07:00.149716Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "read",
+   "status": "completed",
+   "message": "1 page",
+   "duration_ms": 174,
+   "created_at": "2026-12-31T09:07:00.323835Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "extract",
+   "status": "started",
+   "message": null,
+   "duration_ms": null,
+   "created_at": "2026-12-31T09:07:00.324091Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "extract",
+   "status": "completed",
+   "message": "11 invoices",
+   "duration_ms": 516,
+   "created_at": "2026-12-31T09:07:00.840121Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "validate",
+   "status": "started",
+   "message": null,
+   "duration_ms": null,
+   "created_at": "2026-12-31T09:07:00.840382Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "validate",
+   "status": "completed",
+   "message": "2 of 11 need review",
+   "duration_ms": 434,
+   "created_at": "2026-12-31T09:07:01.274182Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "index",
+   "status": "started",
+   "message": null,
+   "duration_ms": null,
+   "created_at": "2026-12-31T09:07:01.274404Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "index",
+   "status": "completed",
+   "message": "13 passages",
+   "duration_ms": 3615,
+   "created_at": "2026-12-31T09:07:04.903168Z"
+  }
+ ],
+ "invoices": [
+  {
+   "id": "b81845ea-8a2e-416e-b8ea-f5c648076eb6",
+   "document_id": "10328f9f-4f7f-4405-a033-761491b775df",
+   "position": 0,
+   "page_start": 1,
+   "page_end": 1,
+   "invoice_number": "RE2615770",
+   "invoice_date": "2026-04-30",
+   "supplier_name": "7 Oaks Janitorial Group",
+   "customer_name": "Wolkenried Verlag GmbH",
+   "currency": "USD",
+   "subtotal": "1485.51",
+   "tax": "122.55",
+   "discount": null,
+   "shipping": null,
+   "total": "1608.06",
+   "needs_review": false,
+   "version": 2,
+   "model": null,
+   "corrected_fields": [],
+   "line_items": [],
+   "issues": [
+    {
+     "key": "f48985153231ac0a",
+     "accepted": false,
+     "code": "missing_line_items",
+     "severity": "warning",
+     "field": "line_items",
+     "message": "No line items were found.",
+     "expected": null,
+     "actual": null
+    }
+   ],
+   "corrections": [],
+   "sources": {
+    "invoice_number": {
+     "evidence": "RE2615770",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "invoice_date": {
+     "evidence": "2026-04-30",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "supplier_name": {
+     "evidence": "7 Oaks Janitorial Group",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "customer_name": {
+     "evidence": "Wolkenried Verlag GmbH",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "currency": {
+     "evidence": "USD",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "subtotal": {
+     "evidence": "1485.51",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "tax": {
+     "evidence": "122.55",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "discount": {
+     "evidence": null,
+     "page": null,
+     "confidence": 0.0,
+     "grounded": false
+    },
+    "shipping": {
+     "evidence": null,
+     "page": null,
+     "confidence": 0.0,
+     "grounded": false
+    },
+    "total": {
+     "evidence": "1608.06",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    }
+   }
+  },
+  {
+   "id": "d83523b4-ea2c-4bfb-8877-6e1f596c1148",
+   "document_id": "10328f9f-4f7f-4405-a033-761491b775df",
+   "position": 1,
+   "page_start": 1,
+   "page_end": 1,
+   "invoice_number": "RE2591017",
+   "invoice_date": "2025-10-11",
+   "supplier_name": "Nordkap Renhold & Drift AB",
+   "customer_name": "Tarn Hows Brewing Company",
+   "currency": "SEK",
+   "subtotal": "2563.45",
+   "tax": "640.86",
+   "discount": null,
+   "shipping": null,
+   "total": "3204.31",
+   "needs_review": false,
+   "version": 2,
+   "model": null,
+   "corrected_fields": [],
+   "line_items": [],
+   "issues": [
+    {
+     "key": "f48985153231ac0a",
+     "accepted": false,
+     "code": "missing_line_items",
+     "severity": "warning",
+     "field": "line_items",
+     "message": "No line items were found.",
+     "expected": null,
+     "actual": null
+    }
+   ],
+   "corrections": [],
+   "sources": {
+    "invoice_number": {
+     "evidence": "RE2591017",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "invoice_date": {
+     "evidence": "2025-10-11",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "supplier_name": {
+     "evidence": "Nordkap Renhold & Drift AB",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "customer_name": {
+     "evidence": "Tarn Hows Brewing Company",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "currency": {
+     "evidence": "SEK",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "subtotal": {
+     "evidence": "2563.45",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "tax": {
+     "evidence": "640.86",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "discount": {
+     "evidence": null,
+     "page": null,
+     "confidence": 0.0,
+     "grounded": false
+    },
+    "shipping": {
+     "evidence": null,
+     "page": null,
+     "confidence": 0.0,
+     "grounded": false
+    },
+    "total": {
+     "evidence": "3204.31",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    }
+   }
+  },
+  {
+   "id": "aa69b91e-d1f6-48a4-b6bb-306e027b2806",
+   "document_id": "10328f9f-4f7f-4405-a033-761491b775df",
+   "position": 2,
+   "page_start": 1,
+   "page_end": 1,
+   "invoice_number": "82501990",
+   "invoice_date": "2026-04-04",
+   "supplier_name": "Al Noor Meridian Trading LLC",
+   "customer_name": "Kestrel Point Marina",
+   "currency": "AED",
+   "subtotal": "692.07",
+   "tax": "34.6",
+   "discount": null,
+   "shipping": null,
+   "total": "726.67",
+   "needs_review": false,
+   "version": 2,
+   "model": null,
+   "corrected_fields": [],
+   "line_items": [],
+   "issues": [
+    {
+     "key": "f48985153231ac0a",
+     "accepted": false,
+     "code": "missing_line_items",
+     "severity": "warning",
+     "field": "line_items",
+     "message": "No line items were found.",
+     "expected": null,
+     "actual": null
+    }
+   ],
+   "corrections": [],
+   "sources": {
+    "invoice_number": {
+     "evidence": "82501990",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "invoice_date": {
+     "evidence": "2026-04-04",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "supplier_name": {
+     "evidence": "Al Noor Meridian Trading LLC",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "customer_name": {
+     "evidence": "Kestrel Point Marina",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "currency": {
+     "evidence": "AED",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "subtotal": {
+     "evidence": "692.07",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "tax": {
+     "evidence": "34.60",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "discount": {
+     "evidence": null,
+     "page": null,
+     "confidence": 0.0,
+     "grounded": false
+    },
+    "shipping": {
+     "evidence": null,
+     "page": null,
+     "confidence": 0.0,
+     "grounded": false
+    },
+    "total": {
+     "evidence": "726.67",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    }
+   }
+  },
+  {
+   "id": "44e36a68-656b-4f75-a525-5af0b433cab4",
+   "document_id": "10328f9f-4f7f-4405-a033-761491b775df",
+   "position": 3,
+   "page_start": 1,
+   "page_end": 1,
+   "invoice_number": "10811/25-26",
+   "invoice_date": "2025-12-12",
+   "supplier_name": "Hexapine Software, Inc.",
+   "customer_name": "Indigo Fort Hospitality Pvt Ltd",
+   "currency": "USD",
+   "subtotal": "21755.97",
+   "tax": "1794.87",
+   "discount": null,
+   "shipping": null,
+   "total": "23550.84",
+   "needs_review": false,
+   "version": 2,
+   "model": null,
+   "corrected_fields": [],
+   "line_items": [],
+   "issues": [
+    {
+     "key": "f48985153231ac0a",
+     "accepted": false,
+     "code": "missing_line_items",
+     "severity": "warning",
+     "field": "line_items",
+     "message": "No line items were found.",
+     "expected": null,
+     "actual": null
+    }
+   ],
+   "corrections": [],
+   "sources": {
+    "invoice_number": {
+     "evidence": "10811/25-26",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "invoice_date": {
+     "evidence": "2025-12-12",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "supplier_name": {
+     "evidence": "Hexapine Software, Inc.",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "customer_name": {
+     "evidence": "Indigo Fort Hospitality Pvt Ltd",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "currency": {
+     "evidence": "USD",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "subtotal": {
+     "evidence": "21755.97",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "tax": {
+     "evidence": "1794.87",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "discount": {
+     "evidence": null,
+     "page": null,
+     "confidence": 0.0,
+     "grounded": false
+    },
+    "shipping": {
+     "evidence": null,
+     "page": null,
+     "confidence": 0.0,
+     "grounded": false
+    },
+    "total": {
+     "evidence": "23550.84",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    }
+   }
+  },
+  {
+   "id": "1769d460-d3eb-4e90-ad54-3c4b692ebde9",
+   "document_id": "10328f9f-4f7f-4405-a033-761491b775df",
+   "position": 4,
+   "page_start": 1,
+   "page_end": 1,
+   "invoice_number": "SV-14391",
+   "invoice_date": "2025-11-27",
+   "supplier_name": "Deccan Spark Electricals LLP",
+   "customer_name": "Bellweather Clinics, LLC",
+   "currency": "INR",
+   "subtotal": "9469.73",
+   "tax": "1704.55",
+   "discount": null,
+   "shipping": null,
+   "total": "11174.28",
+   "needs_review": false,
+   "version": 2,
+   "model": null,
+   "corrected_fields": [],
+   "line_items": [],
+   "issues": [
+    {
+     "key": "f48985153231ac0a",
+     "accepted": false,
+     "code": "missing_line_items",
+     "severity": "warning",
+     "field": "line_items",
+     "message": "No line items were found.",
+     "expected": null,
+     "actual": null
+    }
+   ],
+   "corrections": [],
+   "sources": {
+    "invoice_number": {
+     "evidence": "SV-14391",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "invoice_date": {
+     "evidence": "2025-11-27",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "supplier_name": {
+     "evidence": "Deccan Spark Electricals LLP",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "customer_name": {
+     "evidence": "Bellweather Clinics, LLC",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "currency": {
+     "evidence": "INR",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "subtotal": {
+     "evidence": "9469.73",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "tax": {
+     "evidence": "1704.55",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "discount": {
+     "evidence": null,
+     "page": null,
+     "confidence": 0.0,
+     "grounded": false
+    },
+    "shipping": {
+     "evidence": null,
+     "page": null,
+     "confidence": 0.0,
+     "grounded": false
+    },
+    "total": {
+     "evidence": "11174.28",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    }
+   }
+  },
+  {
+   "id": "e3df5ed2-902e-4b57-be87-f8e14d7d6449",
+   "document_id": "10328f9f-4f7f-4405-a033-761491b775df",
+   "position": 5,
+   "page_start": 1,
+   "page_end": 1,
+   "invoice_number": "2026-39351",
+   "invoice_date": "2026-02-21",
+   "supplier_name": "Bramblecote Fine Foods Ltd.",
+   "customer_name": "Indigo Fort Hospitality Pvt Ltd",
+   "currency": "EUR",
+   "subtotal": "1959.89",
+   "tax": "450.77",
+   "discount": null,
+   "shipping": null,
+   "total": "2846.58",
+   "needs_review": true,
+   "version": 1,
+   "model": null,
+   "corrected_fields": [],
+   "line_items": [],
+   "issues": [
+    {
+     "key": "f48985153231ac0a",
+     "accepted": false,
+     "code": "missing_line_items",
+     "severity": "warning",
+     "field": "line_items",
+     "message": "No line items were found.",
+     "expected": null,
+     "actual": null
+    },
+    {
+     "key": "9fbb5b54e1cecfd8",
+     "accepted": false,
+     "code": "total_mismatch",
+     "severity": "error",
+     "field": "total",
+     "message": "Subtotal less discount plus tax and shipping does not equal the total.",
+     "expected": "2410.66",
+     "actual": "2846.58"
+    }
+   ],
+   "corrections": [],
+   "sources": {
+    "invoice_number": {
+     "evidence": "2026-39351",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "invoice_date": {
+     "evidence": "2026-02-21",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "supplier_name": {
+     "evidence": "Bramblecote Fine Foods Ltd.",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "customer_name": {
+     "evidence": "Indigo Fort Hospitality Pvt Ltd",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "currency": {
+     "evidence": "EUR",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "subtotal": {
+     "evidence": "1959.89",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "tax": {
+     "evidence": "450.77",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "discount": {
+     "evidence": null,
+     "page": null,
+     "confidence": 0.0,
+     "grounded": false
+    },
+    "shipping": {
+     "evidence": null,
+     "page": null,
+     "confidence": 0.0,
+     "grounded": false
+    },
+    "total": {
+     "evidence": "2846.58",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    }
+   }
+  },
+  {
+   "id": "7233c49f-5462-4249-acd5-1bff058b581c",
+   "document_id": "10328f9f-4f7f-4405-a033-761491b775df",
+   "position": 6,
+   "page_start": 1,
+   "page_end": 1,
+   "invoice_number": "64705433",
+   "invoice_date": "2025-01-14",
+   "supplier_name": "Ravensmoor Lighting PLC",
+   "customer_name": "Ashgrove & Tarrant Solicitors",
+   "currency": "GBP",
+   "subtotal": "2107",
+   "tax": "421.4",
+   "discount": null,
+   "shipping": null,
+   "total": "2528.4",
+   "needs_review": false,
+   "version": 2,
+   "model": null,
+   "corrected_fields": [],
+   "line_items": [],
+   "issues": [
+    {
+     "key": "f48985153231ac0a",
+     "accepted": false,
+     "code": "missing_line_items",
+     "severity": "warning",
+     "field": "line_items",
+     "message": "No line items were found.",
+     "expected": null,
+     "actual": null
+    }
+   ],
+   "corrections": [],
+   "sources": {
+    "invoice_number": {
+     "evidence": "64705433",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "invoice_date": {
+     "evidence": "2025-01-14",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "supplier_name": {
+     "evidence": "Ravensmoor Lighting PLC",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "customer_name": {
+     "evidence": "Ashgrove & Tarrant Solicitors",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "currency": {
+     "evidence": "GBP",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "subtotal": {
+     "evidence": "2107.00",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "tax": {
+     "evidence": "421.40",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "discount": {
+     "evidence": null,
+     "page": null,
+     "confidence": 0.0,
+     "grounded": false
+    },
+    "shipping": {
+     "evidence": null,
+     "page": null,
+     "confidence": 0.0,
+     "grounded": false
+    },
+    "total": {
+     "evidence": "2528.40",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    }
+   }
+  },
+  {
+   "id": "904c7492-c9a1-404f-8942-b8a9aa43489b",
+   "document_id": "10328f9f-4f7f-4405-a033-761491b775df",
+   "position": 7,
+   "page_start": 1,
+   "page_end": 1,
+   "invoice_number": "RE2502563",
+   "invoice_date": "2025-11-12",
+   "supplier_name": "O'Dwyer-Quill Medical Supplies",
+   "customer_name": "Wolkenried Verlag GmbH",
+   "currency": "EUR",
+   "subtotal": "3904.86",
+   "tax": "898.12",
+   "discount": null,
+   "shipping": null,
+   "total": "5669.52",
+   "needs_review": true,
+   "version": 1,
+   "model": null,
+   "corrected_fields": [],
+   "line_items": [],
+   "issues": [
+    {
+     "key": "f48985153231ac0a",
+     "accepted": false,
+     "code": "missing_line_items",
+     "severity": "warning",
+     "field": "line_items",
+     "message": "No line items were found.",
+     "expected": null,
+     "actual": null
+    },
+    {
+     "key": "1593d5b429ddcd73",
+     "accepted": false,
+     "code": "total_mismatch",
+     "severity": "error",
+     "field": "total",
+     "message": "Subtotal less discount plus tax and shipping does not equal the total.",
+     "expected": "4802.98",
+     "actual": "5669.52"
+    }
+   ],
+   "corrections": [],
+   "sources": {
+    "invoice_number": {
+     "evidence": "RE2502563",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "invoice_date": {
+     "evidence": "2025-11-12",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "supplier_name": {
+     "evidence": "O'Dwyer-Quill Medical Supplies",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "customer_name": {
+     "evidence": "Wolkenried Verlag GmbH",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "currency": {
+     "evidence": "EUR",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "subtotal": {
+     "evidence": "3904.86",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "tax": {
+     "evidence": "898.12",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "discount": {
+     "evidence": null,
+     "page": null,
+     "confidence": 0.0,
+     "grounded": false
+    },
+    "shipping": {
+     "evidence": null,
+     "page": null,
+     "confidence": 0.0,
+     "grounded": false
+    },
+    "total": {
+     "evidence": "5669.52",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    }
+   }
+  },
+  {
+   "id": "513e8293-aa8d-4248-bd4c-dc8c2d6e9595",
+   "document_id": "10328f9f-4f7f-4405-a033-761491b775df",
+   "position": 8,
+   "page_start": 1,
+   "page_end": 1,
+   "invoice_number": "XL-27701",
+   "invoice_date": "2025-08-21",
+   "supplier_name": "Coolabah Site Services Pty Ltd",
+   "customer_name": "Kestrel Point Marina",
+   "currency": "AUD",
+   "subtotal": "3515.8",
+   "tax": "351.58",
+   "discount": null,
+   "shipping": null,
+   "total": "3867.38",
+   "needs_review": false,
+   "version": 2,
+   "model": null,
+   "corrected_fields": [],
+   "line_items": [],
+   "issues": [
+    {
+     "key": "f48985153231ac0a",
+     "accepted": false,
+     "code": "missing_line_items",
+     "severity": "warning",
+     "field": "line_items",
+     "message": "No line items were found.",
+     "expected": null,
+     "actual": null
+    }
+   ],
+   "corrections": [],
+   "sources": {
+    "invoice_number": {
+     "evidence": "XL-27701",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "invoice_date": {
+     "evidence": "2025-08-21",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "supplier_name": {
+     "evidence": "Coolabah Site Services Pty Ltd",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "customer_name": {
+     "evidence": "Kestrel Point Marina",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "currency": {
+     "evidence": "AUD",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "subtotal": {
+     "evidence": "3515.80",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "tax": {
+     "evidence": "351.58",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "discount": {
+     "evidence": null,
+     "page": null,
+     "confidence": 0.0,
+     "grounded": false
+    },
+    "shipping": {
+     "evidence": null,
+     "page": null,
+     "confidence": 0.0,
+     "grounded": false
+    },
+    "total": {
+     "evidence": "3867.38",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    }
+   }
+  },
+  {
+   "id": "338d10db-0a3a-47ab-9a3a-437a0a90ab02",
+   "document_id": "10328f9f-4f7f-4405-a033-761491b775df",
+   "position": 9,
+   "page_start": 1,
+   "page_end": 1,
+   "invoice_number": "SD-46167",
+   "invoice_date": "2025-09-25",
+   "supplier_name": "Nordkap Renhold & Drift AB",
+   "customer_name": "Fondation Marbeuil",
+   "currency": "SEK",
+   "subtotal": "883.82",
+   "tax": "220.96",
+   "discount": null,
+   "shipping": null,
+   "total": "1104.78",
+   "needs_review": false,
+   "version": 2,
+   "model": null,
+   "corrected_fields": [],
+   "line_items": [],
+   "issues": [
+    {
+     "key": "f48985153231ac0a",
+     "accepted": false,
+     "code": "missing_line_items",
+     "severity": "warning",
+     "field": "line_items",
+     "message": "No line items were found.",
+     "expected": null,
+     "actual": null
+    }
+   ],
+   "corrections": [],
+   "sources": {
+    "invoice_number": {
+     "evidence": "SD-46167",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "invoice_date": {
+     "evidence": "2025-09-25",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "supplier_name": {
+     "evidence": "Nordkap Renhold & Drift AB",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "customer_name": {
+     "evidence": "Fondation Marbeuil",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "currency": {
+     "evidence": "SEK",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "subtotal": {
+     "evidence": "883.82",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "tax": {
+     "evidence": "220.96",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "discount": {
+     "evidence": null,
+     "page": null,
+     "confidence": 0.0,
+     "grounded": false
+    },
+    "shipping": {
+     "evidence": null,
+     "page": null,
+     "confidence": 0.0,
+     "grounded": false
+    },
+    "total": {
+     "evidence": "1104.78",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    }
+   }
+  },
+  {
+   "id": "535b3c4e-7b70-4208-9452-ed08063c918c",
+   "document_id": "10328f9f-4f7f-4405-a033-761491b775df",
+   "position": 10,
+   "page_start": 1,
+   "page_end": 1,
+   "invoice_number": "40754/26-27",
+   "invoice_date": "2026-03-05",
+   "supplier_name": "Hexapine Software, Inc.",
+   "customer_name": "Bellweather Clinics, LLC",
+   "currency": "USD",
+   "subtotal": "609.51",
+   "tax": "0",
+   "discount": null,
+   "shipping": null,
+   "total": "609.51",
+   "needs_review": false,
+   "version": 2,
+   "model": null,
+   "corrected_fields": [],
+   "line_items": [],
+   "issues": [
+    {
+     "key": "f48985153231ac0a",
+     "accepted": false,
+     "code": "missing_line_items",
+     "severity": "warning",
+     "field": "line_items",
+     "message": "No line items were found.",
+     "expected": null,
+     "actual": null
+    }
+   ],
+   "corrections": [],
+   "sources": {
+    "invoice_number": {
+     "evidence": "40754/26-27",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "invoice_date": {
+     "evidence": "2026-03-05",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "supplier_name": {
+     "evidence": "Hexapine Software, Inc.",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "customer_name": {
+     "evidence": "Bellweather Clinics, LLC",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "currency": {
+     "evidence": "USD",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "subtotal": {
+     "evidence": "609.51",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "tax": {
+     "evidence": "0.00",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "discount": {
+     "evidence": null,
+     "page": null,
+     "confidence": 0.0,
+     "grounded": false
+    },
+    "shipping": {
+     "evidence": null,
+     "page": null,
+     "confidence": 0.0,
+     "grounded": false
+    },
+    "total": {
+     "evidence": "609.51",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    }
+   }
+  }
+ ]
+}

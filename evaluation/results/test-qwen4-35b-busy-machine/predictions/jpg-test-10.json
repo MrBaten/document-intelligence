@@ -1,0 +1,267 @@
+{
+ "id": "jpg-test-10",
+ "outcome": "needs_review",
+ "error_code": null,
+ "error_message": null,
+ "document": {
+  "id": "2d98b852-4b63-4563-b990-8d63f6ceae0a",
+  "filename": "jpg-test-10.jpg",
+  "file_type": "jpg",
+  "size_bytes": 170448,
+  "status": "needs_review",
+  "stage": "index",
+  "pages_total": 1,
+  "pages_done": 1,
+  "error_code": null,
+  "error_message": null,
+  "attempt": 1,
+  "failed_invoices": 0,
+  "llm_tokens": 6858,
+  "llm_cost_usd": "0.000679",
+  "created_at": "2026-12-31T09:00:55.934732Z",
+  "started_at": "2026-12-31T09:00:57.350273Z",
+  "finished_at": "2026-12-31T09:03:46.009417Z"
+ },
+ "history": [
+  {
+   "attempt": 1,
+   "stage": "read",
+   "status": "started",
+   "message": null,
+   "duration_ms": null,
+   "created_at": "2026-12-31T09:00:57.351359Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "read",
+   "status": "completed",
+   "message": "1 page, 1 by OCR",
+   "duration_ms": 134209,
+   "created_at": "2026-12-31T09:03:11.560527Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "extract",
+   "status": "started",
+   "message": null,
+   "duration_ms": null,
+   "created_at": "2026-12-31T09:03:11.562034Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "extract",
+   "status": "completed",
+   "message": "1 invoice",
+   "duration_ms": 18077,
+   "created_at": "2026-12-31T09:03:29.639170Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "validate",
+   "status": "started",
+   "message": null,
+   "duration_ms": null,
+   "created_at": "2026-12-31T09:03:29.647666Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "validate",
+   "status": "completed",
+   "message": "1 of 1 need review",
+   "duration_ms": 10330,
+   "created_at": "2026-12-31T09:03:39.977320Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "index",
+   "status": "started",
+   "message": null,
+   "duration_ms": null,
+   "created_at": "2026-12-31T09:03:39.977502Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "index",
+   "status": "completed",
+   "message": "3 passages",
+   "duration_ms": 5779,
+   "created_at": "2026-12-31T09:03:46.005740Z"
+  }
+ ],
+ "invoices": [
+  {
+   "id": "26280775-9e7a-4f11-aabc-60379ff53680",
+   "document_id": "2d98b852-4b63-4563-b990-8d63f6ceae0a",
+   "position": 0,
+   "page_start": 1,
+   "page_end": 1,
+   "invoice_number": "INV-067659",
+   "invoice_date": "2025-07-15",
+   "supplier_name": "Zeedijk Grafisch Bedrijf B.V.",
+   "customer_name": "Wolkentied Verlag GmbH",
+   "currency": "EUR",
+   "subtotal": "3430.19",
+   "tax": "720.34",
+   "discount": null,
+   "shipping": null,
+   "total": "4318.55",
+   "needs_review": true,
+   "version": 1,
+   "model": "qwen/qwen4-35b-a3b",
+   "corrected_fields": [],
+   "line_items": [
+    {
+     "description": "Flyers A5, 135 g gloss, 4/4 colours",
+     "quantity": "3",
+     "unit_price": "60.9",
+     "amount": "182.7"
+    },
+    {
+     "description": "Brochure 16 pages, saddle stitched",
+     "quantity": "10",
+     "unit_price": "2.35",
+     "amount": "23.5"
+    },
+    {
+     "description": "Window lettering, cut vinyl",
+     "quantity": "4",
+     "unit_price": "61.52",
+     "amount": "246.08"
+    },
+    {
+     "description": "Roll-up banner 85 x 200 cm",
+     "quantity": "8",
+     "unit_price": "67.72",
+     "amount": "541.76"
+    },
+    {
+     "description": "Artwork correction",
+     "quantity": "37.25",
+     "unit_price": "61.27",
+     "amount": "2282.31"
+    },
+    {
+     "description": "Business cards, matt laminated",
+     "quantity": "6",
+     "unit_price": "25.64",
+     "amount": "153.84"
+    }
+   ],
+   "issues": [
+    {
+     "key": "55462dd457bc4338",
+     "accepted": false,
+     "code": "ungrounded_value",
+     "severity": "warning",
+     "field": "customer_name",
+     "message": "Customer name could not be confirmed against the document text.",
+     "expected": null,
+     "actual": null
+    },
+    {
+     "key": "c87e987725123540",
+     "accepted": false,
+     "code": "low_confidence",
+     "severity": "warning",
+     "field": "subtotal",
+     "message": "Subtotal was read with low confidence (74%).",
+     "expected": null,
+     "actual": null
+    },
+    {
+     "key": "492f550611006674",
+     "accepted": false,
+     "code": "low_confidence",
+     "severity": "warning",
+     "field": "tax",
+     "message": "Tax was read with low confidence (74%).",
+     "expected": null,
+     "actual": null
+    },
+    {
+     "key": "0e1038f0547bfeb5",
+     "accepted": false,
+     "code": "low_confidence",
+     "severity": "warning",
+     "field": "total",
+     "message": "Total was read with low confidence (74%).",
+     "expected": null,
+     "actual": null
+    },
+    {
+     "key": "f01a92e2953d2c06",
+     "accepted": false,
+     "code": "total_mismatch",
+     "severity": "error",
+     "field": "total",
+     "message": "Subtotal less discount plus tax and shipping does not equal the total.",
+     "expected": "4150.53",
+     "actual": "4318.55"
+    }
+   ],
+   "corrections": [],
+   "sources": {
+    "invoice_number": {
+     "evidence": "Bill number: INV-067659",
+     "page": 1,
+     "confidence": 0.877,
+     "grounded": true
+    },
+    "invoice_date": {
+     "evidence": "Invoice date: 15-07-2025",
+     "page": 1,
+     "confidence": 0.877,
+     "grounded": true
+    },
+    "supplier_name": {
+     "evidence": "Zeedijk Grafisch Bedrijf B.V.",
+     "page": 1,
+     "confidence": 0.877,
+     "grounded": true
+    },
+    "customer_name": {
+     "evidence": "Invoiced to Wolkentied Verlag GmbH",
+     "page": 1,
+     "confidence": 0.375,
+     "grounded": false
+    },
+    "currency": {
+     "evidence": "EUR 3.430,19",
+     "page": 1,
+     "confidence": 0.877,
+     "grounded": true
+    },
+    "subtotal": {
+     "evidence": "Goods total EUR 3.430,19",
+     "page": 1,
+     "confidence": 0.745,
+     "grounded": true
+    },
+    "tax": {
+     "evidence": "VAT 21% EUR 720,34",
+     "page": 1,
+     "confidence": 0.745,
+     "grounded": true
+    },
+    "discount": {
+     "evidence": null,
+     "page": null,
+     "confidence": 0.0,
+     "grounded": false
+    },
+    "shipping": {
+     "evidence": null,
+     "page": null,
+     "confidence": 0.0,
+     "grounded": false
+    },
+    "total": {
+     "evidence": "Invoice total EUR 4.318,55",
+     "page": 1,
+     "confidence": 0.745,
+     "grounded": true
+    }
+   }
+  }
+ ]
+}

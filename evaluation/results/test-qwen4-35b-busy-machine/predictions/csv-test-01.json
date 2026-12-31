@@ -1,0 +1,989 @@
+{
+ "id": "csv-test-01",
+ "outcome": "needs_review",
+ "error_code": null,
+ "error_message": null,
+ "document": {
+  "id": "682647be-4440-4ea1-9a6d-6e4cc40a51a0",
+  "filename": "csv-test-01.csv",
+  "file_type": "csv",
+  "size_bytes": 789,
+  "status": "needs_review",
+  "stage": "index",
+  "pages_total": 1,
+  "pages_done": 1,
+  "error_code": null,
+  "error_message": null,
+  "attempt": 1,
+  "failed_invoices": 0,
+  "llm_tokens": 0,
+  "llm_cost_usd": "0",
+  "created_at": "2026-12-31T09:06:56.221959Z",
+  "started_at": "2026-12-31T09:06:56.333692Z",
+  "finished_at": "2026-12-31T09:07:01.817610Z"
+ },
+ "history": [
+  {
+   "attempt": 1,
+   "stage": "read",
+   "status": "started",
+   "message": null,
+   "duration_ms": null,
+   "created_at": "2026-12-31T09:06:56.334240Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "read",
+   "status": "completed",
+   "message": "1 page",
+   "duration_ms": 69,
+   "created_at": "2026-12-31T09:06:56.403145Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "extract",
+   "status": "started",
+   "message": null,
+   "duration_ms": null,
+   "created_at": "2026-12-31T09:06:56.403359Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "extract",
+   "status": "completed",
+   "message": "8 invoices",
+   "duration_ms": 391,
+   "created_at": "2026-12-31T09:06:56.794401Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "validate",
+   "status": "started",
+   "message": null,
+   "duration_ms": null,
+   "created_at": "2026-12-31T09:06:56.794648Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "validate",
+   "status": "completed",
+   "message": "4 of 8 need review",
+   "duration_ms": 265,
+   "created_at": "2026-12-31T09:06:57.059383Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "index",
+   "status": "started",
+   "message": null,
+   "duration_ms": null,
+   "created_at": "2026-12-31T09:06:57.059561Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "index",
+   "status": "completed",
+   "message": "9 passages",
+   "duration_ms": 4748,
+   "created_at": "2026-12-31T09:07:01.817380Z"
+  }
+ ],
+ "invoices": [
+  {
+   "id": "79c62991-3d43-4eb1-a788-4bf546fc9be3",
+   "document_id": "682647be-4440-4ea1-9a6d-6e4cc40a51a0",
+   "position": 0,
+   "page_start": 1,
+   "page_end": 1,
+   "invoice_number": "2025-05901",
+   "invoice_date": "2025-07-02",
+   "supplier_name": "O'Dwyer-Quill Medical Supplies",
+   "customer_name": null,
+   "currency": "EUR",
+   "subtotal": "941.71",
+   "tax": "216.59",
+   "discount": null,
+   "shipping": null,
+   "total": "1158.3",
+   "needs_review": false,
+   "version": 2,
+   "model": null,
+   "corrected_fields": [],
+   "line_items": [],
+   "issues": [
+    {
+     "key": "37e0bf5a3857780e",
+     "accepted": false,
+     "code": "missing_field",
+     "severity": "warning",
+     "field": "customer_name",
+     "message": "Customer name is missing.",
+     "expected": null,
+     "actual": null
+    },
+    {
+     "key": "f48985153231ac0a",
+     "accepted": false,
+     "code": "missing_line_items",
+     "severity": "warning",
+     "field": "line_items",
+     "message": "No line items were found.",
+     "expected": null,
+     "actual": null
+    }
+   ],
+   "corrections": [],
+   "sources": {
+    "invoice_number": {
+     "evidence": "2025-05901",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "invoice_date": {
+     "evidence": "2025-07-02",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "supplier_name": {
+     "evidence": "O'Dwyer-Quill Medical Supplies",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "customer_name": {
+     "evidence": null,
+     "page": null,
+     "confidence": 0.0,
+     "grounded": false
+    },
+    "currency": {
+     "evidence": "EUR",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "subtotal": {
+     "evidence": "941.71",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "tax": {
+     "evidence": "216.59",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "discount": {
+     "evidence": null,
+     "page": null,
+     "confidence": 0.0,
+     "grounded": false
+    },
+    "shipping": {
+     "evidence": null,
+     "page": null,
+     "confidence": 0.0,
+     "grounded": false
+    },
+    "total": {
+     "evidence": "1158.30",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    }
+   }
+  },
+  {
+   "id": "b143b2d3-8489-4bda-9847-eb3f3b70f4f2",
+   "document_id": "682647be-4440-4ea1-9a6d-6e4cc40a51a0",
+   "position": 1,
+   "page_start": 1,
+   "page_end": 1,
+   "invoice_number": "RE2543139",
+   "invoice_date": "2025-09-13",
+   "supplier_name": "Hexapine Software, Inc.",
+   "customer_name": null,
+   "currency": "USD",
+   "subtotal": "8263.59",
+   "tax": "0",
+   "discount": null,
+   "shipping": null,
+   "total": null,
+   "needs_review": true,
+   "version": 1,
+   "model": null,
+   "corrected_fields": [],
+   "line_items": [],
+   "issues": [
+    {
+     "key": "37e0bf5a3857780e",
+     "accepted": false,
+     "code": "missing_field",
+     "severity": "warning",
+     "field": "customer_name",
+     "message": "Customer name is missing.",
+     "expected": null,
+     "actual": null
+    },
+    {
+     "key": "f4a2b07a25ff5828",
+     "accepted": false,
+     "code": "missing_field",
+     "severity": "error",
+     "field": "total",
+     "message": "Total is missing.",
+     "expected": null,
+     "actual": null
+    },
+    {
+     "key": "f48985153231ac0a",
+     "accepted": false,
+     "code": "missing_line_items",
+     "severity": "warning",
+     "field": "line_items",
+     "message": "No line items were found.",
+     "expected": null,
+     "actual": null
+    }
+   ],
+   "corrections": [],
+   "sources": {
+    "invoice_number": {
+     "evidence": "RE2543139",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "invoice_date": {
+     "evidence": "2025-09-13",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "supplier_name": {
+     "evidence": "Hexapine Software, Inc.",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "customer_name": {
+     "evidence": null,
+     "page": null,
+     "confidence": 0.0,
+     "grounded": false
+    },
+    "currency": {
+     "evidence": "USD",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "subtotal": {
+     "evidence": "8263.59",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "tax": {
+     "evidence": "0.00",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "discount": {
+     "evidence": null,
+     "page": null,
+     "confidence": 0.0,
+     "grounded": false
+    },
+    "shipping": {
+     "evidence": null,
+     "page": null,
+     "confidence": 0.0,
+     "grounded": false
+    },
+    "total": {
+     "evidence": null,
+     "page": null,
+     "confidence": 0.0,
+     "grounded": false
+    }
+   }
+  },
+  {
+   "id": "36cfeebc-5537-41be-863d-a7a1c2b8690c",
+   "document_id": "682647be-4440-4ea1-9a6d-6e4cc40a51a0",
+   "position": 2,
+   "page_start": 1,
+   "page_end": 1,
+   "invoice_number": "92641/26-27",
+   "invoice_date": "2026-07-23",
+   "supplier_name": "Nordkap Renhold & Drift AB",
+   "customer_name": null,
+   "currency": "SEK",
+   "subtotal": "1554.24",
+   "tax": "388.56",
+   "discount": null,
+   "shipping": null,
+   "total": "1942.8",
+   "needs_review": false,
+   "version": 2,
+   "model": null,
+   "corrected_fields": [],
+   "line_items": [],
+   "issues": [
+    {
+     "key": "37e0bf5a3857780e",
+     "accepted": false,
+     "code": "missing_field",
+     "severity": "warning",
+     "field": "customer_name",
+     "message": "Customer name is missing.",
+     "expected": null,
+     "actual": null
+    },
+    {
+     "key": "f48985153231ac0a",
+     "accepted": false,
+     "code": "missing_line_items",
+     "severity": "warning",
+     "field": "line_items",
+     "message": "No line items were found.",
+     "expected": null,
+     "actual": null
+    }
+   ],
+   "corrections": [],
+   "sources": {
+    "invoice_number": {
+     "evidence": "92641/26-27",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "invoice_date": {
+     "evidence": "2026-07-23",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "supplier_name": {
+     "evidence": "Nordkap Renhold & Drift AB",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "customer_name": {
+     "evidence": null,
+     "page": null,
+     "confidence": 0.0,
+     "grounded": false
+    },
+    "currency": {
+     "evidence": "SEK",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "subtotal": {
+     "evidence": "1554.24",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "tax": {
+     "evidence": "388.56",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "discount": {
+     "evidence": null,
+     "page": null,
+     "confidence": 0.0,
+     "grounded": false
+    },
+    "shipping": {
+     "evidence": null,
+     "page": null,
+     "confidence": 0.0,
+     "grounded": false
+    },
+    "total": {
+     "evidence": "1942.80",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    }
+   }
+  },
+  {
+   "id": "aa2ec781-3e81-479e-b077-12fcec7261ff",
+   "document_id": "682647be-4440-4ea1-9a6d-6e4cc40a51a0",
+   "position": 3,
+   "page_start": 1,
+   "page_end": 1,
+   "invoice_number": "30248625",
+   "invoice_date": "2025-05-19",
+   "supplier_name": "Drossel Präzisionsteile KG",
+   "customer_name": null,
+   "currency": null,
+   "subtotal": "6940.02",
+   "tax": "1318.6",
+   "discount": null,
+   "shipping": null,
+   "total": "8258.62",
+   "needs_review": true,
+   "version": 1,
+   "model": null,
+   "corrected_fields": [],
+   "line_items": [],
+   "issues": [
+    {
+     "key": "37e0bf5a3857780e",
+     "accepted": false,
+     "code": "missing_field",
+     "severity": "warning",
+     "field": "customer_name",
+     "message": "Customer name is missing.",
+     "expected": null,
+     "actual": null
+    },
+    {
+     "key": "589ce60249350c48",
+     "accepted": false,
+     "code": "missing_field",
+     "severity": "error",
+     "field": "currency",
+     "message": "Currency is missing.",
+     "expected": null,
+     "actual": null
+    },
+    {
+     "key": "f48985153231ac0a",
+     "accepted": false,
+     "code": "missing_line_items",
+     "severity": "warning",
+     "field": "line_items",
+     "message": "No line items were found.",
+     "expected": null,
+     "actual": null
+    }
+   ],
+   "corrections": [],
+   "sources": {
+    "invoice_number": {
+     "evidence": "30248625",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "invoice_date": {
+     "evidence": "2025-05-19",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "supplier_name": {
+     "evidence": "Drossel Präzisionsteile KG",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "customer_name": {
+     "evidence": null,
+     "page": null,
+     "confidence": 0.0,
+     "grounded": false
+    },
+    "currency": {
+     "evidence": null,
+     "page": null,
+     "confidence": 0.0,
+     "grounded": false
+    },
+    "subtotal": {
+     "evidence": "6940.02",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "tax": {
+     "evidence": "1318.60",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "discount": {
+     "evidence": null,
+     "page": null,
+     "confidence": 0.0,
+     "grounded": false
+    },
+    "shipping": {
+     "evidence": null,
+     "page": null,
+     "confidence": 0.0,
+     "grounded": false
+    },
+    "total": {
+     "evidence": "8258.62",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    }
+   }
+  },
+  {
+   "id": "74f1e864-4a8d-44d3-9060-99bbca24a49f",
+   "document_id": "682647be-4440-4ea1-9a6d-6e4cc40a51a0",
+   "position": 4,
+   "page_start": 1,
+   "page_end": 1,
+   "invoice_number": null,
+   "invoice_date": "2025-06-27",
+   "supplier_name": "Al Noor Meridian Trading LLC",
+   "customer_name": null,
+   "currency": "AED",
+   "subtotal": "895.22",
+   "tax": "44.76",
+   "discount": null,
+   "shipping": null,
+   "total": "939.98",
+   "needs_review": true,
+   "version": 1,
+   "model": null,
+   "corrected_fields": [],
+   "line_items": [],
+   "issues": [
+    {
+     "key": "9722ae051a92705c",
+     "accepted": false,
+     "code": "missing_field",
+     "severity": "error",
+     "field": "invoice_number",
+     "message": "Invoice number is missing.",
+     "expected": null,
+     "actual": null
+    },
+    {
+     "key": "37e0bf5a3857780e",
+     "accepted": false,
+     "code": "missing_field",
+     "severity": "warning",
+     "field": "customer_name",
+     "message": "Customer name is missing.",
+     "expected": null,
+     "actual": null
+    },
+    {
+     "key": "f48985153231ac0a",
+     "accepted": false,
+     "code": "missing_line_items",
+     "severity": "warning",
+     "field": "line_items",
+     "message": "No line items were found.",
+     "expected": null,
+     "actual": null
+    }
+   ],
+   "corrections": [],
+   "sources": {
+    "invoice_number": {
+     "evidence": null,
+     "page": null,
+     "confidence": 0.0,
+     "grounded": false
+    },
+    "invoice_date": {
+     "evidence": "2025-06-27",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "supplier_name": {
+     "evidence": "Al Noor Meridian Trading LLC",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "customer_name": {
+     "evidence": null,
+     "page": null,
+     "confidence": 0.0,
+     "grounded": false
+    },
+    "currency": {
+     "evidence": "AED",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "subtotal": {
+     "evidence": "895.22",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "tax": {
+     "evidence": "44.76",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "discount": {
+     "evidence": null,
+     "page": null,
+     "confidence": 0.0,
+     "grounded": false
+    },
+    "shipping": {
+     "evidence": null,
+     "page": null,
+     "confidence": 0.0,
+     "grounded": false
+    },
+    "total": {
+     "evidence": "939.98",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    }
+   }
+  },
+  {
+   "id": "f63d0a71-2a9c-4de3-a03e-d8b1ce2ac377",
+   "document_id": "682647be-4440-4ea1-9a6d-6e4cc40a51a0",
+   "position": 5,
+   "page_start": 1,
+   "page_end": 1,
+   "invoice_number": "AB-72060",
+   "invoice_date": "2025-04-13",
+   "supplier_name": "Nordkap Renhold & Drift AB",
+   "customer_name": null,
+   "currency": "SEK",
+   "subtotal": "257.73",
+   "tax": "64.43",
+   "discount": null,
+   "shipping": null,
+   "total": "322.16",
+   "needs_review": false,
+   "version": 2,
+   "model": null,
+   "corrected_fields": [],
+   "line_items": [],
+   "issues": [
+    {
+     "key": "37e0bf5a3857780e",
+     "accepted": false,
+     "code": "missing_field",
+     "severity": "warning",
+     "field": "customer_name",
+     "message": "Customer name is missing.",
+     "expected": null,
+     "actual": null
+    },
+    {
+     "key": "f48985153231ac0a",
+     "accepted": false,
+     "code": "missing_line_items",
+     "severity": "warning",
+     "field": "line_items",
+     "message": "No line items were found.",
+     "expected": null,
+     "actual": null
+    }
+   ],
+   "corrections": [],
+   "sources": {
+    "invoice_number": {
+     "evidence": "AB-72060",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "invoice_date": {
+     "evidence": "2025-04-13",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "supplier_name": {
+     "evidence": "Nordkap Renhold & Drift AB",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "customer_name": {
+     "evidence": null,
+     "page": null,
+     "confidence": 0.0,
+     "grounded": false
+    },
+    "currency": {
+     "evidence": "SEK",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "subtotal": {
+     "evidence": "257.73",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "tax": {
+     "evidence": "64.43",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "discount": {
+     "evidence": null,
+     "page": null,
+     "confidence": 0.0,
+     "grounded": false
+    },
+    "shipping": {
+     "evidence": null,
+     "page": null,
+     "confidence": 0.0,
+     "grounded": false
+    },
+    "total": {
+     "evidence": "322.16",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    }
+   }
+  },
+  {
+   "id": "2685ecc1-43f5-4645-aa8a-d0672ff3306e",
+   "document_id": "682647be-4440-4ea1-9a6d-6e4cc40a51a0",
+   "position": 6,
+   "page_start": 1,
+   "page_end": 1,
+   "invoice_number": "INV-029373",
+   "invoice_date": null,
+   "supplier_name": "Kaveri Loomworks Private Limited",
+   "customer_name": null,
+   "currency": "INR",
+   "subtotal": "3709.32",
+   "tax": "0",
+   "discount": null,
+   "shipping": null,
+   "total": "3709.32",
+   "needs_review": true,
+   "version": 1,
+   "model": null,
+   "corrected_fields": [],
+   "line_items": [],
+   "issues": [
+    {
+     "key": "0993c8e08633748f",
+     "accepted": false,
+     "code": "missing_field",
+     "severity": "error",
+     "field": "invoice_date",
+     "message": "Invoice date is missing.",
+     "expected": null,
+     "actual": null
+    },
+    {
+     "key": "37e0bf5a3857780e",
+     "accepted": false,
+     "code": "missing_field",
+     "severity": "warning",
+     "field": "customer_name",
+     "message": "Customer name is missing.",
+     "expected": null,
+     "actual": null
+    },
+    {
+     "key": "f48985153231ac0a",
+     "accepted": false,
+     "code": "missing_line_items",
+     "severity": "warning",
+     "field": "line_items",
+     "message": "No line items were found.",
+     "expected": null,
+     "actual": null
+    }
+   ],
+   "corrections": [],
+   "sources": {
+    "invoice_number": {
+     "evidence": "INV-029373",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "invoice_date": {
+     "evidence": null,
+     "page": null,
+     "confidence": 0.0,
+     "grounded": false
+    },
+    "supplier_name": {
+     "evidence": "Kaveri Loomworks Private Limited",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "customer_name": {
+     "evidence": null,
+     "page": null,
+     "confidence": 0.0,
+     "grounded": false
+    },
+    "currency": {
+     "evidence": "INR",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "subtotal": {
+     "evidence": "3709.32",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "tax": {
+     "evidence": "0.00",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "discount": {
+     "evidence": null,
+     "page": null,
+     "confidence": 0.0,
+     "grounded": false
+    },
+    "shipping": {
+     "evidence": null,
+     "page": null,
+     "confidence": 0.0,
+     "grounded": false
+    },
+    "total": {
+     "evidence": "3709.32",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    }
+   }
+  },
+  {
+   "id": "910c18cc-1919-4620-886f-ad9170d2dbc6",
+   "document_id": "682647be-4440-4ea1-9a6d-6e4cc40a51a0",
+   "position": 7,
+   "page_start": 1,
+   "page_end": 1,
+   "invoice_number": "20948970",
+   "invoice_date": "2026-04-15",
+   "supplier_name": "Deccan Spark Electricals LLP",
+   "customer_name": null,
+   "currency": "INR",
+   "subtotal": "1871.3",
+   "tax": "0",
+   "discount": null,
+   "shipping": null,
+   "total": "1871.3",
+   "needs_review": false,
+   "version": 2,
+   "model": null,
+   "corrected_fields": [],
+   "line_items": [],
+   "issues": [
+    {
+     "key": "37e0bf5a3857780e",
+     "accepted": false,
+     "code": "missing_field",
+     "severity": "warning",
+     "field": "customer_name",
+     "message": "Customer name is missing.",
+     "expected": null,
+     "actual": null
+    },
+    {
+     "key": "f48985153231ac0a",
+     "accepted": false,
+     "code": "missing_line_items",
+     "severity": "warning",
+     "field": "line_items",
+     "message": "No line items were found.",
+     "expected": null,
+     "actual": null
+    }
+   ],
+   "corrections": [],
+   "sources": {
+    "invoice_number": {
+     "evidence": "20948970",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "invoice_date": {
+     "evidence": "2026-04-15",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "supplier_name": {
+     "evidence": "Deccan Spark Electricals LLP",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "customer_name": {
+     "evidence": null,
+     "page": null,
+     "confidence": 0.0,
+     "grounded": false
+    },
+    "currency": {
+     "evidence": "INR",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "subtotal": {
+     "evidence": "1871.30",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "tax": {
+     "evidence": "0.00",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "discount": {
+     "evidence": null,
+     "page": null,
+     "confidence": 0.0,
+     "grounded": false
+    },
+    "shipping": {
+     "evidence": null,
+     "page": null,
+     "confidence": 0.0,
+     "grounded": false
+    },
+    "total": {
+     "evidence": "1871.30",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    }
+   }
+  }
+ ]
+}

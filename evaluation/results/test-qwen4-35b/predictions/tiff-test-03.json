@@ -1,0 +1,613 @@
+{
+ "id": "tiff-test-03",
+ "outcome": "needs_review",
+ "error_code": null,
+ "error_message": null,
+ "document": {
+  "id": "8adc1490-e2b5-492b-b0c2-75aae3b1da4b",
+  "filename": "tiff-test-03.tif",
+  "file_type": "tiff",
+  "size_bytes": 188800,
+  "status": "needs_review",
+  "stage": "index",
+  "pages_total": 3,
+  "pages_done": 3,
+  "error_code": null,
+  "error_message": null,
+  "attempt": 1,
+  "failed_invoices": 0,
+  "llm_tokens": 16753,
+  "llm_cost_usd": "0.002066",
+  "created_at": "2026-12-31T09:41:57.547362Z",
+  "started_at": "2026-12-31T09:41:57.590233Z",
+  "finished_at": "2026-12-31T09:42:29.637663Z"
+ },
+ "history": [
+  {
+   "attempt": 1,
+   "stage": "read",
+   "status": "started",
+   "message": null,
+   "duration_ms": null,
+   "created_at": "2026-12-31T09:41:57.590538Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "read",
+   "status": "completed",
+   "message": "3 pages, 3 by OCR",
+   "duration_ms": 12574,
+   "created_at": "2026-12-31T09:42:10.164608Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "extract",
+   "status": "started",
+   "message": null,
+   "duration_ms": null,
+   "created_at": "2026-12-31T09:42:10.164880Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "extract",
+   "status": "completed",
+   "message": "3 invoices",
+   "duration_ms": 18606,
+   "created_at": "2026-12-31T09:42:28.771110Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "validate",
+   "status": "started",
+   "message": null,
+   "duration_ms": null,
+   "created_at": "2026-12-31T09:42:28.771332Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "validate",
+   "status": "completed",
+   "message": "3 of 3 need review",
+   "duration_ms": 44,
+   "created_at": "2026-12-31T09:42:28.815253Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "index",
+   "status": "started",
+   "message": null,
+   "duration_ms": null,
+   "created_at": "2026-12-31T09:42:28.815348Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "index",
+   "status": "completed",
+   "message": "8 passages",
+   "duration_ms": 813,
+   "created_at": "2026-12-31T09:42:29.637578Z"
+  }
+ ],
+ "invoices": [
+  {
+   "id": "9161704e-390e-4786-9611-a80e37475076",
+   "document_id": "8adc1490-e2b5-492b-b0c2-75aae3b1da4b",
+   "position": 0,
+   "page_start": 1,
+   "page_end": 1,
+   "invoice_number": "FD-97712",
+   "invoice_date": "2025-12-16",
+   "supplier_name": "Imprimerie Castelroux",
+   "customer_name": "Indigo Fort Hospitality Pvt Ltd",
+   "currency": "EUR",
+   "subtotal": "2605.73",
+   "tax": "536.06",
+   "discount": null,
+   "shipping": "74.56",
+   "total": "3216.35",
+   "needs_review": true,
+   "version": 1,
+   "model": "qwen/qwen4-35b-a3b",
+   "corrected_fields": [],
+   "line_items": [
+    {
+     "description": "Roll-up banner 85 x 200 cm",
+     "quantity": "12",
+     "unit_price": "58.78",
+     "amount": "705.36"
+    },
+    {
+     "description": "Business cards, matt laminated",
+     "quantity": "3",
+     "unit_price": "46.64",
+     "amount": "139.92"
+    },
+    {
+     "description": "Window lettering, cut vinyl",
+     "quantity": "15.25",
+     "unit_price": "34.92",
+     "amount": "532.53"
+    },
+    {
+     "description": "Artwork correction",
+     "quantity": "4.75",
+     "unit_price": "57.54",
+     "amount": "273.32"
+    },
+    {
+     "description": "Brochure 16 pages, saddle stitched",
+     "quantity": "5",
+     "unit_price": "3.48",
+     "amount": "17.4"
+    },
+    {
+     "description": "Flyers A5, 135 g gloss, 4/4 colours",
+     "quantity": "20",
+     "unit_price": "46.86",
+     "amount": "937.2"
+    }
+   ],
+   "issues": [
+    {
+     "key": "0bb3a1bac840879c",
+     "accepted": false,
+     "code": "ungrounded_value",
+     "severity": "warning",
+     "field": "invoice_number",
+     "message": "Invoice number could not be confirmed against the document text.",
+     "expected": null,
+     "actual": null
+    },
+    {
+     "key": "919ab111eb674405",
+     "accepted": false,
+     "code": "ungrounded_value",
+     "severity": "warning",
+     "field": "invoice_date",
+     "message": "Invoice date could not be confirmed against the document text.",
+     "expected": null,
+     "actual": null
+    },
+    {
+     "key": "7ee98d22e2937898",
+     "accepted": false,
+     "code": "ungrounded_value",
+     "severity": "warning",
+     "field": "supplier_name",
+     "message": "Supplier name could not be confirmed against the document text.",
+     "expected": null,
+     "actual": null
+    },
+    {
+     "key": "55462dd457bc4338",
+     "accepted": false,
+     "code": "ungrounded_value",
+     "severity": "warning",
+     "field": "customer_name",
+     "message": "Customer name could not be confirmed against the document text.",
+     "expected": null,
+     "actual": null
+    },
+    {
+     "key": "8df43e13d87002a8",
+     "accepted": false,
+     "code": "ungrounded_value",
+     "severity": "warning",
+     "field": "currency",
+     "message": "Currency could not be confirmed against the document text.",
+     "expected": null,
+     "actual": null
+    },
+    {
+     "key": "fb37b73468ae8848",
+     "accepted": false,
+     "code": "ungrounded_value",
+     "severity": "warning",
+     "field": "subtotal",
+     "message": "Subtotal could not be confirmed against the document text.",
+     "expected": null,
+     "actual": null
+    },
+    {
+     "key": "fb926be772d79291",
+     "accepted": false,
+     "code": "ungrounded_value",
+     "severity": "warning",
+     "field": "tax",
+     "message": "Tax could not be confirmed against the document text.",
+     "expected": null,
+     "actual": null
+    },
+    {
+     "key": "8909167422092edb",
+     "accepted": false,
+     "code": "ungrounded_value",
+     "severity": "warning",
+     "field": "shipping",
+     "message": "Shipping could not be confirmed against the document text.",
+     "expected": null,
+     "actual": null
+    },
+    {
+     "key": "aa71b7ac0cf3ce97",
+     "accepted": false,
+     "code": "ungrounded_value",
+     "severity": "warning",
+     "field": "total",
+     "message": "Total could not be confirmed against the document text.",
+     "expected": null,
+     "actual": null
+    },
+    {
+     "key": "cb9b0af30b07fd61",
+     "accepted": false,
+     "code": "ungrounded_line_items",
+     "severity": "warning",
+     "field": "line_items",
+     "message": "Line items could not be confirmed against the document text: 1, 2, 3, 4, 5, 6.",
+     "expected": null,
+     "actual": null
+    }
+   ],
+   "corrections": [],
+   "sources": {
+    "invoice_number": {
+     "evidence": "Bill number FD-97712",
+     "page": 1,
+     "confidence": 0.6,
+     "grounded": false
+    },
+    "invoice_date": {
+     "evidence": "Dated 16/12/2025",
+     "page": 1,
+     "confidence": 0.6,
+     "grounded": false
+    },
+    "supplier_name": {
+     "evidence": "From Imprimerie Castelroux",
+     "page": 1,
+     "confidence": 0.6,
+     "grounded": false
+    },
+    "customer_name": {
+     "evidence": "Billed to Indigo Fort Hospitality Pvt Ltd",
+     "page": 1,
+     "confidence": 0.6,
+     "grounded": false
+    },
+    "currency": {
+     "evidence": "Goods total 2 605,73 EUR",
+     "page": 1,
+     "confidence": 0.7,
+     "grounded": false
+    },
+    "subtotal": {
+     "evidence": "Goods total 2 605,73 EUR",
+     "page": 1,
+     "confidence": 0.7,
+     "grounded": false
+    },
+    "tax": {
+     "evidence": "VAT 20% 536,06 EUR",
+     "page": 1,
+     "confidence": 0.6,
+     "grounded": false
+    },
+    "discount": {
+     "evidence": null,
+     "page": null,
+     "confidence": 0.0,
+     "grounded": false
+    },
+    "shipping": {
+     "evidence": "Freight 74,56 EUR",
+     "page": 1,
+     "confidence": 0.7,
+     "grounded": false
+    },
+    "total": {
+     "evidence": "Invoice total 3 216,35 EUR",
+     "page": 1,
+     "confidence": 0.7,
+     "grounded": false
+    }
+   }
+  },
+  {
+   "id": "e809b881-6fee-46d7-9ba9-1d464c759999",
+   "document_id": "8adc1490-e2b5-492b-b0c2-75aae3b1da4b",
+   "position": 1,
+   "page_start": 2,
+   "page_end": 2,
+   "invoice_number": "XK-60465",
+   "invoice_date": "2025-05-27",
+   "supplier_name": "Al Noor Meridian Trading LLC",
+   "customer_name": "Strandvliet Architecten B.V.",
+   "currency": "AED",
+   "subtotal": "1693.83",
+   "tax": "87.67",
+   "discount": null,
+   "shipping": "59.56",
+   "total": "1841.06",
+   "needs_review": true,
+   "version": 1,
+   "model": "qwen/qwen4-35b-a3b",
+   "corrected_fields": [],
+   "line_items": [
+    {
+     "description": "Surface pattress box, 2 gang, ref. 4875",
+     "quantity": "48",
+     "unit_price": "2.08",
+     "amount": "99.84"
+    },
+    {
+     "description": "LED panel 600 x 600, 36 W, 4000 K, type B",
+     "quantity": "1",
+     "unit_price": "43.89",
+     "amount": "43.89"
+    },
+    {
+     "description": "LED panel 600 x 600, 36 W, 4000 K, ref. 4875",
+     "quantity": "5",
+     "unit_price": "43.95",
+     "amount": "219.75"
+    },
+    {
+     "description": "Twin and earth cable 2.5 mm2, 100 m drum, small",
+     "quantity": "4",
+     "unit_price": "74.28",
+     "amount": "297.12"
+    },
+    {
+     "description": "Emergency exit luminaire, self test, recycled",
+     "quantity": "5",
+     "unit_price": "70.29",
+     "amount": "351.45"
+    },
+    {
+     "description": "Cable ties 300 mm, pack of 100, grade 2",
+     "quantity": "100",
+     "unit_price": "4.26",
+     "amount": "426"
+    },
+    {
+     "description": "Twin and earth cable 2.5 mm2, 100 m drum, grade 2",
+     "quantity": "3",
+     "unit_price": "85.26",
+     "amount": "255.78"
+    }
+   ],
+   "issues": [
+    {
+     "key": "55462dd457bc4338",
+     "accepted": false,
+     "code": "ungrounded_value",
+     "severity": "warning",
+     "field": "customer_name",
+     "message": "Customer name could not be confirmed against the document text.",
+     "expected": null,
+     "actual": null
+    }
+   ],
+   "corrections": [],
+   "sources": {
+    "invoice_number": {
+     "evidence": "XK-60465",
+     "page": 2,
+     "confidence": 0.826,
+     "grounded": true
+    },
+    "invoice_date": {
+     "evidence": "27 May 2025",
+     "page": 2,
+     "confidence": 0.826,
+     "grounded": true
+    },
+    "supplier_name": {
+     "evidence": "Al Noor Meridian Trading LLC",
+     "page": 2,
+     "confidence": 0.826,
+     "grounded": true
+    },
+    "customer_name": {
+     "evidence": "Strandvliet Architecten B.V.",
+     "page": 2,
+     "confidence": 0.375,
+     "grounded": false
+    },
+    "currency": {
+     "evidence": "AED 1,693.83",
+     "page": 2,
+     "confidence": 0.826,
+     "grounded": true
+    },
+    "subtotal": {
+     "evidence": "Subtotal AED 1,693.83",
+     "page": 2,
+     "confidence": 0.913,
+     "grounded": true
+    },
+    "tax": {
+     "evidence": "VAT 5% AED 87.67",
+     "page": 2,
+     "confidence": 0.913,
+     "grounded": true
+    },
+    "discount": {
+     "evidence": null,
+     "page": null,
+     "confidence": 0.0,
+     "grounded": false
+    },
+    "shipping": {
+     "evidence": "Shipping AED 59.56",
+     "page": 2,
+     "confidence": 0.913,
+     "grounded": true
+    },
+    "total": {
+     "evidence": "Balance due AED 1,841.06",
+     "page": 2,
+     "confidence": 0.913,
+     "grounded": true
+    }
+   }
+  },
+  {
+   "id": "1dde6d79-914e-493d-85ed-5d5dc2036d6d",
+   "document_id": "8adc1490-e2b5-492b-b0c2-75aae3b1da4b",
+   "position": 2,
+   "page_start": 3,
+   "page_end": 3,
+   "invoice_number": "RE2545957",
+   "invoice_date": "2025-10-21",
+   "supplier_name": "Cinderwick IT Consulting",
+   "customer_name": "Kestrel Point Marina",
+   "currency": "CAD",
+   "subtotal": "3550.36",
+   "tax": "173.35",
+   "discount": "177.52",
+   "shipping": "94.25",
+   "total": "3640.44",
+   "needs_review": true,
+   "version": 1,
+   "model": "qwen/qwen4-35b-a3b",
+   "corrected_fields": [],
+   "line_items": [
+    {
+     "description": "Managed backup, per server and month, week 19",
+     "quantity": null,
+     "unit_price": null,
+     "amount": "169.53"
+    },
+    {
+     "description": "Cloud storage, 1 TB block, grade 2",
+     "quantity": null,
+     "unit_price": null,
+     "amount": "149.45"
+    },
+    {
+     "description": "Support plan, business hours, week 17",
+     "quantity": null,
+     "unit_price": null,
+     "amount": "950.38"
+    },
+    {
+     "description": "Support plan, business hours, week 19",
+     "quantity": null,
+     "unit_price": null,
+     "amount": "233.23"
+    },
+    {
+     "description": "Cloud storage, 1 TB block, small",
+     "quantity": null,
+     "unit_price": null,
+     "amount": "160.72"
+    },
+    {
+     "description": "Single sign-on configuration, week 16",
+     "quantity": null,
+     "unit_price": null,
+     "amount": "1528"
+    },
+    {
+     "description": "Managed backup, per server and month",
+     "quantity": null,
+     "unit_price": null,
+     "amount": "242.75"
+    },
+    {
+     "description": "Cloud storage, 1 TB block, type A",
+     "quantity": null,
+     "unit_price": null,
+     "amount": "116.3"
+    }
+   ],
+   "issues": [
+    {
+     "key": "0bb3a1bac840879c",
+     "accepted": false,
+     "code": "ungrounded_value",
+     "severity": "warning",
+     "field": "invoice_number",
+     "message": "Invoice number could not be confirmed against the document text.",
+     "expected": null,
+     "actual": null
+    },
+    {
+     "key": "2df65977d4bd1a15",
+     "accepted": false,
+     "code": "ungrounded_line_items",
+     "severity": "warning",
+     "field": "line_items",
+     "message": "Line items could not be confirmed against the document text: 3, 4, 6, 7.",
+     "expected": null,
+     "actual": null
+    }
+   ],
+   "corrections": [],
+   "sources": {
+    "invoice_number": {
+     "evidence": "RE2545957",
+     "page": 3,
+     "confidence": 0.375,
+     "grounded": false
+    },
+    "invoice_date": {
+     "evidence": "October 21, 2025",
+     "page": 3,
+     "confidence": 0.795,
+     "grounded": true
+    },
+    "supplier_name": {
+     "evidence": "Cinderwick IT Consulting",
+     "page": 3,
+     "confidence": 0.795,
+     "grounded": true
+    },
+    "customer_name": {
+     "evidence": "Kestrel Point Marina",
+     "page": 3,
+     "confidence": 0.795,
+     "grounded": true
+    },
+    "currency": {
+     "evidence": "CAD",
+     "page": 3,
+     "confidence": 0.795,
+     "grounded": true
+    },
+    "subtotal": {
+     "evidence": "Total before tax CAD 3,550.36",
+     "page": 3,
+     "confidence": 0.897,
+     "grounded": true
+    },
+    "tax": {
+     "evidence": "GST 5% CAD 173.35",
+     "page": 3,
+     "confidence": 0.897,
+     "grounded": true
+    },
+    "discount": {
+     "evidence": "Trade discount -CAD 177.52",
+     "page": 3,
+     "confidence": 0.878,
+     "grounded": true
+    },
+    "shipping": {
+     "evidence": "Shipping CAD 94.25",
+     "page": 3,
+     "confidence": 0.897,
+     "grounded": true
+    },
+    "total": {
+     "evidence": "Total payable CAD 3,640.44",
+     "page": 3,
+     "confidence": 0.897,
+     "grounded": true
+    }
+   }
+  }
+ ]
+}

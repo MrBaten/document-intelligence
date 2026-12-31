@@ -1,0 +1,9 @@
+{
+ "id": "invalid-test-03",
+ "outcome": "rejected",
+ "error_code": "empty_file",
+ "error_message": "The file is empty.",
+ "document": null,
+ "history": [],
+ "invoices": []
+}

@@ -1,0 +1,239 @@
+{
+ "id": "digital_pdf-test-17",
+ "outcome": "needs_review",
+ "error_code": null,
+ "error_message": null,
+ "document": {
+  "id": "f5f7dbae-cc10-43e5-9af8-470091870487",
+  "filename": "digital_pdf-test-17.pdf",
+  "file_type": "pdf",
+  "size_bytes": 3609,
+  "status": "needs_review",
+  "stage": "index",
+  "pages_total": 1,
+  "pages_done": 1,
+  "error_code": null,
+  "error_message": null,
+  "attempt": 1,
+  "failed_invoices": 0,
+  "llm_tokens": 3561,
+  "llm_cost_usd": "0.000421",
+  "created_at": "2026-12-31T08:51:11.278359Z",
+  "started_at": "2026-12-31T08:51:11.864484Z",
+  "finished_at": "2026-12-31T08:51:30.195253Z"
+ },
+ "history": [
+  {
+   "attempt": 1,
+   "stage": "read",
+   "status": "started",
+   "message": null,
+   "duration_ms": null,
+   "created_at": "2026-12-31T08:51:11.865035Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "read",
+   "status": "completed",
+   "message": "1 page",
+   "duration_ms": 4823,
+   "created_at": "2026-12-31T08:51:16.688264Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "extract",
+   "status": "started",
+   "message": null,
+   "duration_ms": null,
+   "created_at": "2026-12-31T08:51:16.688548Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "extract",
+   "status": "completed",
+   "message": "1 invoice",
+   "duration_ms": 8876,
+   "created_at": "2026-12-31T08:51:25.564634Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "validate",
+   "status": "started",
+   "message": null,
+   "duration_ms": null,
+   "created_at": "2026-12-31T08:51:25.564950Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "validate",
+   "status": "completed",
+   "message": "1 of 1 need review",
+   "duration_ms": 248,
+   "created_at": "2026-12-31T08:51:25.813206Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "index",
+   "status": "started",
+   "message": null,
+   "duration_ms": null,
+   "created_at": "2026-12-31T08:51:25.813429Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "index",
+   "status": "completed",
+   "message": "3 passages",
+   "duration_ms": 4357,
+   "created_at": "2026-12-31T08:51:30.195081Z"
+  }
+ ],
+ "invoices": [
+  {
+   "id": "62b46296-617f-403c-85ff-a7b1c89de811",
+   "document_id": "f5f7dbae-cc10-43e5-9af8-470091870487",
+   "position": 0,
+   "page_start": 1,
+   "page_end": 1,
+   "invoice_number": "RE2578159",
+   "invoice_date": "2025-07-04",
+   "supplier_name": "Nordkap Renhold & Drift AB",
+   "customer_name": "Wolkenried Verlag GmbH",
+   "currency": "SEK",
+   "subtotal": "3763.78",
+   "tax": "959.13",
+   "discount": null,
+   "shipping": "72.72",
+   "total": "4795.63",
+   "needs_review": true,
+   "version": 1,
+   "model": "qwen/qwen4-35b-a3b",
+   "corrected_fields": [],
+   "line_items": [
+    {
+     "description": "Microfibre mop heads, pack of 10, ref. 2210",
+     "quantity": "10",
+     "unit_price": "46.98",
+     "amount": "469.8"
+    },
+    {
+     "description": "Waste sacks 120 l, roll of 25",
+     "quantity": "8",
+     "unit_price": "5.91",
+     "amount": "47.28"
+    },
+    {
+     "description": "Window cleaning, exterior, small",
+     "quantity": "31",
+     "unit_price": "3.54",
+     "amount": "109.74"
+    },
+    {
+     "description": "Office cleaning, evening shift",
+     "quantity": "27.5",
+     "unit_price": "39.25",
+     "amount": "1079.38"
+    },
+    {
+     "description": "Office cleaning, evening shift, week 18",
+     "quantity": "39.5",
+     "unit_price": "40.71",
+     "amount": "1608.05"
+    },
+    {
+     "description": "Carpet shampoo treatment, type A",
+     "quantity": "6",
+     "unit_price": "6.04",
+     "amount": "36.24"
+    },
+    {
+     "description": "Hand soap refill 5 l, large",
+     "quantity": "20",
+     "unit_price": "18.38",
+     "amount": "367.6"
+    },
+    {
+     "description": "Office cleaning, evening shift, week 14",
+     "quantity": "1.25",
+     "unit_price": "36.55",
+     "amount": "45.69"
+    }
+   ],
+   "issues": [
+    {
+     "key": "da62a87a64723333",
+     "accepted": false,
+     "code": "date_ambiguous",
+     "severity": "error",
+     "field": "invoice_date",
+     "message": "The day and month could be the other way round. Confirm the invoice date.",
+     "expected": null,
+     "actual": "2025-07-04"
+    }
+   ],
+   "corrections": [],
+   "sources": {
+    "invoice_number": {
+     "evidence": "RE2578159",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "invoice_date": {
+     "evidence": "04/07/2025",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "supplier_name": {
+     "evidence": "Nordkap Renhold & Drift AB",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "customer_name": {
+     "evidence": "Consignee Wolkenried Verlag GmbH",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "currency": {
+     "evidence": "Goods total 3 763,78 SEK",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "subtotal": {
+     "evidence": "Goods total 3 763,78 SEK",
+     "page": 1,
+     "confidence": 0.995,
+     "grounded": true
+    },
+    "tax": {
+     "evidence": "VAT 25% 959,13 SEK",
+     "page": 1,
+     "confidence": 0.995,
+     "grounded": true
+    },
+    "discount": {
+     "evidence": null,
+     "page": null,
+     "confidence": 0.0,
+     "grounded": false
+    },
+    "shipping": {
+     "evidence": "Postage & packing 72,72 SEK",
+     "page": 1,
+     "confidence": 0.995,
+     "grounded": true
+    },
+    "total": {
+     "evidence": "Total 4 795,63 SEK",
+     "page": 1,
+     "confidence": 0.995,
+     "grounded": true
+    }
+   }
+  }
+ ]
+}

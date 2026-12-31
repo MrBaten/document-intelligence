@@ -1,0 +1,315 @@
+{
+ "id": "jpg-test-06",
+ "outcome": "needs_review",
+ "error_code": null,
+ "error_message": null,
+ "document": {
+  "id": "0c580651-f945-492a-a67e-4bc1bd831b57",
+  "filename": "jpg-test-06.jpg",
+  "file_type": "jpg",
+  "size_bytes": 104158,
+  "status": "needs_review",
+  "stage": "index",
+  "pages_total": 1,
+  "pages_done": 1,
+  "error_code": null,
+  "error_message": null,
+  "attempt": 1,
+  "failed_invoices": 0,
+  "llm_tokens": 4900,
+  "llm_cost_usd": "0.000492",
+  "created_at": "2026-12-31T09:41:06.995132Z",
+  "started_at": "2026-12-31T09:41:07.051676Z",
+  "finished_at": "2026-12-31T09:41:42.659806Z"
+ },
+ "history": [
+  {
+   "attempt": 1,
+   "stage": "read",
+   "status": "started",
+   "message": null,
+   "duration_ms": null,
+   "created_at": "2026-12-31T09:41:07.052053Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "read",
+   "status": "completed",
+   "message": "1 page, 1 by OCR",
+   "duration_ms": 28272,
+   "created_at": "2026-12-31T09:41:35.324085Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "extract",
+   "status": "started",
+   "message": null,
+   "duration_ms": null,
+   "created_at": "2026-12-31T09:41:35.329755Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "extract",
+   "status": "completed",
+   "message": "1 invoice",
+   "duration_ms": 6778,
+   "created_at": "2026-12-31T09:41:42.107615Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "validate",
+   "status": "started",
+   "message": null,
+   "duration_ms": null,
+   "created_at": "2026-12-31T09:41:42.107701Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "validate",
+   "status": "completed",
+   "message": "1 of 1 need review",
+   "duration_ms": 53,
+   "created_at": "2026-12-31T09:41:42.161219Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "index",
+   "status": "started",
+   "message": null,
+   "duration_ms": null,
+   "created_at": "2026-12-31T09:41:42.161324Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "index",
+   "status": "completed",
+   "message": "3 passages",
+   "duration_ms": 492,
+   "created_at": "2026-12-31T09:41:42.659671Z"
+  }
+ ],
+ "invoices": [
+  {
+   "id": "53afec08-5cf8-4c40-9de0-98be4520dc40",
+   "document_id": "0c580651-f945-492a-a67e-4bc1bd831b57",
+   "position": 0,
+   "page_start": 1,
+   "page_end": 1,
+   "invoice_number": "72005762",
+   "invoice_date": "2026-06-29",
+   "supplier_name": "Drossel Präzisionsteile KG",
+   "customer_name": "Bellwether Clinics, LLC",
+   "currency": "EUR",
+   "subtotal": "3068.82",
+   "tax": "542.83",
+   "discount": "245.51",
+   "shipping": "33.67",
+   "total": "3399.81",
+   "needs_review": true,
+   "version": 1,
+   "model": "qwen/qwen4-35b-a3b",
+   "corrected_fields": [],
+   "line_items": [
+    {
+     "description": "Carbide end mill 8 mm, 4 flute",
+     "quantity": "5",
+     "unit_price": "29.16",
+     "amount": "145.8"
+    },
+    {
+     "description": "Milling work according to drawing",
+     "quantity": "29",
+     "unit_price": "94.02",
+     "amount": "2726.58"
+    },
+    {
+     "description": "Clamping set 58 pieces, T-slot 14 mm",
+     "quantity": "2",
+     "unit_price": "77",
+     "amount": "154"
+    },
+    {
+     "description": "Deep groove ball bearing 6204",
+     "quantity": "4",
+     "unit_price": "10.61",
+     "amount": "42.44"
+    }
+   ],
+   "issues": [
+    {
+     "key": "0bb3a1bac840879c",
+     "accepted": false,
+     "code": "ungrounded_value",
+     "severity": "warning",
+     "field": "invoice_number",
+     "message": "Invoice number could not be confirmed against the document text.",
+     "expected": null,
+     "actual": null
+    },
+    {
+     "key": "919ab111eb674405",
+     "accepted": false,
+     "code": "ungrounded_value",
+     "severity": "warning",
+     "field": "invoice_date",
+     "message": "Invoice date could not be confirmed against the document text.",
+     "expected": null,
+     "actual": null
+    },
+    {
+     "key": "7ee98d22e2937898",
+     "accepted": false,
+     "code": "ungrounded_value",
+     "severity": "warning",
+     "field": "supplier_name",
+     "message": "Supplier name could not be confirmed against the document text.",
+     "expected": null,
+     "actual": null
+    },
+    {
+     "key": "55462dd457bc4338",
+     "accepted": false,
+     "code": "ungrounded_value",
+     "severity": "warning",
+     "field": "customer_name",
+     "message": "Customer name could not be confirmed against the document text.",
+     "expected": null,
+     "actual": null
+    },
+    {
+     "key": "8df43e13d87002a8",
+     "accepted": false,
+     "code": "ungrounded_value",
+     "severity": "warning",
+     "field": "currency",
+     "message": "Currency could not be confirmed against the document text.",
+     "expected": null,
+     "actual": null
+    },
+    {
+     "key": "fb37b73468ae8848",
+     "accepted": false,
+     "code": "ungrounded_value",
+     "severity": "warning",
+     "field": "subtotal",
+     "message": "Subtotal could not be confirmed against the document text.",
+     "expected": null,
+     "actual": null
+    },
+    {
+     "key": "fb926be772d79291",
+     "accepted": false,
+     "code": "ungrounded_value",
+     "severity": "warning",
+     "field": "tax",
+     "message": "Tax could not be confirmed against the document text.",
+     "expected": null,
+     "actual": null
+    },
+    {
+     "key": "3b41431319ade6c7",
+     "accepted": false,
+     "code": "ungrounded_value",
+     "severity": "warning",
+     "field": "discount",
+     "message": "Discount could not be confirmed against the document text.",
+     "expected": null,
+     "actual": null
+    },
+    {
+     "key": "8909167422092edb",
+     "accepted": false,
+     "code": "ungrounded_value",
+     "severity": "warning",
+     "field": "shipping",
+     "message": "Shipping could not be confirmed against the document text.",
+     "expected": null,
+     "actual": null
+    },
+    {
+     "key": "aa71b7ac0cf3ce97",
+     "accepted": false,
+     "code": "ungrounded_value",
+     "severity": "warning",
+     "field": "total",
+     "message": "Total could not be confirmed against the document text.",
+     "expected": null,
+     "actual": null
+    },
+    {
+     "key": "6d579b2cdcdcca07",
+     "accepted": false,
+     "code": "ungrounded_line_items",
+     "severity": "warning",
+     "field": "line_items",
+     "message": "Line items could not be confirmed against the document text: 1, 2, 3, 4.",
+     "expected": null,
+     "actual": null
+    }
+   ],
+   "corrections": [],
+   "sources": {
+    "invoice_number": {
+     "evidence": "72005762",
+     "page": 1,
+     "confidence": 0.7,
+     "grounded": false
+    },
+    "invoice_date": {
+     "evidence": "Billing date 29.06.2026",
+     "page": 1,
+     "confidence": 0.6,
+     "grounded": false
+    },
+    "supplier_name": {
+     "evidence": "Drossel Präzisionsteile KG",
+     "page": 1,
+     "confidence": 0.6,
+     "grounded": false
+    },
+    "customer_name": {
+     "evidence": "Bellwether Clinics, LLC",
+     "page": 1,
+     "confidence": 0.6,
+     "grounded": false
+    },
+    "currency": {
+     "evidence": "€",
+     "page": 1,
+     "confidence": 0.7,
+     "grounded": false
+    },
+    "subtotal": {
+     "evidence": "Net value 3.068,82 €",
+     "page": 1,
+     "confidence": 0.6,
+     "grounded": false
+    },
+    "tax": {
+     "evidence": "VAT 19% 542,83 €",
+     "page": 1,
+     "confidence": 0.6,
+     "grounded": false
+    },
+    "discount": {
+     "evidence": "Trade discount -245,51 €",
+     "page": 1,
+     "confidence": 0.6,
+     "grounded": false
+    },
+    "shipping": {
+     "evidence": "Postage & packing 33,67 €",
+     "page": 1,
+     "confidence": 0.6,
+     "grounded": false
+    },
+    "total": {
+     "evidence": "Invoice total 3.399,81 €",
+     "page": 1,
+     "confidence": 0.6,
+     "grounded": false
+    }
+   }
+  }
+ ]
+}

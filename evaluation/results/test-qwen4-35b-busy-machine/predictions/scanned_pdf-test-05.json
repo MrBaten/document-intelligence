@@ -1,0 +1,222 @@
+{
+ "id": "scanned_pdf-test-05",
+ "outcome": "completed",
+ "error_code": null,
+ "error_message": null,
+ "document": {
+  "id": "fed938bd-4fc7-4829-814c-b4b23aeacd9d",
+  "filename": "scanned_pdf-test-05.pdf",
+  "file_type": "pdf",
+  "size_bytes": 99485,
+  "status": "completed",
+  "stage": "index",
+  "pages_total": 1,
+  "pages_done": 1,
+  "error_code": null,
+  "error_message": null,
+  "attempt": 1,
+  "failed_invoices": 0,
+  "llm_tokens": 8135,
+  "llm_cost_usd": "0.000914",
+  "created_at": "2026-12-31T08:51:51.156764Z",
+  "started_at": "2026-12-31T08:52:02.712998Z",
+  "finished_at": "2026-12-31T08:53:02.825587Z"
+ },
+ "history": [
+  {
+   "attempt": 1,
+   "stage": "read",
+   "status": "started",
+   "message": null,
+   "duration_ms": null,
+   "created_at": "2026-12-31T08:52:02.713417Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "read",
+   "status": "completed",
+   "message": "1 page, 1 by OCR",
+   "duration_ms": 22146,
+   "created_at": "2026-12-31T08:52:24.859611Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "extract",
+   "status": "started",
+   "message": null,
+   "duration_ms": null,
+   "created_at": "2026-12-31T08:52:24.859990Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "extract",
+   "status": "completed",
+   "message": "1 invoice",
+   "duration_ms": 23680,
+   "created_at": "2026-12-31T08:52:48.539652Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "validate",
+   "status": "started",
+   "message": null,
+   "duration_ms": null,
+   "created_at": "2026-12-31T08:52:48.540151Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "validate",
+   "status": "completed",
+   "message": "0 of 1 need review",
+   "duration_ms": 7902,
+   "created_at": "2026-12-31T08:52:56.442643Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "index",
+   "status": "started",
+   "message": null,
+   "duration_ms": null,
+   "created_at": "2026-12-31T08:52:56.443001Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "index",
+   "status": "completed",
+   "message": "3 passages",
+   "duration_ms": 5988,
+   "created_at": "2026-12-31T08:53:02.765135Z"
+  }
+ ],
+ "invoices": [
+  {
+   "id": "9b6a5902-67c9-4ba7-a1f3-d9e3d350b89a",
+   "document_id": "fed938bd-4fc7-4829-814c-b4b23aeacd9d",
+   "position": 0,
+   "page_start": 1,
+   "page_end": 1,
+   "invoice_number": "RE2675022",
+   "invoice_date": "2026-05-31",
+   "supplier_name": "Wexcombe Stationers & Sons",
+   "customer_name": "Fondation Marbeuil",
+   "currency": "GBP",
+   "subtotal": "1368.91",
+   "tax": "284.83",
+   "discount": null,
+   "shipping": "55.22",
+   "total": "1708.96",
+   "needs_review": false,
+   "version": 2,
+   "model": "qwen/qwen4-35b-a3b",
+   "corrected_fields": [],
+   "line_items": [
+    {
+     "description": "Whiteboard 120 x 90 cm, magnetic",
+     "quantity": "5",
+     "unit_price": "86.61",
+     "amount": "433.05"
+    },
+    {
+     "description": "Self-seal envelopes C5, box of 500",
+     "quantity": "12",
+     "unit_price": "28.96",
+     "amount": "347.52"
+    },
+    {
+     "description": "Gel pens, medium point, pack of 12",
+     "quantity": "4",
+     "unit_price": "8.03",
+     "amount": "32.12"
+    },
+    {
+     "description": "Lever arch file, 75 mm spine",
+     "quantity": "4",
+     "unit_price": "2.42",
+     "amount": "9.68"
+    },
+    {
+     "description": "Toner cartridge, black, high yield",
+     "quantity": "1",
+     "unit_price": "105.02",
+     "amount": "105.02"
+    },
+    {
+     "description": "A4 copier paper 80 g/m2, box of 5 reams",
+     "quantity": "12",
+     "unit_price": "28.41",
+     "amount": "340.92"
+    },
+    {
+     "description": "Adjustable monitor stand with cable tray",
+     "quantity": "2",
+     "unit_price": "50.3",
+     "amount": "100.6"
+    }
+   ],
+   "issues": [],
+   "corrections": [],
+   "sources": {
+    "invoice_number": {
+     "evidence": "RE2675022",
+     "page": 1,
+     "confidence": 0.935,
+     "grounded": true
+    },
+    "invoice_date": {
+     "evidence": "31 May 2026",
+     "page": 1,
+     "confidence": 0.935,
+     "grounded": true
+    },
+    "supplier_name": {
+     "evidence": "Wexcombe Stationers & Sons",
+     "page": 1,
+     "confidence": 0.935,
+     "grounded": true
+    },
+    "customer_name": {
+     "evidence": "Fondation Marbeuil",
+     "page": 1,
+     "confidence": 0.935,
+     "grounded": true
+    },
+    "currency": {
+     "evidence": "£1,708.96",
+     "page": 1,
+     "confidence": 0.935,
+     "grounded": true
+    },
+    "subtotal": {
+     "evidence": "£1,368.91",
+     "page": 1,
+     "confidence": 0.968,
+     "grounded": true
+    },
+    "tax": {
+     "evidence": "£284.83",
+     "page": 1,
+     "confidence": 0.968,
+     "grounded": true
+    },
+    "discount": {
+     "evidence": null,
+     "page": null,
+     "confidence": 0.0,
+     "grounded": false
+    },
+    "shipping": {
+     "evidence": "£55.22",
+     "page": 1,
+     "confidence": 0.968,
+     "grounded": true
+    },
+    "total": {
+     "evidence": "£1,708.96",
+     "page": 1,
+     "confidence": 0.968,
+     "grounded": true
+    }
+   }
+  }
+ ]
+}

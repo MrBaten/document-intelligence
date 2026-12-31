@@ -1,0 +1,234 @@
+{
+ "id": "tiff-test-05",
+ "outcome": "completed",
+ "error_code": null,
+ "error_message": null,
+ "document": {
+  "id": "b0abcd88-53fa-49cb-8575-a44c4ab70064",
+  "filename": "tiff-test-05.tif",
+  "file_type": "tiff",
+  "size_bytes": 113607,
+  "status": "completed",
+  "stage": "index",
+  "pages_total": 1,
+  "pages_done": 1,
+  "error_code": null,
+  "error_message": null,
+  "attempt": 1,
+  "failed_invoices": 0,
+  "llm_tokens": 9364,
+  "llm_cost_usd": "0.00122",
+  "created_at": "2026-12-31T09:03:49.349613Z",
+  "started_at": "2026-12-31T09:03:50.691988Z",
+  "finished_at": "2026-12-31T09:06:23.536258Z"
+ },
+ "history": [
+  {
+   "attempt": 1,
+   "stage": "read",
+   "status": "started",
+   "message": null,
+   "duration_ms": null,
+   "created_at": "2026-12-31T09:03:50.694733Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "read",
+   "status": "completed",
+   "message": "1 page, 1 by OCR",
+   "duration_ms": 128521,
+   "created_at": "2026-12-31T09:05:59.215679Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "extract",
+   "status": "started",
+   "message": null,
+   "duration_ms": null,
+   "created_at": "2026-12-31T09:05:59.216181Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "extract",
+   "status": "completed",
+   "message": "1 invoice",
+   "duration_ms": 17649,
+   "created_at": "2026-12-31T09:06:16.865020Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "validate",
+   "status": "started",
+   "message": null,
+   "duration_ms": null,
+   "created_at": "2026-12-31T09:06:16.865390Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "validate",
+   "status": "completed",
+   "message": "0 of 1 need review",
+   "duration_ms": 1640,
+   "created_at": "2026-12-31T09:06:18.505232Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "index",
+   "status": "started",
+   "message": null,
+   "duration_ms": null,
+   "created_at": "2026-12-31T09:06:18.505415Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "index",
+   "status": "completed",
+   "message": "3 passages",
+   "duration_ms": 4820,
+   "created_at": "2026-12-31T09:06:23.522901Z"
+  }
+ ],
+ "invoices": [
+  {
+   "id": "7615f69a-3f10-4972-8f7d-f31ed84a99e4",
+   "document_id": "b0abcd88-53fa-49cb-8575-a44c4ab70064",
+   "position": 0,
+   "page_start": 1,
+   "page_end": 1,
+   "invoice_number": "53573/25-26",
+   "invoice_date": "2025-11-11",
+   "supplier_name": "Coolabah Site Services Pty Ltd",
+   "customer_name": "Ptarmigan Outdoor Gear Ltd",
+   "currency": "AUD",
+   "subtotal": "5335.38",
+   "tax": "0",
+   "discount": "426.83",
+   "shipping": "11.17",
+   "total": "4919.72",
+   "needs_review": false,
+   "version": 2,
+   "model": "qwen/qwen4-35b-a3b",
+   "corrected_fields": [],
+   "line_items": [
+    {
+     "description": "Washed gravel 10-20 mm, grade 2",
+     "quantity": null,
+     "unit_price": null,
+     "amount": "375.86"
+    },
+    {
+     "description": "Plasterboard 12.5 mm, 2400 x 1200, type A",
+     "quantity": null,
+     "unit_price": null,
+     "amount": "143.5"
+    },
+    {
+     "description": "Mineral wool insulation 100 mm, recycled",
+     "quantity": null,
+     "unit_price": null,
+     "amount": "64.82"
+    },
+    {
+     "description": "Washed gravel 10-20 mm",
+     "quantity": null,
+     "unit_price": null,
+     "amount": "1691.9"
+    },
+    {
+     "description": "Portland cement, 25 kg bag",
+     "quantity": null,
+     "unit_price": null,
+     "amount": "102.3"
+    },
+    {
+     "description": "Portland cement, 25 kg bag, recycled",
+     "quantity": null,
+     "unit_price": null,
+     "amount": "107.5"
+    },
+    {
+     "description": "Washed gravel 10-20 mm, ref. 2210",
+     "quantity": null,
+     "unit_price": null,
+     "amount": "1546.03"
+    },
+    {
+     "description": "Framing timber 2x4, 8 ft",
+     "quantity": null,
+     "unit_price": null,
+     "amount": "291.36"
+    },
+    {
+     "description": "Mini excavator hire with operator, week 20",
+     "quantity": null,
+     "unit_price": null,
+     "amount": "1012.11"
+    }
+   ],
+   "issues": [],
+   "corrections": [],
+   "sources": {
+    "invoice_number": {
+     "evidence": "53573/25-26",
+     "page": 1,
+     "confidence": 0.928,
+     "grounded": true
+    },
+    "invoice_date": {
+     "evidence": "11 Nov 2025",
+     "page": 1,
+     "confidence": 0.928,
+     "grounded": true
+    },
+    "supplier_name": {
+     "evidence": "Coolabah Site Services Pty Ltd",
+     "page": 1,
+     "confidence": 0.928,
+     "grounded": true
+    },
+    "customer_name": {
+     "evidence": "Ptarmigan Outdoor Gear Ltd",
+     "page": 1,
+     "confidence": 0.928,
+     "grounded": true
+    },
+    "currency": {
+     "evidence": "AUD 5,335.38",
+     "page": 1,
+     "confidence": 0.928,
+     "grounded": true
+    },
+    "subtotal": {
+     "evidence": "Total before tax AUD 5,335.38",
+     "page": 1,
+     "confidence": 0.964,
+     "grounded": true
+    },
+    "tax": {
+     "evidence": "GST 0% AUD 0.00",
+     "page": 1,
+     "confidence": 0.964,
+     "grounded": true
+    },
+    "discount": {
+     "evidence": "Rebate -AUD 426.83",
+     "page": 1,
+     "confidence": 0.964,
+     "grounded": true
+    },
+    "shipping": {
+     "evidence": "Postage & packing AUD 11.17",
+     "page": 1,
+     "confidence": 0.964,
+     "grounded": true
+    },
+    "total": {
+     "evidence": "Total payable AUD 4,919.72",
+     "page": 1,
+     "confidence": 0.964,
+     "grounded": true
+    }
+   }
+  }
+ ]
+}

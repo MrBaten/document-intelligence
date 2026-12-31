@@ -1,0 +1,231 @@
+{
+ "id": "jpg-test-08",
+ "outcome": "needs_review",
+ "error_code": null,
+ "error_message": null,
+ "document": {
+  "id": "a5ea3f3c-c286-4e33-9d51-ad2a4cfe6deb",
+  "filename": "jpg-test-08.jpg",
+  "file_type": "jpg",
+  "size_bytes": 120691,
+  "status": "needs_review",
+  "stage": "index",
+  "pages_total": 1,
+  "pages_done": 1,
+  "error_code": null,
+  "error_message": null,
+  "attempt": 1,
+  "failed_invoices": 0,
+  "llm_tokens": 7203,
+  "llm_cost_usd": "0.000815",
+  "created_at": "2026-12-31T08:58:27.428051Z",
+  "started_at": "2026-12-31T08:59:58.427571Z",
+  "finished_at": "2026-12-31T09:02:19.147490Z"
+ },
+ "history": [
+  {
+   "attempt": 1,
+   "stage": "read",
+   "status": "started",
+   "message": null,
+   "duration_ms": null,
+   "created_at": "2026-12-31T08:59:58.427901Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "read",
+   "status": "completed",
+   "message": "1 page, 1 by OCR",
+   "duration_ms": 116687,
+   "created_at": "2026-12-31T09:01:55.115178Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "extract",
+   "status": "started",
+   "message": null,
+   "duration_ms": null,
+   "created_at": "2026-12-31T09:01:55.116859Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "extract",
+   "status": "completed",
+   "message": "1 invoice",
+   "duration_ms": 14340,
+   "created_at": "2026-12-31T09:02:09.456870Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "validate",
+   "status": "started",
+   "message": null,
+   "duration_ms": null,
+   "created_at": "2026-12-31T09:02:09.457271Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "validate",
+   "status": "completed",
+   "message": "1 of 1 need review",
+   "duration_ms": 5913,
+   "created_at": "2026-12-31T09:02:15.370542Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "index",
+   "status": "started",
+   "message": null,
+   "duration_ms": null,
+   "created_at": "2026-12-31T09:02:15.371294Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "index",
+   "status": "completed",
+   "message": "2 passages",
+   "duration_ms": 3411,
+   "created_at": "2026-12-31T09:02:19.144977Z"
+  }
+ ],
+ "invoices": [
+  {
+   "id": "1f0fbd65-5158-468f-acd1-5b00a76fa949",
+   "document_id": "a5ea3f3c-c286-4e33-9d51-ad2a4cfe6deb",
+   "position": 0,
+   "page_start": 1,
+   "page_end": 1,
+   "invoice_number": "71384/26-27",
+   "invoice_date": null,
+   "supplier_name": "Coolabah Site Services Pty Ltd",
+   "customer_name": "Indigo Fort Hospitality Pvt Ltd",
+   "currency": "AUD",
+   "subtotal": "1436.45",
+   "tax": "0",
+   "discount": null,
+   "shipping": "23.41",
+   "total": "1459.86",
+   "needs_review": true,
+   "version": 1,
+   "model": "qwen/qwen4-35b-a3b",
+   "corrected_fields": [],
+   "line_items": [
+    {
+     "description": "Portland cement, 25 kg bag",
+     "quantity": "2",
+     "unit_price": "8.46",
+     "amount": "16.92"
+    },
+    {
+     "description": "Plasterboard 12.5 mm, 2400 x 1200",
+     "quantity": "12",
+     "unit_price": "11.06",
+     "amount": "132.72"
+    },
+    {
+     "description": "Washed gravel 10-20 mm",
+     "quantity": "1",
+     "unit_price": "40.58",
+     "amount": "40.58"
+    },
+    {
+     "description": "Mineral wool insulation 100 mm",
+     "quantity": "2",
+     "unit_price": "31.35",
+     "amount": "62.7"
+    },
+    {
+     "description": "Mini excavator hire with operator",
+     "quantity": "3",
+     "unit_price": "394.51",
+     "amount": "1183.53"
+    }
+   ],
+   "issues": [
+    {
+     "key": "0993c8e08633748f",
+     "accepted": false,
+     "code": "missing_field",
+     "severity": "error",
+     "field": "invoice_date",
+     "message": "Invoice date is missing.",
+     "expected": null,
+     "actual": null
+    },
+    {
+     "key": "8909167422092edb",
+     "accepted": false,
+     "code": "ungrounded_value",
+     "severity": "warning",
+     "field": "shipping",
+     "message": "Shipping could not be confirmed against the document text.",
+     "expected": null,
+     "actual": null
+    }
+   ],
+   "corrections": [],
+   "sources": {
+    "invoice_number": {
+     "evidence": "Bill number 71384/26-27",
+     "page": 1,
+     "confidence": 0.778,
+     "grounded": true
+    },
+    "invoice_date": {
+     "evidence": null,
+     "page": null,
+     "confidence": 0.0,
+     "grounded": false
+    },
+    "supplier_name": {
+     "evidence": "Coolabah Site Services Pty Ltd",
+     "page": 1,
+     "confidence": 0.778,
+     "grounded": true
+    },
+    "customer_name": {
+     "evidence": "Client Indigo Fort Hospitality Pvt Ltd",
+     "page": 1,
+     "confidence": 0.778,
+     "grounded": true
+    },
+    "currency": {
+     "evidence": "Total payable AUD 1,459.86",
+     "page": 1,
+     "confidence": 0.778,
+     "grounded": true
+    },
+    "subtotal": {
+     "evidence": "Total before tax AUD 1,436.45",
+     "page": 1,
+     "confidence": 0.889,
+     "grounded": true
+    },
+    "tax": {
+     "evidence": "GST 0% AUD 0.00",
+     "page": 1,
+     "confidence": 0.889,
+     "grounded": true
+    },
+    "discount": {
+     "evidence": null,
+     "page": null,
+     "confidence": 0.0,
+     "grounded": false
+    },
+    "shipping": {
+     "evidence": "Postage & packing AUD 23.41",
+     "page": 1,
+     "confidence": 0.375,
+     "grounded": false
+    },
+    "total": {
+     "evidence": "Total payable AUD 1,459.86",
+     "page": 1,
+     "confidence": 0.889,
+     "grounded": true
+    }
+   }
+  }
+ ]
+}
