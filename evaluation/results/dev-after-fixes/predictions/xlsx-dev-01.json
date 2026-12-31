@@ -1,0 +1,1354 @@
+{
+ "id": "xlsx-dev-01",
+ "outcome": "completed",
+ "error_code": null,
+ "error_message": null,
+ "document": {
+  "id": "3bff4d6b-3e14-48df-98f3-08396931c764",
+  "filename": "xlsx-dev-01.xlsx",
+  "file_type": "xlsx",
+  "size_bytes": 6145,
+  "status": "completed",
+  "stage": "index",
+  "pages_total": 1,
+  "pages_done": 1,
+  "error_code": null,
+  "error_message": null,
+  "attempt": 1,
+  "failed_invoices": 0,
+  "llm_tokens": 0,
+  "llm_cost_usd": "0",
+  "created_at": "2026-12-31T07:19:26.251339Z",
+  "started_at": "2026-12-31T07:19:26.294600Z",
+  "finished_at": "2026-12-31T07:19:27.221623Z"
+ },
+ "history": [
+  {
+   "attempt": 1,
+   "stage": "read",
+   "status": "started",
+   "message": null,
+   "duration_ms": null,
+   "created_at": "2026-12-31T07:19:26.294780Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "read",
+   "status": "completed",
+   "message": "1 page",
+   "duration_ms": 55,
+   "created_at": "2026-12-31T07:19:26.349745Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "extract",
+   "status": "started",
+   "message": null,
+   "duration_ms": null,
+   "created_at": "2026-12-31T07:19:26.349866Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "extract",
+   "status": "completed",
+   "message": "13 invoices",
+   "duration_ms": 84,
+   "created_at": "2026-12-31T07:19:26.434045Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "validate",
+   "status": "started",
+   "message": null,
+   "duration_ms": null,
+   "created_at": "2026-12-31T07:19:26.434163Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "validate",
+   "status": "completed",
+   "message": "0 of 13 need review",
+   "duration_ms": 46,
+   "created_at": "2026-12-31T07:19:26.480574Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "index",
+   "status": "started",
+   "message": null,
+   "duration_ms": null,
+   "created_at": "2026-12-31T07:19:26.480660Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "index",
+   "status": "completed",
+   "message": "15 passages",
+   "duration_ms": 736,
+   "created_at": "2026-12-31T07:19:27.221565Z"
+  }
+ ],
+ "invoices": [
+  {
+   "id": "a753c6a0-d38f-46d2-badb-931cfc54a1d9",
+   "document_id": "3bff4d6b-3e14-48df-98f3-08396931c764",
+   "position": 0,
+   "page_start": 1,
+   "page_end": 1,
+   "invoice_number": "13146774",
+   "invoice_date": "2025-08-23",
+   "supplier_name": "Brauhner & Söhne Werkzeugbau GmbH",
+   "customer_name": "Larkbridge Community Trust",
+   "currency": "EUR",
+   "subtotal": "3075.43",
+   "tax": "584.33",
+   "discount": null,
+   "shipping": null,
+   "total": "3659.76",
+   "needs_review": false,
+   "version": 2,
+   "model": null,
+   "corrected_fields": [],
+   "line_items": [],
+   "issues": [
+    {
+     "key": "f48985153231ac0a",
+     "accepted": false,
+     "code": "missing_line_items",
+     "severity": "warning",
+     "field": "line_items",
+     "message": "No line items were found.",
+     "expected": null,
+     "actual": null
+    }
+   ],
+   "corrections": [],
+   "sources": {
+    "invoice_number": {
+     "evidence": "13146774",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "invoice_date": {
+     "evidence": "2025-08-23",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "supplier_name": {
+     "evidence": "Brauhner & Söhne Werkzeugbau GmbH",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "customer_name": {
+     "evidence": "Larkbridge Community Trust",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "currency": {
+     "evidence": "EUR",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "subtotal": {
+     "evidence": "3075.43",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "tax": {
+     "evidence": "584.33",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "discount": {
+     "evidence": null,
+     "page": null,
+     "confidence": 0.0,
+     "grounded": false
+    },
+    "shipping": {
+     "evidence": null,
+     "page": null,
+     "confidence": 0.0,
+     "grounded": false
+    },
+    "total": {
+     "evidence": "3659.76",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    }
+   }
+  },
+  {
+   "id": "f4cafe2c-596f-444a-b377-09466ec78704",
+   "document_id": "3bff4d6b-3e14-48df-98f3-08396931c764",
+   "position": 1,
+   "page_start": 1,
+   "page_end": 1,
+   "invoice_number": "INV-052769",
+   "invoice_date": "2025-10-14",
+   "supplier_name": "Saltholm Catering ApS & Co",
+   "customer_name": "Coqueline Hôtels SAS",
+   "currency": "EUR",
+   "subtotal": "1713.92",
+   "tax": "0",
+   "discount": null,
+   "shipping": null,
+   "total": "1713.92",
+   "needs_review": false,
+   "version": 2,
+   "model": null,
+   "corrected_fields": [],
+   "line_items": [],
+   "issues": [
+    {
+     "key": "f48985153231ac0a",
+     "accepted": false,
+     "code": "missing_line_items",
+     "severity": "warning",
+     "field": "line_items",
+     "message": "No line items were found.",
+     "expected": null,
+     "actual": null
+    }
+   ],
+   "corrections": [],
+   "sources": {
+    "invoice_number": {
+     "evidence": "INV-052769",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "invoice_date": {
+     "evidence": "2025-10-14",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "supplier_name": {
+     "evidence": "Saltholm Catering ApS & Co",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "customer_name": {
+     "evidence": "Coqueline Hôtels SAS",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "currency": {
+     "evidence": "EUR",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "subtotal": {
+     "evidence": "1713.92",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "tax": {
+     "evidence": "0",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "discount": {
+     "evidence": null,
+     "page": null,
+     "confidence": 0.0,
+     "grounded": false
+    },
+    "shipping": {
+     "evidence": null,
+     "page": null,
+     "confidence": 0.0,
+     "grounded": false
+    },
+    "total": {
+     "evidence": "1713.92",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    }
+   }
+  },
+  {
+   "id": "de54cc89-f1c4-4d07-8ec1-4596b64b268c",
+   "document_id": "3bff4d6b-3e14-48df-98f3-08396931c764",
+   "position": 2,
+   "page_start": 1,
+   "page_end": 1,
+   "invoice_number": "INV-074703",
+   "invoice_date": "2026-05-01",
+   "supplier_name": "Pinecrook Building Materials Inc.",
+   "customer_name": "Hollin & Ashdown LLP",
+   "currency": "CAD",
+   "subtotal": "274.3",
+   "tax": "13.72",
+   "discount": null,
+   "shipping": null,
+   "total": "288.02",
+   "needs_review": false,
+   "version": 2,
+   "model": null,
+   "corrected_fields": [],
+   "line_items": [],
+   "issues": [
+    {
+     "key": "f48985153231ac0a",
+     "accepted": false,
+     "code": "missing_line_items",
+     "severity": "warning",
+     "field": "line_items",
+     "message": "No line items were found.",
+     "expected": null,
+     "actual": null
+    }
+   ],
+   "corrections": [],
+   "sources": {
+    "invoice_number": {
+     "evidence": "INV-074703",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "invoice_date": {
+     "evidence": "2026-05-01",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "supplier_name": {
+     "evidence": "Pinecrook Building Materials Inc.",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "customer_name": {
+     "evidence": "Hollin & Ashdown LLP",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "currency": {
+     "evidence": "CAD",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "subtotal": {
+     "evidence": "274.30",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "tax": {
+     "evidence": "13.72",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "discount": {
+     "evidence": null,
+     "page": null,
+     "confidence": 0.0,
+     "grounded": false
+    },
+    "shipping": {
+     "evidence": null,
+     "page": null,
+     "confidence": 0.0,
+     "grounded": false
+    },
+    "total": {
+     "evidence": "288.02",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    }
+   }
+  },
+  {
+   "id": "98e415bc-c582-463d-89b2-09c219f27b82",
+   "document_id": "3bff4d6b-3e14-48df-98f3-08396931c764",
+   "position": 3,
+   "page_start": 1,
+   "page_end": 1,
+   "invoice_number": "CD-52618",
+   "invoice_date": "2025-05-07",
+   "supplier_name": "Ostrand Facility Care AB",
+   "customer_name": "Coqueline Hôtels SAS",
+   "currency": "SEK",
+   "subtotal": "2816.64",
+   "tax": "704.16",
+   "discount": null,
+   "shipping": null,
+   "total": "3520.8",
+   "needs_review": false,
+   "version": 2,
+   "model": null,
+   "corrected_fields": [],
+   "line_items": [],
+   "issues": [
+    {
+     "key": "f48985153231ac0a",
+     "accepted": false,
+     "code": "missing_line_items",
+     "severity": "warning",
+     "field": "line_items",
+     "message": "No line items were found.",
+     "expected": null,
+     "actual": null
+    }
+   ],
+   "corrections": [],
+   "sources": {
+    "invoice_number": {
+     "evidence": "CD-52618",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "invoice_date": {
+     "evidence": "2025-05-07",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "supplier_name": {
+     "evidence": "Ostrand Facility Care AB",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "customer_name": {
+     "evidence": "Coqueline Hôtels SAS",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "currency": {
+     "evidence": "SEK",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "subtotal": {
+     "evidence": "2816.64",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "tax": {
+     "evidence": "704.16",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "discount": {
+     "evidence": null,
+     "page": null,
+     "confidence": 0.0,
+     "grounded": false
+    },
+    "shipping": {
+     "evidence": null,
+     "page": null,
+     "confidence": 0.0,
+     "grounded": false
+    },
+    "total": {
+     "evidence": "3520.80",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    }
+   }
+  },
+  {
+   "id": "3a5cc9ff-433e-462b-9d53-d68c09eca45c",
+   "document_id": "3bff4d6b-3e14-48df-98f3-08396931c764",
+   "position": 4,
+   "page_start": 1,
+   "page_end": 1,
+   "invoice_number": "24011/25-26",
+   "invoice_date": "2025-11-27",
+   "supplier_name": "Copperfen Electrical Wholesale Ltd",
+   "customer_name": "Merrowdale School District",
+   "currency": "GBP",
+   "subtotal": "445.12",
+   "tax": "0",
+   "discount": null,
+   "shipping": null,
+   "total": "445.12",
+   "needs_review": false,
+   "version": 2,
+   "model": null,
+   "corrected_fields": [],
+   "line_items": [],
+   "issues": [
+    {
+     "key": "f48985153231ac0a",
+     "accepted": false,
+     "code": "missing_line_items",
+     "severity": "warning",
+     "field": "line_items",
+     "message": "No line items were found.",
+     "expected": null,
+     "actual": null
+    }
+   ],
+   "corrections": [],
+   "sources": {
+    "invoice_number": {
+     "evidence": "24011/25-26",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "invoice_date": {
+     "evidence": "2025-11-27",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "supplier_name": {
+     "evidence": "Copperfen Electrical Wholesale Ltd",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "customer_name": {
+     "evidence": "Merrowdale School District",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "currency": {
+     "evidence": "GBP",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "subtotal": {
+     "evidence": "445.12",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "tax": {
+     "evidence": "0",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "discount": {
+     "evidence": null,
+     "page": null,
+     "confidence": 0.0,
+     "grounded": false
+    },
+    "shipping": {
+     "evidence": null,
+     "page": null,
+     "confidence": 0.0,
+     "grounded": false
+    },
+    "total": {
+     "evidence": "445.12",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    }
+   }
+  },
+  {
+   "id": "137aa2d3-a749-482c-b0a1-26877bddc945",
+   "document_id": "3bff4d6b-3e14-48df-98f3-08396931c764",
+   "position": 5,
+   "page_start": 1,
+   "page_end": 1,
+   "invoice_number": "23103068",
+   "invoice_date": "2026-02-25",
+   "supplier_name": "Brauhner & Söhne Werkzeugbau GmbH",
+   "customer_name": "Larkbridge Community Trust",
+   "currency": "EUR",
+   "subtotal": "3992.22",
+   "tax": "758.52",
+   "discount": null,
+   "shipping": null,
+   "total": "4750.74",
+   "needs_review": false,
+   "version": 2,
+   "model": null,
+   "corrected_fields": [],
+   "line_items": [],
+   "issues": [
+    {
+     "key": "f48985153231ac0a",
+     "accepted": false,
+     "code": "missing_line_items",
+     "severity": "warning",
+     "field": "line_items",
+     "message": "No line items were found.",
+     "expected": null,
+     "actual": null
+    }
+   ],
+   "corrections": [],
+   "sources": {
+    "invoice_number": {
+     "evidence": "23103068",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "invoice_date": {
+     "evidence": "2026-02-25",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "supplier_name": {
+     "evidence": "Brauhner & Söhne Werkzeugbau GmbH",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "customer_name": {
+     "evidence": "Larkbridge Community Trust",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "currency": {
+     "evidence": "EUR",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "subtotal": {
+     "evidence": "3992.22",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "tax": {
+     "evidence": "758.52",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "discount": {
+     "evidence": null,
+     "page": null,
+     "confidence": 0.0,
+     "grounded": false
+    },
+    "shipping": {
+     "evidence": null,
+     "page": null,
+     "confidence": 0.0,
+     "grounded": false
+    },
+    "total": {
+     "evidence": "4750.74",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    }
+   }
+  },
+  {
+   "id": "da7aaff7-b7de-40b0-a210-c92bc243e99d",
+   "document_id": "3bff4d6b-3e14-48df-98f3-08396931c764",
+   "position": 6,
+   "page_start": 1,
+   "page_end": 1,
+   "invoice_number": "96751155",
+   "invoice_date": "2025-03-30",
+   "supplier_name": "Brauhner & Söhne Werkzeugbau GmbH",
+   "customer_name": "Merrowdale School District",
+   "currency": "EUR",
+   "subtotal": "818.64",
+   "tax": "155.54",
+   "discount": null,
+   "shipping": null,
+   "total": "974.18",
+   "needs_review": false,
+   "version": 2,
+   "model": null,
+   "corrected_fields": [],
+   "line_items": [],
+   "issues": [
+    {
+     "key": "f48985153231ac0a",
+     "accepted": false,
+     "code": "missing_line_items",
+     "severity": "warning",
+     "field": "line_items",
+     "message": "No line items were found.",
+     "expected": null,
+     "actual": null
+    }
+   ],
+   "corrections": [],
+   "sources": {
+    "invoice_number": {
+     "evidence": "96751155",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "invoice_date": {
+     "evidence": "2025-03-30",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "supplier_name": {
+     "evidence": "Brauhner & Söhne Werkzeugbau GmbH",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "customer_name": {
+     "evidence": "Merrowdale School District",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "currency": {
+     "evidence": "EUR",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "subtotal": {
+     "evidence": "818.64",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "tax": {
+     "evidence": "155.54",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "discount": {
+     "evidence": null,
+     "page": null,
+     "confidence": 0.0,
+     "grounded": false
+    },
+    "shipping": {
+     "evidence": null,
+     "page": null,
+     "confidence": 0.0,
+     "grounded": false
+    },
+    "total": {
+     "evidence": "974.18",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    }
+   }
+  },
+  {
+   "id": "b5c3a19b-8bc0-4509-8d48-87fe2a473acc",
+   "document_id": "3bff4d6b-3e14-48df-98f3-08396931c764",
+   "position": 7,
+   "page_start": 1,
+   "page_end": 1,
+   "invoice_number": "RE2680158",
+   "invoice_date": "2026-01-31",
+   "supplier_name": "Quillmoor Digital Services LLC",
+   "customer_name": "Merrowdale School District",
+   "currency": "USD",
+   "subtotal": "209.04",
+   "tax": "17.25",
+   "discount": null,
+   "shipping": null,
+   "total": "226.29",
+   "needs_review": false,
+   "version": 2,
+   "model": null,
+   "corrected_fields": [],
+   "line_items": [],
+   "issues": [
+    {
+     "key": "f48985153231ac0a",
+     "accepted": false,
+     "code": "missing_line_items",
+     "severity": "warning",
+     "field": "line_items",
+     "message": "No line items were found.",
+     "expected": null,
+     "actual": null
+    }
+   ],
+   "corrections": [],
+   "sources": {
+    "invoice_number": {
+     "evidence": "RE2680158",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "invoice_date": {
+     "evidence": "2026-01-31",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "supplier_name": {
+     "evidence": "Quillmoor Digital Services LLC",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "customer_name": {
+     "evidence": "Merrowdale School District",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "currency": {
+     "evidence": "USD",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "subtotal": {
+     "evidence": "209.04",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "tax": {
+     "evidence": "17.25",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "discount": {
+     "evidence": null,
+     "page": null,
+     "confidence": 0.0,
+     "grounded": false
+    },
+    "shipping": {
+     "evidence": null,
+     "page": null,
+     "confidence": 0.0,
+     "grounded": false
+    },
+    "total": {
+     "evidence": "226.29",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    }
+   }
+  },
+  {
+   "id": "cd9fce15-129d-49bd-9adc-fe78f100d796",
+   "document_id": "3bff4d6b-3e14-48df-98f3-08396931c764",
+   "position": 8,
+   "page_start": 1,
+   "page_end": 1,
+   "invoice_number": "12720051",
+   "invoice_date": "2026-01-22",
+   "supplier_name": "Quillmoor Digital Services LLC",
+   "customer_name": "Peregrine Dental Group",
+   "currency": "USD",
+   "subtotal": "17493.47",
+   "tax": "1443.21",
+   "discount": null,
+   "shipping": null,
+   "total": "18936.68",
+   "needs_review": false,
+   "version": 2,
+   "model": null,
+   "corrected_fields": [],
+   "line_items": [],
+   "issues": [
+    {
+     "key": "f48985153231ac0a",
+     "accepted": false,
+     "code": "missing_line_items",
+     "severity": "warning",
+     "field": "line_items",
+     "message": "No line items were found.",
+     "expected": null,
+     "actual": null
+    }
+   ],
+   "corrections": [],
+   "sources": {
+    "invoice_number": {
+     "evidence": "12720051",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "invoice_date": {
+     "evidence": "2026-01-22",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "supplier_name": {
+     "evidence": "Quillmoor Digital Services LLC",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "customer_name": {
+     "evidence": "Peregrine Dental Group",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "currency": {
+     "evidence": "USD",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "subtotal": {
+     "evidence": "17493.47",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "tax": {
+     "evidence": "1443.21",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "discount": {
+     "evidence": null,
+     "page": null,
+     "confidence": 0.0,
+     "grounded": false
+    },
+    "shipping": {
+     "evidence": null,
+     "page": null,
+     "confidence": 0.0,
+     "grounded": false
+    },
+    "total": {
+     "evidence": "18936.68",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    }
+   }
+  },
+  {
+   "id": "e4cf6ece-01dc-48c2-84d0-0089a2b0832a",
+   "document_id": "3bff4d6b-3e14-48df-98f3-08396931c764",
+   "position": 9,
+   "page_start": 1,
+   "page_end": 1,
+   "invoice_number": "RE2542894",
+   "invoice_date": "2025-07-20",
+   "supplier_name": "Copperfen Electrical Wholesale Ltd",
+   "customer_name": "Hollin & Ashdown LLP",
+   "currency": "GBP",
+   "subtotal": "749.65",
+   "tax": "149.93",
+   "discount": null,
+   "shipping": null,
+   "total": "899.58",
+   "needs_review": false,
+   "version": 2,
+   "model": null,
+   "corrected_fields": [],
+   "line_items": [],
+   "issues": [
+    {
+     "key": "f48985153231ac0a",
+     "accepted": false,
+     "code": "missing_line_items",
+     "severity": "warning",
+     "field": "line_items",
+     "message": "No line items were found.",
+     "expected": null,
+     "actual": null
+    }
+   ],
+   "corrections": [],
+   "sources": {
+    "invoice_number": {
+     "evidence": "RE2542894",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "invoice_date": {
+     "evidence": "2025-07-20",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "supplier_name": {
+     "evidence": "Copperfen Electrical Wholesale Ltd",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "customer_name": {
+     "evidence": "Hollin & Ashdown LLP",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "currency": {
+     "evidence": "GBP",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "subtotal": {
+     "evidence": "749.65",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "tax": {
+     "evidence": "149.93",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "discount": {
+     "evidence": null,
+     "page": null,
+     "confidence": 0.0,
+     "grounded": false
+    },
+    "shipping": {
+     "evidence": null,
+     "page": null,
+     "confidence": 0.0,
+     "grounded": false
+    },
+    "total": {
+     "evidence": "899.58",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    }
+   }
+  },
+  {
+   "id": "a58ab6f5-fecf-436b-b98e-3a3327a2ea9c",
+   "document_id": "3bff4d6b-3e14-48df-98f3-08396931c764",
+   "position": 10,
+   "page_start": 1,
+   "page_end": 1,
+   "invoice_number": "AL-86855",
+   "invoice_date": "2026-04-30",
+   "supplier_name": "Saltholm Catering ApS & Co",
+   "customer_name": "Vantor Mills Inc.",
+   "currency": "EUR",
+   "subtotal": "970.94",
+   "tax": "223.32",
+   "discount": null,
+   "shipping": null,
+   "total": "1194.26",
+   "needs_review": false,
+   "version": 2,
+   "model": null,
+   "corrected_fields": [],
+   "line_items": [],
+   "issues": [
+    {
+     "key": "f48985153231ac0a",
+     "accepted": false,
+     "code": "missing_line_items",
+     "severity": "warning",
+     "field": "line_items",
+     "message": "No line items were found.",
+     "expected": null,
+     "actual": null
+    }
+   ],
+   "corrections": [],
+   "sources": {
+    "invoice_number": {
+     "evidence": "AL-86855",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "invoice_date": {
+     "evidence": "2026-04-30",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "supplier_name": {
+     "evidence": "Saltholm Catering ApS & Co",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "customer_name": {
+     "evidence": "Vantor Mills Inc.",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "currency": {
+     "evidence": "EUR",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "subtotal": {
+     "evidence": "970.94",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "tax": {
+     "evidence": "223.32",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "discount": {
+     "evidence": null,
+     "page": null,
+     "confidence": 0.0,
+     "grounded": false
+    },
+    "shipping": {
+     "evidence": null,
+     "page": null,
+     "confidence": 0.0,
+     "grounded": false
+    },
+    "total": {
+     "evidence": "1194.26",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    }
+   }
+  },
+  {
+   "id": "14da9401-6cdf-4bbd-8041-6db772a59d1e",
+   "document_id": "3bff4d6b-3e14-48df-98f3-08396931c764",
+   "position": 11,
+   "page_start": 1,
+   "page_end": 1,
+   "invoice_number": "INV-082800",
+   "invoice_date": "2025-06-15",
+   "supplier_name": "Quillmoor Digital Services LLC",
+   "customer_name": "Merrowdale School District",
+   "currency": "USD",
+   "subtotal": "18570.35",
+   "tax": "1532.05",
+   "discount": null,
+   "shipping": null,
+   "total": "20102.4",
+   "needs_review": false,
+   "version": 2,
+   "model": null,
+   "corrected_fields": [],
+   "line_items": [],
+   "issues": [
+    {
+     "key": "f48985153231ac0a",
+     "accepted": false,
+     "code": "missing_line_items",
+     "severity": "warning",
+     "field": "line_items",
+     "message": "No line items were found.",
+     "expected": null,
+     "actual": null
+    }
+   ],
+   "corrections": [],
+   "sources": {
+    "invoice_number": {
+     "evidence": "INV-082800",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "invoice_date": {
+     "evidence": "2025-06-15",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "supplier_name": {
+     "evidence": "Quillmoor Digital Services LLC",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "customer_name": {
+     "evidence": "Merrowdale School District",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "currency": {
+     "evidence": "USD",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "subtotal": {
+     "evidence": "18570.35",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "tax": {
+     "evidence": "1532.05",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "discount": {
+     "evidence": null,
+     "page": null,
+     "confidence": 0.0,
+     "grounded": false
+    },
+    "shipping": {
+     "evidence": null,
+     "page": null,
+     "confidence": 0.0,
+     "grounded": false
+    },
+    "total": {
+     "evidence": "20102.40",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    }
+   }
+  },
+  {
+   "id": "c203cf31-7711-4a13-9732-dbf6c30caa02",
+   "document_id": "3bff4d6b-3e14-48df-98f3-08396931c764",
+   "position": 12,
+   "page_start": 1,
+   "page_end": 1,
+   "invoice_number": "RE2510950",
+   "invoice_date": "2025-05-07",
+   "supplier_name": "Ostrand Facility Care AB",
+   "customer_name": "Merrowdale School District",
+   "currency": "SEK",
+   "subtotal": "3534.69",
+   "tax": "883.67",
+   "discount": null,
+   "shipping": null,
+   "total": "4418.36",
+   "needs_review": false,
+   "version": 2,
+   "model": null,
+   "corrected_fields": [],
+   "line_items": [],
+   "issues": [
+    {
+     "key": "f48985153231ac0a",
+     "accepted": false,
+     "code": "missing_line_items",
+     "severity": "warning",
+     "field": "line_items",
+     "message": "No line items were found.",
+     "expected": null,
+     "actual": null
+    }
+   ],
+   "corrections": [],
+   "sources": {
+    "invoice_number": {
+     "evidence": "RE2510950",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "invoice_date": {
+     "evidence": "2025-05-07",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "supplier_name": {
+     "evidence": "Ostrand Facility Care AB",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "customer_name": {
+     "evidence": "Merrowdale School District",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "currency": {
+     "evidence": "SEK",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "subtotal": {
+     "evidence": "3534.69",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "tax": {
+     "evidence": "883.67",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "discount": {
+     "evidence": null,
+     "page": null,
+     "confidence": 0.0,
+     "grounded": false
+    },
+    "shipping": {
+     "evidence": null,
+     "page": null,
+     "confidence": 0.0,
+     "grounded": false
+    },
+    "total": {
+     "evidence": "4418.36",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    }
+   }
+  }
+ ]
+}

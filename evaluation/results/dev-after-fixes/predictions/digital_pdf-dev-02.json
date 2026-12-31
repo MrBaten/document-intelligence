@@ -1,0 +1,203 @@
+{
+ "id": "digital_pdf-dev-02",
+ "outcome": "needs_review",
+ "error_code": null,
+ "error_message": null,
+ "document": {
+  "id": "a3b5e5f1-3cdb-4083-a64a-cef5d7820718",
+  "filename": "digital_pdf-dev-02.pdf",
+  "file_type": "pdf",
+  "size_bytes": 2461,
+  "status": "needs_review",
+  "stage": "index",
+  "pages_total": 1,
+  "pages_done": 1,
+  "error_code": null,
+  "error_message": null,
+  "attempt": 1,
+  "failed_invoices": 0,
+  "llm_tokens": 4127,
+  "llm_cost_usd": "0.000795",
+  "created_at": "2026-12-31T07:18:26.522915Z",
+  "started_at": "2026-12-31T07:18:27.612995Z",
+  "finished_at": "2026-12-31T07:18:37.467947Z"
+ },
+ "history": [
+  {
+   "attempt": 1,
+   "stage": "read",
+   "status": "started",
+   "message": null,
+   "duration_ms": null,
+   "created_at": "2026-12-31T07:18:27.613111Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "read",
+   "status": "completed",
+   "message": "1 page",
+   "duration_ms": 79,
+   "created_at": "2026-12-31T07:18:27.692320Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "extract",
+   "status": "started",
+   "message": null,
+   "duration_ms": null,
+   "created_at": "2026-12-31T07:18:27.692427Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "extract",
+   "status": "completed",
+   "message": "1 invoice",
+   "duration_ms": 6458,
+   "created_at": "2026-12-31T07:18:34.150822Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "validate",
+   "status": "started",
+   "message": null,
+   "duration_ms": null,
+   "created_at": "2026-12-31T07:18:34.151002Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "validate",
+   "status": "completed",
+   "message": "1 of 1 need review",
+   "duration_ms": 183,
+   "created_at": "2026-12-31T07:18:34.333610Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "index",
+   "status": "started",
+   "message": null,
+   "duration_ms": null,
+   "created_at": "2026-12-31T07:18:34.333796Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "index",
+   "status": "completed",
+   "message": "2 passages",
+   "duration_ms": 3125,
+   "created_at": "2026-12-31T07:18:37.467782Z"
+  }
+ ],
+ "invoices": [
+  {
+   "id": "d7129e42-58f4-4b89-8d0b-cdca925e8aa7",
+   "document_id": "a3b5e5f1-3cdb-4083-a64a-cef5d7820718",
+   "position": 0,
+   "page_start": 1,
+   "page_end": 1,
+   "invoice_number": "XK-76701",
+   "invoice_date": "2026-08-20",
+   "supplier_name": "Quillmoor Digital Services LLC",
+   "customer_name": "Merrowdale School District",
+   "currency": null,
+   "subtotal": "4061.69",
+   "tax": "335.09",
+   "discount": null,
+   "shipping": null,
+   "total": "4396.78",
+   "needs_review": true,
+   "version": 1,
+   "model": "anthropic/claude-haiku-5.5",
+   "corrected_fields": [],
+   "line_items": [
+    {
+     "description": "Managed backup, per server and month",
+     "quantity": "10",
+     "unit_price": "37.43",
+     "amount": "374.3"
+    },
+    {
+     "description": "Firewall review and written report",
+     "quantity": "23.5",
+     "unit_price": "156.91",
+     "amount": "3687.39"
+    }
+   ],
+   "issues": [
+    {
+     "key": "83987b68328d93e2",
+     "accepted": false,
+     "code": "currency_ambiguous",
+     "severity": "error",
+     "field": "currency",
+     "message": "The currency symbol is used by more than one currency.",
+     "expected": null,
+     "actual": "Net amount $4,061.69"
+    }
+   ],
+   "corrections": [],
+   "sources": {
+    "invoice_number": {
+     "evidence": "Invoice No.: XK-76701",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "invoice_date": {
+     "evidence": "Date of issue: August 20,2026",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "supplier_name": {
+     "evidence": "Quillmoor Digital Services LLC Invoice",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "customer_name": {
+     "evidence": "Sold to Merrowdale School District",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "currency": {
+     "evidence": "Net amount $4,061.69",
+     "page": 1,
+     "confidence": 0.0,
+     "grounded": false
+    },
+    "subtotal": {
+     "evidence": "Net amount $4,061.69",
+     "page": 1,
+     "confidence": 0.995,
+     "grounded": true
+    },
+    "tax": {
+     "evidence": "Sales tax 8.25% $335.09",
+     "page": 1,
+     "confidence": 0.995,
+     "grounded": true
+    },
+    "discount": {
+     "evidence": null,
+     "page": null,
+     "confidence": 0.0,
+     "grounded": false
+    },
+    "shipping": {
+     "evidence": null,
+     "page": null,
+     "confidence": 0.0,
+     "grounded": false
+    },
+    "total": {
+     "evidence": "Amount due $4,396.78",
+     "page": 1,
+     "confidence": 0.995,
+     "grounded": true
+    }
+   }
+  }
+ ]
+}

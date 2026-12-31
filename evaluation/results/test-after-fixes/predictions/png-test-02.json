@@ -1,0 +1,295 @@
+{
+ "id": "png-test-02",
+ "outcome": "needs_review",
+ "error_code": null,
+ "error_message": null,
+ "document": {
+  "id": "bf832cb1-ef9e-465e-bb42-2440df046464",
+  "filename": "png-test-02.png",
+  "file_type": "png",
+  "size_bytes": 490875,
+  "status": "needs_review",
+  "stage": "index",
+  "pages_total": 1,
+  "pages_done": 1,
+  "error_code": null,
+  "error_message": null,
+  "attempt": 1,
+  "failed_invoices": 0,
+  "llm_tokens": 7513,
+  "llm_cost_usd": "0.001393",
+  "created_at": "2026-12-31T07:21:26.050255Z",
+  "started_at": "2026-12-31T07:21:26.064238Z",
+  "finished_at": "2026-12-31T07:21:37.596570Z"
+ },
+ "history": [
+  {
+   "attempt": 1,
+   "stage": "read",
+   "status": "started",
+   "message": null,
+   "duration_ms": null,
+   "created_at": "2026-12-31T07:21:26.064695Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "read",
+   "status": "completed",
+   "message": "1 page, 1 by OCR",
+   "duration_ms": 1762,
+   "created_at": "2026-12-31T07:21:27.826429Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "extract",
+   "status": "started",
+   "message": null,
+   "duration_ms": null,
+   "created_at": "2026-12-31T07:21:27.826519Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "extract",
+   "status": "completed",
+   "message": "1 invoice",
+   "duration_ms": 7514,
+   "created_at": "2026-12-31T07:21:35.340909Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "validate",
+   "status": "started",
+   "message": null,
+   "duration_ms": null,
+   "created_at": "2026-12-31T07:21:35.340969Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "validate",
+   "status": "completed",
+   "message": "1 of 1 need review",
+   "duration_ms": 2166,
+   "created_at": "2026-12-31T07:21:37.506627Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "index",
+   "status": "started",
+   "message": null,
+   "duration_ms": null,
+   "created_at": "2026-12-31T07:21:37.506767Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "index",
+   "status": "completed",
+   "message": "2 passages",
+   "duration_ms": 86,
+   "created_at": "2026-12-31T07:21:37.596472Z"
+  }
+ ],
+ "invoices": [
+  {
+   "id": "49662f08-eb5d-4134-a3c1-5c242992b2a7",
+   "document_id": "bf832cb1-ef9e-465e-bb42-2440df046464",
+   "position": 0,
+   "page_start": 1,
+   "page_end": 1,
+   "invoice_number": "2025-47424",
+   "invoice_date": "2025-02-19",
+   "supplier_name": "Imprimerie Castelroux",
+   "customer_name": "Ashgrove & Tarrant Solicitors",
+   "currency": "EUR",
+   "subtotal": "4002.75",
+   "tax": "800.55",
+   "discount": null,
+   "shipping": null,
+   "total": "4803.3",
+   "needs_review": true,
+   "version": 1,
+   "model": "anthropic/claude-haiku-5.5",
+   "corrected_fields": [],
+   "line_items": [
+    {
+     "description": "Flyers A5, 135 g gloss, 4/4 colours",
+     "quantity": "20",
+     "unit_price": "52.74",
+     "amount": "1054.8"
+    },
+    {
+     "description": "Roll-up banner 85 x 200 cm",
+     "quantity": "20",
+     "unit_price": "64.92",
+     "amount": "1298.4"
+    },
+    {
+     "description": "Artwork correction",
+     "quantity": "17.75",
+     "unit_price": "51",
+     "amount": "905.25"
+    },
+    {
+     "description": "Window lettering, cut vinyl",
+     "quantity": "11.25",
+     "unit_price": "66.16",
+     "amount": "744.3"
+    }
+   ],
+   "issues": [
+    {
+     "key": "0bb3a1bac840879c",
+     "accepted": false,
+     "code": "ungrounded_value",
+     "severity": "warning",
+     "field": "invoice_number",
+     "message": "Invoice number could not be confirmed against the document text.",
+     "expected": null,
+     "actual": null
+    },
+    {
+     "key": "919ab111eb674405",
+     "accepted": false,
+     "code": "ungrounded_value",
+     "severity": "warning",
+     "field": "invoice_date",
+     "message": "Invoice date could not be confirmed against the document text.",
+     "expected": null,
+     "actual": null
+    },
+    {
+     "key": "7ee98d22e2937898",
+     "accepted": false,
+     "code": "ungrounded_value",
+     "severity": "warning",
+     "field": "supplier_name",
+     "message": "Supplier name could not be confirmed against the document text.",
+     "expected": null,
+     "actual": null
+    },
+    {
+     "key": "55462dd457bc4338",
+     "accepted": false,
+     "code": "ungrounded_value",
+     "severity": "warning",
+     "field": "customer_name",
+     "message": "Customer name could not be confirmed against the document text.",
+     "expected": null,
+     "actual": null
+    },
+    {
+     "key": "8df43e13d87002a8",
+     "accepted": false,
+     "code": "ungrounded_value",
+     "severity": "warning",
+     "field": "currency",
+     "message": "Currency could not be confirmed against the document text.",
+     "expected": null,
+     "actual": null
+    },
+    {
+     "key": "fb37b73468ae8848",
+     "accepted": false,
+     "code": "ungrounded_value",
+     "severity": "warning",
+     "field": "subtotal",
+     "message": "Subtotal could not be confirmed against the document text.",
+     "expected": null,
+     "actual": null
+    },
+    {
+     "key": "fb926be772d79291",
+     "accepted": false,
+     "code": "ungrounded_value",
+     "severity": "warning",
+     "field": "tax",
+     "message": "Tax could not be confirmed against the document text.",
+     "expected": null,
+     "actual": null
+    },
+    {
+     "key": "aa71b7ac0cf3ce97",
+     "accepted": false,
+     "code": "ungrounded_value",
+     "severity": "warning",
+     "field": "total",
+     "message": "Total could not be confirmed against the document text.",
+     "expected": null,
+     "actual": null
+    },
+    {
+     "key": "6d579b2cdcdcca07",
+     "accepted": false,
+     "code": "ungrounded_line_items",
+     "severity": "warning",
+     "field": "line_items",
+     "message": "Line items could not be confirmed against the document text: 1, 2, 3, 4.",
+     "expected": null,
+     "actual": null
+    }
+   ],
+   "corrections": [],
+   "sources": {
+    "invoice_number": {
+     "evidence": "2025-47424",
+     "page": 1,
+     "confidence": 0.7,
+     "grounded": false
+    },
+    "invoice_date": {
+     "evidence": "19/02/2025",
+     "page": 1,
+     "confidence": 0.7,
+     "grounded": false
+    },
+    "supplier_name": {
+     "evidence": "Imprimerie Castelroux",
+     "page": 1,
+     "confidence": 0.7,
+     "grounded": false
+    },
+    "customer_name": {
+     "evidence": "Ashgrove & Tarrant Solicitors",
+     "page": 1,
+     "confidence": 0.7,
+     "grounded": false
+    },
+    "currency": {
+     "evidence": "4 002,75 EUR",
+     "page": 1,
+     "confidence": 0.7,
+     "grounded": false
+    },
+    "subtotal": {
+     "evidence": "Goods total 4 002,75 EUR",
+     "page": 1,
+     "confidence": 0.7,
+     "grounded": false
+    },
+    "tax": {
+     "evidence": "VAT 20% 800,55 EUR",
+     "page": 1,
+     "confidence": 0.7,
+     "grounded": false
+    },
+    "discount": {
+     "evidence": null,
+     "page": null,
+     "confidence": 0.0,
+     "grounded": false
+    },
+    "shipping": {
+     "evidence": null,
+     "page": null,
+     "confidence": 0.0,
+     "grounded": false
+    },
+    "total": {
+     "evidence": "Invoice total 4 803,30 EUR",
+     "page": 1,
+     "confidence": 0.7,
+     "grounded": false
+    }
+   }
+  }
+ ]
+}

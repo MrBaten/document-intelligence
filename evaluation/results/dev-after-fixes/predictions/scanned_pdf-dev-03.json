@@ -1,0 +1,239 @@
+{
+ "id": "scanned_pdf-dev-03",
+ "outcome": "needs_review",
+ "error_code": null,
+ "error_message": null,
+ "document": {
+  "id": "88d17e84-dacc-4c47-986a-645b769a54f4",
+  "filename": "scanned_pdf-dev-03.pdf",
+  "file_type": "pdf",
+  "size_bytes": 63269,
+  "status": "needs_review",
+  "stage": "index",
+  "pages_total": 1,
+  "pages_done": 1,
+  "error_code": null,
+  "error_message": null,
+  "attempt": 1,
+  "failed_invoices": 0,
+  "llm_tokens": 8900,
+  "llm_cost_usd": "0.001669",
+  "created_at": "2026-12-31T07:18:45.517118Z",
+  "started_at": "2026-12-31T07:18:45.571628Z",
+  "finished_at": "2026-12-31T07:18:58.700656Z"
+ },
+ "history": [
+  {
+   "attempt": 1,
+   "stage": "read",
+   "status": "started",
+   "message": null,
+   "duration_ms": null,
+   "created_at": "2026-12-31T07:18:45.571959Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "read",
+   "status": "completed",
+   "message": "1 page, 1 by OCR",
+   "duration_ms": 4379,
+   "created_at": "2026-12-31T07:18:49.950694Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "extract",
+   "status": "started",
+   "message": null,
+   "duration_ms": null,
+   "created_at": "2026-12-31T07:18:49.951401Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "extract",
+   "status": "completed",
+   "message": "1 invoice",
+   "duration_ms": 8423,
+   "created_at": "2026-12-31T07:18:58.374515Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "validate",
+   "status": "started",
+   "message": null,
+   "duration_ms": null,
+   "created_at": "2026-12-31T07:18:58.374793Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "validate",
+   "status": "completed",
+   "message": "1 of 1 need review",
+   "duration_ms": 43,
+   "created_at": "2026-12-31T07:18:58.417764Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "index",
+   "status": "started",
+   "message": null,
+   "duration_ms": null,
+   "created_at": "2026-12-31T07:18:58.417901Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "index",
+   "status": "completed",
+   "message": "3 passages",
+   "duration_ms": 277,
+   "created_at": "2026-12-31T07:18:58.700566Z"
+  }
+ ],
+ "invoices": [
+  {
+   "id": "070c86ab-7ffb-4909-83db-6fdd50631626",
+   "document_id": "88d17e84-dacc-4c47-986a-645b769a54f4",
+   "position": 0,
+   "page_start": 1,
+   "page_end": 1,
+   "invoice_number": "INV-024044",
+   "invoice_date": "2025-07-28",
+   "supplier_name": "Thistlewick Office Supply Co.",
+   "customer_name": "Merrowdale School District",
+   "currency": null,
+   "subtotal": "2370.41",
+   "tax": "201.34",
+   "discount": null,
+   "shipping": "70.06",
+   "total": "2641.81",
+   "needs_review": true,
+   "version": 1,
+   "model": "anthropic/claude-haiku-5.5",
+   "corrected_fields": [],
+   "line_items": [
+    {
+     "description": "Self-seal envelopes C5, box of 500, small",
+     "quantity": "20",
+     "unit_price": "22.08",
+     "amount": "441.6"
+    },
+    {
+     "description": "Adjustable monitor stand with cable tray, small",
+     "quantity": "4",
+     "unit_price": "31.92",
+     "amount": "127.68"
+    },
+    {
+     "description": "Adjustable monitor stand with cable tray, grade 2",
+     "quantity": "12",
+     "unit_price": "50.84",
+     "amount": "610.08"
+    },
+    {
+     "description": "A4 copier paper 80 g/m2, box of 5 reams",
+     "quantity": "10",
+     "unit_price": "25.63",
+     "amount": "256.3"
+    },
+    {
+     "description": "Toner cartridge, black, high yield, grade 2",
+     "quantity": "5",
+     "unit_price": "62.58",
+     "amount": "312.9"
+    },
+    {
+     "description": "Self-seal envelopes C5, box of 500, recycled",
+     "quantity": "5",
+     "unit_price": "17.94",
+     "amount": "89.7"
+    },
+    {
+     "description": "Lever arch file, 75 mm spine, small",
+     "quantity": "100",
+     "unit_price": "4.26",
+     "amount": "426"
+    },
+    {
+     "description": "Self-seal envelopes C5, box of 500",
+     "quantity": "5",
+     "unit_price": "21.23",
+     "amount": "106.15"
+    }
+   ],
+   "issues": [
+    {
+     "key": "d0eff2e2a9c81619",
+     "accepted": false,
+     "code": "currency_ambiguous",
+     "severity": "error",
+     "field": "currency",
+     "message": "The currency symbol is used by more than one currency.",
+     "expected": null,
+     "actual": "$2,641.81"
+    }
+   ],
+   "corrections": [],
+   "sources": {
+    "invoice_number": {
+     "evidence": "Tax Invoice INV-024044",
+     "page": 1,
+     "confidence": 0.817,
+     "grounded": true
+    },
+    "invoice_date": {
+     "evidence": "Date 07/28/2025",
+     "page": 1,
+     "confidence": 0.817,
+     "grounded": true
+    },
+    "supplier_name": {
+     "evidence": "Thistlewick Office Supply Co.",
+     "page": 1,
+     "confidence": 0.817,
+     "grounded": true
+    },
+    "customer_name": {
+     "evidence": "Merrowdale School District",
+     "page": 1,
+     "confidence": 0.776,
+     "grounded": true
+    },
+    "currency": {
+     "evidence": "$2,641.81",
+     "page": 1,
+     "confidence": 0.0,
+     "grounded": false
+    },
+    "subtotal": {
+     "evidence": "$2,370.41",
+     "page": 1,
+     "confidence": 0.908,
+     "grounded": true
+    },
+    "tax": {
+     "evidence": "$201.34",
+     "page": 1,
+     "confidence": 0.908,
+     "grounded": true
+    },
+    "discount": {
+     "evidence": null,
+     "page": null,
+     "confidence": 0.0,
+     "grounded": false
+    },
+    "shipping": {
+     "evidence": "$70.06",
+     "page": 1,
+     "confidence": 0.908,
+     "grounded": true
+    },
+    "total": {
+     "evidence": "$2,641.81",
+     "page": 1,
+     "confidence": 0.908,
+     "grounded": true
+    }
+   }
+  }
+ ]
+}

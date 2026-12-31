@@ -1,0 +1,745 @@
+{
+ "id": "scanned_pdf-test-09",
+ "outcome": "needs_review",
+ "error_code": null,
+ "error_message": null,
+ "document": {
+  "id": "ff796bdb-e907-4057-a929-e556b9a91be4",
+  "filename": "scanned_pdf-test-09.pdf",
+  "file_type": "pdf",
+  "size_bytes": 253288,
+  "status": "needs_review",
+  "stage": "index",
+  "pages_total": 4,
+  "pages_done": 4,
+  "error_code": null,
+  "error_message": null,
+  "attempt": 1,
+  "failed_invoices": 0,
+  "llm_tokens": 38649,
+  "llm_cost_usd": "0.008804",
+  "created_at": "2026-12-31T07:20:31.525485Z",
+  "started_at": "2026-12-31T07:20:31.534478Z",
+  "finished_at": "2026-12-31T07:21:11.306091Z"
+ },
+ "history": [
+  {
+   "attempt": 1,
+   "stage": "read",
+   "status": "started",
+   "message": null,
+   "duration_ms": null,
+   "created_at": "2026-12-31T07:20:31.534578Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "read",
+   "status": "completed",
+   "message": "4 pages, 4 by OCR",
+   "duration_ms": 17607,
+   "created_at": "2026-12-31T07:20:49.141131Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "extract",
+   "status": "started",
+   "message": null,
+   "duration_ms": null,
+   "created_at": "2026-12-31T07:20:49.141301Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "extract",
+   "status": "completed",
+   "message": "4 invoices",
+   "duration_ms": 21844,
+   "created_at": "2026-12-31T07:21:10.984826Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "validate",
+   "status": "started",
+   "message": null,
+   "duration_ms": null,
+   "created_at": "2026-12-31T07:21:10.984863Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "validate",
+   "status": "completed",
+   "message": "4 of 4 need review",
+   "duration_ms": 14,
+   "created_at": "2026-12-31T07:21:10.998711Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "index",
+   "status": "started",
+   "message": null,
+   "duration_ms": null,
+   "created_at": "2026-12-31T07:21:10.998758Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "index",
+   "status": "completed",
+   "message": "9 passages",
+   "duration_ms": 305,
+   "created_at": "2026-12-31T07:21:11.306055Z"
+  }
+ ],
+ "invoices": [
+  {
+   "id": "08c90932-7443-4748-ab66-2ebbb145187e",
+   "document_id": "ff796bdb-e907-4057-a929-e556b9a91be4",
+   "position": 0,
+   "page_start": 1,
+   "page_end": 1,
+   "invoice_number": "2025-21919",
+   "invoice_date": "2025-08-29",
+   "supplier_name": "Al Noor Meridian Trading LLC",
+   "customer_name": "Gulf Heron Contracting LLC",
+   "currency": "AED",
+   "subtotal": "13.45",
+   "tax": "0.67",
+   "discount": null,
+   "shipping": null,
+   "total": "14.12",
+   "needs_review": true,
+   "version": 1,
+   "model": "anthropic/claude-haiku-5.5",
+   "corrected_fields": [],
+   "line_items": [
+    {
+     "description": "Surface pattress box, 2 gang",
+     "quantity": "5",
+     "unit_price": "2.69",
+     "amount": "13.45"
+    }
+   ],
+   "issues": [
+    {
+     "key": "7ee98d22e2937898",
+     "accepted": false,
+     "code": "ungrounded_value",
+     "severity": "warning",
+     "field": "supplier_name",
+     "message": "Supplier name could not be confirmed against the document text.",
+     "expected": null,
+     "actual": null
+    }
+   ],
+   "corrections": [],
+   "sources": {
+    "invoice_number": {
+     "evidence": "2025-21919",
+     "page": 1,
+     "confidence": 0.867,
+     "grounded": true
+    },
+    "invoice_date": {
+     "evidence": "29 Aug 2025",
+     "page": 1,
+     "confidence": 0.867,
+     "grounded": true
+    },
+    "supplier_name": {
+     "evidence": "Al Noor Meridian Trading LLC",
+     "page": 1,
+     "confidence": 0.375,
+     "grounded": false
+    },
+    "customer_name": {
+     "evidence": "Gulf Heron Contracting LLC",
+     "page": 1,
+     "confidence": 0.867,
+     "grounded": true
+    },
+    "currency": {
+     "evidence": "AED 14.12",
+     "page": 1,
+     "confidence": 0.867,
+     "grounded": true
+    },
+    "subtotal": {
+     "evidence": "AED 13.45",
+     "page": 1,
+     "confidence": 0.933,
+     "grounded": true
+    },
+    "tax": {
+     "evidence": "AED 0.67",
+     "page": 1,
+     "confidence": 0.933,
+     "grounded": true
+    },
+    "discount": {
+     "evidence": null,
+     "page": null,
+     "confidence": 0.0,
+     "grounded": false
+    },
+    "shipping": {
+     "evidence": null,
+     "page": null,
+     "confidence": 0.0,
+     "grounded": false
+    },
+    "total": {
+     "evidence": "AED 14.12",
+     "page": 1,
+     "confidence": 0.933,
+     "grounded": true
+    }
+   }
+  },
+  {
+   "id": "55a2533a-27fa-498b-a209-e0b71e0fbafd",
+   "document_id": "ff796bdb-e907-4057-a929-e556b9a91be4",
+   "position": 1,
+   "page_start": 2,
+   "page_end": 2,
+   "invoice_number": "CV-36382",
+   "invoice_date": "2025-10-09",
+   "supplier_name": "Coolabah Site Services Pty Ltd",
+   "customer_name": "Stranadvliet Architecten B.V.",
+   "currency": "AUD",
+   "subtotal": "7733.83",
+   "tax": "736.22",
+   "discount": "386.69",
+   "shipping": "15.07",
+   "total": "8098.43",
+   "needs_review": true,
+   "version": 1,
+   "model": "anthropic/claude-haiku-5.5",
+   "corrected_fields": [],
+   "line_items": [
+    {
+     "description": "Mini excavator hire with operator, week 15",
+     "quantity": "3",
+     "unit_price": "481.09",
+     "amount": "1443.27"
+    },
+    {
+     "description": "Plasterboard 12.5 mm, 2400 x 1200, type B",
+     "quantity": "12",
+     "unit_price": "13.38",
+     "amount": "160.56"
+    },
+    {
+     "description": "Mini excavator hire with operator, week 18",
+     "quantity": "2",
+     "unit_price": "327.56",
+     "amount": "655.12"
+    },
+    {
+     "description": "Framing timber 2x4, 8 ft, grade 2",
+     "quantity": "4",
+     "unit_price": "4.65",
+     "amount": "18.6"
+    },
+    {
+     "description": "Plasterboard 12.5 mm, 2400 x 1200, large",
+     "quantity": "48",
+     "unit_price": "15.93",
+     "amount": "764.64"
+    },
+    {
+     "description": "Mini excavator hire with operator, week 19",
+     "quantity": "4",
+     "unit_price": "336.81",
+     "amount": "1347.24"
+    },
+    {
+     "description": "Mini excavator hire with operator",
+     "quantity": "1",
+     "unit_price": "390.47",
+     "amount": "390.47"
+    },
+    {
+     "description": "Portland cement, 25 kg bag, type A",
+     "quantity": "250",
+     "unit_price": "10.5",
+     "amount": "2625"
+    },
+    {
+     "description": "Mineral wool insulation 100 mm, type B",
+     "quantity": "5",
+     "unit_price": "39.63",
+     "amount": "198.15"
+    },
+    {
+     "description": "Washed gravel 10-20 mm, large",
+     "quantity": "3.25",
+     "unit_price": "40.24",
+     "amount": "130.78"
+    }
+   ],
+   "issues": [
+    {
+     "key": "55462dd457bc4338",
+     "accepted": false,
+     "code": "ungrounded_value",
+     "severity": "warning",
+     "field": "customer_name",
+     "message": "Customer name could not be confirmed against the document text.",
+     "expected": null,
+     "actual": null
+    },
+    {
+     "key": "fb37b73468ae8848",
+     "accepted": false,
+     "code": "ungrounded_value",
+     "severity": "warning",
+     "field": "subtotal",
+     "message": "Subtotal could not be confirmed against the document text.",
+     "expected": null,
+     "actual": null
+    },
+    {
+     "key": "fb926be772d79291",
+     "accepted": false,
+     "code": "ungrounded_value",
+     "severity": "warning",
+     "field": "tax",
+     "message": "Tax could not be confirmed against the document text.",
+     "expected": null,
+     "actual": null
+    },
+    {
+     "key": "3b41431319ade6c7",
+     "accepted": false,
+     "code": "ungrounded_value",
+     "severity": "warning",
+     "field": "discount",
+     "message": "Discount could not be confirmed against the document text.",
+     "expected": null,
+     "actual": null
+    },
+    {
+     "key": "8909167422092edb",
+     "accepted": false,
+     "code": "ungrounded_value",
+     "severity": "warning",
+     "field": "shipping",
+     "message": "Shipping could not be confirmed against the document text.",
+     "expected": null,
+     "actual": null
+    },
+    {
+     "key": "aa71b7ac0cf3ce97",
+     "accepted": false,
+     "code": "ungrounded_value",
+     "severity": "warning",
+     "field": "total",
+     "message": "Total could not be confirmed against the document text.",
+     "expected": null,
+     "actual": null
+    },
+    {
+     "key": "00792309dc249395",
+     "accepted": false,
+     "code": "ungrounded_line_items",
+     "severity": "warning",
+     "field": "line_items",
+     "message": "Line items could not be confirmed against the document text: 1, 3, 4, 8, 9.",
+     "expected": null,
+     "actual": null
+    }
+   ],
+   "corrections": [],
+   "sources": {
+    "invoice_number": {
+     "evidence": "CV-36382",
+     "page": 2,
+     "confidence": 0.788,
+     "grounded": true
+    },
+    "invoice_date": {
+     "evidence": "09 Oct 2025",
+     "page": 2,
+     "confidence": 0.788,
+     "grounded": true
+    },
+    "supplier_name": {
+     "evidence": "Coolabah Site Services Pty Ltd",
+     "page": 2,
+     "confidence": 0.788,
+     "grounded": true
+    },
+    "customer_name": {
+     "evidence": "Consignee Stranadvliet Architecten B.V. Molenkade 196 9711 AA Groningen",
+     "page": 2,
+     "confidence": 0.375,
+     "grounded": false
+    },
+    "currency": {
+     "evidence": "AUD 8,098.43",
+     "page": 2,
+     "confidence": 0.788,
+     "grounded": true
+    },
+    "subtotal": {
+     "evidence": "AUD 7,733.83 Total before tax",
+     "page": 2,
+     "confidence": 0.375,
+     "grounded": false
+    },
+    "tax": {
+     "evidence": "AUD 736.22 GST 10%",
+     "page": 2,
+     "confidence": 0.375,
+     "grounded": false
+    },
+    "discount": {
+     "evidence": "-AUD 386.69 Rebate",
+     "page": 2,
+     "confidence": 0.375,
+     "grounded": false
+    },
+    "shipping": {
+     "evidence": "AUD 15.07 Postage & packing",
+     "page": 2,
+     "confidence": 0.375,
+     "grounded": false
+    },
+    "total": {
+     "evidence": "AUD 8,098.43 Total payable",
+     "page": 2,
+     "confidence": 0.375,
+     "grounded": false
+    }
+   }
+  },
+  {
+   "id": "5e584d78-6855-44e2-9974-b06874a4e79d",
+   "document_id": "ff796bdb-e907-4057-a929-e556b9a91be4",
+   "position": 2,
+   "page_start": 3,
+   "page_end": 3,
+   "invoice_number": "INV-058933",
+   "invoice_date": "2025-08-26",
+   "supplier_name": "Bramblecote Fine Foods Ltd.",
+   "customer_name": "Wolkenned Verlag GmbH",
+   "currency": "EUR",
+   "subtotal": "39",
+   "tax": "13.49",
+   "discount": null,
+   "shipping": "19.66",
+   "total": "72.15",
+   "needs_review": true,
+   "version": 1,
+   "model": "anthropic/claude-haiku-5.5",
+   "corrected_fields": [],
+   "line_items": [
+    {
+     "description": "Still mineral water 0.75l",
+     "quantity": "20",
+     "unit_price": "1.95",
+     "amount": "39"
+    }
+   ],
+   "issues": [
+    {
+     "key": "55462dd457bc4338",
+     "accepted": false,
+     "code": "ungrounded_value",
+     "severity": "warning",
+     "field": "customer_name",
+     "message": "Customer name could not be confirmed against the document text.",
+     "expected": null,
+     "actual": null
+    }
+   ],
+   "corrections": [],
+   "sources": {
+    "invoice_number": {
+     "evidence": "Bill INV-058933",
+     "page": 3,
+     "confidence": 0.761,
+     "grounded": true
+    },
+    "invoice_date": {
+     "evidence": "Dated 26/08/2025",
+     "page": 3,
+     "confidence": 0.761,
+     "grounded": true
+    },
+    "supplier_name": {
+     "evidence": "Bramblecote Fine Foods Ltd.",
+     "page": 3,
+     "confidence": 0.761,
+     "grounded": true
+    },
+    "customer_name": {
+     "evidence": "Wolkenned Verlag GmbH",
+     "page": 3,
+     "confidence": 0.375,
+     "grounded": false
+    },
+    "currency": {
+     "evidence": "EUR 39.00",
+     "page": 3,
+     "confidence": 0.761,
+     "grounded": true
+    },
+    "subtotal": {
+     "evidence": "Total before tax EUR 39.00",
+     "page": 3,
+     "confidence": 0.881,
+     "grounded": true
+    },
+    "tax": {
+     "evidence": "VAT 23% EUR 13.49",
+     "page": 3,
+     "confidence": 0.881,
+     "grounded": true
+    },
+    "discount": {
+     "evidence": null,
+     "page": null,
+     "confidence": 0.0,
+     "grounded": false
+    },
+    "shipping": {
+     "evidence": "Carriage EUR 19.66",
+     "page": 3,
+     "confidence": 0.881,
+     "grounded": true
+    },
+    "total": {
+     "evidence": "Total EUR 72.15",
+     "page": 3,
+     "confidence": 0.881,
+     "grounded": true
+    }
+   }
+  },
+  {
+   "id": "94c9fb04-e7f6-4dfc-a5ce-54d455a7c350",
+   "document_id": "ff796bdb-e907-4057-a929-e556b9a91be4",
+   "position": 3,
+   "page_start": 4,
+   "page_end": 4,
+   "invoice_number": "2025-29836",
+   "invoice_date": "2025-03-14",
+   "supplier_name": "Sahyadri Office Systems",
+   "customer_name": "Indigo Fort Hospitality Pvt Ltd",
+   "currency": "INR",
+   "subtotal": "1733.88",
+   "tax": "312.1",
+   "discount": null,
+   "shipping": null,
+   "total": "2045.98",
+   "needs_review": true,
+   "version": 1,
+   "model": "anthropic/claude-haiku-5.5",
+   "corrected_fields": [],
+   "line_items": [
+    {
+     "description": "Self-seal envelopes C5, box of 500, ref. 2210",
+     "quantity": null,
+     "unit_price": null,
+     "amount": "217.56"
+    },
+    {
+     "description": "A4 copier paper 80 g/m2, box of 5 reams, type A",
+     "quantity": null,
+     "unit_price": null,
+     "amount": "41.8"
+    },
+    {
+     "description": "Self-seal envelopes C5, box of 500, type A",
+     "quantity": null,
+     "unit_price": null,
+     "amount": "44.22"
+    },
+    {
+     "description": "Toner cartridge, black, high yield",
+     "quantity": null,
+     "unit_price": null,
+     "amount": "454.04"
+    },
+    {
+     "description": "A4 copier paper 80 g/m2, box of 5 reams, ref. 2210",
+     "quantity": null,
+     "unit_price": null,
+     "amount": "478.8"
+    },
+    {
+     "description": "Adjustable monitor stand with cable tray, small",
+     "quantity": null,
+     "unit_price": null,
+     "amount": "230.64"
+    },
+    {
+     "description": "Self-seal envelopes C5, box of 500, type B",
+     "quantity": null,
+     "unit_price": null,
+     "amount": "166.32"
+    },
+    {
+     "description": "Self-seal envelopes C5, box of 500, large",
+     "quantity": null,
+     "unit_price": null,
+     "amount": "100.5"
+    }
+   ],
+   "issues": [
+    {
+     "key": "0bb3a1bac840879c",
+     "accepted": false,
+     "code": "ungrounded_value",
+     "severity": "warning",
+     "field": "invoice_number",
+     "message": "Invoice number could not be confirmed against the document text.",
+     "expected": null,
+     "actual": null
+    },
+    {
+     "key": "919ab111eb674405",
+     "accepted": false,
+     "code": "ungrounded_value",
+     "severity": "warning",
+     "field": "invoice_date",
+     "message": "Invoice date could not be confirmed against the document text.",
+     "expected": null,
+     "actual": null
+    },
+    {
+     "key": "7ee98d22e2937898",
+     "accepted": false,
+     "code": "ungrounded_value",
+     "severity": "warning",
+     "field": "supplier_name",
+     "message": "Supplier name could not be confirmed against the document text.",
+     "expected": null,
+     "actual": null
+    },
+    {
+     "key": "55462dd457bc4338",
+     "accepted": false,
+     "code": "ungrounded_value",
+     "severity": "warning",
+     "field": "customer_name",
+     "message": "Customer name could not be confirmed against the document text.",
+     "expected": null,
+     "actual": null
+    },
+    {
+     "key": "8df43e13d87002a8",
+     "accepted": false,
+     "code": "ungrounded_value",
+     "severity": "warning",
+     "field": "currency",
+     "message": "Currency could not be confirmed against the document text.",
+     "expected": null,
+     "actual": null
+    },
+    {
+     "key": "fb37b73468ae8848",
+     "accepted": false,
+     "code": "ungrounded_value",
+     "severity": "warning",
+     "field": "subtotal",
+     "message": "Subtotal could not be confirmed against the document text.",
+     "expected": null,
+     "actual": null
+    },
+    {
+     "key": "fb926be772d79291",
+     "accepted": false,
+     "code": "ungrounded_value",
+     "severity": "warning",
+     "field": "tax",
+     "message": "Tax could not be confirmed against the document text.",
+     "expected": null,
+     "actual": null
+    },
+    {
+     "key": "aa71b7ac0cf3ce97",
+     "accepted": false,
+     "code": "ungrounded_value",
+     "severity": "warning",
+     "field": "total",
+     "message": "Total could not be confirmed against the document text.",
+     "expected": null,
+     "actual": null
+    },
+    {
+     "key": "918a97f554df152d",
+     "accepted": false,
+     "code": "ungrounded_line_items",
+     "severity": "warning",
+     "field": "line_items",
+     "message": "Line items could not be confirmed against the document text: 1, 2, 3, 4, 5, 6, 7, 8.",
+     "expected": null,
+     "actual": null
+    }
+   ],
+   "corrections": [],
+   "sources": {
+    "invoice_number": {
+     "evidence": "Our reference : 2025-29836",
+     "page": 4,
+     "confidence": 0.6,
+     "grounded": false
+    },
+    "invoice_date": {
+     "evidence": "Issued on : 14-03-2025",
+     "page": 4,
+     "confidence": 0.7,
+     "grounded": false
+    },
+    "supplier_name": {
+     "evidence": "Sahyadri Office Systems",
+     "page": 4,
+     "confidence": 0.7,
+     "grounded": false
+    },
+    "customer_name": {
+     "evidence": "Indigo Fort Hospitality Pvt Ltd",
+     "page": 4,
+     "confidence": 0.7,
+     "grounded": false
+    },
+    "currency": {
+     "evidence": "INR 2,045.98",
+     "page": 4,
+     "confidence": 0.7,
+     "grounded": false
+    },
+    "subtotal": {
+     "evidence": "Goods total INR 1,733.88",
+     "page": 4,
+     "confidence": 0.6,
+     "grounded": false
+    },
+    "tax": {
+     "evidence": "Total GST INR 312.10",
+     "page": 4,
+     "confidence": 0.7,
+     "grounded": false
+    },
+    "discount": {
+     "evidence": null,
+     "page": null,
+     "confidence": 0.0,
+     "grounded": false
+    },
+    "shipping": {
+     "evidence": null,
+     "page": null,
+     "confidence": 0.0,
+     "grounded": false
+    },
+    "total": {
+     "evidence": "Total INR 2,045.98",
+     "page": 4,
+     "confidence": 0.7,
+     "grounded": false
+    }
+   }
+  }
+ ]
+}

@@ -1,0 +1,233 @@
+{
+ "id": "digital_pdf-dev-08",
+ "outcome": "needs_review",
+ "error_code": null,
+ "error_message": null,
+ "document": {
+  "id": "1f38adc4-a88d-4395-ab95-f7f92b98800c",
+  "filename": "digital_pdf-dev-08.pdf",
+  "file_type": "pdf",
+  "size_bytes": 2944,
+  "status": "needs_review",
+  "stage": "index",
+  "pages_total": 1,
+  "pages_done": 1,
+  "error_code": null,
+  "error_message": null,
+  "attempt": 1,
+  "failed_invoices": 0,
+  "llm_tokens": 5173,
+  "llm_cost_usd": "0.001251",
+  "created_at": "2026-12-31T07:18:39.192014Z",
+  "started_at": "2026-12-31T07:18:39.236625Z",
+  "finished_at": "2026-12-31T07:18:47.005737Z"
+ },
+ "history": [
+  {
+   "attempt": 1,
+   "stage": "read",
+   "status": "started",
+   "message": null,
+   "duration_ms": null,
+   "created_at": "2026-12-31T07:18:39.236995Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "read",
+   "status": "completed",
+   "message": "1 page",
+   "duration_ms": 59,
+   "created_at": "2026-12-31T07:18:39.295564Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "extract",
+   "status": "started",
+   "message": null,
+   "duration_ms": null,
+   "created_at": "2026-12-31T07:18:39.295710Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "extract",
+   "status": "completed",
+   "message": "1 invoice",
+   "duration_ms": 7359,
+   "created_at": "2026-12-31T07:18:46.655081Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "validate",
+   "status": "started",
+   "message": null,
+   "duration_ms": null,
+   "created_at": "2026-12-31T07:18:46.655236Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "validate",
+   "status": "completed",
+   "message": "1 of 1 need review",
+   "duration_ms": 66,
+   "created_at": "2026-12-31T07:18:46.721277Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "index",
+   "status": "started",
+   "message": null,
+   "duration_ms": null,
+   "created_at": "2026-12-31T07:18:46.721455Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "index",
+   "status": "completed",
+   "message": "3 passages",
+   "duration_ms": 279,
+   "created_at": "2026-12-31T07:18:47.005673Z"
+  }
+ ],
+ "invoices": [
+  {
+   "id": "3ff7e273-67a2-4b3e-81a2-1c41190bfae0",
+   "document_id": "1f38adc4-a88d-4395-ab95-f7f92b98800c",
+   "position": 0,
+   "page_start": 1,
+   "page_end": 1,
+   "invoice_number": "XV-30245",
+   "invoice_date": "2025-07-10",
+   "supplier_name": "Saltholm Catering ApS & Co",
+   "customer_name": "Larkbridge Community Trust",
+   "currency": "EUR",
+   "subtotal": "1968.58",
+   "tax": "452.77",
+   "discount": null,
+   "shipping": null,
+   "total": "2421.35",
+   "needs_review": true,
+   "version": 1,
+   "model": "anthropic/claude-haiku-5.5",
+   "corrected_fields": [],
+   "line_items": [
+    {
+     "description": "Smoked salmon platter, serves 10, recycled",
+     "quantity": "3",
+     "unit_price": "74.82",
+     "amount": "224.46"
+    },
+    {
+     "description": "Table linen, white, rental, small",
+     "quantity": "10",
+     "unit_price": "5.39",
+     "amount": "53.9"
+    },
+    {
+     "description": "Coffee and pastry service, per person",
+     "quantity": "6",
+     "unit_price": "6.54",
+     "amount": "39.24"
+    },
+    {
+     "description": "Smoked salmon platter, serves 10, small",
+     "quantity": "10",
+     "unit_price": "76.42",
+     "amount": "764.2"
+    },
+    {
+     "description": "Coffee and pastry service, per person, week 17",
+     "quantity": "4",
+     "unit_price": "9.42",
+     "amount": "37.68"
+    },
+    {
+     "description": "Smoked salmon platter, serves 10",
+     "quantity": "2",
+     "unit_price": "60.55",
+     "amount": "121.1"
+    },
+    {
+     "description": "Table linen, white, rental, ref. 2210",
+     "quantity": "100",
+     "unit_price": "7.28",
+     "amount": "728"
+    }
+   ],
+   "issues": [
+    {
+     "key": "e77670b1d0519cf4",
+     "accepted": false,
+     "code": "date_ambiguous",
+     "severity": "error",
+     "field": "invoice_date",
+     "message": "The day and month could be the other way round. Confirm the invoice date.",
+     "expected": null,
+     "actual": "2025-07-10"
+    }
+   ],
+   "corrections": [],
+   "sources": {
+    "invoice_number": {
+     "evidence": "Invoice number: XV-30245",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "invoice_date": {
+     "evidence": "Date of issue: 10/07/2025",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "supplier_name": {
+     "evidence": "Saltholm Catering ApS & Co TAX INVOICE",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "customer_name": {
+     "evidence": "Larkbridge Community Trust",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "currency": {
+     "evidence": "Total EUR 2,421.35",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "subtotal": {
+     "evidence": "Net amount EUR 1,968.58",
+     "page": 1,
+     "confidence": 0.995,
+     "grounded": true
+    },
+    "tax": {
+     "evidence": "VAT 23% EUR 452.77",
+     "page": 1,
+     "confidence": 0.995,
+     "grounded": true
+    },
+    "discount": {
+     "evidence": null,
+     "page": null,
+     "confidence": 0.0,
+     "grounded": false
+    },
+    "shipping": {
+     "evidence": null,
+     "page": null,
+     "confidence": 0.0,
+     "grounded": false
+    },
+    "total": {
+     "evidence": "Total EUR 2,421.35",
+     "page": 1,
+     "confidence": 0.995,
+     "grounded": true
+    }
+   }
+  }
+ ]
+}

@@ -1,0 +1,186 @@
+{
+ "id": "digital_pdf-dev-03",
+ "outcome": "completed",
+ "error_code": null,
+ "error_message": null,
+ "document": {
+  "id": "4faf1441-ad9b-4a7b-8e76-7481f60b994c",
+  "filename": "digital_pdf-dev-03.pdf",
+  "file_type": "pdf",
+  "size_bytes": 2217,
+  "status": "completed",
+  "stage": "index",
+  "pages_total": 1,
+  "pages_done": 1,
+  "error_code": null,
+  "error_message": null,
+  "attempt": 1,
+  "failed_invoices": 0,
+  "llm_tokens": 4091,
+  "llm_cost_usd": "0.000776",
+  "created_at": "2026-12-31T07:18:26.510693Z",
+  "started_at": "2026-12-31T07:18:27.648095Z",
+  "finished_at": "2026-12-31T07:18:37.331412Z"
+ },
+ "history": [
+  {
+   "attempt": 1,
+   "stage": "read",
+   "status": "started",
+   "message": null,
+   "duration_ms": null,
+   "created_at": "2026-12-31T07:18:27.648129Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "read",
+   "status": "completed",
+   "message": "1 page",
+   "duration_ms": 78,
+   "created_at": "2026-12-31T07:18:27.726178Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "extract",
+   "status": "started",
+   "message": null,
+   "duration_ms": null,
+   "created_at": "2026-12-31T07:18:27.727075Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "extract",
+   "status": "completed",
+   "message": "1 invoice",
+   "duration_ms": 5789,
+   "created_at": "2026-12-31T07:18:33.515628Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "validate",
+   "status": "started",
+   "message": null,
+   "duration_ms": null,
+   "created_at": "2026-12-31T07:18:33.515896Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "validate",
+   "status": "completed",
+   "message": "0 of 1 need review",
+   "duration_ms": 127,
+   "created_at": "2026-12-31T07:18:33.642928Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "index",
+   "status": "started",
+   "message": null,
+   "duration_ms": null,
+   "created_at": "2026-12-31T07:18:33.643229Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "index",
+   "status": "completed",
+   "message": "2 passages",
+   "duration_ms": 3679,
+   "created_at": "2026-12-31T07:18:37.331206Z"
+  }
+ ],
+ "invoices": [
+  {
+   "id": "55732be7-fe7c-4f15-a327-8d0de0e83c5d",
+   "document_id": "4faf1441-ad9b-4a7b-8e76-7481f60b994c",
+   "position": 0,
+   "page_start": 1,
+   "page_end": 1,
+   "invoice_number": "2025-89059",
+   "invoice_date": "2025-10-10",
+   "supplier_name": "Ostrand Facility Care AB",
+   "customer_name": "Osmund Kjeller Rederi AB",
+   "currency": "SEK",
+   "subtotal": "19.2",
+   "tax": "4.8",
+   "discount": null,
+   "shipping": null,
+   "total": "24",
+   "needs_review": false,
+   "version": 2,
+   "model": "anthropic/claude-haiku-5.5",
+   "corrected_fields": [],
+   "line_items": [
+    {
+     "description": "Window cleaning, exterior",
+     "quantity": "8",
+     "unit_price": "2.4",
+     "amount": "19.2"
+    }
+   ],
+   "issues": [],
+   "corrections": [],
+   "sources": {
+    "invoice_number": {
+     "evidence": "INVOICE # DATE OF ISSUE PAYMENT DUE 2025-89059 10 Oct 2025 09 Nov 2025",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "invoice_date": {
+     "evidence": "DATE OF ISSUE PAYMENT DUE 2025-89059 10 Oct 2025 09 Nov 2025",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "supplier_name": {
+     "evidence": "Ostrand Facility Care AB Invoice",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "customer_name": {
+     "evidence": "SOLD TO FROM Osmund Kjeller Rederi AB Fiskargatan 117",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "currency": {
+     "evidence": "Net amount 19,20 SEK",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "subtotal": {
+     "evidence": "Net amount 19,20 SEK",
+     "page": 1,
+     "confidence": 0.995,
+     "grounded": true
+    },
+    "tax": {
+     "evidence": "VAT 25% 4,80 SEK",
+     "page": 1,
+     "confidence": 0.995,
+     "grounded": true
+    },
+    "discount": {
+     "evidence": null,
+     "page": null,
+     "confidence": 0.0,
+     "grounded": false
+    },
+    "shipping": {
+     "evidence": null,
+     "page": null,
+     "confidence": 0.0,
+     "grounded": false
+    },
+    "total": {
+     "evidence": "Grand total 24,00 SEK",
+     "page": 1,
+     "confidence": 0.995,
+     "grounded": true
+    }
+   }
+  }
+ ]
+}

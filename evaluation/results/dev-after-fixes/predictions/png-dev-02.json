@@ -1,0 +1,323 @@
+{
+ "id": "png-dev-02",
+ "outcome": "needs_review",
+ "error_code": null,
+ "error_message": null,
+ "document": {
+  "id": "8d784737-1541-472f-b3f2-36b063207f24",
+  "filename": "png-dev-02.png",
+  "file_type": "png",
+  "size_bytes": 408164,
+  "status": "needs_review",
+  "stage": "index",
+  "pages_total": 1,
+  "pages_done": 1,
+  "error_code": null,
+  "error_message": null,
+  "attempt": 1,
+  "failed_invoices": 0,
+  "llm_tokens": 6799,
+  "llm_cost_usd": "0.001092",
+  "created_at": "2026-12-31T07:19:16.086515Z",
+  "started_at": "2026-12-31T07:19:16.131320Z",
+  "finished_at": "2026-12-31T07:19:25.096700Z"
+ },
+ "history": [
+  {
+   "attempt": 1,
+   "stage": "read",
+   "status": "started",
+   "message": null,
+   "duration_ms": null,
+   "created_at": "2026-12-31T07:19:16.131621Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "read",
+   "status": "completed",
+   "message": "1 page, 1 by OCR",
+   "duration_ms": 3411,
+   "created_at": "2026-12-31T07:19:19.542300Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "extract",
+   "status": "started",
+   "message": null,
+   "duration_ms": null,
+   "created_at": "2026-12-31T07:19:19.542508Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "extract",
+   "status": "completed",
+   "message": "1 invoice",
+   "duration_ms": 5256,
+   "created_at": "2026-12-31T07:19:24.798708Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "validate",
+   "status": "started",
+   "message": null,
+   "duration_ms": null,
+   "created_at": "2026-12-31T07:19:24.799208Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "validate",
+   "status": "completed",
+   "message": "1 of 1 need review",
+   "duration_ms": 55,
+   "created_at": "2026-12-31T07:19:24.853958Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "index",
+   "status": "started",
+   "message": null,
+   "duration_ms": null,
+   "created_at": "2026-12-31T07:19:24.854058Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "index",
+   "status": "completed",
+   "message": "3 passages",
+   "duration_ms": 236,
+   "created_at": "2026-12-31T07:19:25.096593Z"
+  }
+ ],
+ "invoices": [
+  {
+   "id": "ed23d088-7d27-46be-92b7-1bd4ffa2ca39",
+   "document_id": "8d784737-1541-472f-b3f2-36b063207f24",
+   "position": 0,
+   "page_start": 1,
+   "page_end": 1,
+   "invoice_number": "78143260",
+   "invoice_date": "2025-08-16",
+   "supplier_name": "Thistlewick Office Supply Co.",
+   "customer_name": "Peregrine Dental Group",
+   "currency": null,
+   "subtotal": "2424.38",
+   "tax": "202.11",
+   "discount": null,
+   "shipping": "25.4",
+   "total": "2651.89",
+   "needs_review": true,
+   "version": 1,
+   "model": "anthropic/claude-haiku-5.5",
+   "corrected_fields": [],
+   "line_items": [
+    {
+     "description": "Whiteboard 120 x 90 cm, magnetic",
+     "quantity": "1",
+     "unit_price": "44.56",
+     "amount": "44.56"
+    },
+    {
+     "description": "Gel pens, medium point, pack of 12",
+     "quantity": "250",
+     "unit_price": "6.47",
+     "amount": "1617.5"
+    },
+    {
+     "description": "Self-seal envelopes C5, box of 500",
+     "quantity": "2",
+     "unit_price": "27.24",
+     "amount": "54.48"
+    },
+    {
+     "description": "Toner cartridge, black, high yield",
+     "quantity": "1",
+     "unit_price": "118.64",
+     "amount": "118.64"
+    },
+    {
+     "description": "Lever arch file, 75 mm spine",
+     "quantity": "8",
+     "unit_price": "3.56",
+     "amount": "28.48"
+    },
+    {
+     "description": "A4 copier paper 80 g/m2, box of 5 reams",
+     "quantity": "10",
+     "unit_price": "31.68",
+     "amount": "316.8"
+    },
+    {
+     "description": "Adjustable monitor stand with cable tray",
+     "quantity": "4",
+     "unit_price": "60.98",
+     "amount": "243.92"
+    }
+   ],
+   "issues": [
+    {
+     "key": "171a92c55dc8399c",
+     "accepted": false,
+     "code": "currency_ambiguous",
+     "severity": "error",
+     "field": "currency",
+     "message": "The currency symbol is used by more than one currency.",
+     "expected": null,
+     "actual": "$2,651.89"
+    },
+    {
+     "key": "0bb3a1bac840879c",
+     "accepted": false,
+     "code": "ungrounded_value",
+     "severity": "warning",
+     "field": "invoice_number",
+     "message": "Invoice number could not be confirmed against the document text.",
+     "expected": null,
+     "actual": null
+    },
+    {
+     "key": "919ab111eb674405",
+     "accepted": false,
+     "code": "ungrounded_value",
+     "severity": "warning",
+     "field": "invoice_date",
+     "message": "Invoice date could not be confirmed against the document text.",
+     "expected": null,
+     "actual": null
+    },
+    {
+     "key": "7ee98d22e2937898",
+     "accepted": false,
+     "code": "ungrounded_value",
+     "severity": "warning",
+     "field": "supplier_name",
+     "message": "Supplier name could not be confirmed against the document text.",
+     "expected": null,
+     "actual": null
+    },
+    {
+     "key": "55462dd457bc4338",
+     "accepted": false,
+     "code": "ungrounded_value",
+     "severity": "warning",
+     "field": "customer_name",
+     "message": "Customer name could not be confirmed against the document text.",
+     "expected": null,
+     "actual": null
+    },
+    {
+     "key": "fb37b73468ae8848",
+     "accepted": false,
+     "code": "ungrounded_value",
+     "severity": "warning",
+     "field": "subtotal",
+     "message": "Subtotal could not be confirmed against the document text.",
+     "expected": null,
+     "actual": null
+    },
+    {
+     "key": "fb926be772d79291",
+     "accepted": false,
+     "code": "ungrounded_value",
+     "severity": "warning",
+     "field": "tax",
+     "message": "Tax could not be confirmed against the document text.",
+     "expected": null,
+     "actual": null
+    },
+    {
+     "key": "8909167422092edb",
+     "accepted": false,
+     "code": "ungrounded_value",
+     "severity": "warning",
+     "field": "shipping",
+     "message": "Shipping could not be confirmed against the document text.",
+     "expected": null,
+     "actual": null
+    },
+    {
+     "key": "aa71b7ac0cf3ce97",
+     "accepted": false,
+     "code": "ungrounded_value",
+     "severity": "warning",
+     "field": "total",
+     "message": "Total could not be confirmed against the document text.",
+     "expected": null,
+     "actual": null
+    },
+    {
+     "key": "e1bc6e7c687e10b3",
+     "accepted": false,
+     "code": "ungrounded_line_items",
+     "severity": "warning",
+     "field": "line_items",
+     "message": "Line items could not be confirmed against the document text: 1, 2, 3, 4, 5, 6, 7.",
+     "expected": null,
+     "actual": null
+    }
+   ],
+   "corrections": [],
+   "sources": {
+    "invoice_number": {
+     "evidence": "Tax Invoice 78143260",
+     "page": 1,
+     "confidence": 0.7,
+     "grounded": false
+    },
+    "invoice_date": {
+     "evidence": "Date 08/16/2025",
+     "page": 1,
+     "confidence": 0.7,
+     "grounded": false
+    },
+    "supplier_name": {
+     "evidence": "Thistlewick Office Supply Co.",
+     "page": 1,
+     "confidence": 0.7,
+     "grounded": false
+    },
+    "customer_name": {
+     "evidence": "Peregrine Dental Group",
+     "page": 1,
+     "confidence": 0.7,
+     "grounded": false
+    },
+    "currency": {
+     "evidence": "$2,651.89",
+     "page": 1,
+     "confidence": 0.0,
+     "grounded": false
+    },
+    "subtotal": {
+     "evidence": "Subtotal $2,424.38",
+     "page": 1,
+     "confidence": 0.7,
+     "grounded": false
+    },
+    "tax": {
+     "evidence": "Sales tax 8.25% $202.11",
+     "page": 1,
+     "confidence": 0.7,
+     "grounded": false
+    },
+    "discount": {
+     "evidence": null,
+     "page": null,
+     "confidence": 0.0,
+     "grounded": false
+    },
+    "shipping": {
+     "evidence": "Shipping $25.40",
+     "page": 1,
+     "confidence": 0.7,
+     "grounded": false
+    },
+    "total": {
+     "evidence": "Total $2,651.89",
+     "page": 1,
+     "confidence": 0.7,
+     "grounded": false
+    }
+   }
+  }
+ ]
+}

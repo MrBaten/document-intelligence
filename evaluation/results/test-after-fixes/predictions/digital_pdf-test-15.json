@@ -1,0 +1,221 @@
+{
+ "id": "digital_pdf-test-15",
+ "outcome": "needs_review",
+ "error_code": null,
+ "error_message": null,
+ "document": {
+  "id": "5ed20c27-980d-4bab-b60e-e988fbfa30b5",
+  "filename": "digital_pdf-test-15.pdf",
+  "file_type": "pdf",
+  "size_bytes": 2479,
+  "status": "needs_review",
+  "stage": "index",
+  "pages_total": 1,
+  "pages_done": 1,
+  "error_code": null,
+  "error_message": null,
+  "attempt": 1,
+  "failed_invoices": 0,
+  "llm_tokens": 5117,
+  "llm_cost_usd": "0.00126",
+  "created_at": "2026-12-31T07:20:11.200496Z",
+  "started_at": "2026-12-31T07:20:11.211031Z",
+  "finished_at": "2026-12-31T07:20:18.798318Z"
+ },
+ "history": [
+  {
+   "attempt": 1,
+   "stage": "read",
+   "status": "started",
+   "message": null,
+   "duration_ms": null,
+   "created_at": "2026-12-31T07:20:11.211057Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "read",
+   "status": "completed",
+   "message": "1 page",
+   "duration_ms": 15,
+   "created_at": "2026-12-31T07:20:11.225659Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "extract",
+   "status": "started",
+   "message": null,
+   "duration_ms": null,
+   "created_at": "2026-12-31T07:20:11.225727Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "extract",
+   "status": "completed",
+   "message": "1 invoice",
+   "duration_ms": 7509,
+   "created_at": "2026-12-31T07:20:18.734370Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "validate",
+   "status": "started",
+   "message": null,
+   "duration_ms": null,
+   "created_at": "2026-12-31T07:20:18.734448Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "validate",
+   "status": "completed",
+   "message": "1 of 1 need review",
+   "duration_ms": 13,
+   "created_at": "2026-12-31T07:20:18.747024Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "index",
+   "status": "started",
+   "message": null,
+   "duration_ms": null,
+   "created_at": "2026-12-31T07:20:18.747068Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "index",
+   "status": "completed",
+   "message": "2 passages",
+   "duration_ms": 49,
+   "created_at": "2026-12-31T07:20:18.798290Z"
+  }
+ ],
+ "invoices": [
+  {
+   "id": "3e5e1a4b-52f0-4cb7-85da-4119d90ecab1",
+   "document_id": "5ed20c27-980d-4bab-b60e-e988fbfa30b5",
+   "position": 0,
+   "page_start": 1,
+   "page_end": 1,
+   "invoice_number": "INV-082337",
+   "invoice_date": "2026-06-01",
+   "supplier_name": "Nordkap Renhold & Drift AB",
+   "customer_name": "Gulf Heron Contracting LLC",
+   "currency": "SEK",
+   "subtotal": "593.08",
+   "tax": "161.63",
+   "discount": null,
+   "shipping": "53.44",
+   "total": "882.88",
+   "needs_review": true,
+   "version": 1,
+   "model": "anthropic/claude-haiku-5.5",
+   "corrected_fields": [],
+   "line_items": [
+    {
+     "description": "Microfibre mop heads, pack of 10",
+     "quantity": "6",
+     "unit_price": "37.12",
+     "amount": "222.72"
+    },
+    {
+     "description": "Hand soap refill 5 l",
+     "quantity": "4",
+     "unit_price": "22.49",
+     "amount": "89.96"
+    },
+    {
+     "description": "Carpet shampoo treatment",
+     "quantity": "30.75",
+     "unit_price": "4.07",
+     "amount": "125.15"
+    },
+    {
+     "description": "Waste sacks 120 l, roll of 25",
+     "quantity": "25",
+     "unit_price": "5.93",
+     "amount": "148.25"
+    },
+    {
+     "description": "Window cleaning, exterior",
+     "quantity": "2",
+     "unit_price": "3.5",
+     "amount": "7"
+    }
+   ],
+   "issues": [
+    {
+     "key": "4d657f0fd3666e46",
+     "accepted": false,
+     "code": "total_mismatch",
+     "severity": "error",
+     "field": "total",
+     "message": "Subtotal less discount plus tax and shipping does not equal the total.",
+     "expected": "808.15",
+     "actual": "882.88"
+    }
+   ],
+   "corrections": [],
+   "sources": {
+    "invoice_number": {
+     "evidence": "INV-082337",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "invoice_date": {
+     "evidence": "2026-06-01",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "supplier_name": {
+     "evidence": "Nordkap Renhold & Drift AB",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "customer_name": {
+     "evidence": "Gulf Heron Contracting LLC",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "currency": {
+     "evidence": "Goods total 593,08 SEK",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "subtotal": {
+     "evidence": "Goods total 593,08 SEK",
+     "page": 1,
+     "confidence": 0.842,
+     "grounded": true
+    },
+    "tax": {
+     "evidence": "VAT 25% 161,63 SEK",
+     "page": 1,
+     "confidence": 0.842,
+     "grounded": true
+    },
+    "discount": {
+     "evidence": null,
+     "page": null,
+     "confidence": 0.0,
+     "grounded": false
+    },
+    "shipping": {
+     "evidence": "Postage & packing 53,44 SEK",
+     "page": 1,
+     "confidence": 0.842,
+     "grounded": true
+    },
+    "total": {
+     "evidence": "Total 882,88 SEK",
+     "page": 1,
+     "confidence": 0.842,
+     "grounded": true
+    }
+   }
+  }
+ ]
+}

@@ -1,0 +1,227 @@
+{
+ "id": "digital_pdf-dev-06",
+ "outcome": "needs_review",
+ "error_code": null,
+ "error_message": null,
+ "document": {
+  "id": "5a9a90bd-093a-4759-9d85-c4df0775d793",
+  "filename": "digital_pdf-dev-06.pdf",
+  "file_type": "pdf",
+  "size_bytes": 3138,
+  "status": "needs_review",
+  "stage": "index",
+  "pages_total": 1,
+  "pages_done": 1,
+  "error_code": null,
+  "error_message": null,
+  "attempt": 1,
+  "failed_invoices": 0,
+  "llm_tokens": 4854,
+  "llm_cost_usd": "0.001119",
+  "created_at": "2026-12-31T07:18:26.525907Z",
+  "started_at": "2026-12-31T07:18:27.651540Z",
+  "finished_at": "2026-12-31T07:18:37.759343Z"
+ },
+ "history": [
+  {
+   "attempt": 1,
+   "stage": "read",
+   "status": "started",
+   "message": null,
+   "duration_ms": null,
+   "created_at": "2026-12-31T07:18:27.651595Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "read",
+   "status": "completed",
+   "message": "1 page",
+   "duration_ms": 72,
+   "created_at": "2026-12-31T07:18:27.723339Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "extract",
+   "status": "started",
+   "message": null,
+   "duration_ms": null,
+   "created_at": "2026-12-31T07:18:27.723395Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "extract",
+   "status": "completed",
+   "message": "1 invoice",
+   "duration_ms": 7736,
+   "created_at": "2026-12-31T07:18:35.459475Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "validate",
+   "status": "started",
+   "message": null,
+   "duration_ms": null,
+   "created_at": "2026-12-31T07:18:35.459581Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "validate",
+   "status": "completed",
+   "message": "1 of 1 need review",
+   "duration_ms": 68,
+   "created_at": "2026-12-31T07:18:35.527806Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "index",
+   "status": "started",
+   "message": null,
+   "duration_ms": null,
+   "created_at": "2026-12-31T07:18:35.527927Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "index",
+   "status": "completed",
+   "message": "3 passages",
+   "duration_ms": 2223,
+   "created_at": "2026-12-31T07:18:37.759198Z"
+  }
+ ],
+ "invoices": [
+  {
+   "id": "21102fd6-e9ab-4583-95f0-7835e56774a2",
+   "document_id": "5a9a90bd-093a-4759-9d85-c4df0775d793",
+   "position": 0,
+   "page_start": 1,
+   "page_end": 1,
+   "invoice_number": "19881/25-26",
+   "invoice_date": "2025-01-17",
+   "supplier_name": "Saltholm Catering ApS & Co",
+   "customer_name": "Osmund Kjeller Rederi AB",
+   "currency": null,
+   "subtotal": "1004.67",
+   "tax": "250.52",
+   "discount": null,
+   "shipping": "84.55",
+   "total": "1339.74",
+   "needs_review": true,
+   "version": 1,
+   "model": "anthropic/claude-haiku-5.5",
+   "corrected_fields": [],
+   "line_items": [
+    {
+     "description": "Still mineral water 0.75 l",
+     "quantity": "8",
+     "unit_price": "2.8",
+     "amount": "22.4"
+    },
+    {
+     "description": "Coffee and pastry service, per person",
+     "quantity": "25",
+     "unit_price": "5.39",
+     "amount": "134.75"
+    },
+    {
+     "description": "Buffet lunch, per person",
+     "quantity": "2",
+     "unit_price": "23.07",
+     "amount": "46.14"
+    },
+    {
+     "description": "Table linen, white, rental",
+     "quantity": "2",
+     "unit_price": "3.91",
+     "amount": "7.82"
+    },
+    {
+     "description": "Service staff",
+     "quantity": "19",
+     "unit_price": "30.84",
+     "amount": "585.96"
+    },
+    {
+     "description": "Smoked salmon platter, serves 10",
+     "quantity": "3",
+     "unit_price": "69.2",
+     "amount": "207.6"
+    }
+   ],
+   "issues": [
+    {
+     "key": "589ce60249350c48",
+     "accepted": false,
+     "code": "missing_field",
+     "severity": "error",
+     "field": "currency",
+     "message": "Currency is missing.",
+     "expected": null,
+     "actual": null
+    }
+   ],
+   "corrections": [],
+   "sources": {
+    "invoice_number": {
+     "evidence": "19881/25-26",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "invoice_date": {
+     "evidence": "17/01/2025",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "supplier_name": {
+     "evidence": "Saltholm Catering ApS & Co",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "customer_name": {
+     "evidence": "Osmund Kjeller Rederi AB",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "currency": {
+     "evidence": null,
+     "page": null,
+     "confidence": 0.0,
+     "grounded": false
+    },
+    "subtotal": {
+     "evidence": "Net amount 1,004.67",
+     "page": 1,
+     "confidence": 0.995,
+     "grounded": true
+    },
+    "tax": {
+     "evidence": "VAT 23% 250.52",
+     "page": 1,
+     "confidence": 0.995,
+     "grounded": true
+    },
+    "discount": {
+     "evidence": null,
+     "page": null,
+     "confidence": 0.0,
+     "grounded": false
+    },
+    "shipping": {
+     "evidence": "Delivery 84.55",
+     "page": 1,
+     "confidence": 0.995,
+     "grounded": true
+    },
+    "total": {
+     "evidence": "Total 1,339.74",
+     "page": 1,
+     "confidence": 0.995,
+     "grounded": true
+    }
+   }
+  }
+ ]
+}

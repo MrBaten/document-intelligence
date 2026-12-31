@@ -1,0 +1,209 @@
+{
+ "id": "digital_pdf-test-12",
+ "outcome": "needs_review",
+ "error_code": null,
+ "error_message": null,
+ "document": {
+  "id": "b61141e1-9139-47d7-b443-0da4fdc4b082",
+  "filename": "digital_pdf-test-12.pdf",
+  "file_type": "pdf",
+  "size_bytes": 2524,
+  "status": "needs_review",
+  "stage": "index",
+  "pages_total": 1,
+  "pages_done": 1,
+  "error_code": null,
+  "error_message": null,
+  "attempt": 1,
+  "failed_invoices": 0,
+  "llm_tokens": 5186,
+  "llm_cost_usd": "0.001268",
+  "created_at": "2026-12-31T07:20:07.167867Z",
+  "started_at": "2026-12-31T07:20:07.178952Z",
+  "finished_at": "2026-12-31T07:20:15.260847Z"
+ },
+ "history": [
+  {
+   "attempt": 1,
+   "stage": "read",
+   "status": "started",
+   "message": null,
+   "duration_ms": null,
+   "created_at": "2026-12-31T07:20:07.179094Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "read",
+   "status": "completed",
+   "message": "1 page",
+   "duration_ms": 40,
+   "created_at": "2026-12-31T07:20:07.218880Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "extract",
+   "status": "started",
+   "message": null,
+   "duration_ms": null,
+   "created_at": "2026-12-31T07:20:07.218951Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "extract",
+   "status": "completed",
+   "message": "1 invoice",
+   "duration_ms": 7893,
+   "created_at": "2026-12-31T07:20:15.111690Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "validate",
+   "status": "started",
+   "message": null,
+   "duration_ms": null,
+   "created_at": "2026-12-31T07:20:15.111824Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "validate",
+   "status": "completed",
+   "message": "1 of 1 need review",
+   "duration_ms": 23,
+   "created_at": "2026-12-31T07:20:15.135253Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "index",
+   "status": "started",
+   "message": null,
+   "duration_ms": null,
+   "created_at": "2026-12-31T07:20:15.135292Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "index",
+   "status": "completed",
+   "message": "3 passages",
+   "duration_ms": 122,
+   "created_at": "2026-12-31T07:20:15.260796Z"
+  }
+ ],
+ "invoices": [
+  {
+   "id": "2fde23fd-e7e1-47eb-b376-caa65ed9fd72",
+   "document_id": "b61141e1-9139-47d7-b443-0da4fdc4b082",
+   "position": 0,
+   "page_start": 1,
+   "page_end": 1,
+   "invoice_number": "INV-072672",
+   "invoice_date": "2026-06-13",
+   "supplier_name": "Al Noor Meridian Trading LLC",
+   "customer_name": "Ashgrove & Tarrant Solicitors",
+   "currency": null,
+   "subtotal": "1587.75",
+   "tax": "75.42",
+   "discount": "79.39",
+   "shipping": null,
+   "total": "1583.78",
+   "needs_review": true,
+   "version": 1,
+   "model": "anthropic/claude-haiku-5.5",
+   "corrected_fields": [],
+   "line_items": [
+    {
+     "description": "Miniature circuit breaker 32 A type",
+     "quantity": "100",
+     "unit_price": "4.03",
+     "amount": "403"
+    },
+    {
+     "description": "Emergency exit luminaire, self test",
+     "quantity": "20",
+     "unit_price": "42.13",
+     "amount": "842.6"
+    },
+    {
+     "description": "Twin and earth cable 2.5 mm2, 100 m drum",
+     "quantity": "5",
+     "unit_price": "68.43",
+     "amount": "342.15"
+    }
+   ],
+   "issues": [
+    {
+     "key": "589ce60249350c48",
+     "accepted": false,
+     "code": "missing_field",
+     "severity": "error",
+     "field": "currency",
+     "message": "Currency is missing.",
+     "expected": null,
+     "actual": null
+    }
+   ],
+   "corrections": [],
+   "sources": {
+    "invoice_number": {
+     "evidence": "Sales Invoice INV-072672",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "invoice_date": {
+     "evidence": "Invoice date 13 Jun 2026",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "supplier_name": {
+     "evidence": "Al Noor Meridian Trading LLC",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "customer_name": {
+     "evidence": "Ashgrove & Tarrant Solicitors",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "currency": {
+     "evidence": null,
+     "page": null,
+     "confidence": 0.0,
+     "grounded": false
+    },
+    "subtotal": {
+     "evidence": "Subtotal 1,587.75",
+     "page": 1,
+     "confidence": 0.995,
+     "grounded": true
+    },
+    "tax": {
+     "evidence": "VAT 5% 75.42",
+     "page": 1,
+     "confidence": 0.995,
+     "grounded": true
+    },
+    "discount": {
+     "evidence": "Trade discount -79.39",
+     "page": 1,
+     "confidence": 0.995,
+     "grounded": true
+    },
+    "shipping": {
+     "evidence": null,
+     "page": null,
+     "confidence": 0.0,
+     "grounded": false
+    },
+    "total": {
+     "evidence": "Balance due 1,583.78",
+     "page": 1,
+     "confidence": 0.995,
+     "grounded": true
+    }
+   }
+  }
+ ]
+}

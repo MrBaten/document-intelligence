@@ -1,0 +1,348 @@
+{
+ "id": "digital_pdf-dev-04",
+ "outcome": "completed",
+ "error_code": null,
+ "error_message": null,
+ "document": {
+  "id": "900efbc3-cfea-46db-b495-6b65185619a0",
+  "filename": "digital_pdf-dev-04.pdf",
+  "file_type": "pdf",
+  "size_bytes": 4648,
+  "status": "completed",
+  "stage": "index",
+  "pages_total": 2,
+  "pages_done": 2,
+  "error_code": null,
+  "error_message": null,
+  "attempt": 1,
+  "failed_invoices": 0,
+  "llm_tokens": 8471,
+  "llm_cost_usd": "0.002502",
+  "created_at": "2026-12-31T07:18:26.521060Z",
+  "started_at": "2026-12-31T07:18:27.621512Z",
+  "finished_at": "2026-12-31T07:18:43.135569Z"
+ },
+ "history": [
+  {
+   "attempt": 1,
+   "stage": "read",
+   "status": "started",
+   "message": null,
+   "duration_ms": null,
+   "created_at": "2026-12-31T07:18:27.621671Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "read",
+   "status": "completed",
+   "message": "2 pages",
+   "duration_ms": 80,
+   "created_at": "2026-12-31T07:18:27.702136Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "extract",
+   "status": "started",
+   "message": null,
+   "duration_ms": null,
+   "created_at": "2026-12-31T07:18:27.702196Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "extract",
+   "status": "completed",
+   "message": "1 invoice",
+   "duration_ms": 15033,
+   "created_at": "2026-12-31T07:18:42.735709Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "validate",
+   "status": "started",
+   "message": null,
+   "duration_ms": null,
+   "created_at": "2026-12-31T07:18:42.735845Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "validate",
+   "status": "completed",
+   "message": "0 of 1 need review",
+   "duration_ms": 46,
+   "created_at": "2026-12-31T07:18:42.781953Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "index",
+   "status": "started",
+   "message": null,
+   "duration_ms": null,
+   "created_at": "2026-12-31T07:18:42.782185Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "index",
+   "status": "completed",
+   "message": "5 passages",
+   "duration_ms": 345,
+   "created_at": "2026-12-31T07:18:43.135485Z"
+  }
+ ],
+ "invoices": [
+  {
+   "id": "9c3d5568-90c8-49b1-b4ad-4527de6ab4de",
+   "document_id": "900efbc3-cfea-46db-b495-6b65185619a0",
+   "position": 0,
+   "page_start": 1,
+   "page_end": 2,
+   "invoice_number": "RE2653972",
+   "invoice_date": "2026-08-19",
+   "supplier_name": "Brauhner & Söhne Werkzeugbau GmbH",
+   "customer_name": "Larkbridge Community Trust",
+   "currency": "EUR",
+   "subtotal": "15435.74",
+   "tax": "2932.79",
+   "discount": null,
+   "shipping": null,
+   "total": "18368.53",
+   "needs_review": false,
+   "version": 2,
+   "model": "anthropic/claude-haiku-5.5",
+   "corrected_fields": [],
+   "line_items": [
+    {
+     "description": "Milling work according to drawing, week 16",
+     "quantity": "35.5",
+     "unit_price": "91.42",
+     "amount": "3245.41"
+    },
+    {
+     "description": "Hex bolt M10 x 60, zinc plated, recycled",
+     "quantity": "5",
+     "unit_price": "0.25",
+     "amount": "1.25"
+    },
+    {
+     "description": "Clamping set 58 pieces, T-slot 14 mm, large",
+     "quantity": "10",
+     "unit_price": "67.79",
+     "amount": "677.9"
+    },
+    {
+     "description": "Cutting fluid concentrate, 20 l, ref. 2210",
+     "quantity": "4",
+     "unit_price": "128.27",
+     "amount": "513.08"
+    },
+    {
+     "description": "Carbide end mill 8 mm, 4 flute, recycled",
+     "quantity": "4",
+     "unit_price": "40.38",
+     "amount": "161.52"
+    },
+    {
+     "description": "Carbide end mill 8 mm, 4 flute, ref. 4875",
+     "quantity": "2",
+     "unit_price": "50.28",
+     "amount": "100.56"
+    },
+    {
+     "description": "Milling work according to drawing, week 18",
+     "quantity": "2.25",
+     "unit_price": "91.36",
+     "amount": "205.56"
+    },
+    {
+     "description": "Cutting fluid concentrate, 20 l",
+     "quantity": "4",
+     "unit_price": "130.22",
+     "amount": "520.88"
+    },
+    {
+     "description": "Deep groove ball bearing 6204, grade 2",
+     "quantity": "12",
+     "unit_price": "10.95",
+     "amount": "131.4"
+    },
+    {
+     "description": "Cutting fluid concentrate, 20 l, small",
+     "quantity": "10",
+     "unit_price": "75.15",
+     "amount": "751.5"
+    },
+    {
+     "description": "Deep groove ball bearing 6204, small",
+     "quantity": "5",
+     "unit_price": "9.66",
+     "amount": "48.3"
+    },
+    {
+     "description": "Carbide end mill 8 mm, 4 flute, type A",
+     "quantity": "5",
+     "unit_price": "30.34",
+     "amount": "151.7"
+    },
+    {
+     "description": "Milling work according to drawing, week 17",
+     "quantity": "36",
+     "unit_price": "92.71",
+     "amount": "3337.56"
+    },
+    {
+     "description": "Clamping set 58 pieces, T-slot 14 mm",
+     "quantity": "2",
+     "unit_price": "130.35",
+     "amount": "260.7"
+    },
+    {
+     "description": "Clamping set 58 pieces, T-slot 14 mm, type A",
+     "quantity": "3",
+     "unit_price": "135.54",
+     "amount": "406.62"
+    },
+    {
+     "description": "Clamping set 58 pieces, T-slot 14 mm, small",
+     "quantity": "3",
+     "unit_price": "118.35",
+     "amount": "355.05"
+    },
+    {
+     "description": "Cutting fluid concentrate, 20 l, type B",
+     "quantity": "3",
+     "unit_price": "132.99",
+     "amount": "398.97"
+    },
+    {
+     "description": "Carbide end mill 8 mm, 4 flute, ref. 2210",
+     "quantity": "3",
+     "unit_price": "23.27",
+     "amount": "69.81"
+    },
+    {
+     "description": "Hex bolt M10 x 60, zinc plated, large",
+     "quantity": "12",
+     "unit_price": "0.38",
+     "amount": "4.56"
+    },
+    {
+     "description": "Cutting fluid concentrate, 20 l, grade 2",
+     "quantity": "6",
+     "unit_price": "74.68",
+     "amount": "448.08"
+    },
+    {
+     "description": "Hex bolt M10 x 60, zinc plated, grade 2",
+     "quantity": "48",
+     "unit_price": "0.19",
+     "amount": "9.12"
+    },
+    {
+     "description": "Cutting fluid concentrate, 20 l, type A",
+     "quantity": "1",
+     "unit_price": "134.13",
+     "amount": "134.13"
+    },
+    {
+     "description": "Carbide end mill 8 mm, 4 flute, grade 2",
+     "quantity": "1",
+     "unit_price": "51.53",
+     "amount": "51.53"
+    },
+    {
+     "description": "Hex bolt M10 x 60, zinc plated, ref. 4875",
+     "quantity": "5",
+     "unit_price": "0.28",
+     "amount": "1.4"
+    },
+    {
+     "description": "Deep groove ball bearing 6204, recycled",
+     "quantity": "250",
+     "unit_price": "4.34",
+     "amount": "1085"
+    },
+    {
+     "description": "Hex bolt M10 x 60, zinc plated, ref. 2210",
+     "quantity": "100",
+     "unit_price": "0.31",
+     "amount": "31"
+    },
+    {
+     "description": "Deep groove ball bearing 6204, type B",
+     "quantity": "20",
+     "unit_price": "5.67",
+     "amount": "113.4"
+    },
+    {
+     "description": "Milling work according to drawing",
+     "quantity": "32.5",
+     "unit_price": "68.3",
+     "amount": "2219.75"
+    }
+   ],
+   "issues": [],
+   "corrections": [],
+   "sources": {
+    "invoice_number": {
+     "evidence": "Invoice RE2653972",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "invoice_date": {
+     "evidence": "Date of issue 19.08.2026",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "supplier_name": {
+     "evidence": "Brauhner & Söhne Werkzeugbau GmbH",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "customer_name": {
+     "evidence": "Larkbridge Community Trust Date of issue 19.08.2026",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "currency": {
+     "evidence": "Subtotal EUR 15.435,74",
+     "page": 2,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "subtotal": {
+     "evidence": "Subtotal EUR 15.435,74",
+     "page": 2,
+     "confidence": 0.995,
+     "grounded": true
+    },
+    "tax": {
+     "evidence": "VAT 19% EUR 2.932,79",
+     "page": 2,
+     "confidence": 0.995,
+     "grounded": true
+    },
+    "discount": {
+     "evidence": null,
+     "page": null,
+     "confidence": 0.0,
+     "grounded": false
+    },
+    "shipping": {
+     "evidence": null,
+     "page": null,
+     "confidence": 0.0,
+     "grounded": false
+    },
+    "total": {
+     "evidence": "Total EUR 18.368,53",
+     "page": 2,
+     "confidence": 0.995,
+     "grounded": true
+    }
+   }
+  }
+ ]
+}

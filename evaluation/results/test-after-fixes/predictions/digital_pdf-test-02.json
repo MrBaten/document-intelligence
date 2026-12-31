@@ -1,0 +1,213 @@
+{
+ "id": "digital_pdf-test-02",
+ "outcome": "needs_review",
+ "error_code": null,
+ "error_message": null,
+ "document": {
+  "id": "56ee56fe-7d40-4d9d-a879-1039f1e56b49",
+  "filename": "digital_pdf-test-02.pdf",
+  "file_type": "pdf",
+  "size_bytes": 1995,
+  "status": "needs_review",
+  "stage": "index",
+  "pages_total": 1,
+  "pages_done": 1,
+  "error_code": null,
+  "error_message": null,
+  "attempt": 1,
+  "failed_invoices": 0,
+  "llm_tokens": 4299,
+  "llm_cost_usd": "0.00089",
+  "created_at": "2026-12-31T07:19:52.839314Z",
+  "started_at": "2026-12-31T07:19:52.903292Z",
+  "finished_at": "2026-12-31T07:19:58.493874Z"
+ },
+ "history": [
+  {
+   "attempt": 1,
+   "stage": "read",
+   "status": "started",
+   "message": null,
+   "duration_ms": null,
+   "created_at": "2026-12-31T07:19:52.903584Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "read",
+   "status": "completed",
+   "message": "1 page",
+   "duration_ms": 59,
+   "created_at": "2026-12-31T07:19:52.962832Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "extract",
+   "status": "started",
+   "message": null,
+   "duration_ms": null,
+   "created_at": "2026-12-31T07:19:52.962917Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "extract",
+   "status": "completed",
+   "message": "1 invoice",
+   "duration_ms": 5439,
+   "created_at": "2026-12-31T07:19:58.402091Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "validate",
+   "status": "started",
+   "message": null,
+   "duration_ms": null,
+   "created_at": "2026-12-31T07:19:58.402124Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "validate",
+   "status": "completed",
+   "message": "1 of 1 need review",
+   "duration_ms": 35,
+   "created_at": "2026-12-31T07:19:58.437101Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "index",
+   "status": "started",
+   "message": null,
+   "duration_ms": null,
+   "created_at": "2026-12-31T07:19:58.437145Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "index",
+   "status": "completed",
+   "message": "2 passages",
+   "duration_ms": 53,
+   "created_at": "2026-12-31T07:19:58.493808Z"
+  }
+ ],
+ "invoices": [
+  {
+   "id": "07f7ac4b-b38d-4bb4-aa1a-0925e66b8134",
+   "document_id": "56ee56fe-7d40-4d9d-a879-1039f1e56b49",
+   "position": 0,
+   "page_start": 1,
+   "page_end": 1,
+   "invoice_number": "034900",
+   "invoice_date": "2025-06-04",
+   "supplier_name": "Tin Kettle Diner",
+   "customer_name": null,
+   "currency": null,
+   "subtotal": "19.98",
+   "tax": "1.65",
+   "discount": null,
+   "shipping": null,
+   "total": "21.63",
+   "needs_review": true,
+   "version": 1,
+   "model": "anthropic/claude-haiku-5.5",
+   "corrected_fields": [],
+   "line_items": [
+    {
+     "description": "Side salad",
+     "quantity": "2",
+     "unit_price": "5.25",
+     "amount": "10.5"
+    },
+    {
+     "description": "Flat white",
+     "quantity": "2",
+     "unit_price": "4.74",
+     "amount": "9.48"
+    }
+   ],
+   "issues": [
+    {
+     "key": "37e0bf5a3857780e",
+     "accepted": false,
+     "code": "missing_field",
+     "severity": "warning",
+     "field": "customer_name",
+     "message": "Customer name is missing.",
+     "expected": null,
+     "actual": null
+    },
+    {
+     "key": "c809411e302e92c8",
+     "accepted": false,
+     "code": "currency_ambiguous",
+     "severity": "error",
+     "field": "currency",
+     "message": "The currency symbol is used by more than one currency.",
+     "expected": null,
+     "actual": "Goods total $19.98"
+    }
+   ],
+   "corrections": [],
+   "sources": {
+    "invoice_number": {
+     "evidence": "Receipt no. 034900",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "invoice_date": {
+     "evidence": "June 4, 2025 11:10",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "supplier_name": {
+     "evidence": "Tin Kettle Diner",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "customer_name": {
+     "evidence": null,
+     "page": null,
+     "confidence": 0.0,
+     "grounded": false
+    },
+    "currency": {
+     "evidence": "Goods total $19.98",
+     "page": 1,
+     "confidence": 0.0,
+     "grounded": false
+    },
+    "subtotal": {
+     "evidence": "Goods total $19.98",
+     "page": 1,
+     "confidence": 0.995,
+     "grounded": true
+    },
+    "tax": {
+     "evidence": "Sales tax 8.25% $1.65",
+     "page": 1,
+     "confidence": 0.995,
+     "grounded": true
+    },
+    "discount": {
+     "evidence": null,
+     "page": null,
+     "confidence": 0.0,
+     "grounded": false
+    },
+    "shipping": {
+     "evidence": null,
+     "page": null,
+     "confidence": 0.0,
+     "grounded": false
+    },
+    "total": {
+     "evidence": "TOTAL $21.63",
+     "page": 1,
+     "confidence": 0.995,
+     "grounded": true
+    }
+   }
+  }
+ ]
+}

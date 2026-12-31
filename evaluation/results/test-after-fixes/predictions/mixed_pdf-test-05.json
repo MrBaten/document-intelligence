@@ -1,0 +1,363 @@
+{
+ "id": "mixed_pdf-test-05",
+ "outcome": "needs_review",
+ "error_code": null,
+ "error_message": null,
+ "document": {
+  "id": "75ab4874-eaa4-497c-9190-cf13dcdc0c54",
+  "filename": "mixed_pdf-test-05.pdf",
+  "file_type": "pdf",
+  "size_bytes": 87921,
+  "status": "needs_review",
+  "stage": "index",
+  "pages_total": 3,
+  "pages_done": 3,
+  "error_code": null,
+  "error_message": null,
+  "attempt": 1,
+  "failed_invoices": 0,
+  "llm_tokens": 11251,
+  "llm_cost_usd": "0.001661",
+  "created_at": "2026-12-31T07:20:55.761533Z",
+  "started_at": "2026-12-31T07:20:55.771959Z",
+  "finished_at": "2026-12-31T07:21:01.952512Z"
+ },
+ "history": [
+  {
+   "attempt": 1,
+   "stage": "read",
+   "status": "started",
+   "message": null,
+   "duration_ms": null,
+   "created_at": "2026-12-31T07:20:55.772040Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "read",
+   "status": "completed",
+   "message": "3 pages, 1 by OCR",
+   "duration_ms": 877,
+   "created_at": "2026-12-31T07:20:56.649120Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "extract",
+   "status": "started",
+   "message": null,
+   "duration_ms": null,
+   "created_at": "2026-12-31T07:20:56.649174Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "extract",
+   "status": "completed",
+   "message": "2 invoices",
+   "duration_ms": 5161,
+   "created_at": "2026-12-31T07:21:01.810046Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "validate",
+   "status": "started",
+   "message": null,
+   "duration_ms": null,
+   "created_at": "2026-12-31T07:21:01.810143Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "validate",
+   "status": "completed",
+   "message": "1 of 2 need review",
+   "duration_ms": 25,
+   "created_at": "2026-12-31T07:21:01.835439Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "index",
+   "status": "started",
+   "message": null,
+   "duration_ms": null,
+   "created_at": "2026-12-31T07:21:01.835531Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "index",
+   "status": "completed",
+   "message": "4 passages",
+   "duration_ms": 115,
+   "created_at": "2026-12-31T07:21:01.952448Z"
+  }
+ ],
+ "invoices": [
+  {
+   "id": "21892975-441d-44a0-93a4-d2435297bd45",
+   "document_id": "75ab4874-eaa4-497c-9190-cf13dcdc0c54",
+   "position": 0,
+   "page_start": 1,
+   "page_end": 1,
+   "invoice_number": null,
+   "invoice_date": null,
+   "supplier_name": null,
+   "customer_name": null,
+   "currency": null,
+   "subtotal": null,
+   "tax": null,
+   "discount": null,
+   "shipping": null,
+   "total": null,
+   "needs_review": true,
+   "version": 1,
+   "model": "anthropic/claude-haiku-5.5",
+   "corrected_fields": [],
+   "line_items": [],
+   "issues": [
+    {
+     "key": "9722ae051a92705c",
+     "accepted": false,
+     "code": "missing_field",
+     "severity": "error",
+     "field": "invoice_number",
+     "message": "Invoice number is missing.",
+     "expected": null,
+     "actual": null
+    },
+    {
+     "key": "0993c8e08633748f",
+     "accepted": false,
+     "code": "missing_field",
+     "severity": "error",
+     "field": "invoice_date",
+     "message": "Invoice date is missing.",
+     "expected": null,
+     "actual": null
+    },
+    {
+     "key": "781f698a79dbe1bb",
+     "accepted": false,
+     "code": "missing_field",
+     "severity": "error",
+     "field": "supplier_name",
+     "message": "Supplier name is missing.",
+     "expected": null,
+     "actual": null
+    },
+    {
+     "key": "37e0bf5a3857780e",
+     "accepted": false,
+     "code": "missing_field",
+     "severity": "warning",
+     "field": "customer_name",
+     "message": "Customer name is missing.",
+     "expected": null,
+     "actual": null
+    },
+    {
+     "key": "589ce60249350c48",
+     "accepted": false,
+     "code": "missing_field",
+     "severity": "error",
+     "field": "currency",
+     "message": "Currency is missing.",
+     "expected": null,
+     "actual": null
+    },
+    {
+     "key": "8bb8b8628e05946e",
+     "accepted": false,
+     "code": "missing_field",
+     "severity": "warning",
+     "field": "subtotal",
+     "message": "Subtotal is missing.",
+     "expected": null,
+     "actual": null
+    },
+    {
+     "key": "c6c1a0048c1d0f9c",
+     "accepted": false,
+     "code": "missing_field",
+     "severity": "warning",
+     "field": "tax",
+     "message": "Tax is missing.",
+     "expected": null,
+     "actual": null
+    },
+    {
+     "key": "f4a2b07a25ff5828",
+     "accepted": false,
+     "code": "missing_field",
+     "severity": "error",
+     "field": "total",
+     "message": "Total is missing.",
+     "expected": null,
+     "actual": null
+    },
+    {
+     "key": "f48985153231ac0a",
+     "accepted": false,
+     "code": "missing_line_items",
+     "severity": "warning",
+     "field": "line_items",
+     "message": "No line items were found.",
+     "expected": null,
+     "actual": null
+    }
+   ],
+   "corrections": [],
+   "sources": {
+    "invoice_number": {
+     "evidence": null,
+     "page": null,
+     "confidence": 0.0,
+     "grounded": false
+    },
+    "invoice_date": {
+     "evidence": null,
+     "page": null,
+     "confidence": 0.0,
+     "grounded": false
+    },
+    "supplier_name": {
+     "evidence": null,
+     "page": null,
+     "confidence": 0.0,
+     "grounded": false
+    },
+    "customer_name": {
+     "evidence": null,
+     "page": null,
+     "confidence": 0.0,
+     "grounded": false
+    },
+    "currency": {
+     "evidence": null,
+     "page": null,
+     "confidence": 0.0,
+     "grounded": false
+    },
+    "subtotal": {
+     "evidence": null,
+     "page": null,
+     "confidence": 0.0,
+     "grounded": false
+    },
+    "tax": {
+     "evidence": null,
+     "page": null,
+     "confidence": 0.0,
+     "grounded": false
+    },
+    "discount": {
+     "evidence": null,
+     "page": null,
+     "confidence": 0.0,
+     "grounded": false
+    },
+    "shipping": {
+     "evidence": null,
+     "page": null,
+     "confidence": 0.0,
+     "grounded": false
+    },
+    "total": {
+     "evidence": null,
+     "page": null,
+     "confidence": 0.0,
+     "grounded": false
+    }
+   }
+  },
+  {
+   "id": "46c823ed-7a4a-4e44-9054-8aae03110363",
+   "document_id": "75ab4874-eaa4-497c-9190-cf13dcdc0c54",
+   "position": 1,
+   "page_start": 2,
+   "page_end": 3,
+   "invoice_number": "2025-41256",
+   "invoice_date": "2025-07-04",
+   "supplier_name": "Wexcombe Stationers & Sons",
+   "customer_name": "Tarn Hows Brewing Company",
+   "currency": "GBP",
+   "subtotal": "385.44",
+   "tax": "77.09",
+   "discount": null,
+   "shipping": null,
+   "total": "462.53",
+   "needs_review": false,
+   "version": 2,
+   "model": "anthropic/claude-haiku-5.5",
+   "corrected_fields": [],
+   "line_items": [
+    {
+     "description": "Toner cartridge, black, high yield",
+     "quantity": "6",
+     "unit_price": "64.24",
+     "amount": "385.44"
+    }
+   ],
+   "issues": [],
+   "corrections": [],
+   "sources": {
+    "invoice_number": {
+     "evidence": "Invoice No.: 2025-41256",
+     "page": 2,
+     "confidence": 0.938,
+     "grounded": true
+    },
+    "invoice_date": {
+     "evidence": "Issued on: 04 Jul 2025",
+     "page": 2,
+     "confidence": 0.938,
+     "grounded": true
+    },
+    "supplier_name": {
+     "evidence": "Wexcombe Stationers & Sons",
+     "page": 2,
+     "confidence": 0.938,
+     "grounded": true
+    },
+    "customer_name": {
+     "evidence": "Client Tarn Hows Brewing Company",
+     "page": 2,
+     "confidence": 0.938,
+     "grounded": true
+    },
+    "currency": {
+     "evidence": "Amount payable £462.53",
+     "page": 2,
+     "confidence": 0.938,
+     "grounded": true
+    },
+    "subtotal": {
+     "evidence": "Subtotal £385.44",
+     "page": 2,
+     "confidence": 0.969,
+     "grounded": true
+    },
+    "tax": {
+     "evidence": "VAT 20% £77.09",
+     "page": 2,
+     "confidence": 0.969,
+     "grounded": true
+    },
+    "discount": {
+     "evidence": null,
+     "page": null,
+     "confidence": 0.0,
+     "grounded": false
+    },
+    "shipping": {
+     "evidence": null,
+     "page": null,
+     "confidence": 0.0,
+     "grounded": false
+    },
+    "total": {
+     "evidence": "Amount payable £462.53",
+     "page": 2,
+     "confidence": 0.969,
+     "grounded": true
+    }
+   }
+  }
+ ]
+}

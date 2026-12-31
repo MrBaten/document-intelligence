@@ -1,0 +1,44 @@
+{
+ "id": "invalid-test-02",
+ "outcome": "failed",
+ "error_code": "corrupted_file",
+ "error_message": "The PDF is damaged and cannot be opened.",
+ "document": {
+  "id": "a02c2c4c-6928-4362-9331-b651f983ff22",
+  "filename": "invalid-test-02.pdf",
+  "file_type": "pdf",
+  "size_bytes": 350,
+  "status": "failed",
+  "stage": "read",
+  "pages_total": 0,
+  "pages_done": 0,
+  "error_code": "corrupted_file",
+  "error_message": "The PDF is damaged and cannot be opened.",
+  "attempt": 1,
+  "failed_invoices": 0,
+  "llm_tokens": 0,
+  "llm_cost_usd": "0",
+  "created_at": "2026-12-31T07:22:12.662943Z",
+  "started_at": "2026-12-31T07:22:12.673686Z",
+  "finished_at": "2026-12-31T07:22:12.677692Z"
+ },
+ "history": [
+  {
+   "attempt": 1,
+   "stage": "read",
+   "status": "started",
+   "message": null,
+   "duration_ms": null,
+   "created_at": "2026-12-31T07:22:12.673778Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "read",
+   "status": "failed",
+   "message": "The PDF is damaged and cannot be opened.",
+   "duration_ms": null,
+   "created_at": "2026-12-31T07:22:12.677695Z"
+  }
+ ],
+ "invoices": []
+}

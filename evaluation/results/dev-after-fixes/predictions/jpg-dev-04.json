@@ -1,0 +1,207 @@
+{
+ "id": "jpg-dev-04",
+ "outcome": "needs_review",
+ "error_code": null,
+ "error_message": null,
+ "document": {
+  "id": "2ddfd53e-e5f8-453f-96f6-5cd0a8878328",
+  "filename": "jpg-dev-04.jpg",
+  "file_type": "jpg",
+  "size_bytes": 133281,
+  "status": "needs_review",
+  "stage": "index",
+  "pages_total": 1,
+  "pages_done": 1,
+  "error_code": null,
+  "error_message": null,
+  "attempt": 1,
+  "failed_invoices": 0,
+  "llm_tokens": 7520,
+  "llm_cost_usd": "0.001178",
+  "created_at": "2026-12-31T07:19:11.951745Z",
+  "started_at": "2026-12-31T07:19:11.967412Z",
+  "finished_at": "2026-12-31T07:19:19.916709Z"
+ },
+ "history": [
+  {
+   "attempt": 1,
+   "stage": "read",
+   "status": "started",
+   "message": null,
+   "duration_ms": null,
+   "created_at": "2026-12-31T07:19:11.967565Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "read",
+   "status": "completed",
+   "message": "1 page, 1 by OCR",
+   "duration_ms": 2307,
+   "created_at": "2026-12-31T07:19:14.274633Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "extract",
+   "status": "started",
+   "message": null,
+   "duration_ms": null,
+   "created_at": "2026-12-31T07:19:14.274741Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "extract",
+   "status": "completed",
+   "message": "1 invoice",
+   "duration_ms": 5516,
+   "created_at": "2026-12-31T07:19:19.790730Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "validate",
+   "status": "started",
+   "message": null,
+   "duration_ms": null,
+   "created_at": "2026-12-31T07:19:19.790809Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "validate",
+   "status": "completed",
+   "message": "1 of 1 need review",
+   "duration_ms": 21,
+   "created_at": "2026-12-31T07:19:19.811550Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "index",
+   "status": "started",
+   "message": null,
+   "duration_ms": null,
+   "created_at": "2026-12-31T07:19:19.811609Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "index",
+   "status": "completed",
+   "message": "2 passages",
+   "duration_ms": 99,
+   "created_at": "2026-12-31T07:19:19.916614Z"
+  }
+ ],
+ "invoices": [
+  {
+   "id": "46c8f3be-906c-46e1-bd4d-16170772eaf3",
+   "document_id": "2ddfd53e-e5f8-453f-96f6-5cd0a8878328",
+   "position": 0,
+   "page_start": 1,
+   "page_end": 1,
+   "invoice_number": null,
+   "invoice_date": "2026-01-18",
+   "supplier_name": "Thistlewick Office Supply Co.",
+   "customer_name": "Hollin & Ashdown LLP",
+   "currency": null,
+   "subtotal": "119.94",
+   "tax": "12.9",
+   "discount": null,
+   "shipping": "36.45",
+   "total": "169.29",
+   "needs_review": true,
+   "version": 1,
+   "model": "anthropic/claude-haiku-5.5",
+   "corrected_fields": [],
+   "line_items": [
+    {
+     "description": "Self-seal envelopes C5, box of 500",
+     "quantity": "6",
+     "unit_price": "19.99",
+     "amount": "119.94"
+    }
+   ],
+   "issues": [
+    {
+     "key": "9722ae051a92705c",
+     "accepted": false,
+     "code": "missing_field",
+     "severity": "error",
+     "field": "invoice_number",
+     "message": "Invoice number is missing.",
+     "expected": null,
+     "actual": null
+    },
+    {
+     "key": "9454cadbded89e4c",
+     "accepted": false,
+     "code": "currency_ambiguous",
+     "severity": "error",
+     "field": "currency",
+     "message": "The currency symbol is used by more than one currency.",
+     "expected": null,
+     "actual": "$169.29"
+    }
+   ],
+   "corrections": [],
+   "sources": {
+    "invoice_number": {
+     "evidence": null,
+     "page": null,
+     "confidence": 0.0,
+     "grounded": false
+    },
+    "invoice_date": {
+     "evidence": "Date: 01/18/2026",
+     "page": 1,
+     "confidence": 0.932,
+     "grounded": true
+    },
+    "supplier_name": {
+     "evidence": "Thistlewick Office Supply Co.",
+     "page": 1,
+     "confidence": 0.932,
+     "grounded": true
+    },
+    "customer_name": {
+     "evidence": "Sold to Hollin & Ashdown LLP",
+     "page": 1,
+     "confidence": 0.932,
+     "grounded": true
+    },
+    "currency": {
+     "evidence": "$169.29",
+     "page": 1,
+     "confidence": 0.0,
+     "grounded": false
+    },
+    "subtotal": {
+     "evidence": "Subtotal $119.94",
+     "page": 1,
+     "confidence": 0.966,
+     "grounded": true
+    },
+    "tax": {
+     "evidence": "Sales tax 8.25% $12.90",
+     "page": 1,
+     "confidence": 0.966,
+     "grounded": true
+    },
+    "discount": {
+     "evidence": null,
+     "page": null,
+     "confidence": 0.0,
+     "grounded": false
+    },
+    "shipping": {
+     "evidence": "Shipping $36.45",
+     "page": 1,
+     "confidence": 0.966,
+     "grounded": true
+    },
+    "total": {
+     "evidence": "Total $169.29",
+     "page": 1,
+     "confidence": 0.966,
+     "grounded": true
+    }
+   }
+  }
+ ]
+}

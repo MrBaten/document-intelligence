@@ -1,0 +1,342 @@
+{
+ "id": "mixed_pdf-dev-02",
+ "outcome": "completed",
+ "error_code": null,
+ "error_message": null,
+ "document": {
+  "id": "22a86d18-ec30-4f88-a68b-3fbf0f58595e",
+  "filename": "mixed_pdf-dev-02.pdf",
+  "file_type": "pdf",
+  "size_bytes": 144003,
+  "status": "completed",
+  "stage": "index",
+  "pages_total": 2,
+  "pages_done": 2,
+  "error_code": null,
+  "error_message": null,
+  "attempt": 1,
+  "failed_invoices": 0,
+  "llm_tokens": 11471,
+  "llm_cost_usd": "0.002912",
+  "created_at": "2026-12-31T07:18:59.802391Z",
+  "started_at": "2026-12-31T07:18:59.823174Z",
+  "finished_at": "2026-12-31T07:19:17.557148Z"
+ },
+ "history": [
+  {
+   "attempt": 1,
+   "stage": "read",
+   "status": "started",
+   "message": null,
+   "duration_ms": null,
+   "created_at": "2026-12-31T07:18:59.823332Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "read",
+   "status": "completed",
+   "message": "2 pages, 1 by OCR",
+   "duration_ms": 2508,
+   "created_at": "2026-12-31T07:19:02.331524Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "extract",
+   "status": "started",
+   "message": null,
+   "duration_ms": null,
+   "created_at": "2026-12-31T07:19:02.331847Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "extract",
+   "status": "completed",
+   "message": "1 invoice",
+   "duration_ms": 14836,
+   "created_at": "2026-12-31T07:19:17.167705Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "validate",
+   "status": "started",
+   "message": null,
+   "duration_ms": null,
+   "created_at": "2026-12-31T07:19:17.167915Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "validate",
+   "status": "completed",
+   "message": "0 of 1 need review",
+   "duration_ms": 50,
+   "created_at": "2026-12-31T07:19:17.218096Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "index",
+   "status": "started",
+   "message": null,
+   "duration_ms": null,
+   "created_at": "2026-12-31T07:19:17.218306Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "index",
+   "status": "completed",
+   "message": "5 passages",
+   "duration_ms": 332,
+   "created_at": "2026-12-31T07:19:17.557040Z"
+  }
+ ],
+ "invoices": [
+  {
+   "id": "b2c966e7-327f-4779-bd5c-42385cbbc1ca",
+   "document_id": "22a86d18-ec30-4f88-a68b-3fbf0f58595e",
+   "position": 0,
+   "page_start": 1,
+   "page_end": 2,
+   "invoice_number": "16414/25-26",
+   "invoice_date": "2025-05-27",
+   "supplier_name": "Pinecrook Building Materials Inc.",
+   "customer_name": "Peregrine Dental Group",
+   "currency": "CAD",
+   "subtotal": "15258.81",
+   "tax": "767",
+   "discount": null,
+   "shipping": "81.19",
+   "total": "16107",
+   "needs_review": false,
+   "version": 2,
+   "model": "anthropic/claude-haiku-5.5",
+   "corrected_fields": [],
+   "line_items": [
+    {
+     "description": "Mini excavator hire with operator, week 18",
+     "quantity": "4",
+     "unit_price": "366.58",
+     "amount": "1466.32"
+    },
+    {
+     "description": "Framing timber 2x4, 8 ft, large",
+     "quantity": "5",
+     "unit_price": "7.46",
+     "amount": "37.3"
+    },
+    {
+     "description": "Mineral wool insulation 100 mm, small",
+     "quantity": "5",
+     "unit_price": "39.57",
+     "amount": "197.85"
+    },
+    {
+     "description": "Mini excavator hire with operator, week 17",
+     "quantity": "4",
+     "unit_price": "421.12",
+     "amount": "1684.48"
+    },
+    {
+     "description": "Portland cement, 25 kg bag, ref. 2210",
+     "quantity": "10",
+     "unit_price": "7.64",
+     "amount": "76.4"
+    },
+    {
+     "description": "Framing timber 2x4, 8 ft, grade 2",
+     "quantity": "100",
+     "unit_price": "5.24",
+     "amount": "524"
+    },
+    {
+     "description": "Plasterboard 12.5 mm, 2400 x 1200, grade 2",
+     "quantity": "10",
+     "unit_price": "11.56",
+     "amount": "115.6"
+    },
+    {
+     "description": "Portland cement, 25 kg bag, type A",
+     "quantity": "6",
+     "unit_price": "11.44",
+     "amount": "68.64"
+    },
+    {
+     "description": "Portland cement, 25 kg bag",
+     "quantity": "250",
+     "unit_price": "8.62",
+     "amount": "2155"
+    },
+    {
+     "description": "Framing timber 2x4, 8 ft, type A",
+     "quantity": "8",
+     "unit_price": "8.73",
+     "amount": "69.84"
+    },
+    {
+     "description": "Portland cement, 25 kg bag, type B",
+     "quantity": "4",
+     "unit_price": "9.03",
+     "amount": "36.12"
+    },
+    {
+     "description": "Plasterboard 12.5 mm, 2400 x 1200, type A",
+     "quantity": "250",
+     "unit_price": "13.44",
+     "amount": "3360"
+    },
+    {
+     "description": "Washed gravel 10-20 mm",
+     "quantity": "7.75",
+     "unit_price": "48.82",
+     "amount": "378.36"
+    },
+    {
+     "description": "Plasterboard 12.5 mm, 2400 x 1200, ref. 2210",
+     "quantity": "20",
+     "unit_price": "18.21",
+     "amount": "364.2"
+    },
+    {
+     "description": "Framing timber 2x4, 8 ft, small",
+     "quantity": "25",
+     "unit_price": "3.91",
+     "amount": "97.75"
+    },
+    {
+     "description": "Mini excavator hire with operator, week 20",
+     "quantity": "1",
+     "unit_price": "494.72",
+     "amount": "494.72"
+    },
+    {
+     "description": "Washed gravel 10-20 mm, recycled",
+     "quantity": "26",
+     "unit_price": "51.04",
+     "amount": "1327.04"
+    },
+    {
+     "description": "Washed gravel 10-20 mm, grade 2",
+     "quantity": "24",
+     "unit_price": "47.21",
+     "amount": "1133.04"
+    },
+    {
+     "description": "Plasterboard 12.5 mm, 2400 x 1200, small",
+     "quantity": "2",
+     "unit_price": "13.46",
+     "amount": "26.92"
+    },
+    {
+     "description": "Framing timber 2x4, 8 ft, type B",
+     "quantity": "6",
+     "unit_price": "4.68",
+     "amount": "28.08"
+    },
+    {
+     "description": "Portland cement, 25 kg bag, ref. 4875",
+     "quantity": "25",
+     "unit_price": "11.07",
+     "amount": "276.75"
+    },
+    {
+     "description": "Framing timber 2x4, 8 ft, ref. 4875",
+     "quantity": "100",
+     "unit_price": "7.23",
+     "amount": "723"
+    },
+    {
+     "description": "Portland cement, 25 kg bag, small",
+     "quantity": "2",
+     "unit_price": "11.23",
+     "amount": "22.46"
+    },
+    {
+     "description": "Portland cement, 25 kg bag, grade 2",
+     "quantity": "25",
+     "unit_price": "11.64",
+     "amount": "291"
+    },
+    {
+     "description": "Portland cement, 25 kg bag, recycled",
+     "quantity": "2",
+     "unit_price": "11.22",
+     "amount": "22.44"
+    },
+    {
+     "description": "Washed gravel 10-20 mm, ref. 2210",
+     "quantity": "5",
+     "unit_price": "39",
+     "amount": "195"
+    },
+    {
+     "description": "Framing timber 2x4, 8 ft, ref. 2210",
+     "quantity": "10",
+     "unit_price": "8.65",
+     "amount": "86.5"
+    }
+   ],
+   "issues": [],
+   "corrections": [],
+   "sources": {
+    "invoice_number": {
+     "evidence": "Invoice number: 16414/25-26",
+     "page": 1,
+     "confidence": 0.916,
+     "grounded": true
+    },
+    "invoice_date": {
+     "evidence": "Date: 2025-05-27",
+     "page": 1,
+     "confidence": 0.916,
+     "grounded": true
+    },
+    "supplier_name": {
+     "evidence": "Pinecrook Building Materials Inc.",
+     "page": 1,
+     "confidence": 0.916,
+     "grounded": true
+    },
+    "customer_name": {
+     "evidence": "Customer Peregrine Dental Group",
+     "page": 1,
+     "confidence": 0.916,
+     "grounded": true
+    },
+    "currency": {
+     "evidence": "Net total 15,258.81 CAD",
+     "page": 2,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "subtotal": {
+     "evidence": "Net total 15,258.81 CAD",
+     "page": 2,
+     "confidence": 0.995,
+     "grounded": true
+    },
+    "tax": {
+     "evidence": "GST 5% 767.00 CAD",
+     "page": 2,
+     "confidence": 0.995,
+     "grounded": true
+    },
+    "discount": {
+     "evidence": null,
+     "page": null,
+     "confidence": 0.0,
+     "grounded": false
+    },
+    "shipping": {
+     "evidence": "Shipping 81.19 CAD",
+     "page": 2,
+     "confidence": 0.995,
+     "grounded": true
+    },
+    "total": {
+     "evidence": "Amount due 16,107.00 CAD",
+     "page": 2,
+     "confidence": 0.995,
+     "grounded": true
+    }
+   }
+  }
+ ]
+}

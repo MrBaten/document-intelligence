@@ -1,0 +1,44 @@
+{
+ "id": "invalid-test-01",
+ "outcome": "failed",
+ "error_code": "encrypted_file",
+ "error_message": "The PDF is password protected. Remove the password.",
+ "document": {
+  "id": "a7ca80e6-39b6-44ac-b198-d8f5e5318cc6",
+  "filename": "invalid-test-01.pdf",
+  "file_type": "pdf",
+  "size_bytes": 3247,
+  "status": "failed",
+  "stage": "read",
+  "pages_total": 0,
+  "pages_done": 0,
+  "error_code": "encrypted_file",
+  "error_message": "The PDF is password protected. Remove the password.",
+  "attempt": 1,
+  "failed_invoices": 0,
+  "llm_tokens": 0,
+  "llm_cost_usd": "0",
+  "created_at": "2026-12-31T07:22:11.612949Z",
+  "started_at": "2026-12-31T07:22:11.628975Z",
+  "finished_at": "2026-12-31T07:22:11.639375Z"
+ },
+ "history": [
+  {
+   "attempt": 1,
+   "stage": "read",
+   "status": "started",
+   "message": null,
+   "duration_ms": null,
+   "created_at": "2026-12-31T07:22:11.629047Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "read",
+   "status": "failed",
+   "message": "The PDF is password protected. Remove the password.",
+   "duration_ms": null,
+   "created_at": "2026-12-31T07:22:11.639401Z"
+  }
+ ],
+ "invoices": []
+}

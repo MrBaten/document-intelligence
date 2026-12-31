@@ -1,0 +1,522 @@
+{
+ "id": "scanned_pdf-test-10",
+ "outcome": "needs_review",
+ "error_code": null,
+ "error_message": null,
+ "document": {
+  "id": "48f914d2-9aab-4c65-9408-a3f4854bbce6",
+  "filename": "scanned_pdf-test-10.pdf",
+  "file_type": "pdf",
+  "size_bytes": 380220,
+  "status": "needs_review",
+  "stage": "index",
+  "pages_total": 3,
+  "pages_done": 3,
+  "error_code": null,
+  "error_message": null,
+  "attempt": 1,
+  "failed_invoices": 0,
+  "llm_tokens": 22918,
+  "llm_cost_usd": "0.00357",
+  "created_at": "2026-12-31T07:20:33.551360Z",
+  "started_at": "2026-12-31T07:20:33.580635Z",
+  "finished_at": "2026-12-31T07:20:44.557476Z"
+ },
+ "history": [
+  {
+   "attempt": 1,
+   "stage": "read",
+   "status": "started",
+   "message": null,
+   "duration_ms": null,
+   "created_at": "2026-12-31T07:20:33.580699Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "read",
+   "status": "completed",
+   "message": "3 pages, 3 by OCR",
+   "duration_ms": 4040,
+   "created_at": "2026-12-31T07:20:37.620263Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "extract",
+   "status": "started",
+   "message": null,
+   "duration_ms": null,
+   "created_at": "2026-12-31T07:20:37.620446Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "extract",
+   "status": "completed",
+   "message": "3 invoices",
+   "duration_ms": 6543,
+   "created_at": "2026-12-31T07:20:44.163369Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "validate",
+   "status": "started",
+   "message": null,
+   "duration_ms": null,
+   "created_at": "2026-12-31T07:20:44.163493Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "validate",
+   "status": "completed",
+   "message": "2 of 3 need review",
+   "duration_ms": 19,
+   "created_at": "2026-12-31T07:20:44.182159Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "index",
+   "status": "started",
+   "message": null,
+   "duration_ms": null,
+   "created_at": "2026-12-31T07:20:44.182194Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "index",
+   "status": "completed",
+   "message": "9 passages",
+   "duration_ms": 373,
+   "created_at": "2026-12-31T07:20:44.557438Z"
+  }
+ ],
+ "invoices": [
+  {
+   "id": "b37b8656-7387-4bf6-91cc-1d2040c52b69",
+   "document_id": "48f914d2-9aab-4c65-9408-a3f4854bbce6",
+   "position": 0,
+   "page_start": 1,
+   "page_end": 1,
+   "invoice_number": "RE2653096",
+   "invoice_date": "2026-03-24",
+   "supplier_name": "Drossel Präzisionsteile KG",
+   "customer_name": "Bellweather Clinics, LLC",
+   "currency": "EUR",
+   "subtotal": "3825.96",
+   "tax": "726.93",
+   "discount": null,
+   "shipping": null,
+   "total": "4552.89",
+   "needs_review": true,
+   "version": 1,
+   "model": "anthropic/claude-haiku-5.5",
+   "corrected_fields": [],
+   "line_items": [
+    {
+     "description": "Milling work according to drawing",
+     "quantity": "36.75",
+     "unit_price": "73.02",
+     "amount": "2683.49"
+    },
+    {
+     "description": "Cutting fluid concentrate, 20 l",
+     "quantity": "2",
+     "unit_price": "106.16",
+     "amount": "212.32"
+    },
+    {
+     "description": "Hex bolt M10 x 60, zinc plated, type B",
+     "quantity": "48",
+     "unit_price": "0.23",
+     "amount": "11.04"
+    },
+    {
+     "description": "Cutting fluid concentrate, 20 l, recycled",
+     "quantity": "2",
+     "unit_price": "119.7",
+     "amount": "239.4"
+    },
+    {
+     "description": "Carbide end mill 8 mm, 4 flute, type B",
+     "quantity": "6",
+     "unit_price": "45.8",
+     "amount": "274.8"
+    },
+    {
+     "description": "Carbide end mill 8 mm, 4 flute, grade 2",
+     "quantity": "1",
+     "unit_price": "36.18",
+     "amount": "36.18"
+    },
+    {
+     "description": "Deep groove ball bearing 6204, small",
+     "quantity": "25",
+     "unit_price": "6.31",
+     "amount": "157.75"
+    },
+    {
+     "description": "Deep groove ball bearing 6204",
+     "quantity": "5",
+     "unit_price": "10.68",
+     "amount": "53.4"
+    },
+    {
+     "description": "Carbide end mill 8 mm, 4 flute, large",
+     "quantity": "1",
+     "unit_price": "44.24",
+     "amount": "44.24"
+    },
+    {
+     "description": "Clamping set 58 pieces, T-slot 14 mm, recycled",
+     "quantity": "1",
+     "unit_price": "113.34",
+     "amount": "113.34"
+    }
+   ],
+   "issues": [
+    {
+     "key": "7ee98d22e2937898",
+     "accepted": false,
+     "code": "ungrounded_value",
+     "severity": "warning",
+     "field": "supplier_name",
+     "message": "Supplier name could not be confirmed against the document text.",
+     "expected": null,
+     "actual": null
+    }
+   ],
+   "corrections": [],
+   "sources": {
+    "invoice_number": {
+     "evidence": "RE2653096",
+     "page": 1,
+     "confidence": 0.931,
+     "grounded": true
+    },
+    "invoice_date": {
+     "evidence": "24.03.2026",
+     "page": 1,
+     "confidence": 0.931,
+     "grounded": true
+    },
+    "supplier_name": {
+     "evidence": "Drossel Präzisionsteile KG",
+     "page": 1,
+     "confidence": 0.375,
+     "grounded": false
+    },
+    "customer_name": {
+     "evidence": "Bellweather Clinics, LLC",
+     "page": 1,
+     "confidence": 0.931,
+     "grounded": true
+    },
+    "currency": {
+     "evidence": "Net value 3.825,96 €",
+     "page": 1,
+     "confidence": 0.931,
+     "grounded": true
+    },
+    "subtotal": {
+     "evidence": "Net value 3.825,96 €",
+     "page": 1,
+     "confidence": 0.966,
+     "grounded": true
+    },
+    "tax": {
+     "evidence": "VAT 19% 726,93 €",
+     "page": 1,
+     "confidence": 0.966,
+     "grounded": true
+    },
+    "discount": {
+     "evidence": null,
+     "page": null,
+     "confidence": 0.0,
+     "grounded": false
+    },
+    "shipping": {
+     "evidence": null,
+     "page": null,
+     "confidence": 0.0,
+     "grounded": false
+    },
+    "total": {
+     "evidence": "Invoice total 4.552,89 €",
+     "page": 1,
+     "confidence": 0.966,
+     "grounded": true
+    }
+   }
+  },
+  {
+   "id": "0118df43-d3c5-4804-af92-18937438afe0",
+   "document_id": "48f914d2-9aab-4c65-9408-a3f4854bbce6",
+   "position": 1,
+   "page_start": 2,
+   "page_end": 2,
+   "invoice_number": "2025-66831",
+   "invoice_date": "2025-06-11",
+   "supplier_name": "Coolabah Site Services Pty Ltd",
+   "customer_name": "Ashgrove & Tarrant Solicitors",
+   "currency": "AUD",
+   "subtotal": "6494.45",
+   "tax": "654.93",
+   "discount": null,
+   "shipping": "54.81",
+   "total": "7204.19",
+   "needs_review": false,
+   "version": 2,
+   "model": "anthropic/claude-haiku-5.5",
+   "corrected_fields": [],
+   "line_items": [
+    {
+     "description": "Mineral wool insulation 100 mm, ref. 2210",
+     "quantity": "4",
+     "unit_price": "32.94",
+     "amount": "131.76"
+    },
+    {
+     "description": "Framing timber 2x4, 8 ft, grade 2",
+     "quantity": "100",
+     "unit_price": "7.42",
+     "amount": "742"
+    },
+    {
+     "description": "Washed gravel 10-20 mm, ref. 2210",
+     "quantity": "38.25",
+     "unit_price": "51.17",
+     "amount": "1957.25"
+    },
+    {
+     "description": "Portland cement, 25 kg bag",
+     "quantity": "4",
+     "unit_price": "9.8",
+     "amount": "39.2"
+    },
+    {
+     "description": "Washed gravel 10-20 mm, recycled",
+     "quantity": "12.5",
+     "unit_price": "49.7",
+     "amount": "621.25"
+    },
+    {
+     "description": "Washed gravel 10-20 mm, large",
+     "quantity": "39.25",
+     "unit_price": "42.13",
+     "amount": "1653.6"
+    },
+    {
+     "description": "Mini excavator hire with operator, week 15",
+     "quantity": "1",
+     "unit_price": "492.19",
+     "amount": "492.19"
+    },
+    {
+     "description": "Portland cement, 25 kg bag, ref. 2210",
+     "quantity": "5",
+     "unit_price": "7.84",
+     "amount": "39.2"
+    },
+    {
+     "description": "Framing timber 2x4, 8 ft, recycled",
+     "quantity": "100",
+     "unit_price": "8.18",
+     "amount": "818"
+    }
+   ],
+   "issues": [],
+   "corrections": [],
+   "sources": {
+    "invoice_number": {
+     "evidence": "Sales Invoice 2025-66831",
+     "page": 2,
+     "confidence": 0.939,
+     "grounded": true
+    },
+    "invoice_date": {
+     "evidence": "Invoice date 11 Jun 2025",
+     "page": 2,
+     "confidence": 0.939,
+     "grounded": true
+    },
+    "supplier_name": {
+     "evidence": "Coolabah Site Services Pty Ltd",
+     "page": 2,
+     "confidence": 0.939,
+     "grounded": true
+    },
+    "customer_name": {
+     "evidence": "Ashgrove & Tarrant Solicitors",
+     "page": 2,
+     "confidence": 0.939,
+     "grounded": true
+    },
+    "currency": {
+     "evidence": "Total payable AUD 7,204.19",
+     "page": 2,
+     "confidence": 0.939,
+     "grounded": true
+    },
+    "subtotal": {
+     "evidence": "Total before tax AUD 6,494.45",
+     "page": 2,
+     "confidence": 0.97,
+     "grounded": true
+    },
+    "tax": {
+     "evidence": "GST 10% AUD 654.93",
+     "page": 2,
+     "confidence": 0.97,
+     "grounded": true
+    },
+    "discount": {
+     "evidence": null,
+     "page": null,
+     "confidence": 0.0,
+     "grounded": false
+    },
+    "shipping": {
+     "evidence": "Postage & packing AUD 54.81",
+     "page": 2,
+     "confidence": 0.97,
+     "grounded": true
+    },
+    "total": {
+     "evidence": "Total payable AUD 7,204.19",
+     "page": 2,
+     "confidence": 0.97,
+     "grounded": true
+    }
+   }
+  },
+  {
+   "id": "e3f03ff5-27ee-4dd0-b940-dfb3760a644f",
+   "document_id": "48f914d2-9aab-4c65-9408-a3f4854bbce6",
+   "position": 2,
+   "page_start": 3,
+   "page_end": 3,
+   "invoice_number": "RE2631228",
+   "invoice_date": "2026-01-29",
+   "supplier_name": "Kaveri Loomworks Private Limited",
+   "customer_name": "St. Aldric's Hospital",
+   "currency": null,
+   "subtotal": "8989.36",
+   "tax": null,
+   "discount": "449.47",
+   "shipping": "86.47",
+   "total": "10179.1",
+   "needs_review": true,
+   "version": 1,
+   "model": "anthropic/claude-haiku-5.5",
+   "corrected_fields": [],
+   "line_items": [
+    {
+     "description": "Cotton cambric, bleached, 58 inch",
+     "quantity": "10.75",
+     "unit_price": "164.13",
+     "amount": "1764.4"
+    },
+    {
+     "description": "Khadi stole, natural dye",
+     "quantity": "12",
+     "unit_price": "602.08",
+     "amount": "7224.96"
+    }
+   ],
+   "issues": [
+    {
+     "key": "a6a483d1ee9f6190",
+     "accepted": false,
+     "code": "currency_ambiguous",
+     "severity": "error",
+     "field": "currency",
+     "message": "The currency symbol is used by more than one currency.",
+     "expected": null,
+     "actual": "Rs. 10,179.10"
+    },
+    {
+     "key": "c6c1a0048c1d0f9c",
+     "accepted": false,
+     "code": "missing_field",
+     "severity": "warning",
+     "field": "tax",
+     "message": "Tax is missing.",
+     "expected": null,
+     "actual": null
+    },
+    {
+     "key": "430f9f4afc81086d",
+     "accepted": false,
+     "code": "total_mismatch",
+     "severity": "error",
+     "field": "total",
+     "message": "Subtotal less discount plus tax and shipping does not equal the total.",
+     "expected": "8626.36",
+     "actual": "10179.10"
+    }
+   ],
+   "corrections": [],
+   "sources": {
+    "invoice_number": {
+     "evidence": "Document no. : RE2631228",
+     "page": 3,
+     "confidence": 0.9,
+     "grounded": true
+    },
+    "invoice_date": {
+     "evidence": "Issued on : 29-Jan-26",
+     "page": 3,
+     "confidence": 0.9,
+     "grounded": true
+    },
+    "supplier_name": {
+     "evidence": "Kaveri Loomworks Private Limited",
+     "page": 3,
+     "confidence": 0.9,
+     "grounded": true
+    },
+    "customer_name": {
+     "evidence": "St. Aldric's Hospital",
+     "page": 3,
+     "confidence": 0.9,
+     "grounded": true
+    },
+    "currency": {
+     "evidence": "Rs. 10,179.10",
+     "page": 3,
+     "confidence": 0.0,
+     "grounded": false
+    },
+    "subtotal": {
+     "evidence": "Total before tax Rs. 8,989.36",
+     "page": 3,
+     "confidence": 0.765,
+     "grounded": true
+    },
+    "tax": {
+     "evidence": null,
+     "page": null,
+     "confidence": 0.0,
+     "grounded": false
+    },
+    "discount": {
+     "evidence": "Rebate -Rs. 449.47",
+     "page": 3,
+     "confidence": 0.765,
+     "grounded": true
+    },
+    "shipping": {
+     "evidence": "Carriage Rs. 86.47",
+     "page": 3,
+     "confidence": 0.765,
+     "grounded": true
+    },
+    "total": {
+     "evidence": "Balance due Rs. 10,179.10",
+     "page": 3,
+     "confidence": 0.765,
+     "grounded": true
+    }
+   }
+  }
+ ]
+}

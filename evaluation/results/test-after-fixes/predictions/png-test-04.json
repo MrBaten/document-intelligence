@@ -1,0 +1,231 @@
+{
+ "id": "png-test-04",
+ "outcome": "needs_review",
+ "error_code": null,
+ "error_message": null,
+ "document": {
+  "id": "9d3eeb04-8ef4-4f40-bac2-39c15695baaa",
+  "filename": "png-test-04.png",
+  "file_type": "png",
+  "size_bytes": 325665,
+  "status": "needs_review",
+  "stage": "index",
+  "pages_total": 1,
+  "pages_done": 1,
+  "error_code": null,
+  "error_message": null,
+  "attempt": 1,
+  "failed_invoices": 0,
+  "llm_tokens": 8287,
+  "llm_cost_usd": "0.001503",
+  "created_at": "2026-12-31T07:21:34.181507Z",
+  "started_at": "2026-12-31T07:21:34.201330Z",
+  "finished_at": "2026-12-31T07:21:47.858756Z"
+ },
+ "history": [
+  {
+   "attempt": 1,
+   "stage": "read",
+   "status": "started",
+   "message": null,
+   "duration_ms": null,
+   "created_at": "2026-12-31T07:21:34.201537Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "read",
+   "status": "completed",
+   "message": "1 page, 1 by OCR",
+   "duration_ms": 3274,
+   "created_at": "2026-12-31T07:21:37.475080Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "extract",
+   "status": "started",
+   "message": null,
+   "duration_ms": null,
+   "created_at": "2026-12-31T07:21:37.475805Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "extract",
+   "status": "completed",
+   "message": "1 invoice",
+   "duration_ms": 10044,
+   "created_at": "2026-12-31T07:21:47.519618Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "validate",
+   "status": "started",
+   "message": null,
+   "duration_ms": null,
+   "created_at": "2026-12-31T07:21:47.519709Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "validate",
+   "status": "completed",
+   "message": "1 of 1 need review",
+   "duration_ms": 62,
+   "created_at": "2026-12-31T07:21:47.582241Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "index",
+   "status": "started",
+   "message": null,
+   "duration_ms": null,
+   "created_at": "2026-12-31T07:21:47.582402Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "index",
+   "status": "completed",
+   "message": "3 passages",
+   "duration_ms": 271,
+   "created_at": "2026-12-31T07:21:47.858660Z"
+  }
+ ],
+ "invoices": [
+  {
+   "id": "15c39ffa-1a27-4819-9c9c-83dd32588b5d",
+   "document_id": "9d3eeb04-8ef4-4f40-bac2-39c15695baaa",
+   "position": 0,
+   "page_start": 1,
+   "page_end": 1,
+   "invoice_number": "38953/25-26",
+   "invoice_date": "2025-03-25",
+   "supplier_name": "Zeedijk Grafisch Bedrijf B.V.",
+   "customer_name": "Wolkenried Verlag GmbH",
+   "currency": "EUR",
+   "subtotal": null,
+   "tax": "1330.12",
+   "discount": null,
+   "shipping": null,
+   "total": "7664.03",
+   "needs_review": true,
+   "version": 1,
+   "model": "anthropic/claude-haiku-5.5",
+   "corrected_fields": [],
+   "line_items": [
+    {
+     "description": "Roll-up banner 85 x 200 cm",
+     "quantity": "20",
+     "unit_price": "87.04",
+     "amount": "1740.8"
+    },
+    {
+     "description": "Artwork correction",
+     "quantity": "36.75",
+     "unit_price": "47.59",
+     "amount": "1748.93"
+    },
+    {
+     "description": "Brochure 16 pages, saddle stitched",
+     "quantity": "6",
+     "unit_price": "1.92",
+     "amount": "11.52"
+    },
+    {
+     "description": "Window lettering, cut vinyl",
+     "quantity": "40",
+     "unit_price": "64.95",
+     "amount": "2598"
+    },
+    {
+     "description": "Flyers A5, 135 g gloss, 4/4 colours",
+     "quantity": "6",
+     "unit_price": "39.11",
+     "amount": "234.66"
+    }
+   ],
+   "issues": [
+    {
+     "key": "8bb8b8628e05946e",
+     "accepted": false,
+     "code": "missing_field",
+     "severity": "warning",
+     "field": "subtotal",
+     "message": "Subtotal is missing.",
+     "expected": null,
+     "actual": null
+    },
+    {
+     "key": "d4c6345a2b846b8b",
+     "accepted": false,
+     "code": "ungrounded_line_items",
+     "severity": "warning",
+     "field": "line_items",
+     "message": "Line items could not be confirmed against the document text: 2.",
+     "expected": null,
+     "actual": null
+    }
+   ],
+   "corrections": [],
+   "sources": {
+    "invoice_number": {
+     "evidence": "Sales Invoice 38953/25-26",
+     "page": 1,
+     "confidence": 0.901,
+     "grounded": true
+    },
+    "invoice_date": {
+     "evidence": "Invoice date 25-03-2025",
+     "page": 1,
+     "confidence": 0.901,
+     "grounded": true
+    },
+    "supplier_name": {
+     "evidence": "Zeedijk Grafisch Bedrijf B.V.",
+     "page": 1,
+     "confidence": 0.901,
+     "grounded": true
+    },
+    "customer_name": {
+     "evidence": "Wolkenried Verlag GmbH",
+     "page": 1,
+     "confidence": 0.901,
+     "grounded": true
+    },
+    "currency": {
+     "evidence": "EUR 7.664,03",
+     "page": 1,
+     "confidence": 0.901,
+     "grounded": true
+    },
+    "subtotal": {
+     "evidence": null,
+     "page": null,
+     "confidence": 0.0,
+     "grounded": false
+    },
+    "tax": {
+     "evidence": "EUR 1.330,12",
+     "page": 1,
+     "confidence": 0.951,
+     "grounded": true
+    },
+    "discount": {
+     "evidence": null,
+     "page": null,
+     "confidence": 0.0,
+     "grounded": false
+    },
+    "shipping": {
+     "evidence": null,
+     "page": null,
+     "confidence": 0.0,
+     "grounded": false
+    },
+    "total": {
+     "evidence": "EUR 7.664,03",
+     "page": 1,
+     "confidence": 0.951,
+     "grounded": true
+    }
+   }
+  }
+ ]
+}

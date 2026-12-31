@@ -1,0 +1,44 @@
+{
+ "id": "invalid-dev-02",
+ "outcome": "failed",
+ "error_code": "empty_file",
+ "error_message": "The file has no visible data.",
+ "document": {
+  "id": "b1470885-6398-4627-baa0-7c23ceb51259",
+  "filename": "invalid-dev-02.csv",
+  "file_type": "csv",
+  "size_bytes": 9,
+  "status": "failed",
+  "stage": "read",
+  "pages_total": 0,
+  "pages_done": 0,
+  "error_code": "empty_file",
+  "error_message": "The file has no visible data.",
+  "attempt": 1,
+  "failed_invoices": 0,
+  "llm_tokens": 0,
+  "llm_cost_usd": "0",
+  "created_at": "2026-12-31T07:19:38.456947Z",
+  "started_at": "2026-12-31T07:19:38.465809Z",
+  "finished_at": "2026-12-31T07:19:38.469164Z"
+ },
+ "history": [
+  {
+   "attempt": 1,
+   "stage": "read",
+   "status": "started",
+   "message": null,
+   "duration_ms": null,
+   "created_at": "2026-12-31T07:19:38.465832Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "read",
+   "status": "failed",
+   "message": "The file has no visible data.",
+   "duration_ms": null,
+   "created_at": "2026-12-31T07:19:38.469174Z"
+  }
+ ],
+ "invoices": []
+}

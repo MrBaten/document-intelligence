@@ -1,0 +1,365 @@
+{
+ "id": "mixed_pdf-dev-03",
+ "outcome": "needs_review",
+ "error_code": null,
+ "error_message": null,
+ "document": {
+  "id": "2c4417c2-41ec-43ca-8fed-7bf7ce5378d0",
+  "filename": "mixed_pdf-dev-03.pdf",
+  "file_type": "pdf",
+  "size_bytes": 103335,
+  "status": "needs_review",
+  "stage": "index",
+  "pages_total": 3,
+  "pages_done": 3,
+  "error_code": null,
+  "error_message": null,
+  "attempt": 1,
+  "failed_invoices": 0,
+  "llm_tokens": 11971,
+  "llm_cost_usd": "0.001878",
+  "created_at": "2026-12-31T07:19:01.833757Z",
+  "started_at": "2026-12-31T07:19:01.856099Z",
+  "finished_at": "2026-12-31T07:19:11.601880Z"
+ },
+ "history": [
+  {
+   "attempt": 1,
+   "stage": "read",
+   "status": "started",
+   "message": null,
+   "duration_ms": null,
+   "created_at": "2026-12-31T07:19:01.856245Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "read",
+   "status": "completed",
+   "message": "3 pages, 1 by OCR",
+   "duration_ms": 1718,
+   "created_at": "2026-12-31T07:19:03.573874Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "extract",
+   "status": "started",
+   "message": null,
+   "duration_ms": null,
+   "created_at": "2026-12-31T07:19:03.573934Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "extract",
+   "status": "completed",
+   "message": "2 invoices",
+   "duration_ms": 7784,
+   "created_at": "2026-12-31T07:19:11.357582Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "validate",
+   "status": "started",
+   "message": null,
+   "duration_ms": null,
+   "created_at": "2026-12-31T07:19:11.357642Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "validate",
+   "status": "completed",
+   "message": "1 of 2 need review",
+   "duration_ms": 27,
+   "created_at": "2026-12-31T07:19:11.385084Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "index",
+   "status": "started",
+   "message": null,
+   "duration_ms": null,
+   "created_at": "2026-12-31T07:19:11.385162Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "index",
+   "status": "completed",
+   "message": "5 passages",
+   "duration_ms": 212,
+   "created_at": "2026-12-31T07:19:11.601802Z"
+  }
+ ],
+ "invoices": [
+  {
+   "id": "59f0c14c-d7e0-4f6f-bb3e-002402041894",
+   "document_id": "2c4417c2-41ec-43ca-8fed-7bf7ce5378d0",
+   "position": 0,
+   "page_start": 1,
+   "page_end": 1,
+   "invoice_number": null,
+   "invoice_date": null,
+   "supplier_name": "Pinecrook Building Materials Inc.",
+   "customer_name": null,
+   "currency": null,
+   "subtotal": null,
+   "tax": null,
+   "discount": null,
+   "shipping": null,
+   "total": null,
+   "needs_review": true,
+   "version": 1,
+   "model": "anthropic/claude-haiku-5.5",
+   "corrected_fields": [],
+   "line_items": [],
+   "issues": [
+    {
+     "key": "9722ae051a92705c",
+     "accepted": false,
+     "code": "missing_field",
+     "severity": "error",
+     "field": "invoice_number",
+     "message": "Invoice number is missing.",
+     "expected": null,
+     "actual": null
+    },
+    {
+     "key": "0993c8e08633748f",
+     "accepted": false,
+     "code": "missing_field",
+     "severity": "error",
+     "field": "invoice_date",
+     "message": "Invoice date is missing.",
+     "expected": null,
+     "actual": null
+    },
+    {
+     "key": "37e0bf5a3857780e",
+     "accepted": false,
+     "code": "missing_field",
+     "severity": "warning",
+     "field": "customer_name",
+     "message": "Customer name is missing.",
+     "expected": null,
+     "actual": null
+    },
+    {
+     "key": "589ce60249350c48",
+     "accepted": false,
+     "code": "missing_field",
+     "severity": "error",
+     "field": "currency",
+     "message": "Currency is missing.",
+     "expected": null,
+     "actual": null
+    },
+    {
+     "key": "8bb8b8628e05946e",
+     "accepted": false,
+     "code": "missing_field",
+     "severity": "warning",
+     "field": "subtotal",
+     "message": "Subtotal is missing.",
+     "expected": null,
+     "actual": null
+    },
+    {
+     "key": "c6c1a0048c1d0f9c",
+     "accepted": false,
+     "code": "missing_field",
+     "severity": "warning",
+     "field": "tax",
+     "message": "Tax is missing.",
+     "expected": null,
+     "actual": null
+    },
+    {
+     "key": "f4a2b07a25ff5828",
+     "accepted": false,
+     "code": "missing_field",
+     "severity": "error",
+     "field": "total",
+     "message": "Total is missing.",
+     "expected": null,
+     "actual": null
+    },
+    {
+     "key": "f48985153231ac0a",
+     "accepted": false,
+     "code": "missing_line_items",
+     "severity": "warning",
+     "field": "line_items",
+     "message": "No line items were found.",
+     "expected": null,
+     "actual": null
+    }
+   ],
+   "corrections": [],
+   "sources": {
+    "invoice_number": {
+     "evidence": null,
+     "page": null,
+     "confidence": 0.0,
+     "grounded": false
+    },
+    "invoice_date": {
+     "evidence": null,
+     "page": null,
+     "confidence": 0.0,
+     "grounded": false
+    },
+    "supplier_name": {
+     "evidence": "Pinecrook Building Materials Inc.",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "customer_name": {
+     "evidence": null,
+     "page": null,
+     "confidence": 0.0,
+     "grounded": false
+    },
+    "currency": {
+     "evidence": null,
+     "page": null,
+     "confidence": 0.0,
+     "grounded": false
+    },
+    "subtotal": {
+     "evidence": null,
+     "page": null,
+     "confidence": 0.0,
+     "grounded": false
+    },
+    "tax": {
+     "evidence": null,
+     "page": null,
+     "confidence": 0.0,
+     "grounded": false
+    },
+    "discount": {
+     "evidence": null,
+     "page": null,
+     "confidence": 0.0,
+     "grounded": false
+    },
+    "shipping": {
+     "evidence": null,
+     "page": null,
+     "confidence": 0.0,
+     "grounded": false
+    },
+    "total": {
+     "evidence": null,
+     "page": null,
+     "confidence": 0.0,
+     "grounded": false
+    }
+   }
+  },
+  {
+   "id": "1fc7a912-1bd8-4db0-873a-dd7c2fdec232",
+   "document_id": "2c4417c2-41ec-43ca-8fed-7bf7ce5378d0",
+   "position": 1,
+   "page_start": 2,
+   "page_end": 3,
+   "invoice_number": "SV-95110",
+   "invoice_date": "2025-07-07",
+   "supplier_name": "Pinecrook Building Materials Inc.",
+   "customer_name": "Vantor Mills Inc.",
+   "currency": "CAD",
+   "subtotal": "3006.24",
+   "tax": "150.31",
+   "discount": null,
+   "shipping": null,
+   "total": "3156.55",
+   "needs_review": false,
+   "version": 2,
+   "model": "anthropic/claude-haiku-5.5",
+   "corrected_fields": [],
+   "line_items": [
+    {
+     "description": "Framing timber 2x4, 8 ft",
+     "quantity": "25",
+     "unit_price": "5.87",
+     "amount": "146.75"
+    },
+    {
+     "description": "Mini excavator hire with operator",
+     "quantity": "1",
+     "unit_price": "486.99",
+     "amount": "486.99"
+    },
+    {
+     "description": "Portland cement, 25 kg bag",
+     "quantity": "250",
+     "unit_price": "9.49",
+     "amount": "2372.5"
+    }
+   ],
+   "issues": [],
+   "corrections": [],
+   "sources": {
+    "invoice_number": {
+     "evidence": "SV-95110",
+     "page": 2,
+     "confidence": 0.881,
+     "grounded": true
+    },
+    "invoice_date": {
+     "evidence": "2025-07-07",
+     "page": 2,
+     "confidence": 0.881,
+     "grounded": true
+    },
+    "supplier_name": {
+     "evidence": "Pinecrook Building Materials Inc.",
+     "page": 2,
+     "confidence": 0.881,
+     "grounded": true
+    },
+    "customer_name": {
+     "evidence": "Vantor Mills Inc.",
+     "page": 2,
+     "confidence": 0.881,
+     "grounded": true
+    },
+    "currency": {
+     "evidence": "Net total 3,006.24 CAD",
+     "page": 2,
+     "confidence": 0.881,
+     "grounded": true
+    },
+    "subtotal": {
+     "evidence": "Net total 3,006.24 CAD",
+     "page": 2,
+     "confidence": 0.941,
+     "grounded": true
+    },
+    "tax": {
+     "evidence": "GST 5% 150.31 CAD",
+     "page": 2,
+     "confidence": 0.941,
+     "grounded": true
+    },
+    "discount": {
+     "evidence": null,
+     "page": null,
+     "confidence": 0.0,
+     "grounded": false
+    },
+    "shipping": {
+     "evidence": null,
+     "page": null,
+     "confidence": 0.0,
+     "grounded": false
+    },
+    "total": {
+     "evidence": "Amount due 3,156.55 CAD",
+     "page": 2,
+     "confidence": 0.941,
+     "grounded": true
+    }
+   }
+  }
+ ]
+}

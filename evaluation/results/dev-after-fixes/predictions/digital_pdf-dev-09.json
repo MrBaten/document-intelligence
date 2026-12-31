@@ -1,0 +1,209 @@
+{
+ "id": "digital_pdf-dev-09",
+ "outcome": "needs_review",
+ "error_code": null,
+ "error_message": null,
+ "document": {
+  "id": "13af11a4-aa78-4c02-a1e7-238ff4d565f2",
+  "filename": "digital_pdf-dev-09.pdf",
+  "file_type": "pdf",
+  "size_bytes": 2402,
+  "status": "needs_review",
+  "stage": "index",
+  "pages_total": 1,
+  "pages_done": 1,
+  "error_code": null,
+  "error_message": null,
+  "attempt": 1,
+  "failed_invoices": 0,
+  "llm_tokens": 4505,
+  "llm_cost_usd": "0.000954",
+  "created_at": "2026-12-31T07:18:39.191832Z",
+  "started_at": "2026-12-31T07:18:39.243843Z",
+  "finished_at": "2026-12-31T07:18:44.938020Z"
+ },
+ "history": [
+  {
+   "attempt": 1,
+   "stage": "read",
+   "status": "started",
+   "message": null,
+   "duration_ms": null,
+   "created_at": "2026-12-31T07:18:39.243993Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "read",
+   "status": "completed",
+   "message": "1 page",
+   "duration_ms": 51,
+   "created_at": "2026-12-31T07:18:39.295372Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "extract",
+   "status": "started",
+   "message": null,
+   "duration_ms": null,
+   "created_at": "2026-12-31T07:18:39.295502Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "extract",
+   "status": "completed",
+   "message": "1 invoice",
+   "duration_ms": 5396,
+   "created_at": "2026-12-31T07:18:44.691125Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "validate",
+   "status": "started",
+   "message": null,
+   "duration_ms": null,
+   "created_at": "2026-12-31T07:18:44.691402Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "validate",
+   "status": "completed",
+   "message": "1 of 1 need review",
+   "duration_ms": 48,
+   "created_at": "2026-12-31T07:18:44.739184Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "index",
+   "status": "started",
+   "message": null,
+   "duration_ms": null,
+   "created_at": "2026-12-31T07:18:44.739331Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "index",
+   "status": "completed",
+   "message": "2 passages",
+   "duration_ms": 192,
+   "created_at": "2026-12-31T07:18:44.937933Z"
+  }
+ ],
+ "invoices": [
+  {
+   "id": "4ff0fc7f-8965-4b04-99a7-f6d947fd9005",
+   "document_id": "13af11a4-aa78-4c02-a1e7-238ff4d565f2",
+   "position": 0,
+   "page_start": 1,
+   "page_end": 1,
+   "invoice_number": "2026-79715",
+   "invoice_date": "2026-02-17",
+   "supplier_name": "Copperfen Electrical Wholesale Ltd",
+   "customer_name": "Osmund Kjeller Rederi AB",
+   "currency": "GBP",
+   "subtotal": "1030.93",
+   "tax": "212.75",
+   "discount": null,
+   "shipping": "32.81",
+   "total": "1276.49",
+   "needs_review": true,
+   "version": 1,
+   "model": "anthropic/claude-haiku-5.5",
+   "corrected_fields": [],
+   "line_items": [
+    {
+     "description": "Emergency exit luminaire, self test",
+     "quantity": "5",
+     "unit_price": "79.76",
+     "amount": "398.8"
+    },
+    {
+     "description": "Miniature circuit breaker 32 A type B",
+     "quantity": "100",
+     "unit_price": "5.99",
+     "amount": "599"
+    },
+    {
+     "description": "Surface pattress box, 2 gang",
+     "quantity": "12",
+     "unit_price": "2.38",
+     "amount": "33.13"
+    }
+   ],
+   "issues": [
+    {
+     "key": "d60067c7b3ba4174",
+     "accepted": false,
+     "code": "line_amount_mismatch",
+     "severity": "error",
+     "field": "line_items",
+     "message": "Line 3: quantity x unit price does not equal the amount.",
+     "expected": "28.56",
+     "actual": "33.13"
+    }
+   ],
+   "corrections": [],
+   "sources": {
+    "invoice_number": {
+     "evidence": "2026-79715",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "invoice_date": {
+     "evidence": "17/02/2026",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "supplier_name": {
+     "evidence": "Copperfen Electrical Wholesale Ltd Tax Invoice",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "customer_name": {
+     "evidence": "SOLD TO FROM Osmund Kjeller Rederi AB",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "currency": {
+     "evidence": "Net total GBP 1,030.93",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "subtotal": {
+     "evidence": "Net total GBP 1,030.93",
+     "page": 1,
+     "confidence": 0.995,
+     "grounded": true
+    },
+    "tax": {
+     "evidence": "VAT 20% GBP 212.75",
+     "page": 1,
+     "confidence": 0.995,
+     "grounded": true
+    },
+    "discount": {
+     "evidence": null,
+     "page": null,
+     "confidence": 0.0,
+     "grounded": false
+    },
+    "shipping": {
+     "evidence": "Delivery GBP 32.81",
+     "page": 1,
+     "confidence": 0.995,
+     "grounded": true
+    },
+    "total": {
+     "evidence": "Grand total GBP 1,276.49",
+     "page": 1,
+     "confidence": 0.995,
+     "grounded": true
+    }
+   }
+  }
+ ]
+}

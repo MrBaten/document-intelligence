@@ -1,0 +1,642 @@
+{
+ "id": "xlsx-dev-04",
+ "outcome": "completed",
+ "error_code": null,
+ "error_message": null,
+ "document": {
+  "id": "1c49f00d-eebc-48a5-8909-d7043c7eac1a",
+  "filename": "xlsx-dev-04.xlsx",
+  "file_type": "xlsx",
+  "size_bytes": 7338,
+  "status": "completed",
+  "stage": "index",
+  "pages_total": 2,
+  "pages_done": 2,
+  "error_code": null,
+  "error_message": null,
+  "attempt": 1,
+  "failed_invoices": 0,
+  "llm_tokens": 0,
+  "llm_cost_usd": "0",
+  "created_at": "2026-12-31T07:19:30.203828Z",
+  "started_at": "2026-12-31T07:19:30.216350Z",
+  "finished_at": "2026-12-31T07:19:30.616508Z"
+ },
+ "history": [
+  {
+   "attempt": 1,
+   "stage": "read",
+   "status": "started",
+   "message": null,
+   "duration_ms": null,
+   "created_at": "2026-12-31T07:19:30.216371Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "read",
+   "status": "completed",
+   "message": "2 pages",
+   "duration_ms": 40,
+   "created_at": "2026-12-31T07:19:30.256365Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "extract",
+   "status": "started",
+   "message": null,
+   "duration_ms": null,
+   "created_at": "2026-12-31T07:19:30.256416Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "extract",
+   "status": "completed",
+   "message": "5 invoices",
+   "duration_ms": 52,
+   "created_at": "2026-12-31T07:19:30.308644Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "validate",
+   "status": "started",
+   "message": null,
+   "duration_ms": null,
+   "created_at": "2026-12-31T07:19:30.308705Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "validate",
+   "status": "completed",
+   "message": "0 of 5 need review",
+   "duration_ms": 14,
+   "created_at": "2026-12-31T07:19:30.322785Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "index",
+   "status": "started",
+   "message": null,
+   "duration_ms": null,
+   "created_at": "2026-12-31T07:19:30.322835Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "index",
+   "status": "completed",
+   "message": "7 passages",
+   "duration_ms": 290,
+   "created_at": "2026-12-31T07:19:30.616454Z"
+  }
+ ],
+ "invoices": [
+  {
+   "id": "31ede63b-a313-41b8-8d76-4213adef14af",
+   "document_id": "1c49f00d-eebc-48a5-8909-d7043c7eac1a",
+   "position": 0,
+   "page_start": 1,
+   "page_end": 2,
+   "invoice_number": "RE2561423",
+   "invoice_date": "2025-11-18",
+   "supplier_name": "Saltholm Catering ApS & Co",
+   "customer_name": "Hollin & Ashdown LLP",
+   "currency": "EUR",
+   "subtotal": "1006.85",
+   "tax": "231.58",
+   "discount": null,
+   "shipping": null,
+   "total": "1238.43",
+   "needs_review": false,
+   "version": 2,
+   "model": null,
+   "corrected_fields": [],
+   "line_items": [
+    {
+     "description": "Coffee and pastry service, per person",
+     "quantity": "8",
+     "unit_price": "9.58",
+     "amount": "76.64"
+    },
+    {
+     "description": "Service staff",
+     "quantity": "25",
+     "unit_price": "29.53",
+     "amount": "738.25"
+    },
+    {
+     "description": "Smoked salmon platter, serves 10",
+     "quantity": "3",
+     "unit_price": "59.72",
+     "amount": "179.16"
+    },
+    {
+     "description": "Still mineral water 0.75 l",
+     "quantity": "4",
+     "unit_price": "3.2",
+     "amount": "12.8"
+    }
+   ],
+   "issues": [],
+   "corrections": [],
+   "sources": {
+    "invoice_number": {
+     "evidence": "RE2561423",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "invoice_date": {
+     "evidence": "2025-11-18",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "supplier_name": {
+     "evidence": "Saltholm Catering ApS & Co",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "customer_name": {
+     "evidence": "Hollin & Ashdown LLP",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "currency": {
+     "evidence": "EUR",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "subtotal": {
+     "evidence": "1006.85",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "tax": {
+     "evidence": "231.58",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "discount": {
+     "evidence": null,
+     "page": null,
+     "confidence": 0.0,
+     "grounded": false
+    },
+    "shipping": {
+     "evidence": null,
+     "page": null,
+     "confidence": 0.0,
+     "grounded": false
+    },
+    "total": {
+     "evidence": "1238.43",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    }
+   }
+  },
+  {
+   "id": "7bdcb024-927e-4cc1-820a-eaf5ef6b8b9a",
+   "document_id": "1c49f00d-eebc-48a5-8909-d7043c7eac1a",
+   "position": 1,
+   "page_start": 1,
+   "page_end": 2,
+   "invoice_number": "2025-57955",
+   "invoice_date": "2025-09-13",
+   "supplier_name": "Narmada Weave Exports Pvt. Ltd.",
+   "customer_name": "Larkbridge Community Trust",
+   "currency": "INR",
+   "subtotal": "5649.28",
+   "tax": "1016.87",
+   "discount": null,
+   "shipping": null,
+   "total": "6666.15",
+   "needs_review": false,
+   "version": 2,
+   "model": null,
+   "corrected_fields": [],
+   "line_items": [
+    {
+     "description": "Packing in moisture barrier bags",
+     "quantity": "6",
+     "unit_price": "91.3",
+     "amount": "547.8"
+    },
+    {
+     "description": "Cotton cambric, bleached, 58 inch",
+     "quantity": "14.5",
+     "unit_price": "203.87",
+     "amount": "2956.12"
+    },
+    {
+     "description": "Block printed table runner",
+     "quantity": "8",
+     "unit_price": "268.17",
+     "amount": "2145.36"
+    }
+   ],
+   "issues": [],
+   "corrections": [],
+   "sources": {
+    "invoice_number": {
+     "evidence": "2025-57955",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "invoice_date": {
+     "evidence": "2025-09-13",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "supplier_name": {
+     "evidence": "Narmada Weave Exports Pvt. Ltd.",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "customer_name": {
+     "evidence": "Larkbridge Community Trust",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "currency": {
+     "evidence": "INR",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "subtotal": {
+     "evidence": "5649.28",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "tax": {
+     "evidence": "1016.87",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "discount": {
+     "evidence": null,
+     "page": null,
+     "confidence": 0.0,
+     "grounded": false
+    },
+    "shipping": {
+     "evidence": null,
+     "page": null,
+     "confidence": 0.0,
+     "grounded": false
+    },
+    "total": {
+     "evidence": "6666.15",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    }
+   }
+  },
+  {
+   "id": "7b277256-ead5-4874-90dc-06f4b49c6316",
+   "document_id": "1c49f00d-eebc-48a5-8909-d7043c7eac1a",
+   "position": 2,
+   "page_start": 1,
+   "page_end": 2,
+   "invoice_number": "INV-042387",
+   "invoice_date": "2025-11-29",
+   "supplier_name": "Quillmoor Digital Services LLC",
+   "customer_name": "Osmund Kjeller Rederi AB",
+   "currency": "USD",
+   "subtotal": "8030.19",
+   "tax": "662.49",
+   "discount": null,
+   "shipping": null,
+   "total": "8692.68",
+   "needs_review": false,
+   "version": 2,
+   "model": null,
+   "corrected_fields": [],
+   "line_items": [
+    {
+     "description": "Managed backup, per server and month",
+     "quantity": "6",
+     "unit_price": "75.22",
+     "amount": "451.32"
+    },
+    {
+     "description": "Senior developer time",
+     "quantity": "34.5",
+     "unit_price": "105.6",
+     "amount": "3643.2"
+    },
+    {
+     "description": "Single sign-on configuration",
+     "quantity": "27",
+     "unit_price": "123.13",
+     "amount": "3324.51"
+    },
+    {
+     "description": "Support plan, business hours",
+     "quantity": "2",
+     "unit_price": "305.58",
+     "amount": "611.16"
+    }
+   ],
+   "issues": [],
+   "corrections": [],
+   "sources": {
+    "invoice_number": {
+     "evidence": "INV-042387",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "invoice_date": {
+     "evidence": "2025-11-29",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "supplier_name": {
+     "evidence": "Quillmoor Digital Services LLC",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "customer_name": {
+     "evidence": "Osmund Kjeller Rederi AB",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "currency": {
+     "evidence": "USD",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "subtotal": {
+     "evidence": "8030.19",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "tax": {
+     "evidence": "662.49",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "discount": {
+     "evidence": null,
+     "page": null,
+     "confidence": 0.0,
+     "grounded": false
+    },
+    "shipping": {
+     "evidence": null,
+     "page": null,
+     "confidence": 0.0,
+     "grounded": false
+    },
+    "total": {
+     "evidence": "8692.68",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    }
+   }
+  },
+  {
+   "id": "5b3eb7eb-cde0-466f-88e8-6787e7c4bcac",
+   "document_id": "1c49f00d-eebc-48a5-8909-d7043c7eac1a",
+   "position": 3,
+   "page_start": 1,
+   "page_end": 2,
+   "invoice_number": "RE2613198",
+   "invoice_date": "2026-01-02",
+   "supplier_name": "Ostrand Facility Care AB",
+   "customer_name": "Coqueline Hôtels SAS",
+   "currency": "SEK",
+   "subtotal": "664.01",
+   "tax": "166",
+   "discount": null,
+   "shipping": null,
+   "total": "830.01",
+   "needs_review": false,
+   "version": 2,
+   "model": null,
+   "corrected_fields": [],
+   "line_items": [
+    {
+     "description": "Hand soap refill 5 l",
+     "quantity": "10",
+     "unit_price": "23.05",
+     "amount": "230.5"
+    },
+    {
+     "description": "Carpet shampoo treatment",
+     "quantity": "28.75",
+     "unit_price": "5.61",
+     "amount": "161.29"
+    },
+    {
+     "description": "Microfibre mop heads, pack of 10",
+     "quantity": "6",
+     "unit_price": "45.37",
+     "amount": "272.22"
+    }
+   ],
+   "issues": [],
+   "corrections": [],
+   "sources": {
+    "invoice_number": {
+     "evidence": "RE2613198",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "invoice_date": {
+     "evidence": "2026-01-02",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "supplier_name": {
+     "evidence": "Ostrand Facility Care AB",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "customer_name": {
+     "evidence": "Coqueline Hôtels SAS",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "currency": {
+     "evidence": "SEK",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "subtotal": {
+     "evidence": "664.01",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "tax": {
+     "evidence": "166",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "discount": {
+     "evidence": null,
+     "page": null,
+     "confidence": 0.0,
+     "grounded": false
+    },
+    "shipping": {
+     "evidence": null,
+     "page": null,
+     "confidence": 0.0,
+     "grounded": false
+    },
+    "total": {
+     "evidence": "830.01",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    }
+   }
+  },
+  {
+   "id": "e86762ab-f23a-4815-9f90-c431c9f0555e",
+   "document_id": "1c49f00d-eebc-48a5-8909-d7043c7eac1a",
+   "position": 4,
+   "page_start": 1,
+   "page_end": 2,
+   "invoice_number": "2026-87089",
+   "invoice_date": "2026-08-25",
+   "supplier_name": "Atelier Vaucresson SARL",
+   "customer_name": "Coqueline Hôtels SAS",
+   "currency": "EUR",
+   "subtotal": "2479.38",
+   "tax": "495.88",
+   "discount": null,
+   "shipping": null,
+   "total": "2975.26",
+   "needs_review": false,
+   "version": 2,
+   "model": null,
+   "corrected_fields": [],
+   "line_items": [
+    {
+     "description": "Window lettering, cut vinyl",
+     "quantity": "29.25",
+     "unit_price": "67.59",
+     "amount": "1977.01"
+    },
+    {
+     "description": "Brochure 16 pages, saddle stitched",
+     "quantity": "8",
+     "unit_price": "3.55",
+     "amount": "28.4"
+    },
+    {
+     "description": "Flyers A5, 135 g gloss, 4/4 colours",
+     "quantity": "1",
+     "unit_price": "51.49",
+     "amount": "51.49"
+    },
+    {
+     "description": "Business cards, matt laminated",
+     "quantity": "4",
+     "unit_price": "44.45",
+     "amount": "177.8"
+    },
+    {
+     "description": "Roll-up banner 85 x 200 cm",
+     "quantity": "4",
+     "unit_price": "61.17",
+     "amount": "244.68"
+    }
+   ],
+   "issues": [],
+   "corrections": [],
+   "sources": {
+    "invoice_number": {
+     "evidence": "2026-87089",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "invoice_date": {
+     "evidence": "2026-08-25",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "supplier_name": {
+     "evidence": "Atelier Vaucresson SARL",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "customer_name": {
+     "evidence": "Coqueline Hôtels SAS",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "currency": {
+     "evidence": "EUR",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "subtotal": {
+     "evidence": "2479.38",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "tax": {
+     "evidence": "495.88",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "discount": {
+     "evidence": null,
+     "page": null,
+     "confidence": 0.0,
+     "grounded": false
+    },
+    "shipping": {
+     "evidence": null,
+     "page": null,
+     "confidence": 0.0,
+     "grounded": false
+    },
+    "total": {
+     "evidence": "2975.26",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    }
+   }
+  }
+ ]
+}

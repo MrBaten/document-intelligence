@@ -1,0 +1,204 @@
+{
+ "id": "xlsx-dev-03",
+ "outcome": "completed",
+ "error_code": null,
+ "error_message": null,
+ "document": {
+  "id": "a9ce3687-2164-4048-8695-c1fd1bbe0e69",
+  "filename": "xlsx-dev-03.xlsx",
+  "file_type": "xlsx",
+  "size_bytes": 5631,
+  "status": "completed",
+  "stage": "index",
+  "pages_total": 1,
+  "pages_done": 1,
+  "error_code": null,
+  "error_message": null,
+  "attempt": 1,
+  "failed_invoices": 0,
+  "llm_tokens": 4280,
+  "llm_cost_usd": "0.000866",
+  "created_at": "2026-12-31T07:19:28.478392Z",
+  "started_at": "2026-12-31T07:19:28.497450Z",
+  "finished_at": "2026-12-31T07:19:33.309245Z"
+ },
+ "history": [
+  {
+   "attempt": 1,
+   "stage": "read",
+   "status": "started",
+   "message": null,
+   "duration_ms": null,
+   "created_at": "2026-12-31T07:19:28.497557Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "read",
+   "status": "completed",
+   "message": "1 page",
+   "duration_ms": 25,
+   "created_at": "2026-12-31T07:19:28.522303Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "extract",
+   "status": "started",
+   "message": null,
+   "duration_ms": null,
+   "created_at": "2026-12-31T07:19:28.522371Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "extract",
+   "status": "completed",
+   "message": "1 invoice",
+   "duration_ms": 4712,
+   "created_at": "2026-12-31T07:19:33.234552Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "validate",
+   "status": "started",
+   "message": null,
+   "duration_ms": null,
+   "created_at": "2026-12-31T07:19:33.234694Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "validate",
+   "status": "completed",
+   "message": "0 of 1 need review",
+   "duration_ms": 20,
+   "created_at": "2026-12-31T07:19:33.254772Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "index",
+   "status": "started",
+   "message": null,
+   "duration_ms": null,
+   "created_at": "2026-12-31T07:19:33.254816Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "index",
+   "status": "completed",
+   "message": "2 passages",
+   "duration_ms": 52,
+   "created_at": "2026-12-31T07:19:33.309212Z"
+  }
+ ],
+ "invoices": [
+  {
+   "id": "dddbe95b-57e8-4fa0-ba38-fde0fad7a6c7",
+   "document_id": "a9ce3687-2164-4048-8695-c1fd1bbe0e69",
+   "position": 0,
+   "page_start": 1,
+   "page_end": 1,
+   "invoice_number": "INV-098527",
+   "invoice_date": "2025-07-18",
+   "supplier_name": "Brauhner & Söhne Werkzeugbau GmbH",
+   "customer_name": "Larkbridge Community Trust",
+   "currency": "EUR",
+   "subtotal": "4037.64",
+   "tax": "0",
+   "discount": null,
+   "shipping": null,
+   "total": "4037.64",
+   "needs_review": false,
+   "version": 2,
+   "model": "anthropic/claude-haiku-5.5",
+   "corrected_fields": [],
+   "line_items": [
+    {
+     "description": "Carbide end mill 8 mm, 4 flute",
+     "quantity": "6",
+     "unit_price": "30.94",
+     "amount": "185.64"
+    },
+    {
+     "description": "Deep groove ball bearing 6204",
+     "quantity": "20",
+     "unit_price": "8.65",
+     "amount": "173"
+    },
+    {
+     "description": "Clamping set 58 pieces, T-slot 14 mm",
+     "quantity": "3",
+     "unit_price": "104.96",
+     "amount": "314.88"
+    },
+    {
+     "description": "Milling work according to drawing",
+     "quantity": "39.25",
+     "unit_price": "85.71",
+     "amount": "3364.12"
+    }
+   ],
+   "issues": [],
+   "corrections": [],
+   "sources": {
+    "invoice_number": {
+     "evidence": "Invoice No. INV-098527",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "invoice_date": {
+     "evidence": "Date of issue 2025-07-18",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "supplier_name": {
+     "evidence": "Brauhner & Söhne Werkzeugbau GmbH INVOICE",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "customer_name": {
+     "evidence": "Customer Invoice No. INV-098527 Larkbridge Community Trust",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "currency": {
+     "evidence": "Currency EUR",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "subtotal": {
+     "evidence": "Subtotal 4037.64",
+     "page": 1,
+     "confidence": 0.995,
+     "grounded": true
+    },
+    "tax": {
+     "evidence": "VAT 0% 0",
+     "page": 1,
+     "confidence": 0.995,
+     "grounded": true
+    },
+    "discount": {
+     "evidence": null,
+     "page": null,
+     "confidence": 0.0,
+     "grounded": false
+    },
+    "shipping": {
+     "evidence": null,
+     "page": null,
+     "confidence": 0.0,
+     "grounded": false
+    },
+    "total": {
+     "evidence": "Total 4037.64",
+     "page": 1,
+     "confidence": 0.995,
+     "grounded": true
+    }
+   }
+  }
+ ]
+}

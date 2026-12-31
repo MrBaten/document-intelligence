@@ -1,0 +1,384 @@
+{
+ "id": "tiff-dev-01",
+ "outcome": "completed",
+ "error_code": null,
+ "error_message": null,
+ "document": {
+  "id": "18e98d05-4069-4bf8-b4b2-3e19b141925e",
+  "filename": "tiff-dev-01.tif",
+  "file_type": "tiff",
+  "size_bytes": 286256,
+  "status": "completed",
+  "stage": "index",
+  "pages_total": 2,
+  "pages_done": 2,
+  "error_code": null,
+  "error_message": null,
+  "attempt": 1,
+  "failed_invoices": 0,
+  "llm_tokens": 15881,
+  "llm_cost_usd": "0.00386",
+  "created_at": "2026-12-31T07:19:18.006641Z",
+  "started_at": "2026-12-31T07:19:18.028957Z",
+  "finished_at": "2026-12-31T07:19:43.341208Z"
+ },
+ "history": [
+  {
+   "attempt": 1,
+   "stage": "read",
+   "status": "started",
+   "message": null,
+   "duration_ms": null,
+   "created_at": "2026-12-31T07:19:18.029003Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "read",
+   "status": "completed",
+   "message": "2 pages, 2 by OCR",
+   "duration_ms": 6830,
+   "created_at": "2026-12-31T07:19:24.858569Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "extract",
+   "status": "started",
+   "message": null,
+   "duration_ms": null,
+   "created_at": "2026-12-31T07:19:24.859029Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "extract",
+   "status": "completed",
+   "message": "1 invoice",
+   "duration_ms": 18266,
+   "created_at": "2026-12-31T07:19:43.125206Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "validate",
+   "status": "started",
+   "message": null,
+   "duration_ms": null,
+   "created_at": "2026-12-31T07:19:43.125241Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "validate",
+   "status": "completed",
+   "message": "0 of 1 need review",
+   "duration_ms": 10,
+   "created_at": "2026-12-31T07:19:43.134768Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "index",
+   "status": "started",
+   "message": null,
+   "duration_ms": null,
+   "created_at": "2026-12-31T07:19:43.134812Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "index",
+   "status": "completed",
+   "message": "6 passages",
+   "duration_ms": 203,
+   "created_at": "2026-12-31T07:19:43.341143Z"
+  }
+ ],
+ "invoices": [
+  {
+   "id": "aa0e8719-e3ea-487d-b1bf-cd2229056350",
+   "document_id": "18e98d05-4069-4bf8-b4b2-3e19b141925e",
+   "position": 0,
+   "page_start": 1,
+   "page_end": 2,
+   "invoice_number": "27597/26-27",
+   "invoice_date": "2026-04-21",
+   "supplier_name": "Copperfen Electrical Wholesale Ltd",
+   "customer_name": "Peregrine Dental Group",
+   "currency": "GBP",
+   "subtotal": "9725.19",
+   "tax": "1945.04",
+   "discount": null,
+   "shipping": null,
+   "total": "11670.23",
+   "needs_review": false,
+   "version": 2,
+   "model": "anthropic/claude-haiku-5.5",
+   "corrected_fields": [],
+   "line_items": [
+    {
+     "description": "Twin and earth cable 2.5 mm2, 100 m drum, type A",
+     "quantity": "5",
+     "unit_price": "98.76",
+     "amount": "493.8"
+    },
+    {
+     "description": "Miniature circuit breaker 32 A type B, ref. 2210",
+     "quantity": "48",
+     "unit_price": "7.32",
+     "amount": "351.36"
+    },
+    {
+     "description": "LED panel 600 x 600, 36 W, 4000 K, small",
+     "quantity": "20",
+     "unit_price": "27.28",
+     "amount": "545.6"
+    },
+    {
+     "description": "Emergency exit luminaire, self test, ref. 4875",
+     "quantity": "10",
+     "unit_price": "65.59",
+     "amount": "655.9"
+    },
+    {
+     "description": "Surface pattress box, 2 gang, ref. 4875",
+     "quantity": "25",
+     "unit_price": "1.89",
+     "amount": "47.25"
+    },
+    {
+     "description": "Cable ties 300 mm, pack of 100, type A",
+     "quantity": "2",
+     "unit_price": "3.54",
+     "amount": "7.08"
+    },
+    {
+     "description": "Cable ties 300 mm, pack of 100, recycled",
+     "quantity": "48",
+     "unit_price": "3.38",
+     "amount": "162.24"
+    },
+    {
+     "description": "Twin and earth cable 2.5 mm2, 100 m drum, ref. 4875",
+     "quantity": "20",
+     "unit_price": "81.79",
+     "amount": "1635.8"
+    },
+    {
+     "description": "Cable ties 300 mm, pack of 100, grade 2",
+     "quantity": "20",
+     "unit_price": "3.41",
+     "amount": "68.2"
+    },
+    {
+     "description": "Twin and earth cable 2.5 mm2, 100 m drum, type B",
+     "quantity": "6",
+     "unit_price": "80.22",
+     "amount": "481.32"
+    },
+    {
+     "description": "Cable ties 300 mm, pack of 100, large",
+     "quantity": "10",
+     "unit_price": "4.67",
+     "amount": "46.7"
+    },
+    {
+     "description": "Miniature circuit breaker 32 A type B, grade 2",
+     "quantity": "48",
+     "unit_price": "4.57",
+     "amount": "219.36"
+    },
+    {
+     "description": "LED panel 600 x 600, 36 W, 4000 K, type B",
+     "quantity": "5",
+     "unit_price": "21.73",
+     "amount": "108.65"
+    },
+    {
+     "description": "LED panel 600 x 600, 36 W, 4000 K",
+     "quantity": "8",
+     "unit_price": "25.76",
+     "amount": "206.08"
+    },
+    {
+     "description": "Surface pattress box, 2 gang, type B",
+     "quantity": "10",
+     "unit_price": "1.87",
+     "amount": "18.7"
+    },
+    {
+     "description": "LED panel 600 x 600, 36 W, 4000 K, recycled",
+     "quantity": "4",
+     "unit_price": "32.98",
+     "amount": "131.92"
+    },
+    {
+     "description": "Emergency exit luminaire, self test, type A",
+     "quantity": "2",
+     "unit_price": "62.48",
+     "amount": "124.96"
+    },
+    {
+     "description": "Miniature circuit breaker 32 A type B, large",
+     "quantity": "10",
+     "unit_price": "6.42",
+     "amount": "64.2"
+    },
+    {
+     "description": "LED panel 600 x 600, 36 W, 4000 K, ref. 4875",
+     "quantity": "20",
+     "unit_price": "32.35",
+     "amount": "647"
+    },
+    {
+     "description": "Cable ties 300 mm, pack of 100, type B",
+     "quantity": "100",
+     "unit_price": "5.06",
+     "amount": "506"
+    },
+    {
+     "description": "Twin and earth cable 2.5 mm2, 100 m drum, grade 2",
+     "quantity": "10",
+     "unit_price": "96.21",
+     "amount": "962.1"
+    },
+    {
+     "description": "LED panel 600 x 600, 36 W, 4000 K, type A",
+     "quantity": "8",
+     "unit_price": "25.28",
+     "amount": "202.24"
+    },
+    {
+     "description": "Surface pattress box, 2 gang, ref. 2210",
+     "quantity": "6",
+     "unit_price": "1.26",
+     "amount": "7.56"
+    },
+    {
+     "description": "Miniature circuit breaker 32 A type B, ref. 4875",
+     "quantity": "6",
+     "unit_price": "3.96",
+     "amount": "23.76"
+    },
+    {
+     "description": "Emergency exit luminaire, self test, small",
+     "quantity": "6",
+     "unit_price": "46.45",
+     "amount": "278.7"
+    },
+    {
+     "description": "Emergency exit luminaire, self test, recycled",
+     "quantity": "4",
+     "unit_price": "40.66",
+     "amount": "162.64"
+    },
+    {
+     "description": "Emergency exit luminaire, self test, type B",
+     "quantity": "6",
+     "unit_price": "38.54",
+     "amount": "231.24"
+    },
+    {
+     "description": "Cable ties 300 mm, pack of 100, small",
+     "quantity": "100",
+     "unit_price": "3.11",
+     "amount": "311"
+    },
+    {
+     "description": "Miniature circuit breaker 32 A type B, recycled",
+     "quantity": "12",
+     "unit_price": "3.95",
+     "amount": "47.4"
+    },
+    {
+     "description": "LED panel 600 x 600, 36 W, 4000 K, large",
+     "quantity": "12",
+     "unit_price": "27.59",
+     "amount": "331.08"
+    },
+    {
+     "description": "Surface pattress box, 2 gang, grade 2",
+     "quantity": "20",
+     "unit_price": "1.99",
+     "amount": "39.8"
+    },
+    {
+     "description": "Surface pattress box, 2 gang",
+     "quantity": "5",
+     "unit_price": "1.43",
+     "amount": "7.15"
+    },
+    {
+     "description": "Surface pattress box, 2 gang, recycled",
+     "quantity": "8",
+     "unit_price": "1.67",
+     "amount": "13.36"
+    },
+    {
+     "description": "Emergency exit luminaire, self test, ref. 2210",
+     "quantity": "8",
+     "unit_price": "73.13",
+     "amount": "585.04"
+    }
+   ],
+   "issues": [],
+   "corrections": [],
+   "sources": {
+    "invoice_number": {
+     "evidence": "Invoice number 27597/26-27",
+     "page": 1,
+     "confidence": 0.921,
+     "grounded": true
+    },
+    "invoice_date": {
+     "evidence": "Invoice date 21/04/2026",
+     "page": 1,
+     "confidence": 0.921,
+     "grounded": true
+    },
+    "supplier_name": {
+     "evidence": "Copperfen Electrical Wholesale Ltd",
+     "page": 1,
+     "confidence": 0.921,
+     "grounded": true
+    },
+    "customer_name": {
+     "evidence": "Sold to Peregrine Dental Group",
+     "page": 1,
+     "confidence": 0.921,
+     "grounded": true
+    },
+    "currency": {
+     "evidence": "Grand total GBP 11,670.23",
+     "page": 2,
+     "confidence": 0.924,
+     "grounded": true
+    },
+    "subtotal": {
+     "evidence": "Net total GBP 9,725.19",
+     "page": 2,
+     "confidence": 0.962,
+     "grounded": true
+    },
+    "tax": {
+     "evidence": "VAT 20% GBP 1,945.04",
+     "page": 2,
+     "confidence": 0.962,
+     "grounded": true
+    },
+    "discount": {
+     "evidence": null,
+     "page": null,
+     "confidence": 0.0,
+     "grounded": false
+    },
+    "shipping": {
+     "evidence": null,
+     "page": null,
+     "confidence": 0.0,
+     "grounded": false
+    },
+    "total": {
+     "evidence": "Grand total GBP 11,670.23",
+     "page": 2,
+     "confidence": 0.962,
+     "grounded": true
+    }
+   }
+  }
+ ]
+}

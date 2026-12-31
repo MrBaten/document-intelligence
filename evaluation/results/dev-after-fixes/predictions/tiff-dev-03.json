@@ -1,0 +1,233 @@
+{
+ "id": "tiff-dev-03",
+ "outcome": "needs_review",
+ "error_code": null,
+ "error_message": null,
+ "document": {
+  "id": "cfcc79dc-6455-4da2-a504-1f8811bfe4be",
+  "filename": "tiff-dev-03.tif",
+  "file_type": "tiff",
+  "size_bytes": 63863,
+  "status": "needs_review",
+  "stage": "index",
+  "pages_total": 1,
+  "pages_done": 1,
+  "error_code": null,
+  "error_message": null,
+  "attempt": 1,
+  "failed_invoices": 0,
+  "llm_tokens": 7998,
+  "llm_cost_usd": "0.002227",
+  "created_at": "2026-12-31T07:19:26.209243Z",
+  "started_at": "2026-12-31T07:19:26.238465Z",
+  "finished_at": "2026-12-31T07:19:42.612930Z"
+ },
+ "history": [
+  {
+   "attempt": 1,
+   "stage": "read",
+   "status": "started",
+   "message": null,
+   "duration_ms": null,
+   "created_at": "2026-12-31T07:19:26.238681Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "read",
+   "status": "completed",
+   "message": "1 page, 1 by OCR",
+   "duration_ms": 1661,
+   "created_at": "2026-12-31T07:19:27.899588Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "extract",
+   "status": "started",
+   "message": null,
+   "duration_ms": null,
+   "created_at": "2026-12-31T07:19:27.899653Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "extract",
+   "status": "completed",
+   "message": "1 invoice",
+   "duration_ms": 14640,
+   "created_at": "2026-12-31T07:19:42.539184Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "validate",
+   "status": "started",
+   "message": null,
+   "duration_ms": null,
+   "created_at": "2026-12-31T07:19:42.539220Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "validate",
+   "status": "completed",
+   "message": "1 of 1 need review",
+   "duration_ms": 10,
+   "created_at": "2026-12-31T07:19:42.549360Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "index",
+   "status": "started",
+   "message": null,
+   "duration_ms": null,
+   "created_at": "2026-12-31T07:19:42.549392Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "index",
+   "status": "completed",
+   "message": "3 passages",
+   "duration_ms": 61,
+   "created_at": "2026-12-31T07:19:42.612888Z"
+  }
+ ],
+ "invoices": [
+  {
+   "id": "eb4f5dd0-25ee-47f1-8329-a687ad28a86d",
+   "document_id": "cfcc79dc-6455-4da2-a504-1f8811bfe4be",
+   "position": 0,
+   "page_start": 1,
+   "page_end": 1,
+   "invoice_number": "AB-54519",
+   "invoice_date": "2026-05-07",
+   "supplier_name": "Atelier Vaucresson SARL",
+   "customer_name": "Merrowdale School District",
+   "currency": "EUR",
+   "subtotal": "4184.45",
+   "tax": "769.94",
+   "discount": "334.76",
+   "shipping": null,
+   "total": "4619.63",
+   "needs_review": true,
+   "version": 1,
+   "model": "anthropic/claude-haiku-5.5",
+   "corrected_fields": [],
+   "line_items": [
+    {
+     "description": "Roll-up banner 85 x 200 cm, type B",
+     "quantity": "1",
+     "unit_price": "103.69",
+     "amount": "103.69"
+    },
+    {
+     "description": "Artwork correction, week 18",
+     "quantity": "3.5",
+     "unit_price": "67.54",
+     "amount": "236.39"
+    },
+    {
+     "description": "Business cards, matt laminated, ref. 4875",
+     "quantity": "10",
+     "unit_price": "52.08",
+     "amount": "520.8"
+    },
+    {
+     "description": "Artwork correction",
+     "quantity": "35.25",
+     "unit_price": "54.76",
+     "amount": "1930.29"
+    },
+    {
+     "description": "Roll-up banner 85 x 200 cm, type A",
+     "quantity": "10",
+     "unit_price": "98.91",
+     "amount": "989.1"
+    },
+    {
+     "description": "Business cards, matt laminated, small",
+     "quantity": "4",
+     "unit_price": "51.26",
+     "amount": "205.04"
+    },
+    {
+     "description": "Artwork correction, week 21",
+     "quantity": "3",
+     "unit_price": "66.38",
+     "amount": "199.14"
+    }
+   ],
+   "issues": [
+    {
+     "key": "7ee98d22e2937898",
+     "accepted": false,
+     "code": "ungrounded_value",
+     "severity": "warning",
+     "field": "supplier_name",
+     "message": "Supplier name could not be confirmed against the document text.",
+     "expected": null,
+     "actual": null
+    }
+   ],
+   "corrections": [],
+   "sources": {
+    "invoice_number": {
+     "evidence": "AB-54519",
+     "page": 1,
+     "confidence": 0.817,
+     "grounded": true
+    },
+    "invoice_date": {
+     "evidence": "7 May 2026",
+     "page": 1,
+     "confidence": 0.817,
+     "grounded": true
+    },
+    "supplier_name": {
+     "evidence": "Atelier Vaucresson SARL",
+     "page": 1,
+     "confidence": 0.375,
+     "grounded": false
+    },
+    "customer_name": {
+     "evidence": "Merrowdale School District",
+     "page": 1,
+     "confidence": 0.776,
+     "grounded": true
+    },
+    "currency": {
+     "evidence": "Total 4 619,63 €",
+     "page": 1,
+     "confidence": 0.817,
+     "grounded": true
+    },
+    "subtotal": {
+     "evidence": "Net total 4 184,45 €",
+     "page": 1,
+     "confidence": 0.888,
+     "grounded": true
+    },
+    "tax": {
+     "evidence": "VAT 20% 769,94 €",
+     "page": 1,
+     "confidence": 0.908,
+     "grounded": true
+    },
+    "discount": {
+     "evidence": "Discount -334,76 €",
+     "page": 1,
+     "confidence": 0.888,
+     "grounded": true
+    },
+    "shipping": {
+     "evidence": null,
+     "page": null,
+     "confidence": 0.0,
+     "grounded": false
+    },
+    "total": {
+     "evidence": "Total 4 619,63 €",
+     "page": 1,
+     "confidence": 0.908,
+     "grounded": true
+    }
+   }
+  }
+ ]
+}

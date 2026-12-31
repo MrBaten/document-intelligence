@@ -1,0 +1,408 @@
+{
+ "id": "digital_pdf-test-07",
+ "outcome": "completed",
+ "error_code": null,
+ "error_message": null,
+ "document": {
+  "id": "a0a42067-f9bc-4908-a1ea-649dc372c2c3",
+  "filename": "digital_pdf-test-07.pdf",
+  "file_type": "pdf",
+  "size_bytes": 6555,
+  "status": "completed",
+  "stage": "index",
+  "pages_total": 2,
+  "pages_done": 2,
+  "error_code": null,
+  "error_message": null,
+  "attempt": 1,
+  "failed_invoices": 0,
+  "llm_tokens": 9454,
+  "llm_cost_usd": "0.002891",
+  "created_at": "2026-12-31T07:19:59.065729Z",
+  "started_at": "2026-12-31T07:19:59.073993Z",
+  "finished_at": "2026-12-31T07:20:14.077257Z"
+ },
+ "history": [
+  {
+   "attempt": 1,
+   "stage": "read",
+   "status": "started",
+   "message": null,
+   "duration_ms": null,
+   "created_at": "2026-12-31T07:19:59.074014Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "read",
+   "status": "completed",
+   "message": "2 pages",
+   "duration_ms": 26,
+   "created_at": "2026-12-31T07:19:59.099896Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "extract",
+   "status": "started",
+   "message": null,
+   "duration_ms": null,
+   "created_at": "2026-12-31T07:19:59.099949Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "extract",
+   "status": "completed",
+   "message": "1 invoice",
+   "duration_ms": 14794,
+   "created_at": "2026-12-31T07:20:13.893601Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "validate",
+   "status": "started",
+   "message": null,
+   "duration_ms": null,
+   "created_at": "2026-12-31T07:20:13.893646Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "validate",
+   "status": "completed",
+   "message": "0 of 1 need review",
+   "duration_ms": 8,
+   "created_at": "2026-12-31T07:20:13.902131Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "index",
+   "status": "started",
+   "message": null,
+   "duration_ms": null,
+   "created_at": "2026-12-31T07:20:13.902177Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "index",
+   "status": "completed",
+   "message": "7 passages",
+   "duration_ms": 173,
+   "created_at": "2026-12-31T07:20:14.077222Z"
+  }
+ ],
+ "invoices": [
+  {
+   "id": "f1658a87-bcb8-436f-bb0f-c16c205541d1",
+   "document_id": "a0a42067-f9bc-4908-a1ea-649dc372c2c3",
+   "position": 0,
+   "page_start": 1,
+   "page_end": 2,
+   "invoice_number": "7801/25-26",
+   "invoice_date": "2025-09-25",
+   "supplier_name": "Sahyadri Office Systems",
+   "customer_name": "Gulf Heron Contracting LLC",
+   "currency": "INR",
+   "subtotal": "48712.58",
+   "tax": "8329.85",
+   "discount": "2435.63",
+   "shipping": null,
+   "total": "54606.8",
+   "needs_review": false,
+   "version": 2,
+   "model": "anthropic/claude-haiku-5.5",
+   "corrected_fields": [],
+   "line_items": [
+    {
+     "description": "Whiteboard 120 x 90 cm, magnetic, ref. 4875",
+     "quantity": "10",
+     "unit_price": "83.04",
+     "amount": "830.4"
+    },
+    {
+     "description": "A4 copier paper 80 g/m2, box of 5 reams",
+     "quantity": "6",
+     "unit_price": "21.06",
+     "amount": "126.36"
+    },
+    {
+     "description": "Toner cartridge, black, high yield, type B",
+     "quantity": "12",
+     "unit_price": "68.49",
+     "amount": "821.88"
+    },
+    {
+     "description": "Adjustable monitor stand with cable tray",
+     "quantity": "12",
+     "unit_price": "46.33",
+     "amount": "555.96"
+    },
+    {
+     "description": "Gel pens, medium point, pack of 12, ref. 4875",
+     "quantity": "100",
+     "unit_price": "13.5",
+     "amount": "1350"
+    },
+    {
+     "description": "Lever arch file, 75 mm spine, ref. 4875",
+     "quantity": "12",
+     "unit_price": "4.43",
+     "amount": "53.16"
+    },
+    {
+     "description": "Toner cartridge, black, high yield, ref. 4875",
+     "quantity": "12",
+     "unit_price": "126.76",
+     "amount": "1521.12"
+    },
+    {
+     "description": "Whiteboard 120 x 90 cm, magnetic, large",
+     "quantity": "8",
+     "unit_price": "76.61",
+     "amount": "612.88"
+    },
+    {
+     "description": "Toner cartridge, black, high yield, type A",
+     "quantity": "4",
+     "unit_price": "128.88",
+     "amount": "515.52"
+    },
+    {
+     "description": "Gel pens, medium point, pack of 12, type B",
+     "quantity": "5",
+     "unit_price": "8.18",
+     "amount": "40.9"
+    },
+    {
+     "description": "Gel pens, medium point, pack of 12, type A",
+     "quantity": "25",
+     "unit_price": "7.42",
+     "amount": "185.5"
+    },
+    {
+     "description": "Lever arch file, 75 mm spine, recycled",
+     "quantity": "2",
+     "unit_price": "3.89",
+     "amount": "7.78"
+    },
+    {
+     "description": "Gel pens, medium point, pack of 12, large",
+     "quantity": "250",
+     "unit_price": "8.31",
+     "amount": "2077.5"
+    },
+    {
+     "description": "Lever arch file, 75 mm spine, small",
+     "quantity": "8",
+     "unit_price": "3.4",
+     "amount": "27.2"
+    },
+    {
+     "description": "Adjustable monitor stand with cable tray, recycled",
+     "quantity": "2",
+     "unit_price": "59.63",
+     "amount": "119.26"
+    },
+    {
+     "description": "Self-seal envelopes C5, box of 500, ref. 2210",
+     "quantity": "8",
+     "unit_price": "22.57",
+     "amount": "180.56"
+    },
+    {
+     "description": "Self-seal envelopes C5, box of 500, ref. 4875",
+     "quantity": "8",
+     "unit_price": "20.82",
+     "amount": "166.56"
+    },
+    {
+     "description": "Whiteboard 120 x 90 cm, magnetic",
+     "quantity": "25",
+     "unit_price": "93.27",
+     "amount": "2331.75"
+    },
+    {
+     "description": "Toner cartridge, black, high yield, large",
+     "quantity": "6",
+     "unit_price": "103.05",
+     "amount": "618.3"
+    },
+    {
+     "description": "Self-seal envelopes C5, box of 500, recycled",
+     "quantity": "25",
+     "unit_price": "26.58",
+     "amount": "664.5"
+    },
+    {
+     "description": "Toner cartridge, black, high yield, grade 2",
+     "quantity": "5",
+     "unit_price": "62.23",
+     "amount": "311.15"
+    },
+    {
+     "description": "Adjustable monitor stand with cable tray, ref. 2210",
+     "quantity": "48",
+     "unit_price": "38.6",
+     "amount": "1852.8"
+    },
+    {
+     "description": "Self-seal envelopes C5, box of 500, small",
+     "quantity": "20",
+     "unit_price": "28.73",
+     "amount": "574.6"
+    },
+    {
+     "description": "Self-seal envelopes C5, box of 500, type B",
+     "quantity": "5",
+     "unit_price": "23.26",
+     "amount": "116.3"
+    },
+    {
+     "description": "A4 copier paper 80 g/m2, box of 5 reams, ref. 2210",
+     "quantity": "48",
+     "unit_price": "31.28",
+     "amount": "1501.44"
+    },
+    {
+     "description": "A4 copier paper 80 g/m2, box of 5 reams, type A",
+     "quantity": "6",
+     "unit_price": "19.16",
+     "amount": "114.96"
+    },
+    {
+     "description": "Gel pens, medium point, pack of 12, recycled",
+     "quantity": "10",
+     "unit_price": "6.36",
+     "amount": "63.6"
+    },
+    {
+     "description": "Self-seal envelopes C5, box of 500, grade 2",
+     "quantity": "100",
+     "unit_price": "18.01",
+     "amount": "1801"
+    },
+    {
+     "description": "Adjustable monitor stand with cable tray, type B",
+     "quantity": "2",
+     "unit_price": "58.46",
+     "amount": "116.92"
+    },
+    {
+     "description": "Toner cartridge, black, high yield, ref. 2210",
+     "quantity": "4",
+     "unit_price": "115.69",
+     "amount": "462.76"
+    },
+    {
+     "description": "Gel pens, medium point, pack of 12, grade 2",
+     "quantity": "4",
+     "unit_price": "13.32",
+     "amount": "53.28"
+    },
+    {
+     "description": "Gel pens, medium point, pack of 12, ref. 2210",
+     "quantity": "2",
+     "unit_price": "10.89",
+     "amount": "21.78"
+    },
+    {
+     "description": "Whiteboard 120 x 90 cm, magnetic, type A",
+     "quantity": "12",
+     "unit_price": "95.45",
+     "amount": "1145.4"
+    },
+    {
+     "description": "Whiteboard 120 x 90 cm, magnetic, type B",
+     "quantity": "48",
+     "unit_price": "84.97",
+     "amount": "4078.56"
+    },
+    {
+     "description": "Adjustable monitor stand with cable tray, ref. 4875",
+     "quantity": "20",
+     "unit_price": "30.16",
+     "amount": "603.2"
+    },
+    {
+     "description": "Adjustable monitor stand with cable tray, type A",
+     "quantity": "2",
+     "unit_price": "37.12",
+     "amount": "74.24"
+    },
+    {
+     "description": "A4 copier paper 80 g/m2, box of 5 reams, grade 2",
+     "quantity": "5",
+     "unit_price": "24.2",
+     "amount": "121"
+    },
+    {
+     "description": "Whiteboard 120 x 90 cm, magnetic, grade 2",
+     "quantity": "250",
+     "unit_price": "91.57",
+     "amount": "22892.5"
+    }
+   ],
+   "issues": [],
+   "corrections": [],
+   "sources": {
+    "invoice_number": {
+     "evidence": "Our reference : 7801/25-26",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "invoice_date": {
+     "evidence": "Issued on : 25-09-2025",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "supplier_name": {
+     "evidence": "Sahyadri Office Systems Our reference : 7801/25-26",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "customer_name": {
+     "evidence": "Gulf Heron Contracting LLC Sharjah",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "currency": {
+     "evidence": "Goods total INR 48,712.58",
+     "page": 2,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "subtotal": {
+     "evidence": "Goods total INR 48,712.58",
+     "page": 2,
+     "confidence": 0.995,
+     "grounded": true
+    },
+    "tax": {
+     "evidence": "Total GST INR 8,329.85",
+     "page": 2,
+     "confidence": 0.995,
+     "grounded": true
+    },
+    "discount": {
+     "evidence": "Trade discount -INR 2,435.63",
+     "page": 2,
+     "confidence": 0.995,
+     "grounded": true
+    },
+    "shipping": {
+     "evidence": null,
+     "page": null,
+     "confidence": 0.0,
+     "grounded": false
+    },
+    "total": {
+     "evidence": "Total INR 54,606.80",
+     "page": 2,
+     "confidence": 0.995,
+     "grounded": true
+    }
+   }
+  }
+ ]
+}

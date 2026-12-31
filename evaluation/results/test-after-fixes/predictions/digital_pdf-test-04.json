@@ -1,0 +1,234 @@
+{
+ "id": "digital_pdf-test-04",
+ "outcome": "completed",
+ "error_code": null,
+ "error_message": null,
+ "document": {
+  "id": "e8ed4b17-1e08-4e9a-bc94-8be4b4e62980",
+  "filename": "digital_pdf-test-04.pdf",
+  "file_type": "pdf",
+  "size_bytes": 3733,
+  "status": "completed",
+  "stage": "index",
+  "pages_total": 1,
+  "pages_done": 1,
+  "error_code": null,
+  "error_message": null,
+  "attempt": 1,
+  "failed_invoices": 0,
+  "llm_tokens": 5927,
+  "llm_cost_usd": "0.001543",
+  "created_at": "2026-12-31T07:19:52.840702Z",
+  "started_at": "2026-12-31T07:19:52.916137Z",
+  "finished_at": "2026-12-31T07:20:01.565297Z"
+ },
+ "history": [
+  {
+   "attempt": 1,
+   "stage": "read",
+   "status": "started",
+   "message": null,
+   "duration_ms": null,
+   "created_at": "2026-12-31T07:19:52.916190Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "read",
+   "status": "completed",
+   "message": "1 page",
+   "duration_ms": 41,
+   "created_at": "2026-12-31T07:19:52.957043Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "extract",
+   "status": "started",
+   "message": null,
+   "duration_ms": null,
+   "created_at": "2026-12-31T07:19:52.957137Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "extract",
+   "status": "completed",
+   "message": "1 invoice",
+   "duration_ms": 8512,
+   "created_at": "2026-12-31T07:20:01.468750Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "validate",
+   "status": "started",
+   "message": null,
+   "duration_ms": null,
+   "created_at": "2026-12-31T07:20:01.468857Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "validate",
+   "status": "completed",
+   "message": "0 of 1 need review",
+   "duration_ms": 11,
+   "created_at": "2026-12-31T07:20:01.479588Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "index",
+   "status": "started",
+   "message": null,
+   "duration_ms": null,
+   "created_at": "2026-12-31T07:20:01.479629Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "index",
+   "status": "completed",
+   "message": "3 passages",
+   "duration_ms": 83,
+   "created_at": "2026-12-31T07:20:01.565265Z"
+  }
+ ],
+ "invoices": [
+  {
+   "id": "24c81e04-1863-4779-9aca-57f1230c9dfa",
+   "document_id": "e8ed4b17-1e08-4e9a-bc94-8be4b4e62980",
+   "position": 0,
+   "page_start": 1,
+   "page_end": 1,
+   "invoice_number": "RE2503753",
+   "invoice_date": "2025-04-08",
+   "supplier_name": "Al Noor Meridian Trading LLC",
+   "customer_name": "Wolkenried Verlag GmbH",
+   "currency": "AED",
+   "subtotal": "3031.84",
+   "tax": "139.46",
+   "discount": "242.55",
+   "shipping": null,
+   "total": "2928.75",
+   "needs_review": false,
+   "version": 2,
+   "model": "anthropic/claude-haiku-5.5",
+   "corrected_fields": [],
+   "line_items": [
+    {
+     "description": "Cable ties 300 mm, pack of 100, large",
+     "quantity": "12",
+     "unit_price": "4.51",
+     "amount": "54.12"
+    },
+    {
+     "description": "Cable ties 300 mm, pack of 100, type B",
+     "quantity": "250",
+     "unit_price": "3.99",
+     "amount": "997.5"
+    },
+    {
+     "description": "Cable ties 300 mm, pack of 100, ref. 4875",
+     "quantity": "4",
+     "unit_price": "4.14",
+     "amount": "16.56"
+    },
+    {
+     "description": "Emergency exit luminaire, self test, grade 2",
+     "quantity": "12",
+     "unit_price": "80.45",
+     "amount": "965.4"
+    },
+    {
+     "description": "Surface pattress box, 2 gang, type A",
+     "quantity": "48",
+     "unit_price": "1.46",
+     "amount": "70.08"
+    },
+    {
+     "description": "Emergency exit luminaire, self test, type A",
+     "quantity": "10",
+     "unit_price": "49.05",
+     "amount": "490.5"
+    },
+    {
+     "description": "Twin and earth cable 2.5 mm2, 100 m drum, large",
+     "quantity": "1",
+     "unit_price": "108.6",
+     "amount": "108.6"
+    },
+    {
+     "description": "Miniature circuit breaker 32 A type B, ref. 2210",
+     "quantity": "2",
+     "unit_price": "7",
+     "amount": "14"
+    },
+    {
+     "description": "Twin and earth cable 2.5 mm2, 100 m drum, grade 2",
+     "quantity": "4",
+     "unit_price": "78.77",
+     "amount": "315.08"
+    }
+   ],
+   "issues": [],
+   "corrections": [],
+   "sources": {
+    "invoice_number": {
+     "evidence": "+971 4 000 2955 RE2503753 08 Apr 2025",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "invoice_date": {
+     "evidence": "RE2503753 08 Apr 2025",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "supplier_name": {
+     "evidence": "Al Noor Meridian Trading LLC SALES INVOICE",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "customer_name": {
+     "evidence": "Wolkenried Verlag GmbH",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "currency": {
+     "evidence": "Subtotal AED 3,031.84",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "subtotal": {
+     "evidence": "Subtotal AED 3,031.84",
+     "page": 1,
+     "confidence": 0.995,
+     "grounded": true
+    },
+    "tax": {
+     "evidence": "VAT 5% AED 139.46",
+     "page": 1,
+     "confidence": 0.995,
+     "grounded": true
+    },
+    "discount": {
+     "evidence": "Trade discount -AED 242.55",
+     "page": 1,
+     "confidence": 0.995,
+     "grounded": true
+    },
+    "shipping": {
+     "evidence": null,
+     "page": null,
+     "confidence": 0.0,
+     "grounded": false
+    },
+    "total": {
+     "evidence": "Balance due AED 2,928.75",
+     "page": 1,
+     "confidence": 0.995,
+     "grounded": true
+    }
+   }
+  }
+ ]
+}
