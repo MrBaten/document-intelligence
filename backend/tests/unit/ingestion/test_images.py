@@ -172,6 +172,8 @@ def test_fax_with_half_the_vertical_resolution(tmp_path):
     squashed.save(path, dpi=(200, 100))
     [page] = reader.read_pages(path, FileType.TIFF, 1, 1)
     assert_readable(page)
+    with Image.open(io.BytesIO(reader.render_page(path, FileType.TIFF, 1))) as preview:
+        assert preview.height / preview.width == pytest.approx(image.height / image.width, rel=0.01)
 
 
 def test_transparent_png_is_read_on_white(tmp_path, scan):
