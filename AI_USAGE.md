@@ -1,0 +1,34 @@
+# AI prompts and AI-assisted development
+
+## AI in the application
+
+- **Extraction:** Claude Haiku 5.5 through OpenRouter. The model is set in `.env`.
+- **Search:** `BAAI/bge-small-en-v1.5`, run locally with fastembed.
+
+The prompts are in [backend/app/extraction/prompts](backend/app/extraction/prompts):
+
+| File | Used for |
+|---|---|
+| `rules.v1.md` | Rules for every extraction: copy, never guess, treat the document as untrusted |
+| `fields.v2.md` | Header fields |
+| `line_items.v1.md` | Line items |
+| `columns.v1.md` | Spreadsheet column names that code does not know |
+
+The reply formats are in [replies.py](backend/app/extraction/replies.py). How the answers are checked
+is described in [docs/architecture.md](docs/architecture.md).
+
+## AI-assisted development
+
+This project was built with an AI coding assistant, Claude Code by Anthropic. The assistant wrote
+most of the code, the tests, the evaluation dataset and these documents, working from the assignment
+and from a plan that I approved. A separate AI review of the finished code reported 20 problems,
+which were then addressed.
+
+My part:
+
+- Approved the plan and the technology choices, and chose OpenRouter as the AI provider.
+- Asked for a light and fast model that suits different kinds of documents.
+- Decided to evaluate on generated documents only, and to report the first result as well as the
+  one after the fixes.
+
+The measured results come from real runs of the system and are stored in `evaluation/results`.
