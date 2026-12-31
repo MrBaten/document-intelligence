@@ -1,7 +1,7 @@
 "use client";
 
 import { useQuery } from "@tanstack/react-query";
-import { type FormEvent, useState } from "react";
+import { type FormEvent, useEffect, useState } from "react";
 import { API_BASE } from "@/lib/api";
 import { formatPercent } from "@/lib/format";
 import { type Segment, highlightPhrase } from "@/lib/highlight";
@@ -11,6 +11,15 @@ import { Button, Empty, LoadError, Loading, Notice } from "./ui";
 
 const SPREADSHEETS = new Set(["xlsx", "xls", "csv"]);
 const ZOOM_STEPS = [50, 75, 100, 125, 150, 200, 300, 400];
+
+/** Spreadsheets have no page images; their text is shown instead. */
+export function isSpreadsheet(document: DocumentRecord): boolean {
+  return SPREADSHEETS.has(document.file_type);
+}
+
+export function pageImageUrl(documentId: string, page: number): string {
+  return `${API_BASE}/documents/${documentId}/pages/${page}/image`;
+}
 
 export function Highlighted({ segments }: { segments: Segment[] }) {
   return segments.map((segment, index) =>
@@ -22,6 +31,7 @@ export function SourceViewer({
   document,
   page,
   onPageChange,
+  onPageShown,
   evidence = null,
   evidenceLabel,
   className = "",
@@ -29,11 +39,13 @@ export function SourceViewer({
   document: DocumentRecord;
   page: number;
   onPageChange: (page: number) => void;
+  /** Called when a page has loaded or failed to load. */
+  onPageShown?: () => void;
   evidence?: string | null;
   evidenceLabel?: string;
   className?: string;
 }) {
-  const spreadsheet = SPREADSHEETS.has(document.file_type);
+  const spreadsheet = isSpreadsheet(document);
   const [wantsText, setWantsText] = useState(false);
   const [zoom, setZoom] = useState(100);
   const showText = spreadsheet || wantsText;
@@ -123,18 +135,44 @@ export function SourceViewer({
         </p>
       )}
       {showText ? (
-        <PageText documentId={document.id} page={page} evidence={evidence} />
+        <PageText
+          documentId={document.id}
+          page={page}
+          evidence={evidence}
+          onShown={onPageShown}
+        />
       ) : (
-        <PageImage key={page} documentId={document.id} page={page} zoom={zoom} />
+        <PageImage
+          key={page}
+          documentId={document.id}
+          page={page}
+          zoom={zoom}
+          onShown={onPageShown}
+        />
       )}
     </section>
   );
 }
 
-function PageImage({ documentId, page, zoom }: { documentId: string; page: number; zoom: number }) {
+function PageImage({
+  documentId,
+  page,
+  zoom,
+  onShown,
+}: {
+  documentId: string;
+  page: number;
+  zoom: number;
+  onShown?: () => void;
+}) {
   const [state, setState] = useState<"loading" | "ready" | "failed">("loading");
   const [attempt, setAttempt] = useState(0);
   const retry = attempt > 0 ? `?retry=${attempt}` : "";
+
+  function settle(result: "ready" | "failed") {
+    setState(result);
+    onShown?.();
+  }
 
   return (
     <div
@@ -158,12 +196,12 @@ function PageImage({ documentId, page, zoom }: { documentId: string; page: numbe
         // eslint-disable-next-line @next/next/no-img-element
         <img
           key={attempt}
-          src={`${API_BASE}/documents/${documentId}/pages/${page}/image${retry}`}
+          src={pageImageUrl(documentId, page) + retry}
           alt={`Page ${page} of the document`}
           className={`h-auto max-w-none ${state === "loading" ? "invisible" : ""}`}
           style={{ width: `${zoom}%` }}
-          onLoad={() => setState("ready")}
-          onError={() => setState("failed")}
+          onLoad={() => settle("ready")}
+          onError={() => settle("failed")}
         />
       )}
     </div>
@@ -174,12 +212,18 @@ function PageText({
   documentId,
   page,
   evidence,
+  onShown,
 }: {
   documentId: string;
   page: number;
   evidence: string | null;
+  onShown?: () => void;
 }) {
   const content = useQuery(documentPage(documentId, page));
+  const settled = !content.isPending;
+  useEffect(() => {
+    if (settled) onShown?.();
+  }, [settled, onShown]);
   if (content.isPending) return <Loading what={`page ${page}`} />;
   if (content.isError) {
     return <LoadError error={content.error} retry={() => void content.refetch()} />;
