@@ -35,12 +35,14 @@ class Settings(BaseSettings):
 
     max_upload_bytes: int = 200 * 1024 * 1024
     max_files_per_upload: int = 50
+    max_request_bytes: int = 2 * 1024 * 1024 * 1024
     max_pdf_pages: int = 2000
     max_image_pixels: int = 80_000_000
     max_unpacked_bytes: int = 500 * 1024 * 1024
     max_sheet_rows: int = 200_000
     page_batch_size: int = 20
     parser_timeout_seconds: int = 300
+    stalled_after_seconds: int = 900
 
     ocr_languages: str = "eng"
     ocr_dpi: int = 300

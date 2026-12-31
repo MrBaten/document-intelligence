@@ -90,6 +90,7 @@ class Document(Base):
     stage: Mapped[str | None] = mapped_column(String(16))
     pages_total: Mapped[int] = mapped_column(default=0)
     pages_done: Mapped[int] = mapped_column(default=0)
+    segments_total: Mapped[int] = mapped_column(default=0, server_default="0")
     error_code: Mapped[str | None] = mapped_column(String(64))
     error_message: Mapped[str | None] = mapped_column(Text)
     # Raised on every run so that late tasks from an older run can be ignored.
@@ -98,6 +99,8 @@ class Document(Base):
     created_at: Mapped[datetime] = created_timestamp()
     started_at: Mapped[datetime | None]
     finished_at: Mapped[datetime | None]
+    # Updated by every finished task; used to find documents whose worker died.
+    progress_at: Mapped[datetime] = mapped_column(server_default=func.now())
 
     pages: Mapped[list["Page"]] = relationship(
         cascade="all, delete-orphan", order_by="Page.page_number"
