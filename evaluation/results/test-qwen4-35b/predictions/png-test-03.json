@@ -1,0 +1,313 @@
+{
+ "id": "png-test-03",
+ "outcome": "needs_review",
+ "error_code": null,
+ "error_message": null,
+ "document": {
+  "id": "6726b57b-3db4-45a8-b506-7ecba7ce1d11",
+  "filename": "png-test-03.png",
+  "file_type": "png",
+  "size_bytes": 443916,
+  "status": "needs_review",
+  "stage": "index",
+  "pages_total": 1,
+  "pages_done": 1,
+  "error_code": null,
+  "error_message": null,
+  "attempt": 1,
+  "failed_invoices": 0,
+  "llm_tokens": 4766,
+  "llm_cost_usd": "0.000483",
+  "created_at": "2026-12-31T09:41:44.329112Z",
+  "started_at": "2026-12-31T09:41:44.397674Z",
+  "finished_at": "2026-12-31T09:42:10.647484Z"
+ },
+ "history": [
+  {
+   "attempt": 1,
+   "stage": "read",
+   "status": "started",
+   "message": null,
+   "duration_ms": null,
+   "created_at": "2026-12-31T09:41:44.398234Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "read",
+   "status": "completed",
+   "message": "1 page, 1 by OCR",
+   "duration_ms": 18690,
+   "created_at": "2026-12-31T09:42:03.088225Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "extract",
+   "status": "started",
+   "message": null,
+   "duration_ms": null,
+   "created_at": "2026-12-31T09:42:03.088865Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "extract",
+   "status": "completed",
+   "message": "1 invoice",
+   "duration_ms": 7110,
+   "created_at": "2026-12-31T09:42:10.198804Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "validate",
+   "status": "started",
+   "message": null,
+   "duration_ms": null,
+   "created_at": "2026-12-31T09:42:10.199091Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "validate",
+   "status": "completed",
+   "message": "1 of 1 need review",
+   "duration_ms": 61,
+   "created_at": "2026-12-31T09:42:10.260430Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "index",
+   "status": "started",
+   "message": null,
+   "duration_ms": null,
+   "created_at": "2026-12-31T09:42:10.260642Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "index",
+   "status": "completed",
+   "message": "3 passages",
+   "duration_ms": 375,
+   "created_at": "2026-12-31T09:42:10.647360Z"
+  }
+ ],
+ "invoices": [
+  {
+   "id": "cee78871-580a-4698-820b-89cef28fdafc",
+   "document_id": "6726b57b-3db4-45a8-b506-7ecba7ce1d11",
+   "position": 0,
+   "page_start": 1,
+   "page_end": 1,
+   "invoice_number": "57774/25-26",
+   "invoice_date": "2025-04-03",
+   "supplier_name": "Tallgrass Lumber & Stone",
+   "customer_name": "Mollebakken Eiendom AB",
+   "currency": null,
+   "subtotal": "5731.51",
+   "tax": "472.85",
+   "discount": null,
+   "shipping": null,
+   "total": "6204.36",
+   "needs_review": true,
+   "version": 1,
+   "model": "qwen/qwen4-35b-a3b",
+   "corrected_fields": [],
+   "line_items": [
+    {
+     "description": "Mineral wool insulation 100 mm, type B",
+     "quantity": "3",
+     "unit_price": "36.41",
+     "amount": "109.23"
+    },
+    {
+     "description": "Portland cement, 25 kg bag, ref. 2210",
+     "quantity": "48",
+     "unit_price": "9.49",
+     "amount": "455.52"
+    },
+    {
+     "description": "Washed gravel 10-20 mm, grade 2",
+     "quantity": "5.5",
+     "unit_price": "40.65",
+     "amount": "223.58"
+    },
+    {
+     "description": "Mini excavator hire with operator",
+     "quantity": "4",
+     "unit_price": "415.73",
+     "amount": "1662.92"
+    },
+    {
+     "description": "Mini excavator hire with operator, week 16",
+     "quantity": "4",
+     "unit_price": "347.67",
+     "amount": "1390.68"
+    },
+    {
+     "description": "Framing timber 2x4, 8 ft, small",
+     "quantity": "6",
+     "unit_price": "8.51",
+     "amount": "51.06"
+    },
+    {
+     "description": "Mini excavator hire with operator, week 21",
+     "quantity": "4",
+     "unit_price": "459.63",
+     "amount": "1838.52"
+    }
+   ],
+   "issues": [
+    {
+     "key": "9014c28c50907ed1",
+     "accepted": false,
+     "code": "currency_ambiguous",
+     "severity": "error",
+     "field": "currency",
+     "message": "The currency symbol is used by more than one currency.",
+     "expected": null,
+     "actual": "$5,731.51"
+    },
+    {
+     "key": "0bb3a1bac840879c",
+     "accepted": false,
+     "code": "ungrounded_value",
+     "severity": "warning",
+     "field": "invoice_number",
+     "message": "Invoice number could not be confirmed against the document text.",
+     "expected": null,
+     "actual": null
+    },
+    {
+     "key": "919ab111eb674405",
+     "accepted": false,
+     "code": "ungrounded_value",
+     "severity": "warning",
+     "field": "invoice_date",
+     "message": "Invoice date could not be confirmed against the document text.",
+     "expected": null,
+     "actual": null
+    },
+    {
+     "key": "7ee98d22e2937898",
+     "accepted": false,
+     "code": "ungrounded_value",
+     "severity": "warning",
+     "field": "supplier_name",
+     "message": "Supplier name could not be confirmed against the document text.",
+     "expected": null,
+     "actual": null
+    },
+    {
+     "key": "55462dd457bc4338",
+     "accepted": false,
+     "code": "ungrounded_value",
+     "severity": "warning",
+     "field": "customer_name",
+     "message": "Customer name could not be confirmed against the document text.",
+     "expected": null,
+     "actual": null
+    },
+    {
+     "key": "fb37b73468ae8848",
+     "accepted": false,
+     "code": "ungrounded_value",
+     "severity": "warning",
+     "field": "subtotal",
+     "message": "Subtotal could not be confirmed against the document text.",
+     "expected": null,
+     "actual": null
+    },
+    {
+     "key": "fb926be772d79291",
+     "accepted": false,
+     "code": "ungrounded_value",
+     "severity": "warning",
+     "field": "tax",
+     "message": "Tax could not be confirmed against the document text.",
+     "expected": null,
+     "actual": null
+    },
+    {
+     "key": "aa71b7ac0cf3ce97",
+     "accepted": false,
+     "code": "ungrounded_value",
+     "severity": "warning",
+     "field": "total",
+     "message": "Total could not be confirmed against the document text.",
+     "expected": null,
+     "actual": null
+    },
+    {
+     "key": "e1bc6e7c687e10b3",
+     "accepted": false,
+     "code": "ungrounded_line_items",
+     "severity": "warning",
+     "field": "line_items",
+     "message": "Line items could not be confirmed against the document text: 1, 2, 3, 4, 5, 6, 7.",
+     "expected": null,
+     "actual": null
+    }
+   ],
+   "corrections": [],
+   "sources": {
+    "invoice_number": {
+     "evidence": "Inv. No. 57774/25-26",
+     "page": 1,
+     "confidence": 0.6,
+     "grounded": false
+    },
+    "invoice_date": {
+     "evidence": "April 3, 2025",
+     "page": 1,
+     "confidence": 0.7,
+     "grounded": false
+    },
+    "supplier_name": {
+     "evidence": "Exporter Tallgrass Lumber & Stone",
+     "page": 1,
+     "confidence": 0.6,
+     "grounded": false
+    },
+    "customer_name": {
+     "evidence": "Consignee Mollebakken Eiendom AB",
+     "page": 1,
+     "confidence": 0.6,
+     "grounded": false
+    },
+    "currency": {
+     "evidence": "$5,731.51",
+     "page": 1,
+     "confidence": 0.0,
+     "grounded": false
+    },
+    "subtotal": {
+     "evidence": "Subtotal $5,731.51",
+     "page": 1,
+     "confidence": 0.7,
+     "grounded": false
+    },
+    "tax": {
+     "evidence": "Sales tax 8.25% $472.85",
+     "page": 1,
+     "confidence": 0.6,
+     "grounded": false
+    },
+    "discount": {
+     "evidence": null,
+     "page": null,
+     "confidence": 0.0,
+     "grounded": false
+    },
+    "shipping": {
+     "evidence": null,
+     "page": null,
+     "confidence": 0.0,
+     "grounded": false
+    },
+    "total": {
+     "evidence": "Invoice total $6,204.36",
+     "page": 1,
+     "confidence": 0.7,
+     "grounded": false
+    }
+   }
+  }
+ ]
+}

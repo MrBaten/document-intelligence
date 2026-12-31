@@ -1,0 +1,44 @@
+{
+ "id": "invalid-test-06",
+ "outcome": "failed",
+ "error_code": "corrupted_file",
+ "error_message": "The image is damaged or incomplete.",
+ "document": {
+  "id": "61720268-c15f-4e85-95f5-3ea7d7e46be6",
+  "filename": "invalid-test-06.tif",
+  "file_type": "tiff",
+  "size_bytes": 2008,
+  "status": "failed",
+  "stage": "read",
+  "pages_total": 0,
+  "pages_done": 0,
+  "error_code": "corrupted_file",
+  "error_message": "The image is damaged or incomplete.",
+  "attempt": 1,
+  "failed_invoices": 0,
+  "llm_tokens": 0,
+  "llm_cost_usd": "0",
+  "created_at": "2026-12-31T09:07:11.143503Z",
+  "started_at": "2026-12-31T09:07:11.176673Z",
+  "finished_at": "2026-12-31T09:07:11.201928Z"
+ },
+ "history": [
+  {
+   "attempt": 1,
+   "stage": "read",
+   "status": "started",
+   "message": null,
+   "duration_ms": null,
+   "created_at": "2026-12-31T09:07:11.176862Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "read",
+   "status": "failed",
+   "message": "The image is damaged or incomplete.",
+   "duration_ms": null,
+   "created_at": "2026-12-31T09:07:11.201943Z"
+  }
+ ],
+ "invoices": []
+}

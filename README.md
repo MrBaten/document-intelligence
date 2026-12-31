@@ -33,17 +33,17 @@ common column names still work; PDFs and images need the key.
 
 Measured on 84 generated documents (225 invoices) that were kept apart during development.
 
-| Measure | First run, unseen documents | After fixing what it showed |
-|---|---|---|
-| Printed header values read correctly | 94.4% | 98.2% |
-| Line items, recall | 98.0% | 97.7% |
-| Empty fields filled with an invented value | 1 of 459 | 1 of 459 |
-| Wrong values that were flagged for review | 4 of 5 | 6 of 6 |
-| Invalid files refused | 6 of 6 | 6 of 6 |
-| Processing time per document, median | 8.4 s | 8.0 s |
-| AI cost per document | $0.0017 | $0.0018 |
+| Measure | First run, unseen documents | After fixing what it showed | Current model |
+|---|---|---|---|
+| Model | Claude Haiku 5.5 | Claude Haiku 5.5 | Qwen4 35B |
+| Printed header values read correctly | 94.4% | 98.2% | 98.5% |
+| Line items, recall | 98.0% | 97.7% | 98.0% |
+| Empty fields filled with an invented value | 1 of 459 | 1 of 459 | 1 of 462 |
+| Wrong or invented values that were flagged for review | 4 of 5 | 6 of 6 | 8 of 8 |
+| Invalid files refused | 6 of 6 | 6 of 6 | 6 of 6 |
+| AI cost per document | $0.0017 | $0.0018 | $0.0007 |
 
-The second column is not a result on unseen data. Accuracy was not measured on real documents,
+Only the first column is a result on unseen data. Accuracy was not measured on real documents,
 which will be harder. See the [evaluation report](docs/evaluation-report.md).
 
 ## Documents
@@ -90,7 +90,7 @@ cd backend && uv run pytest ../evaluation/tests
 cd frontend && npm ci && npm test
 ```
 
-To repeat the evaluation against a running system (it costs about $0.14 in AI calls), set
+To repeat the evaluation against a running system (it costs about $0.05 in AI calls), set
 `EVAL_EMAIL` and `EVAL_PASSWORD` to your login and run:
 
 ```bash

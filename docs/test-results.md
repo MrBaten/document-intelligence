@@ -1,0 +1,49 @@
+# Test results
+
+## Automated tests
+
+The tests run on GitHub for every pull request and every change to `main`, on a clean machine with
+real PostgreSQL, Redis and Tesseract:
+[latest runs](https://github.com/MrBaten/document-intelligence/actions). The AI model is replaced by
+fixed answers, so the tests cost nothing.
+
+| Suite | What it covers |
+|---|---|
+| Backend, unit | File checks, PDF text, OCR of skewed, noisy and shadowed pages, spreadsheets, extraction, evidence checks, validation, comparison |
+| Backend, integration | API, login, pipeline, search and corrections on a real database |
+| Evaluation | Scoring rules worked out by hand, labels against documents |
+| Frontend | Amounts, corrections, conflicts, uploads, polling |
+| Whole system | Starts everything with Docker as the README describes, uploads a file and checks the invoices |
+
+Failure cases include corrupted, encrypted, empty and mislabelled files, zip bombs, a damaged page
+inside a good PDF, AI timeouts and invalid answers, lost and repeated queue messages, late messages
+from an older run, pages that hang the parser, and two people editing the same invoice.
+
+## A document of 1000 pages
+
+A generated PDF with 814 invoices, 304 of its pages scanned, on an 8-core M2 laptop with 16 GB (six
+cores and 8 GB for Docker). The AI service was replaced by a stand-in that answers after 3 seconds, so
+this shows throughput and reliability, not accuracy.
+
+| Step | Time |
+|---|---|
+| Reading 1000 pages | 4 min 9 s |
+| Extracting the invoices | 2 min 14 s |
+
+All pages were read, 813 invoices were stored, and 812 of the 814 page ranges were exactly right. Two
+invoices were joined into one. The page-reading workers used 916 MB at most.
+
+The time for building the search index is not given: other work was running on the laptop. An earlier
+version of the system, measured without it, needed 36 s for that step and 10 min 15 s in total.
+
+### Killing the workers
+
+In a separate run both kinds of workers were killed with `docker kill` while they were busy: the
+page readers after about 300 pages, the extraction workers after about 200 invoices.
+
+- The document finished by itself, in 12 min 34 s.
+- 813 invoices were stored, none twice and none lost.
+- 24 AI calls were repeated: the ones in progress when the worker was killed.
+
+For this test the wait before a silent document is restarted was set to 60 seconds instead of 15
+minutes.

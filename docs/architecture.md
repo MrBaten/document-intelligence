@@ -109,7 +109,7 @@ Docker volume to shared or object storage; only `app/core/storage.py` and the ca
 | Celery with two queues | One queue | Slow AI calls never hold up OCR |
 | PostgreSQL with pgvector | A separate vector database | One store; filters and vector search work in one query |
 | Tesseract | A cloud OCR service | Runs locally and reports confidence per word |
-| Claude Haiku 5.5 through OpenRouter | Larger models | Fewest errors and fastest of the small models tried; see the evaluation report |
+| Qwen4 35B through OpenRouter | Claude Haiku 5.5 and others | About the same accuracy and speed for roughly a third of the cost; see the evaluation report |
 | Local embedding model | An embedding API | No cost per call, and search text stays on the server |
 | Embedding words without numbers | Embedding the full text | Indexing small files took 25 to 40 s with it, 2 to 5 s without; keyword search covers numbers |
 | Polling every 2 s | WebSockets | Simpler, and enough for progress that changes every few seconds |

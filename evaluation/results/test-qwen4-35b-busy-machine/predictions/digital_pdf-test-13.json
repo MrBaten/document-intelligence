@@ -1,0 +1,215 @@
+{
+ "id": "digital_pdf-test-13",
+ "outcome": "needs_review",
+ "error_code": null,
+ "error_message": null,
+ "document": {
+  "id": "956f3662-da12-4f81-9611-fcd5ebf841b6",
+  "filename": "digital_pdf-test-13.pdf",
+  "file_type": "pdf",
+  "size_bytes": 2921,
+  "status": "needs_review",
+  "stage": "index",
+  "pages_total": 1,
+  "pages_done": 1,
+  "error_code": null,
+  "error_message": null,
+  "attempt": 1,
+  "failed_invoices": 0,
+  "llm_tokens": 3148,
+  "llm_cost_usd": "0.000259",
+  "created_at": "2026-12-31T08:50:58.384593Z",
+  "started_at": "2026-12-31T08:50:58.781753Z",
+  "finished_at": "2026-12-31T08:51:31.740860Z"
+ },
+ "history": [
+  {
+   "attempt": 1,
+   "stage": "read",
+   "status": "started",
+   "message": null,
+   "duration_ms": null,
+   "created_at": "2026-12-31T08:50:58.782598Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "read",
+   "status": "completed",
+   "message": "1 page",
+   "duration_ms": 4151,
+   "created_at": "2026-12-31T08:51:02.933562Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "extract",
+   "status": "started",
+   "message": null,
+   "duration_ms": null,
+   "created_at": "2026-12-31T08:51:02.933728Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "extract",
+   "status": "completed",
+   "message": "1 invoice",
+   "duration_ms": 23605,
+   "created_at": "2026-12-31T08:51:26.538819Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "validate",
+   "status": "started",
+   "message": null,
+   "duration_ms": null,
+   "created_at": "2026-12-31T08:51:26.538929Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "validate",
+   "status": "completed",
+   "message": "1 of 1 need review",
+   "duration_ms": 881,
+   "created_at": "2026-12-31T08:51:27.419691Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "index",
+   "status": "started",
+   "message": null,
+   "duration_ms": null,
+   "created_at": "2026-12-31T08:51:27.420262Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "index",
+   "status": "completed",
+   "message": "3 passages",
+   "duration_ms": 4286,
+   "created_at": "2026-12-31T08:51:31.740545Z"
+  }
+ ],
+ "invoices": [
+  {
+   "id": "39fe453c-c838-4fe7-bb40-c40aae6869df",
+   "document_id": "956f3662-da12-4f81-9611-fcd5ebf841b6",
+   "position": 0,
+   "page_start": 1,
+   "page_end": 1,
+   "invoice_number": "2087/26-27",
+   "invoice_date": "2026-02-18",
+   "supplier_name": "Deccan Spark Electricals LLP",
+   "customer_name": "Fondation Marbeuil",
+   "currency": "INR",
+   "subtotal": "899.99",
+   "tax": "178.7",
+   "discount": null,
+   "shipping": "92.81",
+   "total": "1171.5",
+   "needs_review": true,
+   "version": 1,
+   "model": "qwen/qwen4-35b-a3b",
+   "corrected_fields": [],
+   "line_items": [
+    {
+     "description": "Miniature circuit breaker 32 A type B",
+     "quantity": "8",
+     "unit_price": "7.71",
+     "amount": "66.15"
+    },
+    {
+     "description": "Cable ties 300 mm, pack of 100",
+     "quantity": "25",
+     "unit_price": "3.5",
+     "amount": "87.5"
+    },
+    {
+     "description": "Emergency exit luminaire, self test",
+     "quantity": "10",
+     "unit_price": "46.81",
+     "amount": "468.1"
+    },
+    {
+     "description": "LED panel 600 x 600,36 W, 4000 K",
+     "quantity": "8",
+     "unit_price": "34.78",
+     "amount": "278.24"
+    }
+   ],
+   "issues": [
+    {
+     "key": "cdd49205520b6610",
+     "accepted": false,
+     "code": "line_amount_mismatch",
+     "severity": "error",
+     "field": "line_items",
+     "message": "Line 1: quantity x unit price does not equal the amount.",
+     "expected": "61.68",
+     "actual": "66.15"
+    }
+   ],
+   "corrections": [],
+   "sources": {
+    "invoice_number": {
+     "evidence": "Our reference : 2087/26-27",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "invoice_date": {
+     "evidence": "Invoice date : 18-02-2026",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "supplier_name": {
+     "evidence": "Deccan Spark Electricals LLP Our reference : 2087/26-27",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "customer_name": {
+     "evidence": "Client Place of supply Fondation Marbeuil 35000 Rennes",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "currency": {
+     "evidence": "Subtotal INR 899.99",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "subtotal": {
+     "evidence": "Subtotal INR 899.99",
+     "page": 1,
+     "confidence": 0.995,
+     "grounded": true
+    },
+    "tax": {
+     "evidence": "Total GST INR 178.70",
+     "page": 1,
+     "confidence": 0.995,
+     "grounded": true
+    },
+    "discount": {
+     "evidence": null,
+     "page": null,
+     "confidence": 0.0,
+     "grounded": false
+    },
+    "shipping": {
+     "evidence": "Freight INR 92.81",
+     "page": 1,
+     "confidence": 0.995,
+     "grounded": true
+    },
+    "total": {
+     "evidence": "Invoice total INR 1,171.50",
+     "page": 1,
+     "confidence": 0.995,
+     "grounded": true
+    }
+   }
+  }
+ ]
+}

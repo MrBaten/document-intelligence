@@ -1,0 +1,9 @@
+{
+ "id": "invalid-test-05",
+ "outcome": "rejected",
+ "error_code": "file_type_mismatch",
+ "error_message": "The file is named .jpg but its content is CSV.",
+ "document": null,
+ "history": [],
+ "invoices": []
+}

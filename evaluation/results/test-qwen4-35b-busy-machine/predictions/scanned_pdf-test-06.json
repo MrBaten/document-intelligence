@@ -1,0 +1,237 @@
+{
+ "id": "scanned_pdf-test-06",
+ "outcome": "needs_review",
+ "error_code": null,
+ "error_message": null,
+ "document": {
+  "id": "5c82a4b8-33e0-4720-a790-900669ccb372",
+  "filename": "scanned_pdf-test-06.pdf",
+  "file_type": "pdf",
+  "size_bytes": 68110,
+  "status": "needs_review",
+  "stage": "index",
+  "pages_total": 1,
+  "pages_done": 1,
+  "error_code": null,
+  "error_message": null,
+  "attempt": 1,
+  "failed_invoices": 0,
+  "llm_tokens": 5975,
+  "llm_cost_usd": "0.000524",
+  "created_at": "2026-12-31T08:52:04.626999Z",
+  "started_at": "2026-12-31T08:52:25.071992Z",
+  "finished_at": "2026-12-31T08:53:17.938478Z"
+ },
+ "history": [
+  {
+   "attempt": 1,
+   "stage": "read",
+   "status": "started",
+   "message": null,
+   "duration_ms": null,
+   "created_at": "2026-12-31T08:52:25.075863Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "read",
+   "status": "completed",
+   "message": "1 page, 1 by OCR",
+   "duration_ms": 22205,
+   "created_at": "2026-12-31T08:52:47.281643Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "extract",
+   "status": "started",
+   "message": null,
+   "duration_ms": null,
+   "created_at": "2026-12-31T08:52:47.282988Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "extract",
+   "status": "completed",
+   "message": "1 invoice",
+   "duration_ms": 18759,
+   "created_at": "2026-12-31T08:53:06.041563Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "validate",
+   "status": "started",
+   "message": null,
+   "duration_ms": null,
+   "created_at": "2026-12-31T08:53:06.042504Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "validate",
+   "status": "completed",
+   "message": "1 of 1 need review",
+   "duration_ms": 7945,
+   "created_at": "2026-12-31T08:53:13.987062Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "index",
+   "status": "started",
+   "message": null,
+   "duration_ms": null,
+   "created_at": "2026-12-31T08:53:13.987289Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "index",
+   "status": "completed",
+   "message": "3 passages",
+   "duration_ms": 3863,
+   "created_at": "2026-12-31T08:53:17.933563Z"
+  }
+ ],
+ "invoices": [
+  {
+   "id": "09c93952-4287-4ff1-8e5a-4b227ed74687",
+   "document_id": "5c82a4b8-33e0-4720-a790-900669ccb372",
+   "position": 0,
+   "page_start": 1,
+   "page_end": 1,
+   "invoice_number": "2025-55963",
+   "invoice_date": "2025-08-30",
+   "supplier_name": null,
+   "customer_name": "Wolkenried Verlag GmbH",
+   "currency": null,
+   "subtotal": "25415.58",
+   "tax": "4574.8",
+   "discount": null,
+   "shipping": null,
+   "total": "29990.38",
+   "needs_review": true,
+   "version": 1,
+   "model": "qwen/qwen4-35b-a3b",
+   "corrected_fields": [],
+   "line_items": [
+    {
+     "description": "Block printed table runner, ref. 2210",
+     "quantity": "20",
+     "unit_price": "567.6",
+     "amount": "11352"
+    },
+    {
+     "description": "Cotton cambric, bleached, 58 inch, ref. 4875",
+     "quantity": "29.75",
+     "unit_price": "134.74",
+     "amount": "4008.52"
+    },
+    {
+     "description": "Packing in moisture barrier bags, grade 2",
+     "quantity": "48",
+     "unit_price": "117.69",
+     "amount": "5649.12"
+    },
+    {
+     "description": "Handloom cushion cover 40 x 40 cm, grade 2",
+     "quantity": "4",
+     "unit_price": "401.51",
+     "amount": "1606.04"
+    },
+    {
+     "description": "Cotton cambric, bleached, 58 inch, recycled",
+     "quantity": "24.75",
+     "unit_price": "103.12",
+     "amount": "2552.22"
+    },
+    {
+     "description": "Packing in moisture barrier bags, small",
+     "quantity": "4",
+     "unit_price": "61.92",
+     "amount": "247.68"
+    }
+   ],
+   "issues": [
+    {
+     "key": "781f698a79dbe1bb",
+     "accepted": false,
+     "code": "missing_field",
+     "severity": "error",
+     "field": "supplier_name",
+     "message": "Supplier name is missing.",
+     "expected": null,
+     "actual": null
+    },
+    {
+     "key": "36699140dfebf676",
+     "accepted": false,
+     "code": "currency_ambiguous",
+     "severity": "error",
+     "field": "currency",
+     "message": "The currency symbol is used by more than one currency.",
+     "expected": null,
+     "actual": "Total before tax Rs. 25,415.58"
+    }
+   ],
+   "corrections": [],
+   "sources": {
+    "invoice_number": {
+     "evidence": "Document no. : 2025-55963",
+     "page": 1,
+     "confidence": 0.762,
+     "grounded": true
+    },
+    "invoice_date": {
+     "evidence": "Issued on : 30-Aug-25",
+     "page": 1,
+     "confidence": 0.762,
+     "grounded": true
+    },
+    "supplier_name": {
+     "evidence": null,
+     "page": null,
+     "confidence": 0.0,
+     "grounded": false
+    },
+    "customer_name": {
+     "evidence": "Wolkenried Verlag GmbH",
+     "page": 1,
+     "confidence": 0.762,
+     "grounded": true
+    },
+    "currency": {
+     "evidence": "Total before tax Rs. 25,415.58",
+     "page": 1,
+     "confidence": 0.0,
+     "grounded": false
+    },
+    "subtotal": {
+     "evidence": "Total before tax Rs. 25,415.58",
+     "page": 1,
+     "confidence": 0.901,
+     "grounded": true
+    },
+    "tax": {
+     "evidence": "Total GST Rs. 4,574.80",
+     "page": 1,
+     "confidence": 0.901,
+     "grounded": true
+    },
+    "discount": {
+     "evidence": null,
+     "page": null,
+     "confidence": 0.0,
+     "grounded": false
+    },
+    "shipping": {
+     "evidence": null,
+     "page": null,
+     "confidence": 0.0,
+     "grounded": false
+    },
+    "total": {
+     "evidence": "Balance due Rs. 29,990.38",
+     "page": 1,
+     "confidence": 0.901,
+     "grounded": true
+    }
+   }
+  }
+ ]
+}

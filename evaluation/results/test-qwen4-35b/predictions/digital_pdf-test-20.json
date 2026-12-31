@@ -1,0 +1,395 @@
+{
+ "id": "digital_pdf-test-20",
+ "outcome": "needs_review",
+ "error_code": null,
+ "error_message": null,
+ "document": {
+  "id": "cca0d006-2625-4043-8017-d63df99253da",
+  "filename": "digital_pdf-test-20.pdf",
+  "file_type": "pdf",
+  "size_bytes": 4941,
+  "status": "needs_review",
+  "stage": "index",
+  "pages_total": 3,
+  "pages_done": 3,
+  "error_code": null,
+  "error_message": null,
+  "attempt": 1,
+  "failed_invoices": 0,
+  "llm_tokens": 6458,
+  "llm_cost_usd": "0.000698",
+  "created_at": "2026-12-31T09:38:14.192491Z",
+  "started_at": "2026-12-31T09:38:14.213584Z",
+  "finished_at": "2026-12-31T09:38:35.983666Z"
+ },
+ "history": [
+  {
+   "attempt": 1,
+   "stage": "read",
+   "status": "started",
+   "message": null,
+   "duration_ms": null,
+   "created_at": "2026-12-31T09:38:14.213670Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "read",
+   "status": "completed",
+   "message": "3 pages",
+   "duration_ms": 140,
+   "created_at": "2026-12-31T09:38:14.353417Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "extract",
+   "status": "started",
+   "message": null,
+   "duration_ms": null,
+   "created_at": "2026-12-31T09:38:14.353566Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "extract",
+   "status": "completed",
+   "message": "2 invoices",
+   "duration_ms": 18358,
+   "created_at": "2026-12-31T09:38:32.711974Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "validate",
+   "status": "started",
+   "message": null,
+   "duration_ms": null,
+   "created_at": "2026-12-31T09:38:32.712561Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "validate",
+   "status": "completed",
+   "message": "1 of 2 need review",
+   "duration_ms": 282,
+   "created_at": "2026-12-31T09:38:32.994435Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "index",
+   "status": "started",
+   "message": null,
+   "duration_ms": null,
+   "created_at": "2026-12-31T09:38:32.994593Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "index",
+   "status": "completed",
+   "message": "6 passages",
+   "duration_ms": 2975,
+   "created_at": "2026-12-31T09:38:35.983427Z"
+  }
+ ],
+ "invoices": [
+  {
+   "id": "cb2d0646-b488-4f1e-b714-69502e3ed23c",
+   "document_id": "cca0d006-2625-4043-8017-d63df99253da",
+   "position": 0,
+   "page_start": 1,
+   "page_end": 1,
+   "invoice_number": null,
+   "invoice_date": null,
+   "supplier_name": "Imprimerie Castelroux",
+   "customer_name": null,
+   "currency": null,
+   "subtotal": null,
+   "tax": null,
+   "discount": null,
+   "shipping": null,
+   "total": null,
+   "needs_review": true,
+   "version": 1,
+   "model": "qwen/qwen4-35b-a3b",
+   "corrected_fields": [],
+   "line_items": [],
+   "issues": [
+    {
+     "key": "9722ae051a92705c",
+     "accepted": false,
+     "code": "missing_field",
+     "severity": "error",
+     "field": "invoice_number",
+     "message": "Invoice number is missing.",
+     "expected": null,
+     "actual": null
+    },
+    {
+     "key": "0993c8e08633748f",
+     "accepted": false,
+     "code": "missing_field",
+     "severity": "error",
+     "field": "invoice_date",
+     "message": "Invoice date is missing.",
+     "expected": null,
+     "actual": null
+    },
+    {
+     "key": "37e0bf5a3857780e",
+     "accepted": false,
+     "code": "missing_field",
+     "severity": "warning",
+     "field": "customer_name",
+     "message": "Customer name is missing.",
+     "expected": null,
+     "actual": null
+    },
+    {
+     "key": "589ce60249350c48",
+     "accepted": false,
+     "code": "missing_field",
+     "severity": "error",
+     "field": "currency",
+     "message": "Currency is missing.",
+     "expected": null,
+     "actual": null
+    },
+    {
+     "key": "8bb8b8628e05946e",
+     "accepted": false,
+     "code": "missing_field",
+     "severity": "warning",
+     "field": "subtotal",
+     "message": "Subtotal is missing.",
+     "expected": null,
+     "actual": null
+    },
+    {
+     "key": "c6c1a0048c1d0f9c",
+     "accepted": false,
+     "code": "missing_field",
+     "severity": "warning",
+     "field": "tax",
+     "message": "Tax is missing.",
+     "expected": null,
+     "actual": null
+    },
+    {
+     "key": "f4a2b07a25ff5828",
+     "accepted": false,
+     "code": "missing_field",
+     "severity": "error",
+     "field": "total",
+     "message": "Total is missing.",
+     "expected": null,
+     "actual": null
+    },
+    {
+     "key": "f48985153231ac0a",
+     "accepted": false,
+     "code": "missing_line_items",
+     "severity": "warning",
+     "field": "line_items",
+     "message": "No line items were found.",
+     "expected": null,
+     "actual": null
+    }
+   ],
+   "corrections": [],
+   "sources": {
+    "invoice_number": {
+     "evidence": null,
+     "page": null,
+     "confidence": 0.0,
+     "grounded": false
+    },
+    "invoice_date": {
+     "evidence": null,
+     "page": null,
+     "confidence": 0.0,
+     "grounded": false
+    },
+    "supplier_name": {
+     "evidence": "Imprimerie Castelroux",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "customer_name": {
+     "evidence": null,
+     "page": null,
+     "confidence": 0.0,
+     "grounded": false
+    },
+    "currency": {
+     "evidence": null,
+     "page": null,
+     "confidence": 0.0,
+     "grounded": false
+    },
+    "subtotal": {
+     "evidence": null,
+     "page": null,
+     "confidence": 0.0,
+     "grounded": false
+    },
+    "tax": {
+     "evidence": null,
+     "page": null,
+     "confidence": 0.0,
+     "grounded": false
+    },
+    "discount": {
+     "evidence": null,
+     "page": null,
+     "confidence": 0.0,
+     "grounded": false
+    },
+    "shipping": {
+     "evidence": null,
+     "page": null,
+     "confidence": 0.0,
+     "grounded": false
+    },
+    "total": {
+     "evidence": null,
+     "page": null,
+     "confidence": 0.0,
+     "grounded": false
+    }
+   }
+  },
+  {
+   "id": "5e9fda9e-435f-4356-8b13-5e8fd5f9edd0",
+   "document_id": "cca0d006-2625-4043-8017-d63df99253da",
+   "position": 1,
+   "page_start": 2,
+   "page_end": 3,
+   "invoice_number": "INV-069613",
+   "invoice_date": "2025-04-22",
+   "supplier_name": "Imprimerie Castelroux",
+   "customer_name": "Strandvliet Architecten B.V.",
+   "currency": "EUR",
+   "subtotal": "6574.22",
+   "tax": "1183.36",
+   "discount": "657.42",
+   "shipping": null,
+   "total": "7100.16",
+   "needs_review": false,
+   "version": 2,
+   "model": "qwen/qwen4-35b-a3b",
+   "corrected_fields": [],
+   "line_items": [
+    {
+     "description": "T483-35 Roll-up banner 85 x 200 cm, grade 2",
+     "quantity": "4",
+     "unit_price": "110.04",
+     "amount": "440.16"
+    },
+    {
+     "description": "T925-38 Roll-up banner 85 x 200 cm, recycled",
+     "quantity": "10",
+     "unit_price": "96.36",
+     "amount": "963.6"
+    },
+    {
+     "description": "B237-14 Artwork correction, week 20",
+     "quantity": "32.5",
+     "unit_price": "69.7",
+     "amount": "2265.25"
+    },
+    {
+     "description": "K867-65 Window lettering, cut vinyl",
+     "quantity": "13",
+     "unit_price": "55.38",
+     "amount": "719.94"
+    },
+    {
+     "description": "T674-59 Flyers A5, 135 g gloss, 4/4 colours, ref. 2210",
+     "quantity": "5",
+     "unit_price": "69.14",
+     "amount": "345.7"
+    },
+    {
+     "description": "M464-51 Artwork correction, week 18",
+     "quantity": "21.25",
+     "unit_price": "51.19",
+     "amount": "1087.79"
+    },
+    {
+     "description": "T851-44 Flyers A5, 135 g gloss, 4/4 colours, recycled",
+     "quantity": "4",
+     "unit_price": "64.17",
+     "amount": "256.68"
+    },
+    {
+     "description": "M359-51 Business cards, matt laminated, type A",
+     "quantity": "10",
+     "unit_price": "49.51",
+     "amount": "495.1"
+    }
+   ],
+   "issues": [],
+   "corrections": [],
+   "sources": {
+    "invoice_number": {
+     "evidence": "Bill number: INV-069613",
+     "page": 2,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "invoice_date": {
+     "evidence": "Dated: 22/04/2025",
+     "page": 2,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "supplier_name": {
+     "evidence": "Imprimerie Castelroux Tax Invoice",
+     "page": 2,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "customer_name": {
+     "evidence": "Billed to Strandvliet Architecten B.V.",
+     "page": 2,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "currency": {
+     "evidence": "Goods total 6 574,22 EUR",
+     "page": 2,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "subtotal": {
+     "evidence": "Goods total 6 574,22 EUR",
+     "page": 2,
+     "confidence": 0.995,
+     "grounded": true
+    },
+    "tax": {
+     "evidence": "VAT 20% 1 183,36 EUR",
+     "page": 2,
+     "confidence": 0.995,
+     "grounded": true
+    },
+    "discount": {
+     "evidence": "Discount -657,42 EUR",
+     "page": 2,
+     "confidence": 0.995,
+     "grounded": true
+    },
+    "shipping": {
+     "evidence": null,
+     "page": null,
+     "confidence": 0.0,
+     "grounded": false
+    },
+    "total": {
+     "evidence": "Invoice total 7 100,16 EUR",
+     "page": 2,
+     "confidence": 0.995,
+     "grounded": true
+    }
+   }
+  }
+ ]
+}

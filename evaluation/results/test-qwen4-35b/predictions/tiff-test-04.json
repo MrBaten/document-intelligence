@@ -1,0 +1,198 @@
+{
+ "id": "tiff-test-04",
+ "outcome": "completed",
+ "error_code": null,
+ "error_message": null,
+ "document": {
+  "id": "650c2054-694c-4c83-ad4a-4e1a833b482e",
+  "filename": "tiff-test-04.tif",
+  "file_type": "tiff",
+  "size_bytes": 9434,
+  "status": "completed",
+  "stage": "index",
+  "pages_total": 1,
+  "pages_done": 1,
+  "error_code": null,
+  "error_message": null,
+  "attempt": 1,
+  "failed_invoices": 0,
+  "llm_tokens": 5732,
+  "llm_cost_usd": "0.000456",
+  "created_at": "2026-12-31T09:42:09.706490Z",
+  "started_at": "2026-12-31T09:42:09.740981Z",
+  "finished_at": "2026-12-31T09:42:27.411007Z"
+ },
+ "history": [
+  {
+   "attempt": 1,
+   "stage": "read",
+   "status": "started",
+   "message": null,
+   "duration_ms": null,
+   "created_at": "2026-12-31T09:42:09.741250Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "read",
+   "status": "completed",
+   "message": "1 page, 1 by OCR",
+   "duration_ms": 2964,
+   "created_at": "2026-12-31T09:42:12.705516Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "extract",
+   "status": "started",
+   "message": null,
+   "duration_ms": null,
+   "created_at": "2026-12-31T09:42:12.705630Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "extract",
+   "status": "completed",
+   "message": "1 invoice",
+   "duration_ms": 14556,
+   "created_at": "2026-12-31T09:42:27.262034Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "validate",
+   "status": "started",
+   "message": null,
+   "duration_ms": null,
+   "created_at": "2026-12-31T09:42:27.262161Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "validate",
+   "status": "completed",
+   "message": "0 of 1 need review",
+   "duration_ms": 23,
+   "created_at": "2026-12-31T09:42:27.285447Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "index",
+   "status": "started",
+   "message": null,
+   "duration_ms": null,
+   "created_at": "2026-12-31T09:42:27.285545Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "index",
+   "status": "completed",
+   "message": "2 passages",
+   "duration_ms": 119,
+   "created_at": "2026-12-31T09:42:27.410941Z"
+  }
+ ],
+ "invoices": [
+  {
+   "id": "409846fd-899c-4dde-9138-9393409c8d9a",
+   "document_id": "650c2054-694c-4c83-ad4a-4e1a833b482e",
+   "position": 0,
+   "page_start": 1,
+   "page_end": 1,
+   "invoice_number": "2026-52173",
+   "invoice_date": "2026-08-19",
+   "supplier_name": "Coolabah Site Services Pty Ltd",
+   "customer_name": "Indigo Fort Hospitality Pvt Ltd",
+   "currency": "AUD",
+   "subtotal": "752.32",
+   "tax": "75.23",
+   "discount": null,
+   "shipping": null,
+   "total": "827.55",
+   "needs_review": false,
+   "version": 2,
+   "model": "qwen/qwen4-35b-a3b",
+   "corrected_fields": [],
+   "line_items": [
+    {
+     "description": "Portland cement, 25 kg bag",
+     "quantity": "48",
+     "unit_price": "8.06",
+     "amount": "386.88"
+    },
+    {
+     "description": "Framing timber 2x4, 8 ft",
+     "quantity": "12",
+     "unit_price": "3.87",
+     "amount": "46.44"
+    },
+    {
+     "description": "Plasterboard 12.5 mm, 2400 x 1200",
+     "quantity": "25",
+     "unit_price": "12.76",
+     "amount": "319"
+    }
+   ],
+   "issues": [],
+   "corrections": [],
+   "sources": {
+    "invoice_number": {
+     "evidence": "2026-52173",
+     "page": 1,
+     "confidence": 0.945,
+     "grounded": true
+    },
+    "invoice_date": {
+     "evidence": "19 Aug 2026",
+     "page": 1,
+     "confidence": 0.945,
+     "grounded": true
+    },
+    "supplier_name": {
+     "evidence": "Coolabah Site Services Pty Ltd",
+     "page": 1,
+     "confidence": 0.945,
+     "grounded": true
+    },
+    "customer_name": {
+     "evidence": "Indigo Fort Hospitality Pvt Ltd",
+     "page": 1,
+     "confidence": 0.945,
+     "grounded": true
+    },
+    "currency": {
+     "evidence": "AUD 827.55",
+     "page": 1,
+     "confidence": 0.945,
+     "grounded": true
+    },
+    "subtotal": {
+     "evidence": "Total before tax AUD 752.32",
+     "page": 1,
+     "confidence": 0.972,
+     "grounded": true
+    },
+    "tax": {
+     "evidence": "GST 10% AUD 75.23",
+     "page": 1,
+     "confidence": 0.972,
+     "grounded": true
+    },
+    "discount": {
+     "evidence": null,
+     "page": null,
+     "confidence": 0.0,
+     "grounded": false
+    },
+    "shipping": {
+     "evidence": null,
+     "page": null,
+     "confidence": 0.0,
+     "grounded": false
+    },
+    "total": {
+     "evidence": "Total payable AUD 827.55",
+     "page": 1,
+     "confidence": 0.972,
+     "grounded": true
+    }
+   }
+  }
+ ]
+}
