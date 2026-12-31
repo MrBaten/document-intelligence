@@ -23,7 +23,7 @@ flowchart LR
 flowchart TD
     up[Upload] --> check{Type, size and<br/>content valid?}
     check -->|no| reject[Rejected with a reason]
-    check -->|yes| read[Read in batches of 20 pages]
+    check -->|yes| read[Read in batches of up to 20 pages]
     read --> kind{Page}
     kind -->|digital| text[Text layer]
     kind -->|scan or photo| ocr[Clean up and OCR]

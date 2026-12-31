@@ -185,7 +185,9 @@ def start(document_id: UUID, attempt: int) -> None:
                 db.scalars(select(Page.page_number).where(Page.document_id == document_id))
             )
         missing = [n for n in range(1, total + 1) if n not in stored]
-        for first, last in batches(missing, get_settings().page_batch_size):
+        # Several workers can only share a short document if it is split into small batches.
+        size = min(max(len(missing) // 8, 1), get_settings().page_batch_size)
+        for first, last in batches(missing, size):
             send("read_batch", document_id, attempt, first, last)
 
 
