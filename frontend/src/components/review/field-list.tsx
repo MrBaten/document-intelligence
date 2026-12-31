@@ -190,7 +190,7 @@ function Confidence({
   edited: boolean;
 }) {
   if (edited) return <span>Edited</span>;
-  if (corrected) return <span>Corrected</span>;
+  if (corrected) return <span>Confirmed</span>;
   if (!source) return <span className="text-muted">–</span>;
   const low = source.confidence < LOW_CONFIDENCE;
   return (
