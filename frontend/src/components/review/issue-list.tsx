@@ -21,6 +21,12 @@ function focusIssue(issue: Issue) {
   target?.focus({ preventScroll: true });
 }
 
+/** Open issues first, errors before warnings. The order follows the saved invoice, not the form. */
+function byUrgency(a: Issue, b: Issue): number {
+  const rank = (issue: Issue) => (issue.accepted ? 2 : 0) + (issue.severity === "error" ? 0 : 1);
+  return rank(a) - rank(b);
+}
+
 export function IssueList({
   issues,
   editor,
@@ -31,80 +37,110 @@ export function IssueList({
   onSelect: (field: string) => void;
 }) {
   if (issues.length === 0) return null;
-  const sorted = [...issues].sort(
-    (a, b) => Number(b.severity === "error") - Number(a.severity === "error"),
-  );
-  const { confirmed } = editor.draft;
-
+  const open = issues.filter((issue) => !issue.accepted).length;
   return (
-    <Panel title={`Issues (${issues.length})`}>
+    <Panel title={`Issues (${open} open)`}>
       <ul className="divide-y divide-line">
-        {sorted.map((issue, index) => {
-          const field = issue.field as EditableField | null;
-          const valueField = field === "line_items" ? "total" : (field ?? "");
-          const format = (value: string) =>
-            formatFieldValue(valueField, value, editor.base.currency);
-          const compared = issue.expected !== null && issue.actual !== null;
-          return (
-            <li key={index} className="flex gap-3 px-3 py-1.5">
-              <span className="w-16 shrink-0">
-                <Tag tone={issue.severity === "error" ? "bad" : "warn"}>
-                  {issue.severity === "error" ? "Error" : "Warning"}
-                </Tag>
-              </span>
-              <div className="min-w-0 flex-1 wrap-anywhere">
-                <p>{issue.message}</p>
-                {compared ? (
-                  <dl className="flex flex-wrap gap-x-6 tabular-nums">
-                    <div className="flex gap-1.5">
-                      <dt className="text-muted">Expected</dt>
-                      <dd className="font-medium">{format(issue.expected!)}</dd>
-                    </div>
-                    <div className="flex gap-1.5">
-                      <dt className="text-muted">Actual</dt>
-                      <dd className="font-medium">{format(issue.actual!)}</dd>
-                    </div>
-                  </dl>
-                ) : (
-                  issue.actual !== null && (
-                    <p>
-                      <span className="text-muted">Actual</span>{" "}
-                      <span className="font-medium">{format(issue.actual)}</span>
-                    </p>
-                  )
-                )}
-              </div>
-              {field && (
-                <div className="flex shrink-0 flex-col items-end">
-                  <button
-                    type="button"
-                    className="link"
-                    onClick={() => {
-                      onSelect(field);
-                      focusIssue(issue);
-                    }}
-                  >
-                    {fieldLabel(field)}
-                  </button>
-                  {CONFIRMABLE.has(issue.code) && (
-                    <label className="flex items-center gap-1.5">
-                      <input
-                        type="checkbox"
-                        className="size-4 accent-ink"
-                        aria-label={`Confirm ${fieldLabel(field).toLowerCase()}`}
-                        checked={confirmed.includes(field)}
-                        disabled={editor.save.isPending}
-                        onChange={() => editor.toggleConfirmed(field)}
-                      />
-                      Confirm
-                    </label>
-                  )}
-                </div>
-              )}
-            </li>
-          );
-        })}
+        {[...issues].sort(byUrgency).map((issue) => (
+          <IssueRow key={issue.key} issue={issue} editor={editor} onSelect={onSelect} />
+        ))}
       </ul>
     </Panel>
+  );
+}
+
+function IssueRow({
+  issue,
+  editor,
+  onSelect,
+}: {
+  issue: Issue;
+  editor: InvoiceEditor;
+  onSelect: (field: string) => void;
+}) {
+  const field = issue.field as EditableField | null;
+  return (
+    <li className={`flex gap-3 px-3 py-1.5 ${issue.accepted ? "bg-page text-muted" : ""}`}>
+      <span className="w-16 shrink-0">
+        {issue.accepted ? (
+          <Tag tone="neutral">Accepted</Tag>
+        ) : (
+          <Tag tone={issue.severity === "error" ? "bad" : "warn"}>
+            {issue.severity === "error" ? "Error" : "Warning"}
+          </Tag>
+        )}
+      </span>
+      <div className="min-w-0 flex-1 wrap-anywhere">
+        <p>{issue.message}</p>
+        <IssueValues issue={issue} currency={editor.base.currency} />
+      </div>
+      <div className="flex shrink-0 flex-col items-end">
+        {field && (
+          <button
+            type="button"
+            className="link"
+            onClick={() => {
+              onSelect(field);
+              focusIssue(issue);
+            }}
+          >
+            {fieldLabel(field)}
+          </button>
+        )}
+        <IssueAnswer issue={issue} field={field} editor={editor} />
+      </div>
+    </li>
+  );
+}
+
+function IssueValues({ issue, currency }: { issue: Issue; currency: string | null }) {
+  const field = issue.field === "line_items" ? "total" : (issue.field ?? "");
+  const values = [
+    { label: "Expected", value: issue.expected },
+    { label: "Actual", value: issue.actual },
+  ];
+  if (values.every(({ value }) => value === null)) return null;
+  return (
+    <dl className="flex flex-wrap gap-x-6 tabular-nums">
+      {values.map(
+        ({ label, value }) =>
+          value !== null && (
+            <div key={label} className="flex gap-1.5">
+              <dt className="text-muted">{label}</dt>
+              <dd className="font-medium">{formatFieldValue(field, value, currency)}</dd>
+            </div>
+          ),
+      )}
+    </dl>
+  );
+}
+
+function IssueAnswer({
+  issue,
+  field,
+  editor,
+}: {
+  issue: Issue;
+  field: EditableField | null;
+  editor: InvoiceEditor;
+}) {
+  const confirms = field !== null && CONFIRMABLE.has(issue.code) && !issue.accepted;
+  const { confirmed, accepted } = editor.draft;
+  return (
+    <label className="flex items-center gap-1.5">
+      <input
+        type="checkbox"
+        className="size-4 accent-ink"
+        aria-label={
+          confirms ? `Confirm ${fieldLabel(field).toLowerCase()}` : `Accept: ${issue.message}`
+        }
+        checked={confirms ? confirmed.includes(field) : accepted.includes(issue.key)}
+        disabled={editor.save.isPending}
+        onChange={() =>
+          confirms ? editor.toggleConfirmed(field) : editor.toggleAccepted(issue.key)
+        }
+      />
+      {confirms ? "Confirm" : "Accept"}
+    </label>
   );
 }

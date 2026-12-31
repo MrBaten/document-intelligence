@@ -1,5 +1,5 @@
-import { type Draft, buildPatch, draftErrors, emptyLine, rebaseDraft, toDraft } from "@/lib/draft";
-import { makeInvoice } from "./helpers";
+import { type Draft, buildPatch, countChanges, draftErrors, emptyLine, rebaseDraft, toDraft } from "@/lib/draft";
+import { makeInvoice, makeIssue } from "./helpers";
 
 const base = makeInvoice();
 
@@ -112,5 +112,43 @@ describe("rebaseDraft", () => {
     const draft: Draft = { ...toDraft(base), confirmed: ["supplier_name", "currency"] };
     const latest = makeInvoice({ version: 4, supplier_name: "Someone Else Ltd" });
     expect(rebaseDraft(base, draft, latest).draft.confirmed).toEqual(["currency"]);
+  });
+});
+
+describe("accepted issues", () => {
+  const issue = (key: string, accepted = false) => makeIssue({ key, accepted });
+  const withIssues = makeInvoice({ issues: [issue("a", true), issue("b"), issue("c")] });
+  const accepting = (accepted: string[]): Draft => ({ ...toDraft(withIssues), accepted });
+
+  it("sends the full list only when it changed", () => {
+    expect(buildPatch(withIssues, toDraft(withIssues))).toBeNull();
+    expect(buildPatch(withIssues, accepting(["a", "b"]))).toEqual({
+      version: 3,
+      accepted_issues: ["a", "b"],
+    });
+    expect(buildPatch(withIssues, accepting([]))).toEqual({ version: 3, accepted_issues: [] });
+  });
+
+  it("counts every issue as one change", () => {
+    const draft = accepting(["b", "c"]);
+    draft.fields.total = "1";
+    expect(countChanges(withIssues, draft, buildPatch(withIssues, draft)!)).toBe(4);
+  });
+
+  it("merges with what the other person accepted and undid", () => {
+    const latest = makeInvoice({
+      version: 4,
+      issues: [issue("a", true), issue("b"), issue("c", true)],
+    });
+    const { draft, conflicts } = rebaseDraft(withIssues, accepting(["b"]), latest);
+    expect(draft.accepted).toEqual(["b", "c"]);
+    expect(conflicts).toEqual([]);
+  });
+
+  it("does not carry an acceptance over to an issue with different numbers", () => {
+    const latest = makeInvoice({ version: 4, issues: [issue("b-other")] });
+    const { draft } = rebaseDraft(withIssues, accepting(["a", "b"]), latest);
+    expect(draft.accepted).toEqual([]);
+    expect(buildPatch(latest, draft)).toBeNull();
   });
 });

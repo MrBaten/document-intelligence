@@ -21,6 +21,7 @@ export interface DocumentRecord {
   stage: string | null;
   pages_total: number;
   pages_done: number;
+  failed_invoices: number;
   error_code: string | null;
   error_message: string | null;
   attempt: number;
@@ -67,12 +68,14 @@ export interface LineItem {
 }
 
 export interface Issue {
+  key: string;
   code: string;
   severity: "error" | "warning";
   field: string | null;
   message: string;
   expected: string | null;
   actual: string | null;
+  accepted: boolean;
 }
 
 export interface Correction {
@@ -139,9 +142,14 @@ export interface FieldDifference {
 export interface ReconciliationItem {
   result: ReconciliationResult;
   matched_by: string | null;
+  /** The invoices as they were when the comparison was made. */
   left: InvoiceSummary | null;
   right: InvoiceSummary | null;
+  left_available: boolean;
+  right_available: boolean;
   differences: Record<string, FieldDifference>;
+  /** Fields that are missing on one or both sides. */
+  not_compared: string[];
 }
 
 export interface Reconciliation {

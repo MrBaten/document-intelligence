@@ -8,7 +8,6 @@ import { InvoiceTable } from "@/components/invoices/invoice-table";
 import { SourceViewer } from "@/components/source-viewer";
 import {
   Button,
-  ConfirmDialog,
   Empty,
   LoadError,
   Loading,
@@ -24,7 +23,7 @@ import { formatBytes, sentenceCase, stageLabel } from "@/lib/format";
 import { PAGE_SIZE, documentDetail, documentHistory, invoiceList, isActive } from "@/lib/queries";
 import type { DocumentRecord } from "@/lib/types";
 import { useUrlState } from "@/lib/use-url-state";
-import { DeleteDialog, useReprocess } from "./document-actions";
+import { DeleteDialog, ReprocessDialog } from "./document-actions";
 import { DocumentStage, PageProgress } from "./document-progress";
 
 export function DocumentView({ id }: { id: string }) {
@@ -81,6 +80,9 @@ function DocumentPage({ document }: { document: DocumentRecord }) {
           <Fact label="Uploaded">{formatTimestamp(document.created_at)}</Fact>
           {document.finished_at && (
             <Fact label="Finished">{formatTimestamp(document.finished_at)}</Fact>
+          )}
+          {document.failed_invoices > 0 && (
+            <Fact label="Failed invoices">{document.failed_invoices}</Fact>
           )}
           {document.attempt > 1 && <Fact label="Attempt">{document.attempt}</Fact>}
         </dl>
@@ -139,42 +141,6 @@ function Fact({ label, children }: { label: string; children: React.ReactNode })
       <dt className="text-xs text-muted">{label}</dt>
       <dd className="tabular-nums">{children}</dd>
     </div>
-  );
-}
-
-function ReprocessDialog({ document, onClose }: { document: DocumentRecord; onClose: () => void }) {
-  const [fromStart, setFromStart] = useState(false);
-  // Only a failed document has finished steps to continue from.
-  const resumable = document.status === "failed";
-  const reprocess = useReprocess();
-  return (
-    <ConfirmDialog
-      title="Reprocess document"
-      confirmLabel="Reprocess"
-      pending={reprocess.isPending}
-      error={reprocess.error}
-      onConfirm={() =>
-        reprocess.mutate({ id: document.id, fromStart }, { onSuccess: () => onClose() })
-      }
-      onClose={onClose}
-    >
-      {resumable && (
-        <label className="flex items-center gap-2">
-          <input
-            type="checkbox"
-            className="size-4 accent-ink"
-            checked={fromStart}
-            onChange={(event) => setFromStart(event.target.checked)}
-          />
-          Start again from the first page
-        </label>
-      )}
-      <p>
-        {resumable && !fromStart
-          ? "Processing continues from the step that failed."
-          : "The invoices of this document and their corrections are deleted, then extracted again."}
-      </p>
-    </ConfirmDialog>
   );
 }
 

@@ -11,6 +11,9 @@ const items: ReconciliationItem[] = [
     matched_by: "invoice_number",
     left: makeInvoice({ id: "l1", invoice_number: "M-1" }),
     right: makeInvoice({ id: "r1", invoice_number: "M-1" }),
+    left_available: true,
+    right_available: true,
+    not_compared: [],
     differences: {},
   },
   {
@@ -18,6 +21,9 @@ const items: ReconciliationItem[] = [
     matched_by: null,
     left: makeInvoice({ id: "l2", invoice_number: "R-1", total: "75" }),
     right: null,
+    left_available: true,
+    right_available: true,
+    not_compared: [],
     differences: {},
   },
   {
@@ -25,6 +31,9 @@ const items: ReconciliationItem[] = [
     matched_by: "invoice_number",
     left: makeInvoice({ id: "l3", invoice_number: "X-1", total: "10" }),
     right: makeInvoice({ id: "r3", invoice_number: "X-1", total: "1012.5" }),
+    left_available: true,
+    right_available: true,
+    not_compared: [],
     differences: {
       total: { left: "10", right: "1012.5" },
       invoice_date: { left: "2026-04-03", right: null },
@@ -33,10 +42,14 @@ const items: ReconciliationItem[] = [
 ];
 const counts = { matched: 1, mismatched: 1, missing_right: 1 };
 
-function show(result: ReconciliationItem["result"] | null, onResult = vi.fn()) {
+function show(
+  result: ReconciliationItem["result"] | null,
+  onResult = vi.fn(),
+  shown: ReconciliationItem[] = items,
+) {
   render(
     <ComparisonResults
-      items={items}
+      items={shown}
       counts={counts}
       result={result}
       offset={0}
@@ -81,4 +94,22 @@ it("shows a zero count for a result the API leaves out, and an empty list for it
   expect(screen.getByText("No invoices have this result.")).toBeInTheDocument();
   await userEvent.click(screen.getByRole("button", { name: "1 Matched" }));
   expect(onResult).toHaveBeenCalledWith("matched");
+});
+
+it("links only to invoices that still exist and keeps their values", () => {
+  show(null, vi.fn(), [{ ...items[2]!, left_available: false }]);
+  const targets = screen.getAllByRole("link").map((link) => link.getAttribute("href"));
+  expect(new Set(targets)).toEqual(new Set(["/invoices/r3"]));
+  expect(screen.getByText("10.00")).toBeInTheDocument();
+});
+
+it("shows no link when neither invoice exists any more", () => {
+  show(null, vi.fn(), [{ ...items[0]!, left_available: false, right_available: false }]);
+  expect(screen.queryByRole("link")).not.toBeInTheDocument();
+  expect(screen.getAllByText("M-1")[0]).toBeInTheDocument();
+});
+
+it("names the fields that a match does not cover", () => {
+  show("matched", vi.fn(), [{ ...items[0]!, not_compared: ["tax", "invoice_date"] }]);
+  expect(screen.getAllByText("Not compared: tax, invoice date")[0]).toBeInTheDocument();
 });

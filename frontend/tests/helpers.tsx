@@ -2,7 +2,7 @@ import { render } from "@testing-library/react";
 import type { ReactNode } from "react";
 import { vi } from "vitest";
 import { Providers } from "@/components/providers";
-import type { DocumentRecord, InvoiceDetail } from "@/lib/types";
+import type { DocumentRecord, InvoiceDetail, Issue } from "@/lib/types";
 
 export function makeDocument(changes: Partial<DocumentRecord> = {}): DocumentRecord {
   return {
@@ -14,6 +14,7 @@ export function makeDocument(changes: Partial<DocumentRecord> = {}): DocumentRec
     stage: "index",
     pages_total: 3,
     pages_done: 3,
+    failed_invoices: 0,
     error_code: null,
     error_message: null,
     attempt: 1,
@@ -54,6 +55,20 @@ export function makeInvoice(changes: Partial<InvoiceDetail> = {}): InvoiceDetail
     sources: {
       total: { evidence: "TOTAL DUE 1,440.50", page: 2, confidence: 0.94, grounded: true },
     },
+    ...changes,
+  };
+}
+
+export function makeIssue(changes: Partial<Issue> = {}): Issue {
+  return {
+    key: "total_mismatch:1",
+    code: "total_mismatch",
+    severity: "error",
+    field: "total",
+    message: "The parts do not equal the total.",
+    expected: "1440.5",
+    actual: "1450",
+    accepted: false,
     ...changes,
   };
 }

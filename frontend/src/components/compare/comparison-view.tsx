@@ -40,7 +40,7 @@ function Comparison({ comparison }: { comparison: Reconciliation }) {
           );
         })}
         <div>
-          <dt className="text-xs text-muted">Compared</dt>
+          <dt className="text-xs text-muted">Values as of</dt>
           <dd className="tabular-nums">{formatTimestamp(comparison.created_at)}</dd>
         </div>
       </dl>

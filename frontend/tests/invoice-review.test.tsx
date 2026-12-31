@@ -2,8 +2,9 @@ import { screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { vi } from "vitest";
 import { InvoiceReview } from "@/components/review/invoice-review";
+import type { InvoicePatch } from "@/lib/draft";
 import type { InvoiceDetail } from "@/lib/types";
-import { makeDocument, makeInvoice, renderPage, stubApi } from "./helpers";
+import { makeDocument, makeInvoice, makeIssue, renderPage, stubApi } from "./helpers";
 
 const router = vi.hoisted(() => ({ push: vi.fn(), replace: vi.fn() }));
 vi.mock("next/navigation", () => ({
@@ -26,9 +27,20 @@ function serve(state: { invoice: InvoiceDetail; signedOut?: boolean }) {
       return { body: { items: [state.invoice, { id: "inv-2" }], total: 2, limit: 100, offset: 0 } };
     }
     if (method === "PATCH") {
-      const { version, ...changes } = body as { version: number };
+      const { version, accepted_issues, ...changes } = body as InvoicePatch;
       if (version !== state.invoice.version) return { status: 409, body: { detail: "Stale." } };
-      state.invoice = { ...state.invoice, ...changes, version: version + 1, needs_review: false };
+      const issues = state.invoice.issues.map((issue) => ({
+        ...issue,
+        accepted: accepted_issues ? accepted_issues.includes(issue.key) : issue.accepted,
+      }));
+      const needs_review = issues.some((issue) => !issue.accepted);
+      state.invoice = {
+        ...state.invoice,
+        ...changes,
+        issues,
+        needs_review,
+        version: version + 1,
+      } as InvoiceDetail;
     }
     return { body: state.invoice };
   });
@@ -122,14 +134,7 @@ it("shows the page a field was read from", async () => {
 });
 
 it("shows expected against actual and opens the field of an issue", async () => {
-  const issue = {
-    code: "total_mismatch",
-    severity: "error" as const,
-    field: "total",
-    message: "The parts do not equal the total.",
-    expected: "1440.5",
-    actual: "1450",
-  };
+  const issue = makeIssue();
   serve({ invoice: makeInvoice({ issues: [issue] }) });
   renderPage(<InvoiceReview id="inv-1" />);
   const row = (await screen.findByText(issue.message)).closest("li")!;
@@ -158,4 +163,59 @@ it("opens the next invoice after saving", async () => {
   await replace("Total", "1450");
   await userEvent.click(await screen.findByRole("button", { name: "Save and next" }));
   await waitFor(() => expect(router.push).toHaveBeenCalledWith("/invoices/inv-2"));
+});
+
+const unread = makeIssue({
+  key: "unreadable_page:2",
+  code: "unreadable_page",
+  field: null,
+  message: "Page 2 could not be read.",
+  expected: null,
+  actual: null,
+});
+
+it("accepts an issue without a field, then lists it last and can undo it", async () => {
+  const other = makeIssue({ severity: "warning" });
+  const requests = serve({ invoice: makeInvoice({ issues: [unread, other] }) });
+  renderPage(<InvoiceReview id="inv-1" />);
+  expect(await screen.findByRole("region", { name: "Issues (2 open)" })).toBeInTheDocument();
+
+  const accept = () => screen.getByRole("checkbox", { name: `Accept: ${unread.message}` });
+  await userEvent.click(accept());
+  expect(screen.getByText("1 unsaved change")).toBeInTheDocument();
+  await userEvent.click(screen.getByRole("button", { name: "Save" }));
+
+  const panel = await screen.findByRole("region", { name: "Issues (1 open)" });
+  const rows = within(panel).getAllByRole("listitem");
+  expect(rows[1]).toHaveTextContent(unread.message);
+  expect(rows[1]).toHaveTextContent("Accepted");
+
+  await userEvent.click(accept());
+  await userEvent.click(screen.getByRole("button", { name: "Save" }));
+  await screen.findByRole("region", { name: "Issues (2 open)" });
+  expect(patches(requests)).toEqual([
+    { version: 3, accepted_issues: [unread.key] },
+    { version: 4, accepted_issues: [] },
+  ]);
+});
+
+it("confirms a field for a low-confidence issue instead of accepting it", async () => {
+  const issue = makeIssue({ key: "low:1", code: "low_confidence", field: "supplier_name" });
+  const requests = serve({ invoice: makeInvoice({ issues: [issue] }) });
+  renderPage(<InvoiceReview id="inv-1" />);
+  await userEvent.click(await screen.findByRole("checkbox", { name: "Confirm supplier" }));
+  await userEvent.click(screen.getByRole("button", { name: "Save" }));
+  await waitFor(() =>
+    expect(patches(requests)).toEqual([{ version: 3, supplier_name: "Hartwell Paper" }]),
+  );
+});
+
+it("keeps an unsaved acceptance when the page is opened again", async () => {
+  serve({ invoice: makeInvoice({ issues: [unread] }) });
+  const first = renderPage(<InvoiceReview id="inv-1" />);
+  await userEvent.click(await screen.findByRole("checkbox", { name: /^Accept/ }));
+  first.unmount();
+  renderPage(<InvoiceReview id="inv-1" />);
+  expect(await screen.findByRole("checkbox", { name: /^Accept/ })).toBeChecked();
+  expect(screen.getByText("Your unsaved changes were restored.")).toBeInTheDocument();
 });

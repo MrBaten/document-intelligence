@@ -107,6 +107,15 @@ export function useInvoiceDraft(server: InvoiceDetail) {
     }));
   }, []);
 
+  const toggleAccepted = useCallback((key: string) => {
+    setDraft((now) => ({
+      ...now,
+      accepted: now.accepted.includes(key)
+        ? now.accepted.filter((accepted) => accepted !== key)
+        : [...now.accepted, key],
+    }));
+  }, []);
+
   function takeLatest(field: EditableField) {
     const latest = toDraft(base);
     setDraft((now) =>
@@ -146,6 +155,7 @@ export function useInvoiceDraft(server: InvoiceDetail) {
     addLine,
     removeLine,
     toggleConfirmed,
+    toggleAccepted,
     takeLatest,
     keepMine,
     discard,

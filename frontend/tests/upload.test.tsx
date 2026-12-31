@@ -1,7 +1,7 @@
 import { fireEvent, screen, waitFor } from "@testing-library/react";
 import { vi } from "vitest";
 import { UploadPanel } from "@/components/documents/upload-panel";
-import { MAX_FILE_BYTES, batchFiles } from "@/lib/upload";
+import { MAX_FILE_BYTES, batchFiles, splitOversized } from "@/lib/upload";
 import { makeDocument, renderPage } from "./helpers";
 
 vi.mock("next/navigation", () => ({ useRouter: () => ({ replace: vi.fn() }) }));
@@ -86,6 +86,16 @@ it("offers to send files again after a failed request", async () => {
   fireEvent.click(screen.getByRole("button", { name: "Upload again" }));
   expect(await screen.findByText("1 file uploaded.")).toBeInTheDocument();
   expect(sent).toEqual([["april.pdf"], ["april.pdf"]]);
+});
+
+it("sends a 200 MB file in one request and stays under the 256 MB request limit", () => {
+  const largest = () => file("large.pdf", MAX_FILE_BYTES);
+  const batches = batchFiles([file("a.pdf", 60 * 1024 * 1024), largest(), largest()]);
+  expect(splitOversized([largest()]).rejected).toEqual([]);
+  for (const batch of batches) {
+    const bytes = batch.reduce((sum, entry) => sum + entry.size, 0);
+    expect(bytes).toBeLessThan(256 * 1024 * 1024);
+  }
 });
 
 it("groups files within the request limits and keeps their order", () => {

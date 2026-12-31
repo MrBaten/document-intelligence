@@ -29,11 +29,15 @@ export interface Draft {
   lines: DraftLine[];
   /** Fields the user has checked and marked correct. They are sent even when unchanged. */
   confirmed: EditableField[];
+  /** Keys of the issues that need no further action. */
+  accepted: string[];
 }
 
-export type InvoicePatch = { version: number; line_items?: LineItem[] } & Partial<
-  Record<InvoiceField, string | null>
->;
+export type InvoicePatch = {
+  version: number;
+  line_items?: LineItem[];
+  accepted_issues?: string[];
+} & Partial<Record<InvoiceField, string | null>>;
 
 export interface Conflict {
   field: EditableField;
@@ -53,6 +57,18 @@ export function emptyLine(): DraftLine {
   return { key: `line-${lineCounter}`, description: "", quantity: "", unit_price: "", amount: "" };
 }
 
+function acceptedKeys(invoice: InvoiceDetail): string[] {
+  return invoice.issues.filter((issue) => issue.accepted).map((issue) => issue.key);
+}
+
+/** Keys that are in only one of the lists. */
+function toggledKeys(left: string[], right: string[]): string[] {
+  return [
+    ...left.filter((key) => !right.includes(key)),
+    ...right.filter((key) => !left.includes(key)),
+  ];
+}
+
 export function toDraft(invoice: InvoiceDetail): Draft {
   const fields = Object.fromEntries(
     INVOICE_FIELDS.map((field) => {
@@ -67,7 +83,7 @@ export function toDraft(invoice: InvoiceDetail): Draft {
     unit_price: formatAmount(item.unit_price ?? "", invoice.currency),
     amount: formatAmount(item.amount ?? "", invoice.currency),
   }));
-  return { fields, lines, confirmed: [] };
+  return { fields, lines, confirmed: [], accepted: acceptedKeys(invoice) };
 }
 
 function normalizeAmount(text: string): string | null {
@@ -117,7 +133,7 @@ function normalizedInvoice(invoice: InvoiceDetail): {
   return { fields, lines: normalizeLines(draft.lines) };
 }
 
-/** Holds only what the user changed or confirmed, or null when there is nothing to save. */
+/** Holds only what the user changed, confirmed or accepted, or null when there is nothing to save. */
 export function buildPatch(base: InvoiceDetail, draft: Draft): InvoicePatch | null {
   const original = normalizedInvoice(base);
   const patch: InvoicePatch = { version: base.version };
@@ -130,7 +146,16 @@ export function buildPatch(base: InvoiceDetail, draft: Draft): InvoicePatch | nu
   if (!sameLines(lines, original.lines) || draft.confirmed.includes("line_items")) {
     patch.line_items = lines;
   }
+  if (toggledKeys(acceptedKeys(base), draft.accepted).length > 0) {
+    patch.accepted_issues = draft.accepted;
+  }
   return Object.keys(patch).length > 1 ? patch : null;
+}
+
+/** Counts each issue on its own, although the patch carries them as one list. */
+export function countChanges(base: InvoiceDetail, draft: Draft, patch: InvoicePatch): number {
+  const edited = Object.keys(patch).filter((name) => !["version", "accepted_issues"].includes(name));
+  return edited.length + toggledKeys(acceptedKeys(base), draft.accepted).length;
 }
 
 /** Keyed by field name, or `${line key}.${line field}` for line items. */
@@ -158,6 +183,7 @@ export function draftErrors(draft: Draft): Record<string, string> {
 /**
  * Moves the user's edits from `base` onto `latest`. A value the user changed is kept even when
  * someone else changed it too; those are listed as conflicts. The rest comes from `latest`.
+ * Accepted issues are merged one by one, and those that no longer exist are dropped.
  */
 export function rebaseDraft(
   base: InvoiceDetail,
@@ -188,5 +214,10 @@ export function rebaseDraft(
       conflicts.push({ field: "line_items", latest: `${count} ${count === 1 ? "line" : "lines"}` });
     }
   }
+
+  const mine = toggledKeys(acceptedKeys(base), draft.accepted);
+  next.accepted = latest.issues
+    .filter(({ key, accepted }) => (mine.includes(key) ? draft.accepted.includes(key) : accepted))
+    .map(({ key }) => key);
   return { draft: next, conflicts };
 }

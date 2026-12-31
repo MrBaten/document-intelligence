@@ -6,6 +6,7 @@ import { useRouter, useSearchParams } from "next/navigation";
 import { type FormEvent, type KeyboardEvent, useRef, useState } from "react";
 import { SourceViewer } from "@/components/source-viewer";
 import { Button, LoadError, Loading, Notice, Panel, Tag, buttonClass } from "@/components/ui";
+import { countChanges } from "@/lib/draft";
 import { fieldLabel, pageRange } from "@/lib/format";
 import {
   type ReviewNeighbours,
@@ -65,7 +66,7 @@ function ReviewScreen({
   const evidence = source?.page === page ? source.evidence : null;
   const invalid = Object.keys(errors).length > 0;
   const blocked = !patch || invalid || editor.changedElsewhere || save.isPending;
-  const changes = patch ? Object.keys(patch).length - 1 : 0;
+  const changes = patch ? countChanges(base, editor.draft, patch) : 0;
 
   function select(field: string) {
     setSelected(field);

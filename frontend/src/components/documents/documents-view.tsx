@@ -6,10 +6,10 @@ import { type FormEvent, useState } from "react";
 import { Button, Empty, LoadError, Loading, Notice, PageHeading, Pagination, StatusTag } from "@/components/ui";
 import { formatTimestamp } from "@/lib/dates";
 import { STATUS_LABELS, formatBytes } from "@/lib/format";
-import { PAGE_SIZE, documentList } from "@/lib/queries";
+import { PAGE_SIZE, documentList, isActive } from "@/lib/queries";
 import type { DocumentRecord } from "@/lib/types";
 import { useUrlState } from "@/lib/use-url-state";
-import { DeleteDialog, useReprocess } from "./document-actions";
+import { DeleteDialog, ReprocessDialog, useReprocess } from "./document-actions";
 import { DocumentStage, PageProgress } from "./document-progress";
 import { UploadPanel } from "./upload-panel";
 
@@ -104,7 +104,14 @@ export function DocumentsView() {
 
 function DocumentTable({ documents }: { documents: DocumentRecord[] }) {
   const [deleting, setDeleting] = useState<DocumentRecord | null>(null);
+  const [choosing, setChoosing] = useState<DocumentRecord | null>(null);
   const retry = useReprocess();
+
+  function retryDocument(document: DocumentRecord) {
+    // Retrying failed invoices deletes values entered in them, so that needs a choice first.
+    if (document.failed_invoices > 0) setChoosing(document);
+    else retry.mutate({ id: document.id, fromStart: false });
+  }
 
   return (
     <>
@@ -137,7 +144,8 @@ function DocumentTable({ documents }: { documents: DocumentRecord[] }) {
         </thead>
         <tbody>
           {documents.map((document) => {
-            const { id, filename, status, error_message } = document;
+            const { id, filename, status, error_message, failed_invoices } = document;
+            const retryable = status === "failed" || (failed_invoices > 0 && !isActive(status));
             const retrying = retry.isPending && retry.variables.id === id;
             return (
               <tr key={id}>
@@ -150,6 +158,12 @@ function DocumentTable({ documents }: { documents: DocumentRecord[] }) {
                   </div>
                   {status === "failed" && error_message && (
                     <div className="text-bad">{error_message}</div>
+                  )}
+                  {failed_invoices > 0 && !isActive(status) && status !== "failed" && (
+                    <div className="text-bad">
+                      {failed_invoices} {failed_invoices === 1 ? "invoice" : "invoices"} could not be
+                      extracted
+                    </div>
                   )}
                 </td>
                 <td>
@@ -169,13 +183,13 @@ function DocumentTable({ documents }: { documents: DocumentRecord[] }) {
                 <td className="number max-md:hidden">{formatTimestamp(document.created_at)}</td>
                 <td>
                   <div className="flex justify-end gap-x-3 max-sm:flex-col max-sm:items-end max-sm:gap-y-1">
-                    {status === "failed" && (
+                    {retryable && (
                       <button
                         type="button"
                         className="link"
                         aria-label={`Retry ${filename}`}
                         disabled={retrying}
-                        onClick={() => retry.mutate({ id, fromStart: false })}
+                        onClick={() => retryDocument(document)}
                       >
                         Retry
                       </button>
@@ -197,6 +211,7 @@ function DocumentTable({ documents }: { documents: DocumentRecord[] }) {
           })}
         </tbody>
       </table>
+      {choosing && <ReprocessDialog document={choosing} onClose={() => setChoosing(null)} />}
       {deleting && <DeleteDialog document={deleting} onClose={() => setDeleting(null)} />}
     </>
   );

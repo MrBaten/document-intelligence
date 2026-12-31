@@ -11,6 +11,12 @@ const LOW_CONFIDENCE = 0.75;
 const COLUMNS =
   "grid min-w-0 flex-1 gap-x-3 sm:grid-cols-[7rem_minmax(0,1fr)] xl:grid-cols-[7rem_minmax(0,3fr)_minmax(0,2fr)]";
 
+/** The most serious issue of a field that is still open. */
+function openIssue(issues: Issue[], field: string): Issue | undefined {
+  const open = issues.filter((issue) => issue.field === field && !issue.accepted);
+  return open.find((issue) => issue.severity === "error") ?? open[0];
+}
+
 export function FieldList({
   editor,
   selected,
@@ -42,7 +48,7 @@ export function FieldList({
           edited={patch !== null && field in patch}
           confirmed={draft.confirmed.includes(field)}
           error={errors[field]}
-          issue={base.issues.find((issue) => issue.field === field)}
+          issue={openIssue(base.issues, field)}
           selected={selected === field}
           currency={draft.fields.currency}
           readOnly={editor.save.isPending}
