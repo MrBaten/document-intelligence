@@ -20,7 +20,7 @@ Amounts are strings, dates are `YYYY-MM-DD`, timestamps are ISO 8601 with a zone
 | `GET /documents/{id}/pages/{n}` | | `PageOut` |
 | `GET /documents/{id}/pages/{n}/image` | | `image/jpeg`. 404 for spreadsheets |
 | `GET /documents/{id}/history` | | `EventOut[]`, oldest first |
-| `POST /documents/{id}/reprocess` | `from_start`=false | 202 `DocumentOut`. 409 while queued or processing |
+| `POST /documents/{id}/reprocess` | `from_start`=false | 202 `DocumentOut`. 409 while queued or processing, or if there is nothing to retry |
 | `GET /invoices` | `document_id`, `needs_review`, filters below, `limit`, `offset` | `ListPage[InvoiceSummary]` |
 | `GET /invoices/{id}` | | `InvoiceDetail` |
 | `PATCH /invoices/{id}` | `InvoicePatch` | `InvoiceDetail`. 409 if `version` is stale |
@@ -36,3 +36,17 @@ Filters: `supplier`, `customer`, `invoice_number`, `currency`, `date_from`, `dat
 
 Document `status` moves `queued` -> `processing` -> `completed`, `needs_review` or `failed`.
 `stage` is `read`, `extract`, `validate` or `index`.
+
+`POST /documents` accepts up to 256 MB in one request, 200 MB per file and 50 files.
+
+`reprocess` continues a failed document, or extracts again only the invoices that failed.
+Finished pages and invoices are kept. With `from_start=true` all invoices and corrections of
+the document are deleted first.
+
+A field sent in `PATCH /invoices/{id}` counts as confirmed, even if its value is unchanged.
+`accepted_issues` replaces the list of issue keys the user accepts. An accepted issue no longer
+forces review. Its key changes with its numbers, so a new problem is never hidden.
+
+Comparisons keep the values the invoices had when they were compared.
+
+Logging out ends all sessions of the user.
