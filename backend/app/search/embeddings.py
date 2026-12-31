@@ -1,5 +1,5 @@
 import re
-from collections.abc import Sequence
+from collections.abc import Callable, Sequence
 from functools import lru_cache
 
 from fastembed import TextEmbedding
@@ -28,12 +28,19 @@ def meaningful_words(text: str) -> str:
     return " ".join(words.values())
 
 
-def embed_passages(texts: Sequence[str]) -> list[list[float] | None]:
-    """One vector for each text, or None where it has no words."""
+def embed_passages(
+    texts: Sequence[str], on_progress: Callable[[], None] | None = None
+) -> list[list[float] | None]:
+    """One vector for each text, or None where it has no words. A large document takes long, so
+    `on_progress` is called for every vector while they are made."""
     reduced = [meaningful_words(text) for text in texts]
     # Similar lengths together, because a batch is padded to its longest text.
     distinct = sorted({text for text in reduced if text}, key=len)
-    vectors = (vector.tolist() for vector in _model().passage_embed(distinct, batch_size=32))
+    vectors = []
+    for vector in _model().passage_embed(distinct, batch_size=32):
+        vectors.append(vector.tolist())
+        if on_progress:
+            on_progress()
     by_text = dict(zip(distinct, vectors, strict=True))
     return [by_text.get(text) for text in reduced]
 

@@ -7,7 +7,7 @@ moves the document on while holding a lock on its row, so each stage starts once
 
 import logging
 import time
-from collections.abc import Iterable, Iterator
+from collections.abc import Callable, Iterable, Iterator
 from contextlib import contextmanager
 from datetime import UTC, datetime
 from typing import Any
@@ -15,6 +15,7 @@ from uuid import UUID
 
 from sqlalchemy import ColumnElement, and_, delete, func, select, update
 from sqlalchemy.dialects.postgresql import insert
+from sqlalchemy.exc import SQLAlchemyError
 from sqlalchemy.orm import Session
 
 from app.core.config import get_settings
@@ -46,6 +47,7 @@ INVOICE_ERRORS = frozenset(
     {"llm_invalid_response", "llm_refused", "llm_truncated", "llm_too_large"}
 )
 VISION_IMAGE_SIDE = 2000
+PROGRESS_SECONDS = 30
 REVIEWABLE = (DocumentStatus.COMPLETED, DocumentStatus.NEEDS_REVIEW)
 
 
@@ -448,6 +450,27 @@ def remove_failed_invoices(db: Session, document_id: UUID) -> int:
 # Validate and index
 
 
+def progress_marker(document_id: UUID, attempt: int) -> Callable[[], None]:
+    """Shows that a long step is still being worked on, however often it is called."""
+    marked = time.monotonic()
+
+    def mark() -> None:
+        nonlocal marked
+        if time.monotonic() - marked < PROGRESS_SECONDS:
+            return
+        marked = time.monotonic()
+        current = (Document.id == document_id, Document.attempt == attempt)
+        try:
+            with SessionLocal() as db:
+                db.execute(update(Document).where(*current).values(progress_at=datetime.now(UTC)))
+                db.commit()
+        except SQLAlchemyError:
+            # Only a sign of life: losing one must not lose the work it reports.
+            logger.warning("Document %s: progress not recorded", document_id, exc_info=True)
+
+    return mark
+
+
 def finish(document_id: UUID, attempt: int) -> None:
     with locked_document(document_id, attempt) as (db, document):
         if document is None or document.stage not in (Stage.VALIDATE, Stage.INDEX):
@@ -460,7 +483,7 @@ def finish(document_id: UUID, attempt: int) -> None:
 
     started = time.perf_counter()
     with SessionLocal() as db:
-        chunks = index_document(db, document_id)
+        chunks = index_document(db, document_id, progress_marker(document_id, attempt))
         db.commit()
     elapsed = round((time.perf_counter() - started) * 1000)
 
