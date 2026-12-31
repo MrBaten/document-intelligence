@@ -1,4 +1,5 @@
 x-backend: &backend
+  image: document-intelligence-backend
   build: ./backend
   env_file: ./.env
   environment: &backend-env

@@ -108,7 +108,7 @@ function DocumentTable({ documents }: { documents: DocumentRecord[] }) {
   const retry = useReprocess();
 
   function retryDocument(document: DocumentRecord) {
-    // Retrying failed invoices deletes values entered in them, so that needs a choice first.
+    // With failed invoices there are two ways to retry, so the user chooses.
     if (document.failed_invoices > 0) setChoosing(document);
     else retry.mutate({ id: document.id, fromStart: false });
   }

@@ -78,11 +78,11 @@ it("retries a failed document from the list at once", async () => {
   await waitFor(() => expect(posts()).toEqual([url(false)]));
 });
 
-it("asks before a retry from the list deletes failed invoices", async () => {
+it("asks what to do before retrying failed invoices from the list", async () => {
   const posts = serve(makeDocument({ status: "needs_review", failed_invoices: 2 }));
   renderPage(<DocumentsView />);
   await userEvent.click(await screen.findByRole("button", { name: "Retry april.pdf" }));
-  expect(screen.getByText(/The 2 invoices that failed are deleted/)).toBeInTheDocument();
+  expect(screen.getByText(/The 2 invoices that failed are extracted again/)).toBeInTheDocument();
   expect(posts()).toEqual([]);
 });
 
