@@ -1,0 +1,74 @@
+x-backend: &backend
+  build: ./backend
+  env_file: ./.env
+  environment: &backend-env
+    POSTGRES_HOST: db
+    POSTGRES_PORT: "5432"
+    REDIS_URL: redis://redis:6379/0
+    STORAGE_DIR: /srv/storage
+  volumes:
+    - storage:/srv/storage
+
+services:
+  db:
+    image: pgvector/pgvector:pg17
+    environment:
+      POSTGRES_USER: docintel
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set it in .env}
+      POSTGRES_DB: docintel
+    ports: ["127.0.0.1:5433:5432"]
+    volumes:
+      - db:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U docintel"]
+      interval: 3s
+      retries: 20
+
+  redis:
+    image: redis:8-alpine
+    command: ["redis-server", "--appendonly", "yes"]
+    ports: ["127.0.0.1:6380:6379"]
+    volumes:
+      - redis:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 3s
+      retries: 20
+
+  migrate:
+    <<: *backend
+    command: sh -c "alembic upgrade head && python -m app.seed"
+    depends_on:
+      db: { condition: service_healthy }
+
+  api:
+    <<: *backend
+    ports: ["127.0.0.1:8080:8080"]
+    depends_on: &ready
+      migrate: { condition: service_completed_successfully }
+      redis: { condition: service_healthy }
+
+  worker-cpu:
+    <<: *backend
+    command: celery -A app.workers.celery_app worker -Q cpu -c 4 --loglevel=info
+    environment:
+      <<: *backend-env
+      OMP_THREAD_LIMIT: "1"
+    depends_on: *ready
+
+  worker-llm:
+    <<: *backend
+    command: celery -A app.workers.celery_app worker -Q llm -c 8 --pool=threads --loglevel=info
+    depends_on: *ready
+
+  web:
+    build: ./frontend
+    environment:
+      API_URL: http://api:8080
+    ports: ["127.0.0.1:3000:3000"]
+    depends_on: [api]
+
+volumes:
+  db:
+  redis:
+  storage:

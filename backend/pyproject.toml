@@ -1,0 +1,57 @@
+[project]
+name = "document-intelligence"
+version = "0.1.0"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+  "fastapi",
+  "uvicorn[standard]",
+  "python-multipart",
+  "pydantic[email]",
+  "pydantic-settings",
+  "sqlalchemy",
+  "psycopg[binary]",
+  "alembic",
+  "pgvector",
+  "celery",
+  "redis",
+  "httpx",
+  "argon2-cffi",
+  "pyjwt",
+  "pypdfium2",
+  "pillow",
+  "numpy",
+  "opencv-python-headless",
+  "pytesseract",
+  "pandas",
+  "openpyxl",
+  "xlrd",
+  "defusedxml",
+  "python-dateutil",
+  "rapidfuzz",
+  "fastembed",
+]
+
+[dependency-groups]
+dev = ["pytest", "pytest-cov", "ruff", "reportlab", "xlwt", "respx"]
+
+[tool.uv]
+package = false
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+markers = [
+  "integration: needs PostgreSQL and Redis",
+  "live: calls the real LLM API and costs money",
+]
+addopts = "-m 'not live'"
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "S"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["S101", "S105", "S106"]
