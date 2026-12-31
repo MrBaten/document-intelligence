@@ -3,7 +3,7 @@
 import { useQuery } from "@tanstack/react-query";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
-import { type FormEvent, type KeyboardEvent, useRef, useState } from "react";
+import { type FormEvent, type KeyboardEvent, useCallback, useRef, useState } from "react";
 import { SourceViewer } from "@/components/source-viewer";
 import { Button, LoadError, Loading, Notice, Panel, Tag, buttonClass } from "@/components/ui";
 import { countChanges } from "@/lib/draft";
@@ -17,6 +17,7 @@ import { IssueList } from "./issue-list";
 import { LineItems } from "./line-items";
 import { useInvoiceDraft } from "./use-invoice-draft";
 import { useLeaveGuard } from "./use-leave-guard";
+import { usePrefetchNext } from "./use-prefetch-next";
 
 export function InvoiceReview({ id }: { id: string }) {
   const invoice = useQuery(invoiceDetail(id));
@@ -53,8 +54,11 @@ function ReviewScreen({
   const form = useRef<HTMLFormElement>(null);
   const neighbours = useQuery(reviewNeighbours(invoice.id));
   const next = neighbours.data?.next ?? null;
+  const [pageShown, setPageShown] = useState(false);
+  const onPageShown = useCallback(() => setPageShown(true), []);
 
   useLeaveGuard(patch !== null, editor.discard);
+  usePrefetchNext(invoice.id, next, pageShown);
 
   const source = selected ? base.sources[selected] : undefined;
   const evidence = source?.page === page ? source.evidence : null;
@@ -115,6 +119,7 @@ function ReviewScreen({
           document={document}
           page={page}
           onPageChange={setPage}
+          onPageShown={onPageShown}
           evidence={evidence}
           evidenceLabel={selected ? fieldLabel(selected) : undefined}
           className="sticky top-0 z-10 h-[42vh] max-lg:-mx-3 max-lg:border-b-edge lg:top-3 lg:h-[calc(100vh-1.5rem)]"
