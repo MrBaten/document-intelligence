@@ -23,8 +23,11 @@ function serve(state: { invoice: InvoiceDetail; signedOut?: boolean }) {
   return stubApi(({ method, url, body }) => {
     if (state.signedOut) return { status: 401, body: { detail: "Sign in." } };
     if (url.pathname.endsWith("/documents/doc-1")) return { body: makeDocument() };
-    if (url.pathname.endsWith("/invoices")) {
-      return { body: { items: [state.invoice, { id: "inv-2" }], total: 2, limit: 100, offset: 0 } };
+    if (url.pathname.endsWith("/invoices/inv-1/neighbours")) {
+      const place = state.invoice.needs_review
+        ? { position: 1, total: 2 }
+        : { position: null, total: 1 };
+      return { body: { previous: null, next: "inv-2", ...place } };
     }
     if (method === "PATCH") {
       const { version, accepted_issues, ...changes } = body as InvoicePatch;
@@ -163,6 +166,28 @@ it("opens the next invoice after saving", async () => {
   await replace("Total", "1450");
   await userEvent.click(await screen.findByRole("button", { name: "Save and next" }));
   await waitFor(() => expect(router.push).toHaveBeenCalledWith("/invoices/inv-2"));
+});
+
+it("keeps its place in the review list after a save takes it off", async () => {
+  const requests = serve({ invoice: makeInvoice() });
+  renderPage(<InvoiceReview id="inv-1" />);
+  const place = await screen.findByRole("navigation", { name: "Invoices needing review" });
+  expect(place).toHaveTextContent("1 of 2 to review");
+  expect(within(place).getByRole("button", { name: "Previous" })).toBeDisabled();
+  expect(within(place).getByRole("link", { name: "Next" })).toHaveAttribute(
+    "href",
+    "/invoices/inv-2",
+  );
+  await replace("Total", "1450");
+  await userEvent.click(screen.getByRole("button", { name: "Save" }));
+  await screen.findByText("Saved");
+
+  const asked = (end: string) => requests.filter(({ path }) => path.endsWith(end)).length;
+  const before = asked("/documents/doc-1");
+  window.dispatchEvent(new Event("visibilitychange"));
+  await waitFor(() => expect(asked("/documents/doc-1")).toBeGreaterThan(before));
+  expect(asked("/neighbours")).toBe(1);
+  expect(place).toHaveTextContent("1 of 2 to review");
 });
 
 const unread = makeIssue({

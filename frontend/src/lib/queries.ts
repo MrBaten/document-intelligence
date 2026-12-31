@@ -9,13 +9,13 @@ import type {
   PageContent,
   ProcessingEvent,
   Reconciliation,
+  ReviewNeighbours,
   SearchHit,
   User,
 } from "./types";
 
 export const PAGE_SIZE = 50;
 const POLL_MS = 2000;
-const QUEUE_PAGE = 100;
 
 export function isActive(status: DocumentStatus): boolean {
   return status === "queued" || status === "processing";
@@ -128,49 +128,16 @@ export function invoiceDetail(id: string) {
   });
 }
 
-export interface ReviewNeighbours {
-  previous: string | null;
-  next: string | null;
-  position: number | null;
-  total: number;
-}
-
-async function reviewPage(offset: number, limit: number, signal: AbortSignal) {
-  const query = queryString({ needs_review: true, limit, offset });
-  return api<Page<InvoiceSummary>>(`/invoices${query}`, { signal });
-}
-
 /**
- * Finds the invoices before and after this one in the review list. The answer is kept while the
- * invoice is open, because saving a correction can take it off the list.
+ * The invoices before and after this one in the review list. The answer is kept while the invoice
+ * is open, because saving a correction can take it off the list.
  */
-export function reviewNeighbours(invoice: Pick<InvoiceDetail, "id" | "needs_review">) {
+export function reviewNeighbours(id: string) {
   return queryOptions({
-    queryKey: ["review-neighbours", invoice.id],
+    queryKey: ["review-neighbours", id],
+    queryFn: ({ signal }) => api<ReviewNeighbours>(`/invoices/${id}/neighbours`, { signal }),
     staleTime: Infinity,
     gcTime: 0,
-    queryFn: async ({ signal }): Promise<ReviewNeighbours> => {
-      if (!invoice.needs_review) {
-        const first = await reviewPage(0, 1, signal);
-        const next = first.items[0]?.id ?? null;
-        return { previous: null, next, position: null, total: first.total };
-      }
-      const ids: string[] = [];
-      for (;;) {
-        const page = await reviewPage(ids.length, QUEUE_PAGE, signal);
-        ids.push(...page.items.map((item) => item.id));
-        const index = ids.indexOf(invoice.id);
-        const exhausted = page.items.length === 0 || ids.length >= page.total;
-        if (exhausted || (index >= 0 && index < ids.length - 1)) {
-          return {
-            previous: ids[index - 1] ?? null,
-            next: ids[index + 1] ?? null,
-            position: index >= 0 ? index + 1 : null,
-            total: page.total,
-          };
-        }
-      }
-    },
   });
 }
 
