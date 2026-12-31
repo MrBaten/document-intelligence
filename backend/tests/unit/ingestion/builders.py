@@ -13,7 +13,13 @@ from openpyxl import Workbook
 from PIL import Image
 from reportlab.lib.pagesizes import A4
 from reportlab.lib.utils import ImageReader
+from reportlab.pdfbase import pdfmetrics
+from reportlab.pdfbase.ttfonts import TTFont
 from reportlab.pdfgen import canvas
+
+# Embedded, because PDFium replaces Helvetica with a different font on each system.
+pdfmetrics.registerFont(TTFont("Vera", "Vera.ttf"))
+pdfmetrics.registerFont(TTFont("Vera-Bold", "VeraBd.ttf"))
 
 ITEMS = [
     ("A-100", "Steel bolts M8", "12", "1.25", "15.00"),
@@ -29,9 +35,9 @@ def squash(text: str) -> str:
 
 
 def draw_invoice(page: canvas.Canvas, number: str = "INV-2024-00187") -> None:
-    page.setFont("Helvetica-Bold", 20)
+    page.setFont("Vera-Bold", 20)
     page.drawString(50, 780, "INVOICE")
-    page.setFont("Helvetica", 10)
+    page.setFont("Vera", 10)
     page.drawString(50, 755, "Northwind Supplies Ltd")
     page.drawRightString(545, 755, f"Invoice number: {number}")
     page.drawString(50, 735, "Bill to: Contoso Retail GmbH")

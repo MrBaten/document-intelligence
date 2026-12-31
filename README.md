@@ -103,7 +103,8 @@ cd backend && uv run python ../evaluation/run_eval.py --split test --run-name my
   invoices have to be entered by hand.
 - A bare `$` or `Rs.` does not say which currency it is. The field stays empty and goes to review.
 - Values on pages that OCR can hardly read always go to review, even if the model read them well.
-- Photos taken at more than about 15 degrees of tilt are not straightened.
+- Photos taken at more than about 15 degrees of tilt are not straightened. OCR can lose numbers on
+  photos taken from the side; those values then go to review.
 - Excel formulas without a saved result are read as empty cells.
 - If the AI service fails in the middle of a very long invoice, that invoice starts again from
   its beginning. Finished invoices are kept.
