@@ -104,6 +104,14 @@ export interface InvoiceSummary {
   needs_review: boolean;
 }
 
+export interface ReviewNeighbours {
+  previous: string | null;
+  next: string | null;
+  /** Counted from 1; null when the invoice does not need review. */
+  position: number | null;
+  total: number;
+}
+
 export interface FieldSource {
   evidence: string | null;
   page: number | null;
