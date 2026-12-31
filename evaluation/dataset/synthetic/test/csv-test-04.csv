@@ -1,0 +1,13 @@
+Bill no;Issued;Supplier;Sold to;Ccy;Amount excl. tax;VAT amount;Payable;Cost centre;Status
+83577876;13.01.2025;O'Dwyer-Quill Medical Supplies;Gulf Heron Contracting LLC;EUR;1.461,82;336,22;1.798,04;CC-410;Open
+RE2693395;21.05.2026;Deccan Spark Electricals LLP;Indigo Fort Hospitality Pvt Ltd;INR;86,00;15,48;101,48;CC-411;Paid
+2025-97728;22.11.2025;7 Oaks Janitorial Group;Tarn Hows Brewing Company;USD;717,21;59,17;776,38;CC-412;Approved
+16807782;26.03.2026;Coolabah Site Services Pty Ltd;St. Aldric's Hospital;AUD;6.733,06;0,00;6.733,06;CC-413;Open
+96339288;29.07.2025;Coolabah Site Services Pty Ltd;St. Aldric's Hospital;AUD;4.072,81;407,28;4.480,09;CC-414;Paid
+INV-024591;27.01.2025;Hexapine Software, Inc.;St. Aldric's Hospital;USD;6.741,10;556,14;7.297,24;CC-410;Approved
+INV-060496;21.03.2025;Mistral Vallée Équipements SA;Wolkenried Verlag GmbH;CHF;440,33;35,67;476,00;CC-411;Open
+RE2516644;31.05.2025;Coolabah Site Services Pty Ltd;Strandvliet Architecten B.V.;AUD;3.808,77;380,88;4.189,65;CC-412;Paid
+INV-095178;23.12.2025;Bramblecote Fine Foods Ltd.;Ashgrove & Tarrant Solicitors;EUR;2.552,75;587,13;3.139,88;CC-413;Approved
+2026-85716;20.04.2026;Nordkap Renhold & Drift AB;Bellweather Clinics, LLC;SEK;25,61;6,40;32,01;CC-414;Open
+RE2538696;28.11.2025;Deccan Spark Electricals LLP;Wolkenried Verlag GmbH;INR;3.673,98;661,32;4.335,30;CC-410;Paid
+AL-14151;28.06.2025;Sahyadri Office Systems;Kestrel Point Marina;INR;4.988,24;897,88;5.886,12;CC-411;Approved

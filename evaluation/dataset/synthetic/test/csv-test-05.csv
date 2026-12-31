@@ -1,0 +1,26 @@
+Invoice Ref,Issued,Vendor name,Client,Currency,Amount excl. tax,Tax amt,Invoice value,Item,Item qty,Item price,Item amount
+INV-077503,2025-04-30,Tallgrass Lumber & Stone,Møllebakken Eiendom AB,USD,453.27,0.00,453.27,"Framing timber 2x4, 8 ft",,,47.64
+INV-077503,2025-04-30,Tallgrass Lumber & Stone,Møllebakken Eiendom AB,USD,453.27,0.00,453.27,Mini excavator hire with operator,,,405.63
+FV-23795,2026-03-27,Cinderwick IT Consulting,Ashgrove & Tarrant Solicitors,CAD,14045.33,702.27,14747.60,Firewall review and written report,32.00,146.68,4693.76
+FV-23795,2026-03-27,Cinderwick IT Consulting,Ashgrove & Tarrant Solicitors,CAD,14045.33,702.27,14747.60,"Support plan, business hours",3.00,338.57,1015.71
+FV-23795,2026-03-27,Cinderwick IT Consulting,Ashgrove & Tarrant Solicitors,CAD,14045.33,702.27,14747.60,"Cloud storage, 1 TB block",8.00,29.86,238.88
+FV-23795,2026-03-27,Cinderwick IT Consulting,Ashgrove & Tarrant Solicitors,CAD,14045.33,702.27,14747.60,Single sign-on configuration,33.50,100.08,3352.68
+FV-23795,2026-03-27,Cinderwick IT Consulting,Ashgrove & Tarrant Solicitors,CAD,14045.33,702.27,14747.60,Senior developer time,32.25,147.11,4744.30
+RE2573604,2025-09-15,O'Dwyer-Quill Medical Supplies,Møllebakken Eiendom AB,EUR,5713.32,1314.06,7027.38,"Nitrile gloves, size M, box of 100",250.00,8.53,2132.50
+RE2573604,2025-09-15,O'Dwyer-Quill Medical Supplies,Møllebakken Eiendom AB,EUR,5713.32,1314.06,7027.38,"Digital thermometer, flexible tip",250.00,13.88,3470.00
+RE2573604,2025-09-15,O'Dwyer-Quill Medical Supplies,Møllebakken Eiendom AB,EUR,5713.32,1314.06,7027.38,"Examination couch roll, 50 m",2.00,5.21,10.42
+RE2573604,2025-09-15,O'Dwyer-Quill Medical Supplies,Møllebakken Eiendom AB,EUR,5713.32,1314.06,7027.38,Sharps container 5 l,10.00,4.88,48.80
+RE2573604,2025-09-15,O'Dwyer-Quill Medical Supplies,Møllebakken Eiendom AB,EUR,5713.32,1314.06,7027.38,Sterile gauze swabs 10 x 10 cm,8.00,6.45,51.60
+INV-098417,2025-03-05,Kaveri Loomworks Private Limited,St. Aldric's Hospital,INR,8410.78,1513.94,9924.72,Handloom cushion cover 40 x 40 cm,20.00,367.10,7342.00
+INV-098417,2025-03-05,Kaveri Loomworks Private Limited,St. Aldric's Hospital,INR,8410.78,1513.94,9924.72,"Cotton cambric, bleached, 58 inch",0.75,173.52,130.14
+INV-098417,2025-03-05,Kaveri Loomworks Private Limited,St. Aldric's Hospital,INR,8410.78,1513.94,9924.72,Packing in moisture barrier bags,12.00,78.22,938.64
+40689/25-26,2025-06-25,"Hexapine Software, Inc.",Indigo Fort Hospitality Pvt Ltd,USD,3333.94,275.05,3608.99,"Managed backup, per server and month",12.00,57.10,685.20
+40689/25-26,2025-06-25,"Hexapine Software, Inc.",Indigo Fort Hospitality Pvt Ltd,USD,3333.94,275.05,3608.99,Senior developer time,20.75,127.65,2648.74
+RE2538623,2025-01-19,O'Dwyer-Quill Medical Supplies,Gulf Heron Contracting LLC,EUR,386.28,88.84,475.12,"Examination couch roll, 50 m",20.00,7.92,158.40
+RE2538623,2025-01-19,O'Dwyer-Quill Medical Supplies,Gulf Heron Contracting LLC,EUR,386.28,88.84,475.12,"Digital thermometer, flexible tip",12.00,11.25,135.00
+RE2538623,2025-01-19,O'Dwyer-Quill Medical Supplies,Gulf Heron Contracting LLC,EUR,386.28,88.84,475.12,Aneroid blood pressure monitor,1.00,44.64,44.64
+RE2538623,2025-01-19,O'Dwyer-Quill Medical Supplies,Gulf Heron Contracting LLC,EUR,386.28,88.84,475.12,Sharps container 5 l,8.00,6.03,48.24
+CL-23643,2026-05-31,Cinderwick IT Consulting,Ptarmigan Outdoor Gear Ltd,CAD,2548.89,127.44,2676.33,Firewall review and written report,19.25,132.41,2548.89
+INV-033097,2025-06-22,Coolabah Site Services Pty Ltd,Fondation Marbeuil,AUD,4366.37,0.00,4366.37,Washed gravel 10-20 mm,39.25,58.71,2304.37
+INV-033097,2025-06-22,Coolabah Site Services Pty Ltd,Fondation Marbeuil,AUD,4366.37,0.00,4366.37,"Plasterboard 12.5 mm, 2400 x 1200",100.00,10.86,1086.00
+INV-033097,2025-06-22,Coolabah Site Services Pty Ltd,Fondation Marbeuil,AUD,4366.37,0.00,4366.37,"Portland cement, 25 kg bag",100.00,9.76,976.00

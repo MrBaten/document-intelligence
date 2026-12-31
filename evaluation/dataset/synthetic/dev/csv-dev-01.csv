@@ -1,0 +1,14 @@
+Invoice No,Date,Supplier,Customer,Cur,Net,Tax,Gross,Cost centre,Status
+41962352,2026-07-02,Atelier Vaucresson SARL,Steinacker Logistik GmbH,EUR,3176.83,635.37,3812.20,CC-410,Open
+INV-095041,2025-06-17,Copperfen Electrical Wholesale Ltd,Hollin & Ashdown LLP,GBP,3779.70,755.94,4535.64,CC-411,Paid
+2025-30201,2025-12-26,Atelier Vaucresson SARL,Hollin & Ashdown LLP,EUR,1796.78,359.36,2156.14,CC-412,Approved
+7619/26-27,2026-05-15,Ostrand Facility Care AB,Hollin & Ashdown LLP,SEK,1601.25,400.31,2001.56,CC-413,Open
+RE2683203,2026-06-15,Saltholm Catering ApS & Co,Osmund Kjeller Rederi AB,EUR,838.47,192.85,1031.32,CC-414,Paid
+INV-074154,2026-02-24,Atelier Vaucresson SARL,Osmund Kjeller Rederi AB,EUR,2834.26,566.85,3401.11,CC-410,Approved
+RE2561760,2025-02-20,Quillmoor Digital Services LLC,Merrowdale School District,USD,2117.69,0.00,2117.69,CC-411,Open
+40623/26-27,2026-07-04,Quillmoor Digital Services LLC,Merrowdale School District,USD,3097.80,255.57,3353.37,CC-412,Paid
+INV-068920,2025-03-27,Ostrand Facility Care AB,Steinacker Logistik GmbH,SEK,306.95,76.74,383.69,CC-413,Approved
+INV-043505,2026-08-22,Brauhner & Söhne Werkzeugbau GmbH,Merrowdale School District,EUR,780.31,148.26,928.57,CC-414,Open
+34621840,2025-11-19,Thistlewick Office Supply Co.,Osmund Kjeller Rederi AB,USD,948.28,0.00,948.28,CC-410,Paid
+INV-067930,2026-03-16,Saltholm Catering ApS & Co,Peregrine Dental Group,EUR,3258.64,749.49,4008.13,CC-411,Approved
+RE2580823,2025-04-20,Pinecrook Building Materials Inc.,Larkbridge Community Trust,CAD,3260.53,163.03,3423.56,CC-412,Open

@@ -1,0 +1,7 @@
+extend = "../backend/pyproject.toml"
+
+[lint.per-file-ignores]
+# The generator needs repeatable random numbers, not secure ones.
+"{generate_*.py,synth/*.py}" = ["S311"]
+"run_eval.py" = ["S603", "S607"]
+"tests/**" = ["S101", "S105", "S106", "S311"]

@@ -1,0 +1,16 @@
+Invoice No,Date,Supplier,Bill To,Cur,Subtotal,Tax,Gross,Item,Item qty,Item price,Item amount
+RE2616210,2026-01-19,Thistlewick Office Supply Co.,Larkbridge Community Trust,USD,1339.84,110.54,1450.38,Adjustable monitor stand with cable tray,12.00,54.41,652.92
+RE2616210,2026-01-19,Thistlewick Office Supply Co.,Larkbridge Community Trust,USD,1339.84,110.54,1450.38,"Lever arch file, 75 mm spine",100.00,4.85,485.00
+RE2616210,2026-01-19,Thistlewick Office Supply Co.,Larkbridge Community Trust,USD,1339.84,110.54,1450.38,"Self-seal envelopes C5, box of 500",8.00,25.24,201.92
+RE2503968,2025-08-24,Copperfen Electrical Wholesale Ltd,Peregrine Dental Group,GBP,75.20,15.04,90.24,"Cable ties 300 mm, pack of 100",10.00,2.66,26.60
+RE2503968,2025-08-24,Copperfen Electrical Wholesale Ltd,Peregrine Dental Group,GBP,75.20,15.04,90.24,"Surface pattress box, 2 gang",20.00,2.43,48.60
+2025-69670,2025-03-29,Quillmoor Digital Services LLC,Hollin & Ashdown LLP,USD,8113.41,669.36,8782.77,"Cloud storage, 1 TB block",1.00,34.72,34.72
+2025-69670,2025-03-29,Quillmoor Digital Services LLC,Hollin & Ashdown LLP,USD,8113.41,669.36,8782.77,"Managed backup, per server and month",6.00,66.84,401.04
+2025-69670,2025-03-29,Quillmoor Digital Services LLC,Hollin & Ashdown LLP,USD,8113.41,669.36,8782.77,Firewall review and written report,32.00,163.23,5223.36
+2025-69670,2025-03-29,Quillmoor Digital Services LLC,Hollin & Ashdown LLP,USD,8113.41,669.36,8782.77,Single sign-on configuration,17.00,144.37,2454.29
+2026-03408,2026-04-20,Thistlewick Office Supply Co.,Hollin & Ashdown LLP,USD,231.67,0.00,231.67,"A4 copier paper 80 g/m², box of 5 reams",3.00,29.35,88.05
+2026-03408,2026-04-20,Thistlewick Office Supply Co.,Hollin & Ashdown LLP,USD,231.67,0.00,231.67,"Whiteboard 120 x 90 cm, magnetic",2.00,71.81,143.62
+XD-94907,2025-01-02,Quillmoor Digital Services LLC,Osmund Kjeller Rederi AB,USD,5018.10,413.99,5432.09,Single sign-on configuration,30.50,91.09,2778.25
+XD-94907,2025-01-02,Quillmoor Digital Services LLC,Osmund Kjeller Rederi AB,USD,5018.10,413.99,5432.09,Senior developer time,14.75,117.56,1734.01
+XD-94907,2025-01-02,Quillmoor Digital Services LLC,Osmund Kjeller Rederi AB,USD,5018.10,413.99,5432.09,"Managed backup, per server and month",3.00,35.99,107.97
+XD-94907,2025-01-02,Quillmoor Digital Services LLC,Osmund Kjeller Rederi AB,USD,5018.10,413.99,5432.09,"Support plan, business hours",1.00,397.87,397.87

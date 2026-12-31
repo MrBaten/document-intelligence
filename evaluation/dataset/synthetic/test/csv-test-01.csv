@@ -1,0 +1,9 @@
+Inv #,Billing Date,Vendor name,Currency code,Amount excl. tax,GST,Amount incl. tax,Cost centre,Status
+2025-05901,2025-07-02,O'Dwyer-Quill Medical Supplies,EUR,941.71,216.59,1158.30,CC-410,Open
+RE2543139,2025-09-13,"Hexapine Software, Inc.",USD,8263.59,0.00,,CC-411,Paid
+92641/26-27,2026-07-23,Nordkap Renhold & Drift AB,SEK,1554.24,388.56,1942.80,CC-412,Approved
+30248625,2025-05-19,Drossel Präzisionsteile KG,,6940.02,1318.60,8258.62,CC-413,Open
+,2025-06-27,Al Noor Meridian Trading LLC,AED,895.22,44.76,939.98,CC-414,Paid
+AB-72060,2025-04-13,Nordkap Renhold & Drift AB,SEK,257.73,64.43,322.16,CC-410,Approved
+INV-029373,,Kaveri Loomworks Private Limited,INR,3709.32,0.00,3709.32,CC-411,Open
+20948970,2026-04-15,Deccan Spark Electricals LLP,INR,1871.30,0.00,1871.30,CC-412,Paid

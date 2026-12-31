@@ -1,0 +1,8 @@
+﻿Invoice Number;Invoice Date;Supplier;Customer;Cur;Net;VAT;Gross;Cost centre;Status
+11979/25-26;27.04.2025;Ostrand Facility Care AB;Larkbridge Community Trust;SEK;1.790,82;447,71;2.238,53;CC-410;Open
+INV-083526;20.08.2025;Saltholm Catering ApS & Co;Steinacker Logistik GmbH;EUR;1.614,45;371,32;1.985,77;CC-411;Paid
+64598/25-26;23.01.2025;Brauhner & Söhne Werkzeugbau GmbH;Vantor Mills Inc.;EUR;3.179,88;604,18;3.784,06;CC-412;Approved
+2025-09198;20.11.2025;Thistlewick Office Supply Co.;Hollin & Ashdown LLP;USD;2.505,83;206,73;2.712,56;CC-413;Open
+XK-15189;18.02.2025;Saltholm Catering ApS & Co;Coqueline Hôtels SAS;EUR;428,56;98,57;527,13;CC-414;Paid
+28633/26-27;17.08.2026;Copperfen Electrical Wholesale Ltd;Osmund Kjeller Rederi AB;GBP;2.725,98;545,20;3.271,18;CC-410;Approved
+6537/26-27;17.07.2026;Copperfen Electrical Wholesale Ltd;Steinacker Logistik GmbH;GBP;267,24;53,45;320,69;CC-411;Open
