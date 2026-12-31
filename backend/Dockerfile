@@ -12,4 +12,4 @@ COPY . .
 RUN useradd --system --uid 1001 app && mkdir -p /srv/storage && chown -R app /srv/storage /srv/models
 USER app
 EXPOSE 8080
-CMD ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8080"]
+CMD ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8080", "--timeout-keep-alive", "75"]
