@@ -2,6 +2,9 @@ import csv
 import io
 from decimal import Decimal
 
+from sqlalchemy import event
+
+from app.db.session import engine
 from tests.integration.factories import make_document, make_invoice
 
 URL = "/api/v1/invoices"
@@ -34,6 +37,27 @@ def test_export_neutralises_formulas_but_keeps_negative_amounts(client, db):
     [row] = csv.DictReader(io.StringIO(response.text))
     assert row["supplier_name"].startswith("'=")
     assert row["total"] == "-12.5"
+
+
+def test_export_does_not_load_the_extraction(client, db):
+    make_invoice(db, make_document(db))
+    statements = []
+
+    def record(connection, cursor, statement, *args):
+        statements.append(statement)
+
+    event.listen(engine, "before_cursor_execute", record)
+    try:
+        response = client.get(f"{URL}/export")
+    finally:
+        event.remove(engine, "before_cursor_execute", record)
+    assert response.text.splitlines() == [
+        "document,invoice_number,invoice_date,supplier_name,customer_name,currency,"
+        "subtotal,tax,discount,shipping,total,needs_review",
+        "invoice.pdf,INV-1,2026-03-14,Northwind Traders,Contoso,EUR,100,20,,,120,False",
+    ]
+    [export] = [statement for statement in statements if "FROM invoices" in statement]
+    assert "extraction" not in export
 
 
 def test_comparison_lists_differences_and_missing_invoices(client, db):
