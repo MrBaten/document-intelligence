@@ -57,8 +57,8 @@ def index_document(db: Session, document_id: UUID) -> int:
         for invoice in reversed(invoices)
         for page in range(invoice.page_start, invoice.page_end + 1)
     }
-    rows: list[tuple[UUID | None, int, str]] = [
-        (invoice.id, invoice.page_start, text)
+    rows: list[tuple[UUID | None, int, bool, str]] = [
+        (invoice.id, invoice.page_start, True, text)
         for invoice in invoices
         if (text := describe_invoice(invoice))
     ]
@@ -68,18 +68,36 @@ def index_document(db: Session, document_id: UUID) -> int:
         .order_by(Page.page_number)
     )
     for number, text in pages:
-        rows.extend((owner.get(number), number, chunk) for chunk in split_text(text))
+        rows.extend((owner.get(number), number, False, chunk) for chunk in split_text(text))
 
-    vectors = embed_passages([text for _, _, text in rows])
+    vectors = embed_passages([text for *_, text in rows])
     db.execute(delete(Chunk).where(Chunk.document_id == document_id))
     db.add_all(
         Chunk(
             document_id=document_id,
             invoice_id=invoice_id,
             page_number=page,
+            is_summary=is_summary,
             text=text,
             embedding=vector,
         )
-        for (invoice_id, page, text), vector in zip(rows, vectors, strict=True)
+        for (invoice_id, page, is_summary, text), vector in zip(rows, vectors, strict=True)
     )
     return len(rows)
+
+
+def index_summary(db: Session, invoice: Invoice) -> None:
+    """Brings the description of one invoice up to date after a correction."""
+    db.execute(delete(Chunk).where(Chunk.invoice_id == invoice.id, Chunk.is_summary))
+    if text := describe_invoice(invoice):
+        [vector] = embed_passages([text])
+        db.add(
+            Chunk(
+                document_id=invoice.document_id,
+                invoice_id=invoice.id,
+                page_number=invoice.page_start,
+                is_summary=True,
+                text=text,
+                embedding=vector,
+            )
+        )

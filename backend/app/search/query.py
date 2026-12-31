@@ -39,7 +39,9 @@ def semantic_hits(db: Session, q: str, conditions: list[ColumnElement[bool]]) ->
     db.execute(text("SET LOCAL hnsw.iterative_scan = strict_order"))
     db.execute(text(f"SET LOCAL hnsw.ef_search = {CANDIDATES}"))
     distance = Chunk.embedding.cosine_distance(embed_query(q)).label("distance")
-    statement = _filtered(select(Chunk.id, distance), conditions)
+    statement = _filtered(
+        select(Chunk.id, distance).where(Chunk.embedding.is_not(None)), conditions
+    )
     rows = db.execute(statement.order_by(distance).limit(CANDIDATES))
     return [Hit(row.id, 1 - float(row.distance)) for row in rows]
 

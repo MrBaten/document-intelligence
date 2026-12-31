@@ -91,6 +91,10 @@ class Document(Base):
     pages_total: Mapped[int] = mapped_column(default=0)
     pages_done: Mapped[int] = mapped_column(default=0)
     segments_total: Mapped[int] = mapped_column(default=0, server_default="0")
+    llm_tokens: Mapped[int] = mapped_column(default=0, server_default="0")
+    llm_cost_usd: Mapped[Decimal] = mapped_column(
+        Numeric(12, 6), default=Decimal(0), server_default="0"
+    )
     error_code: Mapped[str | None] = mapped_column(String(64))
     error_message: Mapped[str | None] = mapped_column(Text)
     # Raised on every run so that late tasks from an older run can be ignored.
@@ -246,6 +250,8 @@ class Chunk(Base):
         ForeignKey("invoices.id", ondelete="CASCADE"), index=True
     )
     page_number: Mapped[int]
+    # True for the description built from an invoice's fields, False for page text.
+    is_summary: Mapped[bool] = mapped_column(default=False, server_default="false")
     text: Mapped[str] = mapped_column(Text)
     tsv: Mapped[str] = mapped_column(
         TSVECTOR, Computed("to_tsvector('simple', text)", persisted=True)

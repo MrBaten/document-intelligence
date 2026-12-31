@@ -61,6 +61,11 @@ services:
     command: celery -A app.workers.celery_app worker -Q llm -c 8 --pool=threads --loglevel=info
     depends_on: *ready
 
+  beat:
+    <<: *backend
+    command: celery -A app.workers.celery_app beat -s /tmp/beat --loglevel=info
+    depends_on: *ready
+
   web:
     build: ./frontend
     environment:

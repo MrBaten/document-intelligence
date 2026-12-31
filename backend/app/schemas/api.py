@@ -43,6 +43,8 @@ class DocumentOut(ApiModel):
     error_code: str | None
     error_message: str | None
     attempt: int
+    llm_tokens: int
+    llm_cost_usd: Amount
     created_at: datetime
     started_at: datetime | None
     finished_at: datetime | None
