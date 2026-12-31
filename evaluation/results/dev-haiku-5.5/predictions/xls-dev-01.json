@@ -1,0 +1,1160 @@
+{
+ "id": "xls-dev-01",
+ "outcome": "completed",
+ "error_code": null,
+ "error_message": null,
+ "document": {
+  "id": "6b95da19-a748-4f33-95b0-3ab437960593",
+  "filename": "xls-dev-01.xls",
+  "file_type": "xls",
+  "size_bytes": 5632,
+  "status": "completed",
+  "stage": "index",
+  "pages_total": 1,
+  "pages_done": 1,
+  "error_code": null,
+  "error_message": null,
+  "attempt": 1,
+  "failed_invoices": 0,
+  "llm_tokens": 0,
+  "llm_cost_usd": "0",
+  "created_at": "2026-12-31T07:01:09.812010Z",
+  "started_at": "2026-12-31T07:01:09.859487Z",
+  "finished_at": "2026-12-31T07:01:10.678379Z"
+ },
+ "history": [
+  {
+   "attempt": 1,
+   "stage": "read",
+   "status": "started",
+   "message": null,
+   "duration_ms": null,
+   "created_at": "2026-12-31T07:01:09.859525Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "read",
+   "status": "completed",
+   "message": "1 page",
+   "duration_ms": 21,
+   "created_at": "2026-12-31T07:01:09.880877Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "extract",
+   "status": "started",
+   "message": null,
+   "duration_ms": null,
+   "created_at": "2026-12-31T07:01:09.880978Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "extract",
+   "status": "completed",
+   "message": "11 invoices",
+   "duration_ms": 65,
+   "created_at": "2026-12-31T07:01:09.946314Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "validate",
+   "status": "started",
+   "message": null,
+   "duration_ms": null,
+   "created_at": "2026-12-31T07:01:09.946387Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "validate",
+   "status": "completed",
+   "message": "0 of 11 need review",
+   "duration_ms": 30,
+   "created_at": "2026-12-31T07:01:09.976884Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "index",
+   "status": "started",
+   "message": null,
+   "duration_ms": null,
+   "created_at": "2026-12-31T07:01:09.976954Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "index",
+   "status": "completed",
+   "message": "13 passages",
+   "duration_ms": 698,
+   "created_at": "2026-12-31T07:01:10.678316Z"
+  }
+ ],
+ "invoices": [
+  {
+   "id": "b2cb686a-37ca-4a6b-a579-42a451a7a5d6",
+   "document_id": "6b95da19-a748-4f33-95b0-3ab437960593",
+   "position": 0,
+   "page_start": 1,
+   "page_end": 1,
+   "invoice_number": "CL-62549",
+   "invoice_date": "2025-08-16",
+   "supplier_name": "Thistlewick Office Supply Co.",
+   "customer_name": "Steinacker Logistik GmbH",
+   "currency": "USD",
+   "subtotal": "2468.02",
+   "tax": "203.61",
+   "discount": null,
+   "shipping": null,
+   "total": "2671.63",
+   "needs_review": false,
+   "version": 2,
+   "model": null,
+   "corrected_fields": [],
+   "line_items": [],
+   "issues": [
+    {
+     "key": "f48985153231ac0a",
+     "accepted": false,
+     "code": "missing_line_items",
+     "severity": "warning",
+     "field": "line_items",
+     "message": "No line items were found.",
+     "expected": null,
+     "actual": null
+    }
+   ],
+   "corrections": [],
+   "sources": {
+    "invoice_number": {
+     "evidence": "CL-62549",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "invoice_date": {
+     "evidence": "2025-08-16",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "supplier_name": {
+     "evidence": "Thistlewick Office Supply Co.",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "customer_name": {
+     "evidence": "Steinacker Logistik GmbH",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "currency": {
+     "evidence": "USD",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "subtotal": {
+     "evidence": "2468.02",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "tax": {
+     "evidence": "203.61",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "discount": {
+     "evidence": null,
+     "page": null,
+     "confidence": 0.0,
+     "grounded": false
+    },
+    "shipping": {
+     "evidence": null,
+     "page": null,
+     "confidence": 0.0,
+     "grounded": false
+    },
+    "total": {
+     "evidence": "2671.63",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    }
+   }
+  },
+  {
+   "id": "3838b579-6f45-455d-97ee-59021bdc38ed",
+   "document_id": "6b95da19-a748-4f33-95b0-3ab437960593",
+   "position": 1,
+   "page_start": 1,
+   "page_end": 1,
+   "invoice_number": "SD-18827",
+   "invoice_date": "2025-12-26",
+   "supplier_name": "Saltholm Catering ApS & Co",
+   "customer_name": "Osmund Kjeller Rederi AB",
+   "currency": "EUR",
+   "subtotal": "2221.19",
+   "tax": "0",
+   "discount": null,
+   "shipping": null,
+   "total": "2221.19",
+   "needs_review": false,
+   "version": 2,
+   "model": null,
+   "corrected_fields": [],
+   "line_items": [],
+   "issues": [
+    {
+     "key": "f48985153231ac0a",
+     "accepted": false,
+     "code": "missing_line_items",
+     "severity": "warning",
+     "field": "line_items",
+     "message": "No line items were found.",
+     "expected": null,
+     "actual": null
+    }
+   ],
+   "corrections": [],
+   "sources": {
+    "invoice_number": {
+     "evidence": "SD-18827",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "invoice_date": {
+     "evidence": "2025-12-26",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "supplier_name": {
+     "evidence": "Saltholm Catering ApS & Co",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "customer_name": {
+     "evidence": "Osmund Kjeller Rederi AB",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "currency": {
+     "evidence": "EUR",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "subtotal": {
+     "evidence": "2221.19",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "tax": {
+     "evidence": "0",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "discount": {
+     "evidence": null,
+     "page": null,
+     "confidence": 0.0,
+     "grounded": false
+    },
+    "shipping": {
+     "evidence": null,
+     "page": null,
+     "confidence": 0.0,
+     "grounded": false
+    },
+    "total": {
+     "evidence": "2221.19",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    }
+   }
+  },
+  {
+   "id": "1ec61219-4014-48cf-9303-f3376d7177ab",
+   "document_id": "6b95da19-a748-4f33-95b0-3ab437960593",
+   "position": 2,
+   "page_start": 1,
+   "page_end": 1,
+   "invoice_number": "86484771",
+   "invoice_date": "2025-06-06",
+   "supplier_name": "Atelier Vaucresson SARL",
+   "customer_name": "Vantor Mills Inc.",
+   "currency": "EUR",
+   "subtotal": "3192.76",
+   "tax": "638.55",
+   "discount": null,
+   "shipping": null,
+   "total": "3831.31",
+   "needs_review": false,
+   "version": 2,
+   "model": null,
+   "corrected_fields": [],
+   "line_items": [],
+   "issues": [
+    {
+     "key": "f48985153231ac0a",
+     "accepted": false,
+     "code": "missing_line_items",
+     "severity": "warning",
+     "field": "line_items",
+     "message": "No line items were found.",
+     "expected": null,
+     "actual": null
+    }
+   ],
+   "corrections": [],
+   "sources": {
+    "invoice_number": {
+     "evidence": "86484771",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "invoice_date": {
+     "evidence": "2025-06-06",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "supplier_name": {
+     "evidence": "Atelier Vaucresson SARL",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "customer_name": {
+     "evidence": "Vantor Mills Inc.",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "currency": {
+     "evidence": "EUR",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "subtotal": {
+     "evidence": "3192.76",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "tax": {
+     "evidence": "638.55",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "discount": {
+     "evidence": null,
+     "page": null,
+     "confidence": 0.0,
+     "grounded": false
+    },
+    "shipping": {
+     "evidence": null,
+     "page": null,
+     "confidence": 0.0,
+     "grounded": false
+    },
+    "total": {
+     "evidence": "3831.31",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    }
+   }
+  },
+  {
+   "id": "45d7e635-55e5-4caf-96d2-5070a5f6367f",
+   "document_id": "6b95da19-a748-4f33-95b0-3ab437960593",
+   "position": 3,
+   "page_start": 1,
+   "page_end": 1,
+   "invoice_number": "2025-15632",
+   "invoice_date": "2025-07-21",
+   "supplier_name": "Narmada Weave Exports Pvt. Ltd.",
+   "customer_name": "Larkbridge Community Trust",
+   "currency": "INR",
+   "subtotal": "4569.71",
+   "tax": "822.55",
+   "discount": null,
+   "shipping": null,
+   "total": "5392.26",
+   "needs_review": false,
+   "version": 2,
+   "model": null,
+   "corrected_fields": [],
+   "line_items": [],
+   "issues": [
+    {
+     "key": "f48985153231ac0a",
+     "accepted": false,
+     "code": "missing_line_items",
+     "severity": "warning",
+     "field": "line_items",
+     "message": "No line items were found.",
+     "expected": null,
+     "actual": null
+    }
+   ],
+   "corrections": [],
+   "sources": {
+    "invoice_number": {
+     "evidence": "2025-15632",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "invoice_date": {
+     "evidence": "2025-07-21",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "supplier_name": {
+     "evidence": "Narmada Weave Exports Pvt. Ltd.",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "customer_name": {
+     "evidence": "Larkbridge Community Trust",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "currency": {
+     "evidence": "INR",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "subtotal": {
+     "evidence": "4569.71",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "tax": {
+     "evidence": "822.55",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "discount": {
+     "evidence": null,
+     "page": null,
+     "confidence": 0.0,
+     "grounded": false
+    },
+    "shipping": {
+     "evidence": null,
+     "page": null,
+     "confidence": 0.0,
+     "grounded": false
+    },
+    "total": {
+     "evidence": "5392.26",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    }
+   }
+  },
+  {
+   "id": "1e5bead8-8f9b-4e2d-8ab3-034b3cff9904",
+   "document_id": "6b95da19-a748-4f33-95b0-3ab437960593",
+   "position": 4,
+   "page_start": 1,
+   "page_end": 1,
+   "invoice_number": "37274/25-26",
+   "invoice_date": "2025-04-30",
+   "supplier_name": "Copperfen Electrical Wholesale Ltd",
+   "customer_name": "Steinacker Logistik GmbH",
+   "currency": "GBP",
+   "subtotal": "1009.78",
+   "tax": "201.96",
+   "discount": null,
+   "shipping": null,
+   "total": "1211.74",
+   "needs_review": false,
+   "version": 2,
+   "model": null,
+   "corrected_fields": [],
+   "line_items": [],
+   "issues": [
+    {
+     "key": "f48985153231ac0a",
+     "accepted": false,
+     "code": "missing_line_items",
+     "severity": "warning",
+     "field": "line_items",
+     "message": "No line items were found.",
+     "expected": null,
+     "actual": null
+    }
+   ],
+   "corrections": [],
+   "sources": {
+    "invoice_number": {
+     "evidence": "37274/25-26",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "invoice_date": {
+     "evidence": "2025-04-30",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "supplier_name": {
+     "evidence": "Copperfen Electrical Wholesale Ltd",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "customer_name": {
+     "evidence": "Steinacker Logistik GmbH",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "currency": {
+     "evidence": "GBP",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "subtotal": {
+     "evidence": "1009.78",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "tax": {
+     "evidence": "201.96",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "discount": {
+     "evidence": null,
+     "page": null,
+     "confidence": 0.0,
+     "grounded": false
+    },
+    "shipping": {
+     "evidence": null,
+     "page": null,
+     "confidence": 0.0,
+     "grounded": false
+    },
+    "total": {
+     "evidence": "1211.74",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    }
+   }
+  },
+  {
+   "id": "e50c953e-d25d-45b0-a6ca-cd2622ee7a60",
+   "document_id": "6b95da19-a748-4f33-95b0-3ab437960593",
+   "position": 5,
+   "page_start": 1,
+   "page_end": 1,
+   "invoice_number": "INV-033571",
+   "invoice_date": "2025-03-28",
+   "supplier_name": "Atelier Vaucresson SARL",
+   "customer_name": "Larkbridge Community Trust",
+   "currency": "EUR",
+   "subtotal": "5318.75",
+   "tax": "1063.75",
+   "discount": null,
+   "shipping": null,
+   "total": "6382.5",
+   "needs_review": false,
+   "version": 2,
+   "model": null,
+   "corrected_fields": [],
+   "line_items": [],
+   "issues": [
+    {
+     "key": "f48985153231ac0a",
+     "accepted": false,
+     "code": "missing_line_items",
+     "severity": "warning",
+     "field": "line_items",
+     "message": "No line items were found.",
+     "expected": null,
+     "actual": null
+    }
+   ],
+   "corrections": [],
+   "sources": {
+    "invoice_number": {
+     "evidence": "INV-033571",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "invoice_date": {
+     "evidence": "2025-03-28",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "supplier_name": {
+     "evidence": "Atelier Vaucresson SARL",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "customer_name": {
+     "evidence": "Larkbridge Community Trust",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "currency": {
+     "evidence": "EUR",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "subtotal": {
+     "evidence": "5318.75",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "tax": {
+     "evidence": "1063.75",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "discount": {
+     "evidence": null,
+     "page": null,
+     "confidence": 0.0,
+     "grounded": false
+    },
+    "shipping": {
+     "evidence": null,
+     "page": null,
+     "confidence": 0.0,
+     "grounded": false
+    },
+    "total": {
+     "evidence": "6382.50",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    }
+   }
+  },
+  {
+   "id": "dcb37522-daf1-460c-9512-5c32ddc4d6b7",
+   "document_id": "6b95da19-a748-4f33-95b0-3ab437960593",
+   "position": 6,
+   "page_start": 1,
+   "page_end": 1,
+   "invoice_number": "CK-15231",
+   "invoice_date": "2025-08-14",
+   "supplier_name": "Copperfen Electrical Wholesale Ltd",
+   "customer_name": "Osmund Kjeller Rederi AB",
+   "currency": "GBP",
+   "subtotal": "1040.42",
+   "tax": "208.08",
+   "discount": null,
+   "shipping": null,
+   "total": "1248.5",
+   "needs_review": false,
+   "version": 2,
+   "model": null,
+   "corrected_fields": [],
+   "line_items": [],
+   "issues": [
+    {
+     "key": "f48985153231ac0a",
+     "accepted": false,
+     "code": "missing_line_items",
+     "severity": "warning",
+     "field": "line_items",
+     "message": "No line items were found.",
+     "expected": null,
+     "actual": null
+    }
+   ],
+   "corrections": [],
+   "sources": {
+    "invoice_number": {
+     "evidence": "CK-15231",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "invoice_date": {
+     "evidence": "2025-08-14",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "supplier_name": {
+     "evidence": "Copperfen Electrical Wholesale Ltd",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "customer_name": {
+     "evidence": "Osmund Kjeller Rederi AB",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "currency": {
+     "evidence": "GBP",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "subtotal": {
+     "evidence": "1040.42",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "tax": {
+     "evidence": "208.08",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "discount": {
+     "evidence": null,
+     "page": null,
+     "confidence": 0.0,
+     "grounded": false
+    },
+    "shipping": {
+     "evidence": null,
+     "page": null,
+     "confidence": 0.0,
+     "grounded": false
+    },
+    "total": {
+     "evidence": "1248.50",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    }
+   }
+  },
+  {
+   "id": "b399010e-1365-4221-8dd3-524e8bdbd6f5",
+   "document_id": "6b95da19-a748-4f33-95b0-3ab437960593",
+   "position": 7,
+   "page_start": 1,
+   "page_end": 1,
+   "invoice_number": "10261/25-26",
+   "invoice_date": "2025-04-28",
+   "supplier_name": "Narmada Weave Exports Pvt. Ltd.",
+   "customer_name": "Larkbridge Community Trust",
+   "currency": "INR",
+   "subtotal": "23591.89",
+   "tax": "0",
+   "discount": null,
+   "shipping": null,
+   "total": "23591.89",
+   "needs_review": false,
+   "version": 2,
+   "model": null,
+   "corrected_fields": [],
+   "line_items": [],
+   "issues": [
+    {
+     "key": "f48985153231ac0a",
+     "accepted": false,
+     "code": "missing_line_items",
+     "severity": "warning",
+     "field": "line_items",
+     "message": "No line items were found.",
+     "expected": null,
+     "actual": null
+    }
+   ],
+   "corrections": [],
+   "sources": {
+    "invoice_number": {
+     "evidence": "10261/25-26",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "invoice_date": {
+     "evidence": "2025-04-28",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "supplier_name": {
+     "evidence": "Narmada Weave Exports Pvt. Ltd.",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "customer_name": {
+     "evidence": "Larkbridge Community Trust",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "currency": {
+     "evidence": "INR",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "subtotal": {
+     "evidence": "23591.89",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "tax": {
+     "evidence": "0",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "discount": {
+     "evidence": null,
+     "page": null,
+     "confidence": 0.0,
+     "grounded": false
+    },
+    "shipping": {
+     "evidence": null,
+     "page": null,
+     "confidence": 0.0,
+     "grounded": false
+    },
+    "total": {
+     "evidence": "23591.89",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    }
+   }
+  },
+  {
+   "id": "778be5e2-c231-4272-aa66-092de1329c68",
+   "document_id": "6b95da19-a748-4f33-95b0-3ab437960593",
+   "position": 8,
+   "page_start": 1,
+   "page_end": 1,
+   "invoice_number": "INV-030276",
+   "invoice_date": "2025-10-29",
+   "supplier_name": "Brauhner & Söhne Werkzeugbau GmbH",
+   "customer_name": "Vantor Mills Inc.",
+   "currency": "EUR",
+   "subtotal": "2232",
+   "tax": "424.08",
+   "discount": null,
+   "shipping": null,
+   "total": "2656.08",
+   "needs_review": false,
+   "version": 2,
+   "model": null,
+   "corrected_fields": [],
+   "line_items": [],
+   "issues": [
+    {
+     "key": "f48985153231ac0a",
+     "accepted": false,
+     "code": "missing_line_items",
+     "severity": "warning",
+     "field": "line_items",
+     "message": "No line items were found.",
+     "expected": null,
+     "actual": null
+    }
+   ],
+   "corrections": [],
+   "sources": {
+    "invoice_number": {
+     "evidence": "INV-030276",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "invoice_date": {
+     "evidence": "2025-10-29",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "supplier_name": {
+     "evidence": "Brauhner & Söhne Werkzeugbau GmbH",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "customer_name": {
+     "evidence": "Vantor Mills Inc.",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "currency": {
+     "evidence": "EUR",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "subtotal": {
+     "evidence": "2232",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "tax": {
+     "evidence": "424.08",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "discount": {
+     "evidence": null,
+     "page": null,
+     "confidence": 0.0,
+     "grounded": false
+    },
+    "shipping": {
+     "evidence": null,
+     "page": null,
+     "confidence": 0.0,
+     "grounded": false
+    },
+    "total": {
+     "evidence": "2656.08",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    }
+   }
+  },
+  {
+   "id": "35511ff0-cf64-4a1e-93db-4d1f362f2e25",
+   "document_id": "6b95da19-a748-4f33-95b0-3ab437960593",
+   "position": 9,
+   "page_start": 1,
+   "page_end": 1,
+   "invoice_number": "RE2595824",
+   "invoice_date": "2025-11-27",
+   "supplier_name": "Thistlewick Office Supply Co.",
+   "customer_name": "Larkbridge Community Trust",
+   "currency": "USD",
+   "subtotal": "5910.9",
+   "tax": "487.65",
+   "discount": null,
+   "shipping": null,
+   "total": "6398.55",
+   "needs_review": false,
+   "version": 2,
+   "model": null,
+   "corrected_fields": [],
+   "line_items": [],
+   "issues": [
+    {
+     "key": "f48985153231ac0a",
+     "accepted": false,
+     "code": "missing_line_items",
+     "severity": "warning",
+     "field": "line_items",
+     "message": "No line items were found.",
+     "expected": null,
+     "actual": null
+    }
+   ],
+   "corrections": [],
+   "sources": {
+    "invoice_number": {
+     "evidence": "RE2595824",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "invoice_date": {
+     "evidence": "2025-11-27",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "supplier_name": {
+     "evidence": "Thistlewick Office Supply Co.",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "customer_name": {
+     "evidence": "Larkbridge Community Trust",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "currency": {
+     "evidence": "USD",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "subtotal": {
+     "evidence": "5910.90",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "tax": {
+     "evidence": "487.65",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "discount": {
+     "evidence": null,
+     "page": null,
+     "confidence": 0.0,
+     "grounded": false
+    },
+    "shipping": {
+     "evidence": null,
+     "page": null,
+     "confidence": 0.0,
+     "grounded": false
+    },
+    "total": {
+     "evidence": "6398.55",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    }
+   }
+  },
+  {
+   "id": "96f97184-fba3-4efe-9848-f612c2eb404d",
+   "document_id": "6b95da19-a748-4f33-95b0-3ab437960593",
+   "position": 10,
+   "page_start": 1,
+   "page_end": 1,
+   "invoice_number": "RE2669004",
+   "invoice_date": "2026-03-26",
+   "supplier_name": "Narmada Weave Exports Pvt. Ltd.",
+   "customer_name": "Larkbridge Community Trust",
+   "currency": "INR",
+   "subtotal": "11490.92",
+   "tax": "2068.37",
+   "discount": null,
+   "shipping": null,
+   "total": "13559.29",
+   "needs_review": false,
+   "version": 2,
+   "model": null,
+   "corrected_fields": [],
+   "line_items": [],
+   "issues": [
+    {
+     "key": "f48985153231ac0a",
+     "accepted": false,
+     "code": "missing_line_items",
+     "severity": "warning",
+     "field": "line_items",
+     "message": "No line items were found.",
+     "expected": null,
+     "actual": null
+    }
+   ],
+   "corrections": [],
+   "sources": {
+    "invoice_number": {
+     "evidence": "RE2669004",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "invoice_date": {
+     "evidence": "2026-03-26",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "supplier_name": {
+     "evidence": "Narmada Weave Exports Pvt. Ltd.",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "customer_name": {
+     "evidence": "Larkbridge Community Trust",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "currency": {
+     "evidence": "INR",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "subtotal": {
+     "evidence": "11490.92",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "tax": {
+     "evidence": "2068.37",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "discount": {
+     "evidence": null,
+     "page": null,
+     "confidence": 0.0,
+     "grounded": false
+    },
+    "shipping": {
+     "evidence": null,
+     "page": null,
+     "confidence": 0.0,
+     "grounded": false
+    },
+    "total": {
+     "evidence": "13559.29",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    }
+   }
+  }
+ ]
+}

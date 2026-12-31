@@ -1,0 +1,239 @@
+{
+ "id": "digital_pdf-dev-07",
+ "outcome": "needs_review",
+ "error_code": null,
+ "error_message": null,
+ "document": {
+  "id": "fb46a843-a3f7-4b41-bbb5-85dece64a87c",
+  "filename": "digital_pdf-dev-07.pdf",
+  "file_type": "pdf",
+  "size_bytes": 2834,
+  "status": "needs_review",
+  "stage": "index",
+  "pages_total": 1,
+  "pages_done": 1,
+  "error_code": null,
+  "error_message": null,
+  "attempt": 1,
+  "failed_invoices": 0,
+  "llm_tokens": 5213,
+  "llm_cost_usd": "0.001288",
+  "created_at": "2026-12-31T07:00:18.415316Z",
+  "started_at": "2026-12-31T07:00:18.443334Z",
+  "finished_at": "2026-12-31T07:00:25.781492Z"
+ },
+ "history": [
+  {
+   "attempt": 1,
+   "stage": "read",
+   "status": "started",
+   "message": null,
+   "duration_ms": null,
+   "created_at": "2026-12-31T07:00:18.443456Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "read",
+   "status": "completed",
+   "message": "1 page",
+   "duration_ms": 60,
+   "created_at": "2026-12-31T07:00:18.503367Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "extract",
+   "status": "started",
+   "message": null,
+   "duration_ms": null,
+   "created_at": "2026-12-31T07:00:18.503546Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "extract",
+   "status": "completed",
+   "message": "1 invoice",
+   "duration_ms": 7206,
+   "created_at": "2026-12-31T07:00:25.709464Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "validate",
+   "status": "started",
+   "message": null,
+   "duration_ms": null,
+   "created_at": "2026-12-31T07:00:25.709503Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "validate",
+   "status": "completed",
+   "message": "1 of 1 need review",
+   "duration_ms": 8,
+   "created_at": "2026-12-31T07:00:25.717634Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "index",
+   "status": "started",
+   "message": null,
+   "duration_ms": null,
+   "created_at": "2026-12-31T07:00:25.717665Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "index",
+   "status": "completed",
+   "message": "3 passages",
+   "duration_ms": 62,
+   "created_at": "2026-12-31T07:00:25.781461Z"
+  }
+ ],
+ "invoices": [
+  {
+   "id": "c52f0ffd-199e-4ed0-bf4f-0a38ab172726",
+   "document_id": "fb46a843-a3f7-4b41-bbb5-85dece64a87c",
+   "position": 0,
+   "page_start": 1,
+   "page_end": 1,
+   "invoice_number": "XV-61174",
+   "invoice_date": "2025-09-29",
+   "supplier_name": "Copperfen Electrical Wholesale Ltd",
+   "customer_name": "Larkbridge Community Trust",
+   "currency": "GBP",
+   "subtotal": "2536.93",
+   "tax": "522.49",
+   "discount": null,
+   "shipping": "75.54",
+   "total": "3419.11",
+   "needs_review": true,
+   "version": 1,
+   "model": "anthropic/claude-haiku-5.5",
+   "corrected_fields": [],
+   "line_items": [
+    {
+     "description": "LED panel 600 x 600,36 W, 4000 K, ref. 4875",
+     "quantity": "12",
+     "unit_price": "43.7",
+     "amount": "524.4"
+    },
+    {
+     "description": "Emergency exit luminaire, self test, type A",
+     "quantity": "5",
+     "unit_price": "77.15",
+     "amount": "385.75"
+    },
+    {
+     "description": "Surface pattress box, 2 gang, type A",
+     "quantity": "25",
+     "unit_price": "2.02",
+     "amount": "50.5"
+    },
+    {
+     "description": "Emergency exit luminaire, self test, type B",
+     "quantity": "10",
+     "unit_price": "63.09",
+     "amount": "630.9"
+    },
+    {
+     "description": "Cable ties 300 mm, pack of 100, large",
+     "quantity": "48",
+     "unit_price": "4.3",
+     "amount": "206.4"
+    },
+    {
+     "description": "Twin and earth cable 2.5 mm2, 100 m drum, recycled",
+     "quantity": "2",
+     "unit_price": "102.55",
+     "amount": "205.1"
+    },
+    {
+     "description": "LED panel 600 x 600,36 W, 4000 K, small",
+     "quantity": "8",
+     "unit_price": "44.66",
+     "amount": "357.28"
+    },
+    {
+     "description": "LED panel 600 x 600,36 W, 4000 K",
+     "quantity": "5",
+     "unit_price": "35.32",
+     "amount": "176.6"
+    }
+   ],
+   "issues": [
+    {
+     "key": "c4527c6e2de75ac1",
+     "accepted": false,
+     "code": "total_mismatch",
+     "severity": "error",
+     "field": "total",
+     "message": "Subtotal less discount plus tax and shipping does not equal the total.",
+     "expected": "3134.96",
+     "actual": "3419.11"
+    }
+   ],
+   "corrections": [],
+   "sources": {
+    "invoice_number": {
+     "evidence": "Invoice number XV-61174",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "invoice_date": {
+     "evidence": "Invoice date 29/09/2025",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "supplier_name": {
+     "evidence": "Copperfen Electrical Wholesale Ltd",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "customer_name": {
+     "evidence": "Sold to Larkbridge Community Trust",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "currency": {
+     "evidence": "Sold to Larkbridge Community Trust GBP 3,419.11",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "subtotal": {
+     "evidence": "Net total GBP 2,536.93",
+     "page": 1,
+     "confidence": 0.842,
+     "grounded": true
+    },
+    "tax": {
+     "evidence": "VAT 20% GBP 522.49",
+     "page": 1,
+     "confidence": 0.842,
+     "grounded": true
+    },
+    "discount": {
+     "evidence": null,
+     "page": null,
+     "confidence": 0.0,
+     "grounded": false
+    },
+    "shipping": {
+     "evidence": "Delivery GBP 75.54",
+     "page": 1,
+     "confidence": 0.842,
+     "grounded": true
+    },
+    "total": {
+     "evidence": "Grand total GBP 3,419.11",
+     "page": 1,
+     "confidence": 0.842,
+     "grounded": true
+    }
+   }
+  }
+ ]
+}

@@ -1,0 +1,1484 @@
+{
+ "id": "xlsx-test-01",
+ "outcome": "needs_review",
+ "error_code": null,
+ "error_message": null,
+ "document": {
+  "id": "8869af10-2ffe-4896-8646-da1d70fc7070",
+  "filename": "xlsx-test-01.xlsx",
+  "file_type": "xlsx",
+  "size_bytes": 6446,
+  "status": "needs_review",
+  "stage": "index",
+  "pages_total": 1,
+  "pages_done": 1,
+  "error_code": null,
+  "error_message": null,
+  "attempt": 1,
+  "failed_invoices": 0,
+  "llm_tokens": 1149,
+  "llm_cost_usd": "0.0002",
+  "created_at": "2026-12-31T07:03:49.315560Z",
+  "started_at": "2026-12-31T07:03:49.338262Z",
+  "finished_at": "2026-12-31T07:03:52.457159Z"
+ },
+ "history": [
+  {
+   "attempt": 1,
+   "stage": "read",
+   "status": "started",
+   "message": null,
+   "duration_ms": null,
+   "created_at": "2026-12-31T07:03:49.338442Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "read",
+   "status": "completed",
+   "message": "1 page",
+   "duration_ms": 43,
+   "created_at": "2026-12-31T07:03:49.381321Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "extract",
+   "status": "started",
+   "message": null,
+   "duration_ms": null,
+   "created_at": "2026-12-31T07:03:49.381399Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "extract",
+   "status": "completed",
+   "message": "13 invoices",
+   "duration_ms": 2508,
+   "created_at": "2026-12-31T07:03:51.889174Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "validate",
+   "status": "started",
+   "message": null,
+   "duration_ms": null,
+   "created_at": "2026-12-31T07:03:51.889209Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "validate",
+   "status": "completed",
+   "message": "13 of 13 need review",
+   "duration_ms": 22,
+   "created_at": "2026-12-31T07:03:51.911353Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "index",
+   "status": "started",
+   "message": null,
+   "duration_ms": null,
+   "created_at": "2026-12-31T07:03:51.911383Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "index",
+   "status": "completed",
+   "message": "15 passages",
+   "duration_ms": 544,
+   "created_at": "2026-12-31T07:03:52.457128Z"
+  }
+ ],
+ "invoices": [
+  {
+   "id": "d5afdc38-89f1-4093-afe7-e615d3e18b21",
+   "document_id": "8869af10-2ffe-4896-8646-da1d70fc7070",
+   "position": 0,
+   "page_start": 1,
+   "page_end": 1,
+   "invoice_number": "2026-82298",
+   "invoice_date": "2026-06-17",
+   "supplier_name": "Zeedijk Grafisch Bedrijf B.V.",
+   "customer_name": "Tarn Hows Brewing Company",
+   "currency": "EUR",
+   "subtotal": "278.17",
+   "tax": "58.42",
+   "discount": null,
+   "shipping": null,
+   "total": null,
+   "needs_review": true,
+   "version": 1,
+   "model": "anthropic/claude-haiku-5.5",
+   "corrected_fields": [],
+   "line_items": [],
+   "issues": [
+    {
+     "key": "f4a2b07a25ff5828",
+     "accepted": false,
+     "code": "missing_field",
+     "severity": "error",
+     "field": "total",
+     "message": "Total is missing.",
+     "expected": null,
+     "actual": null
+    },
+    {
+     "key": "f48985153231ac0a",
+     "accepted": false,
+     "code": "missing_line_items",
+     "severity": "warning",
+     "field": "line_items",
+     "message": "No line items were found.",
+     "expected": null,
+     "actual": null
+    }
+   ],
+   "corrections": [],
+   "sources": {
+    "invoice_number": {
+     "evidence": "2026-82298",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "invoice_date": {
+     "evidence": "2026-06-17",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "supplier_name": {
+     "evidence": "Zeedijk Grafisch Bedrijf B.V.",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "customer_name": {
+     "evidence": "Tarn Hows Brewing Company",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "currency": {
+     "evidence": "EUR",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "subtotal": {
+     "evidence": "278.17",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "tax": {
+     "evidence": "58.42",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "discount": {
+     "evidence": null,
+     "page": null,
+     "confidence": 0.0,
+     "grounded": false
+    },
+    "shipping": {
+     "evidence": null,
+     "page": null,
+     "confidence": 0.0,
+     "grounded": false
+    },
+    "total": {
+     "evidence": null,
+     "page": null,
+     "confidence": 0.0,
+     "grounded": false
+    }
+   }
+  },
+  {
+   "id": "c194869a-d52f-4bc3-9c58-081720734f96",
+   "document_id": "8869af10-2ffe-4896-8646-da1d70fc7070",
+   "position": 1,
+   "page_start": 1,
+   "page_end": 1,
+   "invoice_number": "INV-084612",
+   "invoice_date": "2025-12-14",
+   "supplier_name": "Drossel Präzisionsteile KG",
+   "customer_name": "Strandvliet Architecten B.V.",
+   "currency": "EUR",
+   "subtotal": "2150.53",
+   "tax": "408.6",
+   "discount": null,
+   "shipping": null,
+   "total": null,
+   "needs_review": true,
+   "version": 1,
+   "model": "anthropic/claude-haiku-5.5",
+   "corrected_fields": [],
+   "line_items": [],
+   "issues": [
+    {
+     "key": "f4a2b07a25ff5828",
+     "accepted": false,
+     "code": "missing_field",
+     "severity": "error",
+     "field": "total",
+     "message": "Total is missing.",
+     "expected": null,
+     "actual": null
+    },
+    {
+     "key": "f48985153231ac0a",
+     "accepted": false,
+     "code": "missing_line_items",
+     "severity": "warning",
+     "field": "line_items",
+     "message": "No line items were found.",
+     "expected": null,
+     "actual": null
+    }
+   ],
+   "corrections": [],
+   "sources": {
+    "invoice_number": {
+     "evidence": "INV-084612",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "invoice_date": {
+     "evidence": "2025-12-14",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "supplier_name": {
+     "evidence": "Drossel Präzisionsteile KG",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "customer_name": {
+     "evidence": "Strandvliet Architecten B.V.",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "currency": {
+     "evidence": "EUR",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "subtotal": {
+     "evidence": "2150.53",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "tax": {
+     "evidence": "408.60",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "discount": {
+     "evidence": null,
+     "page": null,
+     "confidence": 0.0,
+     "grounded": false
+    },
+    "shipping": {
+     "evidence": null,
+     "page": null,
+     "confidence": 0.0,
+     "grounded": false
+    },
+    "total": {
+     "evidence": null,
+     "page": null,
+     "confidence": 0.0,
+     "grounded": false
+    }
+   }
+  },
+  {
+   "id": "794afc0f-756b-4c23-a734-03b3200c1af8",
+   "document_id": "8869af10-2ffe-4896-8646-da1d70fc7070",
+   "position": 2,
+   "page_start": 1,
+   "page_end": 1,
+   "invoice_number": "55069/25-26",
+   "invoice_date": "2025-01-22",
+   "supplier_name": "Al Noor Meridian Trading LLC",
+   "customer_name": "St. Aldric's Hospital",
+   "currency": "AED",
+   "subtotal": "996.42",
+   "tax": "49.82",
+   "discount": null,
+   "shipping": null,
+   "total": null,
+   "needs_review": true,
+   "version": 1,
+   "model": "anthropic/claude-haiku-5.5",
+   "corrected_fields": [],
+   "line_items": [],
+   "issues": [
+    {
+     "key": "f4a2b07a25ff5828",
+     "accepted": false,
+     "code": "missing_field",
+     "severity": "error",
+     "field": "total",
+     "message": "Total is missing.",
+     "expected": null,
+     "actual": null
+    },
+    {
+     "key": "f48985153231ac0a",
+     "accepted": false,
+     "code": "missing_line_items",
+     "severity": "warning",
+     "field": "line_items",
+     "message": "No line items were found.",
+     "expected": null,
+     "actual": null
+    }
+   ],
+   "corrections": [],
+   "sources": {
+    "invoice_number": {
+     "evidence": "55069/25-26",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "invoice_date": {
+     "evidence": "2025-01-22",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "supplier_name": {
+     "evidence": "Al Noor Meridian Trading LLC",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "customer_name": {
+     "evidence": "St. Aldric's Hospital",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "currency": {
+     "evidence": "AED",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "subtotal": {
+     "evidence": "996.42",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "tax": {
+     "evidence": "49.82",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "discount": {
+     "evidence": null,
+     "page": null,
+     "confidence": 0.0,
+     "grounded": false
+    },
+    "shipping": {
+     "evidence": null,
+     "page": null,
+     "confidence": 0.0,
+     "grounded": false
+    },
+    "total": {
+     "evidence": null,
+     "page": null,
+     "confidence": 0.0,
+     "grounded": false
+    }
+   }
+  },
+  {
+   "id": "92d7287e-66e8-4ca3-ad0f-c9fe8dc3f140",
+   "document_id": "8869af10-2ffe-4896-8646-da1d70fc7070",
+   "position": 3,
+   "page_start": 1,
+   "page_end": 1,
+   "invoice_number": "INV-030639",
+   "invoice_date": "2025-04-24",
+   "supplier_name": "Coolabah Site Services Pty Ltd",
+   "customer_name": "Wolkenried Verlag GmbH",
+   "currency": "AUD",
+   "subtotal": "1345.95",
+   "tax": "134.6",
+   "discount": null,
+   "shipping": null,
+   "total": null,
+   "needs_review": true,
+   "version": 1,
+   "model": "anthropic/claude-haiku-5.5",
+   "corrected_fields": [],
+   "line_items": [],
+   "issues": [
+    {
+     "key": "f4a2b07a25ff5828",
+     "accepted": false,
+     "code": "missing_field",
+     "severity": "error",
+     "field": "total",
+     "message": "Total is missing.",
+     "expected": null,
+     "actual": null
+    },
+    {
+     "key": "f48985153231ac0a",
+     "accepted": false,
+     "code": "missing_line_items",
+     "severity": "warning",
+     "field": "line_items",
+     "message": "No line items were found.",
+     "expected": null,
+     "actual": null
+    }
+   ],
+   "corrections": [],
+   "sources": {
+    "invoice_number": {
+     "evidence": "INV-030639",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "invoice_date": {
+     "evidence": "2025-04-24",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "supplier_name": {
+     "evidence": "Coolabah Site Services Pty Ltd",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "customer_name": {
+     "evidence": "Wolkenried Verlag GmbH",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "currency": {
+     "evidence": "AUD",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "subtotal": {
+     "evidence": "1345.95",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "tax": {
+     "evidence": "134.60",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "discount": {
+     "evidence": null,
+     "page": null,
+     "confidence": 0.0,
+     "grounded": false
+    },
+    "shipping": {
+     "evidence": null,
+     "page": null,
+     "confidence": 0.0,
+     "grounded": false
+    },
+    "total": {
+     "evidence": null,
+     "page": null,
+     "confidence": 0.0,
+     "grounded": false
+    }
+   }
+  },
+  {
+   "id": "42640f89-733a-441a-9785-f6d86e7b17bd",
+   "document_id": "8869af10-2ffe-4896-8646-da1d70fc7070",
+   "position": 4,
+   "page_start": 1,
+   "page_end": 1,
+   "invoice_number": "2025-83110",
+   "invoice_date": "2025-05-11",
+   "supplier_name": "Mistral Vallée Équipements SA",
+   "customer_name": "Bellweather Clinics, LLC",
+   "currency": "CHF",
+   "subtotal": "1803.78",
+   "tax": "146.11",
+   "discount": null,
+   "shipping": null,
+   "total": null,
+   "needs_review": true,
+   "version": 1,
+   "model": "anthropic/claude-haiku-5.5",
+   "corrected_fields": [],
+   "line_items": [],
+   "issues": [
+    {
+     "key": "f4a2b07a25ff5828",
+     "accepted": false,
+     "code": "missing_field",
+     "severity": "error",
+     "field": "total",
+     "message": "Total is missing.",
+     "expected": null,
+     "actual": null
+    },
+    {
+     "key": "f48985153231ac0a",
+     "accepted": false,
+     "code": "missing_line_items",
+     "severity": "warning",
+     "field": "line_items",
+     "message": "No line items were found.",
+     "expected": null,
+     "actual": null
+    }
+   ],
+   "corrections": [],
+   "sources": {
+    "invoice_number": {
+     "evidence": "2025-83110",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "invoice_date": {
+     "evidence": "2025-05-11",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "supplier_name": {
+     "evidence": "Mistral Vallée Équipements SA",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "customer_name": {
+     "evidence": "Bellweather Clinics, LLC",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "currency": {
+     "evidence": "CHF",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "subtotal": {
+     "evidence": "1803.78",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "tax": {
+     "evidence": "146.11",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "discount": {
+     "evidence": null,
+     "page": null,
+     "confidence": 0.0,
+     "grounded": false
+    },
+    "shipping": {
+     "evidence": null,
+     "page": null,
+     "confidence": 0.0,
+     "grounded": false
+    },
+    "total": {
+     "evidence": null,
+     "page": null,
+     "confidence": 0.0,
+     "grounded": false
+    }
+   }
+  },
+  {
+   "id": "62e632fa-67eb-457d-8d8f-720b0bcb61ee",
+   "document_id": "8869af10-2ffe-4896-8646-da1d70fc7070",
+   "position": 5,
+   "page_start": 1,
+   "page_end": 1,
+   "invoice_number": "73446492",
+   "invoice_date": "2025-11-01",
+   "supplier_name": "O'Dwyer-Quill Medical Supplies",
+   "customer_name": "Møllebakken Eiendom AB",
+   "currency": "EUR",
+   "subtotal": "880",
+   "tax": "202.4",
+   "discount": null,
+   "shipping": null,
+   "total": null,
+   "needs_review": true,
+   "version": 1,
+   "model": "anthropic/claude-haiku-5.5",
+   "corrected_fields": [],
+   "line_items": [],
+   "issues": [
+    {
+     "key": "f4a2b07a25ff5828",
+     "accepted": false,
+     "code": "missing_field",
+     "severity": "error",
+     "field": "total",
+     "message": "Total is missing.",
+     "expected": null,
+     "actual": null
+    },
+    {
+     "key": "f48985153231ac0a",
+     "accepted": false,
+     "code": "missing_line_items",
+     "severity": "warning",
+     "field": "line_items",
+     "message": "No line items were found.",
+     "expected": null,
+     "actual": null
+    }
+   ],
+   "corrections": [],
+   "sources": {
+    "invoice_number": {
+     "evidence": "73446492",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "invoice_date": {
+     "evidence": "2025-11-01",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "supplier_name": {
+     "evidence": "O'Dwyer-Quill Medical Supplies",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "customer_name": {
+     "evidence": "Møllebakken Eiendom AB",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "currency": {
+     "evidence": "EUR",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "subtotal": {
+     "evidence": "880",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "tax": {
+     "evidence": "202.40",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "discount": {
+     "evidence": null,
+     "page": null,
+     "confidence": 0.0,
+     "grounded": false
+    },
+    "shipping": {
+     "evidence": null,
+     "page": null,
+     "confidence": 0.0,
+     "grounded": false
+    },
+    "total": {
+     "evidence": null,
+     "page": null,
+     "confidence": 0.0,
+     "grounded": false
+    }
+   }
+  },
+  {
+   "id": "7ddf5aaf-96f2-4883-be08-193e6879cde9",
+   "document_id": "8869af10-2ffe-4896-8646-da1d70fc7070",
+   "position": 6,
+   "page_start": 1,
+   "page_end": 1,
+   "invoice_number": "SD-89946",
+   "invoice_date": "2025-03-15",
+   "supplier_name": "Drossel Präzisionsteile KG",
+   "customer_name": "Gulf Heron Contracting LLC",
+   "currency": "EUR",
+   "subtotal": "1008.6",
+   "tax": "191.63",
+   "discount": null,
+   "shipping": null,
+   "total": null,
+   "needs_review": true,
+   "version": 1,
+   "model": "anthropic/claude-haiku-5.5",
+   "corrected_fields": [],
+   "line_items": [],
+   "issues": [
+    {
+     "key": "f4a2b07a25ff5828",
+     "accepted": false,
+     "code": "missing_field",
+     "severity": "error",
+     "field": "total",
+     "message": "Total is missing.",
+     "expected": null,
+     "actual": null
+    },
+    {
+     "key": "f48985153231ac0a",
+     "accepted": false,
+     "code": "missing_line_items",
+     "severity": "warning",
+     "field": "line_items",
+     "message": "No line items were found.",
+     "expected": null,
+     "actual": null
+    }
+   ],
+   "corrections": [],
+   "sources": {
+    "invoice_number": {
+     "evidence": "SD-89946",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "invoice_date": {
+     "evidence": "2025-03-15",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "supplier_name": {
+     "evidence": "Drossel Präzisionsteile KG",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "customer_name": {
+     "evidence": "Gulf Heron Contracting LLC",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "currency": {
+     "evidence": "EUR",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "subtotal": {
+     "evidence": "1008.60",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "tax": {
+     "evidence": "191.63",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "discount": {
+     "evidence": null,
+     "page": null,
+     "confidence": 0.0,
+     "grounded": false
+    },
+    "shipping": {
+     "evidence": null,
+     "page": null,
+     "confidence": 0.0,
+     "grounded": false
+    },
+    "total": {
+     "evidence": null,
+     "page": null,
+     "confidence": 0.0,
+     "grounded": false
+    }
+   }
+  },
+  {
+   "id": "ac229158-8280-4ba8-983a-d1922bc2ec9d",
+   "document_id": "8869af10-2ffe-4896-8646-da1d70fc7070",
+   "position": 7,
+   "page_start": 1,
+   "page_end": 1,
+   "invoice_number": "90474102",
+   "invoice_date": "2025-05-30",
+   "supplier_name": "7 Oaks Janitorial Group",
+   "customer_name": "Møllebakken Eiendom AB",
+   "currency": "USD",
+   "subtotal": "4511.36",
+   "tax": "372.19",
+   "discount": null,
+   "shipping": null,
+   "total": null,
+   "needs_review": true,
+   "version": 1,
+   "model": "anthropic/claude-haiku-5.5",
+   "corrected_fields": [],
+   "line_items": [],
+   "issues": [
+    {
+     "key": "f4a2b07a25ff5828",
+     "accepted": false,
+     "code": "missing_field",
+     "severity": "error",
+     "field": "total",
+     "message": "Total is missing.",
+     "expected": null,
+     "actual": null
+    },
+    {
+     "key": "f48985153231ac0a",
+     "accepted": false,
+     "code": "missing_line_items",
+     "severity": "warning",
+     "field": "line_items",
+     "message": "No line items were found.",
+     "expected": null,
+     "actual": null
+    }
+   ],
+   "corrections": [],
+   "sources": {
+    "invoice_number": {
+     "evidence": "90474102",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "invoice_date": {
+     "evidence": "2025-05-30",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "supplier_name": {
+     "evidence": "7 Oaks Janitorial Group",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "customer_name": {
+     "evidence": "Møllebakken Eiendom AB",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "currency": {
+     "evidence": "USD",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "subtotal": {
+     "evidence": "4511.36",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "tax": {
+     "evidence": "372.19",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "discount": {
+     "evidence": null,
+     "page": null,
+     "confidence": 0.0,
+     "grounded": false
+    },
+    "shipping": {
+     "evidence": null,
+     "page": null,
+     "confidence": 0.0,
+     "grounded": false
+    },
+    "total": {
+     "evidence": null,
+     "page": null,
+     "confidence": 0.0,
+     "grounded": false
+    }
+   }
+  },
+  {
+   "id": "16080cdc-9f73-4bf7-a3cb-0f2c14a7b933",
+   "document_id": "8869af10-2ffe-4896-8646-da1d70fc7070",
+   "position": 8,
+   "page_start": 1,
+   "page_end": 1,
+   "invoice_number": "87699075",
+   "invoice_date": "2025-12-03",
+   "supplier_name": "Coolabah Site Services Pty Ltd",
+   "customer_name": "Møllebakken Eiendom AB",
+   "currency": "AUD",
+   "subtotal": "393.11",
+   "tax": "39.31",
+   "discount": null,
+   "shipping": null,
+   "total": null,
+   "needs_review": true,
+   "version": 1,
+   "model": "anthropic/claude-haiku-5.5",
+   "corrected_fields": [],
+   "line_items": [],
+   "issues": [
+    {
+     "key": "f4a2b07a25ff5828",
+     "accepted": false,
+     "code": "missing_field",
+     "severity": "error",
+     "field": "total",
+     "message": "Total is missing.",
+     "expected": null,
+     "actual": null
+    },
+    {
+     "key": "f48985153231ac0a",
+     "accepted": false,
+     "code": "missing_line_items",
+     "severity": "warning",
+     "field": "line_items",
+     "message": "No line items were found.",
+     "expected": null,
+     "actual": null
+    }
+   ],
+   "corrections": [],
+   "sources": {
+    "invoice_number": {
+     "evidence": "87699075",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "invoice_date": {
+     "evidence": "2025-12-03",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "supplier_name": {
+     "evidence": "Coolabah Site Services Pty Ltd",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "customer_name": {
+     "evidence": "Møllebakken Eiendom AB",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "currency": {
+     "evidence": "AUD",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "subtotal": {
+     "evidence": "393.11",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "tax": {
+     "evidence": "39.31",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "discount": {
+     "evidence": null,
+     "page": null,
+     "confidence": 0.0,
+     "grounded": false
+    },
+    "shipping": {
+     "evidence": null,
+     "page": null,
+     "confidence": 0.0,
+     "grounded": false
+    },
+    "total": {
+     "evidence": null,
+     "page": null,
+     "confidence": 0.0,
+     "grounded": false
+    }
+   }
+  },
+  {
+   "id": "4cdcf54f-b164-4635-b70d-84af4f036eff",
+   "document_id": "8869af10-2ffe-4896-8646-da1d70fc7070",
+   "position": 9,
+   "page_start": 1,
+   "page_end": 1,
+   "invoice_number": "CK-42868",
+   "invoice_date": "2026-01-25",
+   "supplier_name": "Drossel Präzisionsteile KG",
+   "customer_name": "Wolkenried Verlag GmbH",
+   "currency": "EUR",
+   "subtotal": "1832.38",
+   "tax": "348.15",
+   "discount": null,
+   "shipping": null,
+   "total": null,
+   "needs_review": true,
+   "version": 1,
+   "model": "anthropic/claude-haiku-5.5",
+   "corrected_fields": [],
+   "line_items": [],
+   "issues": [
+    {
+     "key": "f4a2b07a25ff5828",
+     "accepted": false,
+     "code": "missing_field",
+     "severity": "error",
+     "field": "total",
+     "message": "Total is missing.",
+     "expected": null,
+     "actual": null
+    },
+    {
+     "key": "f48985153231ac0a",
+     "accepted": false,
+     "code": "missing_line_items",
+     "severity": "warning",
+     "field": "line_items",
+     "message": "No line items were found.",
+     "expected": null,
+     "actual": null
+    }
+   ],
+   "corrections": [],
+   "sources": {
+    "invoice_number": {
+     "evidence": "CK-42868",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "invoice_date": {
+     "evidence": "2026-01-25",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "supplier_name": {
+     "evidence": "Drossel Präzisionsteile KG",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "customer_name": {
+     "evidence": "Wolkenried Verlag GmbH",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "currency": {
+     "evidence": "EUR",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "subtotal": {
+     "evidence": "1832.38",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "tax": {
+     "evidence": "348.15",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "discount": {
+     "evidence": null,
+     "page": null,
+     "confidence": 0.0,
+     "grounded": false
+    },
+    "shipping": {
+     "evidence": null,
+     "page": null,
+     "confidence": 0.0,
+     "grounded": false
+    },
+    "total": {
+     "evidence": null,
+     "page": null,
+     "confidence": 0.0,
+     "grounded": false
+    }
+   }
+  },
+  {
+   "id": "947fe634-e4f5-4e84-89ba-5ace8f2c3d47",
+   "document_id": "8869af10-2ffe-4896-8646-da1d70fc7070",
+   "position": 10,
+   "page_start": 1,
+   "page_end": 1,
+   "invoice_number": "56989155",
+   "invoice_date": "2025-07-18",
+   "supplier_name": "Zeedijk Grafisch Bedrijf B.V.",
+   "customer_name": "Ashgrove & Tarrant Solicitors",
+   "currency": "EUR",
+   "subtotal": "5555",
+   "tax": "1166.55",
+   "discount": null,
+   "shipping": null,
+   "total": null,
+   "needs_review": true,
+   "version": 1,
+   "model": "anthropic/claude-haiku-5.5",
+   "corrected_fields": [],
+   "line_items": [],
+   "issues": [
+    {
+     "key": "f4a2b07a25ff5828",
+     "accepted": false,
+     "code": "missing_field",
+     "severity": "error",
+     "field": "total",
+     "message": "Total is missing.",
+     "expected": null,
+     "actual": null
+    },
+    {
+     "key": "f48985153231ac0a",
+     "accepted": false,
+     "code": "missing_line_items",
+     "severity": "warning",
+     "field": "line_items",
+     "message": "No line items were found.",
+     "expected": null,
+     "actual": null
+    }
+   ],
+   "corrections": [],
+   "sources": {
+    "invoice_number": {
+     "evidence": "56989155",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "invoice_date": {
+     "evidence": "2025-07-18",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "supplier_name": {
+     "evidence": "Zeedijk Grafisch Bedrijf B.V.",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "customer_name": {
+     "evidence": "Ashgrove & Tarrant Solicitors",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "currency": {
+     "evidence": "EUR",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "subtotal": {
+     "evidence": "5555",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "tax": {
+     "evidence": "1166.55",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "discount": {
+     "evidence": null,
+     "page": null,
+     "confidence": 0.0,
+     "grounded": false
+    },
+    "shipping": {
+     "evidence": null,
+     "page": null,
+     "confidence": 0.0,
+     "grounded": false
+    },
+    "total": {
+     "evidence": null,
+     "page": null,
+     "confidence": 0.0,
+     "grounded": false
+    }
+   }
+  },
+  {
+   "id": "2bbf7c11-703f-4c92-9b84-e8c893e6c693",
+   "document_id": "8869af10-2ffe-4896-8646-da1d70fc7070",
+   "position": 11,
+   "page_start": 1,
+   "page_end": 1,
+   "invoice_number": "RE2536120",
+   "invoice_date": "2025-08-24",
+   "supplier_name": "Coolabah Site Services Pty Ltd",
+   "customer_name": "Wolkenried Verlag GmbH",
+   "currency": "AUD",
+   "subtotal": "628.49",
+   "tax": "62.85",
+   "discount": null,
+   "shipping": null,
+   "total": null,
+   "needs_review": true,
+   "version": 1,
+   "model": "anthropic/claude-haiku-5.5",
+   "corrected_fields": [],
+   "line_items": [],
+   "issues": [
+    {
+     "key": "f4a2b07a25ff5828",
+     "accepted": false,
+     "code": "missing_field",
+     "severity": "error",
+     "field": "total",
+     "message": "Total is missing.",
+     "expected": null,
+     "actual": null
+    },
+    {
+     "key": "f48985153231ac0a",
+     "accepted": false,
+     "code": "missing_line_items",
+     "severity": "warning",
+     "field": "line_items",
+     "message": "No line items were found.",
+     "expected": null,
+     "actual": null
+    }
+   ],
+   "corrections": [],
+   "sources": {
+    "invoice_number": {
+     "evidence": "RE2536120",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "invoice_date": {
+     "evidence": "2025-08-24",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "supplier_name": {
+     "evidence": "Coolabah Site Services Pty Ltd",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "customer_name": {
+     "evidence": "Wolkenried Verlag GmbH",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "currency": {
+     "evidence": "AUD",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "subtotal": {
+     "evidence": "628.49",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "tax": {
+     "evidence": "62.85",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "discount": {
+     "evidence": null,
+     "page": null,
+     "confidence": 0.0,
+     "grounded": false
+    },
+    "shipping": {
+     "evidence": null,
+     "page": null,
+     "confidence": 0.0,
+     "grounded": false
+    },
+    "total": {
+     "evidence": null,
+     "page": null,
+     "confidence": 0.0,
+     "grounded": false
+    }
+   }
+  },
+  {
+   "id": "c072c64f-e34d-4299-8ba1-d596134774ce",
+   "document_id": "8869af10-2ffe-4896-8646-da1d70fc7070",
+   "position": 12,
+   "page_start": 1,
+   "page_end": 1,
+   "invoice_number": "2025-94973",
+   "invoice_date": "2025-06-08",
+   "supplier_name": "Mistral Vallée Équipements SA",
+   "customer_name": "Ptarmigan Outdoor Gear Ltd",
+   "currency": "CHF",
+   "subtotal": "2460.87",
+   "tax": "199.33",
+   "discount": null,
+   "shipping": null,
+   "total": null,
+   "needs_review": true,
+   "version": 1,
+   "model": "anthropic/claude-haiku-5.5",
+   "corrected_fields": [],
+   "line_items": [],
+   "issues": [
+    {
+     "key": "f4a2b07a25ff5828",
+     "accepted": false,
+     "code": "missing_field",
+     "severity": "error",
+     "field": "total",
+     "message": "Total is missing.",
+     "expected": null,
+     "actual": null
+    },
+    {
+     "key": "f48985153231ac0a",
+     "accepted": false,
+     "code": "missing_line_items",
+     "severity": "warning",
+     "field": "line_items",
+     "message": "No line items were found.",
+     "expected": null,
+     "actual": null
+    }
+   ],
+   "corrections": [],
+   "sources": {
+    "invoice_number": {
+     "evidence": "2025-94973",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "invoice_date": {
+     "evidence": "2025-06-08",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "supplier_name": {
+     "evidence": "Mistral Vallée Équipements SA",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "customer_name": {
+     "evidence": "Ptarmigan Outdoor Gear Ltd",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "currency": {
+     "evidence": "CHF",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "subtotal": {
+     "evidence": "2460.87",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "tax": {
+     "evidence": "199.33",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "discount": {
+     "evidence": null,
+     "page": null,
+     "confidence": 0.0,
+     "grounded": false
+    },
+    "shipping": {
+     "evidence": null,
+     "page": null,
+     "confidence": 0.0,
+     "grounded": false
+    },
+    "total": {
+     "evidence": null,
+     "page": null,
+     "confidence": 0.0,
+     "grounded": false
+    }
+   }
+  }
+ ]
+}

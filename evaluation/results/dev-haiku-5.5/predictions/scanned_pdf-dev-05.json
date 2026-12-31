@@ -1,0 +1,335 @@
+{
+ "id": "scanned_pdf-dev-05",
+ "outcome": "needs_review",
+ "error_code": null,
+ "error_message": null,
+ "document": {
+  "id": "da0babe1-fab3-4cb3-a25b-d7d24c435a42",
+  "filename": "scanned_pdf-dev-05.pdf",
+  "file_type": "pdf",
+  "size_bytes": 226451,
+  "status": "needs_review",
+  "stage": "index",
+  "pages_total": 2,
+  "pages_done": 2,
+  "error_code": null,
+  "error_message": null,
+  "attempt": 1,
+  "failed_invoices": 0,
+  "llm_tokens": 15408,
+  "llm_cost_usd": "0.003337",
+  "created_at": "2026-12-31T07:00:26.540309Z",
+  "started_at": "2026-12-31T07:00:26.551058Z",
+  "finished_at": "2026-12-31T07:00:51.521662Z"
+ },
+ "history": [
+  {
+   "attempt": 1,
+   "stage": "read",
+   "status": "started",
+   "message": null,
+   "duration_ms": null,
+   "created_at": "2026-12-31T07:00:26.551077Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "read",
+   "status": "completed",
+   "message": "2 pages, 2 by OCR",
+   "duration_ms": 7563,
+   "created_at": "2026-12-31T07:00:34.113835Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "extract",
+   "status": "started",
+   "message": null,
+   "duration_ms": null,
+   "created_at": "2026-12-31T07:00:34.114064Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "extract",
+   "status": "completed",
+   "message": "1 invoice",
+   "duration_ms": 16675,
+   "created_at": "2026-12-31T07:00:50.789310Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "validate",
+   "status": "started",
+   "message": null,
+   "duration_ms": null,
+   "created_at": "2026-12-31T07:00:50.789491Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "validate",
+   "status": "completed",
+   "message": "1 of 1 need review",
+   "duration_ms": 126,
+   "created_at": "2026-12-31T07:00:50.915441Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "index",
+   "status": "started",
+   "message": null,
+   "duration_ms": null,
+   "created_at": "2026-12-31T07:00:50.915568Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "index",
+   "status": "completed",
+   "message": "5 passages",
+   "duration_ms": 598,
+   "created_at": "2026-12-31T07:00:51.521590Z"
+  }
+ ],
+ "invoices": [
+  {
+   "id": "e7399aa6-7931-4af2-b17f-eba0e5abbd9a",
+   "document_id": "da0babe1-fab3-4cb3-a25b-d7d24c435a42",
+   "position": 0,
+   "page_start": 1,
+   "page_end": 2,
+   "invoice_number": "RE2649362",
+   "invoice_date": "2026-01-18",
+   "supplier_name": "Thistlewick Office Supply Co.",
+   "customer_name": "Peregrine Dental Group",
+   "currency": null,
+   "subtotal": "6348.59",
+   "tax": "523.76",
+   "discount": null,
+   "shipping": null,
+   "total": "6872.35",
+   "needs_review": true,
+   "version": 1,
+   "model": "anthropic/claude-haiku-5.5",
+   "corrected_fields": [],
+   "line_items": [
+    {
+     "description": "Self-seal envelopes C5, box of 500, grade 2",
+     "quantity": "8",
+     "unit_price": "19.94",
+     "amount": "159.52"
+    },
+    {
+     "description": "Whiteboard 120 x 90 cm, magnetic, type B",
+     "quantity": "8",
+     "unit_price": "76.81",
+     "amount": "614.48"
+    },
+    {
+     "description": "Toner cartridge, black, high yield, large",
+     "quantity": "2",
+     "unit_price": "74.84",
+     "amount": "149.68"
+    },
+    {
+     "description": "Toner cartridge, black, high yield, recycled",
+     "quantity": "4",
+     "unit_price": "97.22",
+     "amount": "388.88"
+    },
+    {
+     "description": "Gel pens, medium point, pack of 12",
+     "quantity": "5",
+     "unit_price": "8.47",
+     "amount": "42.35"
+    },
+    {
+     "description": "Lever arch file, 75 mm spine, grade 2",
+     "quantity": "2",
+     "unit_price": "2.34",
+     "amount": "4.68"
+    },
+    {
+     "description": "Self-seal envelopes C5, box of 500, small",
+     "quantity": "2",
+     "unit_price": "24.18",
+     "amount": "48.36"
+    },
+    {
+     "description": "A4 copier paper 80 g/m2, box of 5 reams, recycled",
+     "quantity": "20",
+     "unit_price": "23.25",
+     "amount": "465"
+    },
+    {
+     "description": "Whiteboard 120 x 90 cm, magnetic, type A",
+     "quantity": "4",
+     "unit_price": "94.41",
+     "amount": "377.64"
+    },
+    {
+     "description": "A4 copier paper 80 g/m2, box of 5 reams, ref. 2210",
+     "quantity": "4",
+     "unit_price": "28.85",
+     "amount": "115.4"
+    },
+    {
+     "description": "Self-seal envelopes C5, box of 500, ref. 4875",
+     "quantity": "20",
+     "unit_price": "20.86",
+     "amount": "417.2"
+    },
+    {
+     "description": "A4 copier paper 80 g/m2, box of 5 reams, type A",
+     "quantity": "5",
+     "unit_price": "20.87",
+     "amount": "104.35"
+    },
+    {
+     "description": "Adjustable monitor stand with cable tray",
+     "quantity": "20",
+     "unit_price": "30.57",
+     "amount": "611.4"
+    },
+    {
+     "description": "Gel pens, medium point, pack of 12, ref. 2210",
+     "quantity": "8",
+     "unit_price": "6.39",
+     "amount": "51.12"
+    },
+    {
+     "description": "Whiteboard 120 x 90 cm, magnetic",
+     "quantity": "8",
+     "unit_price": "57.48",
+     "amount": "459.84"
+    },
+    {
+     "description": "Adjustable monitor stand with cable tray, type A",
+     "quantity": "12",
+     "unit_price": "37.65",
+     "amount": "451.8"
+    },
+    {
+     "description": "Gel pens, medium point, pack of 12, type A",
+     "quantity": "25",
+     "unit_price": "12.69",
+     "amount": "317.25"
+    },
+    {
+     "description": "Self-seal envelopes C5, box of 500, type A",
+     "quantity": "4",
+     "unit_price": "18.21",
+     "amount": "72.84"
+    },
+    {
+     "description": "Self-seal envelopes C5, box of 500, recycled",
+     "quantity": "10",
+     "unit_price": "23.46",
+     "amount": "234.6"
+    },
+    {
+     "description": "Lever arch file, 75 mm spine",
+     "quantity": "20",
+     "unit_price": "4.56",
+     "amount": "91.2"
+    },
+    {
+     "description": "Adjustable monitor stand with cable tray, type B",
+     "quantity": "12",
+     "unit_price": "42.35",
+     "amount": "508.2"
+    },
+    {
+     "description": "Toner cartridge, black, high yield, ref. 2210",
+     "quantity": "3",
+     "unit_price": "91.63",
+     "amount": "274.89"
+    },
+    {
+     "description": "Toner cartridge, black, high yield, small",
+     "quantity": "3",
+     "unit_price": "122.37",
+     "amount": "367.11"
+    },
+    {
+     "description": "Lever arch file, 75 mm spine, type A",
+     "quantity": "5",
+     "unit_price": "4.16",
+     "amount": "20.8"
+    }
+   ],
+   "issues": [
+    {
+     "key": "b6056f0db694ef22",
+     "accepted": false,
+     "code": "currency_ambiguous",
+     "severity": "error",
+     "field": "currency",
+     "message": "The currency symbol is used by more than one currency.",
+     "expected": null,
+     "actual": "Subtotal $6,348.59"
+    }
+   ],
+   "corrections": [],
+   "sources": {
+    "invoice_number": {
+     "evidence": "RE2649362",
+     "page": 1,
+     "confidence": 0.91,
+     "grounded": true
+    },
+    "invoice_date": {
+     "evidence": "01/18/2026",
+     "page": 1,
+     "confidence": 0.91,
+     "grounded": true
+    },
+    "supplier_name": {
+     "evidence": "Thistlewick Office Supply Co.",
+     "page": 1,
+     "confidence": 0.91,
+     "grounded": true
+    },
+    "customer_name": {
+     "evidence": "Peregrine Dental Group",
+     "page": 1,
+     "confidence": 0.91,
+     "grounded": true
+    },
+    "currency": {
+     "evidence": "Subtotal $6,348.59",
+     "page": 2,
+     "confidence": 0.0,
+     "grounded": false
+    },
+    "subtotal": {
+     "evidence": "Subtotal $6,348.59",
+     "page": 2,
+     "confidence": 0.976,
+     "grounded": true
+    },
+    "tax": {
+     "evidence": "Sales tax 8.25% $523.76",
+     "page": 2,
+     "confidence": 0.976,
+     "grounded": true
+    },
+    "discount": {
+     "evidence": null,
+     "page": null,
+     "confidence": 0.0,
+     "grounded": false
+    },
+    "shipping": {
+     "evidence": null,
+     "page": null,
+     "confidence": 0.0,
+     "grounded": false
+    },
+    "total": {
+     "evidence": "Total $6,872.35",
+     "page": 2,
+     "confidence": 0.976,
+     "grounded": true
+    }
+   }
+  }
+ ]
+}

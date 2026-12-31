@@ -1,0 +1,1354 @@
+{
+ "id": "csv-dev-01",
+ "outcome": "completed",
+ "error_code": null,
+ "error_message": null,
+ "document": {
+  "id": "f960f0a8-c843-4596-a131-0d9ec4109030",
+  "filename": "csv-dev-01.csv",
+  "file_type": "csv",
+  "size_bytes": 1567,
+  "status": "completed",
+  "stage": "index",
+  "pages_total": 1,
+  "pages_done": 1,
+  "error_code": null,
+  "error_message": null,
+  "attempt": 1,
+  "failed_invoices": 0,
+  "llm_tokens": 0,
+  "llm_cost_usd": "0",
+  "created_at": "2026-12-31T07:01:11.515136Z",
+  "started_at": "2026-12-31T07:01:11.527860Z",
+  "finished_at": "2026-12-31T07:01:12.018873Z"
+ },
+ "history": [
+  {
+   "attempt": 1,
+   "stage": "read",
+   "status": "started",
+   "message": null,
+   "duration_ms": null,
+   "created_at": "2026-12-31T07:01:11.527933Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "read",
+   "status": "completed",
+   "message": "1 page",
+   "duration_ms": 7,
+   "created_at": "2026-12-31T07:01:11.534667Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "extract",
+   "status": "started",
+   "message": null,
+   "duration_ms": null,
+   "created_at": "2026-12-31T07:01:11.534705Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "extract",
+   "status": "completed",
+   "message": "13 invoices",
+   "duration_ms": 48,
+   "created_at": "2026-12-31T07:01:11.583187Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "validate",
+   "status": "started",
+   "message": null,
+   "duration_ms": null,
+   "created_at": "2026-12-31T07:01:11.583299Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "validate",
+   "status": "completed",
+   "message": "0 of 13 need review",
+   "duration_ms": 18,
+   "created_at": "2026-12-31T07:01:11.601677Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "index",
+   "status": "started",
+   "message": null,
+   "duration_ms": null,
+   "created_at": "2026-12-31T07:01:11.601712Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "index",
+   "status": "completed",
+   "message": "15 passages",
+   "duration_ms": 414,
+   "created_at": "2026-12-31T07:01:12.018810Z"
+  }
+ ],
+ "invoices": [
+  {
+   "id": "356e4473-528d-4205-afa8-9c6ba1d09e31",
+   "document_id": "f960f0a8-c843-4596-a131-0d9ec4109030",
+   "position": 0,
+   "page_start": 1,
+   "page_end": 1,
+   "invoice_number": "41962352",
+   "invoice_date": "2026-07-02",
+   "supplier_name": "Atelier Vaucresson SARL",
+   "customer_name": "Steinacker Logistik GmbH",
+   "currency": "EUR",
+   "subtotal": "3176.83",
+   "tax": "635.37",
+   "discount": null,
+   "shipping": null,
+   "total": "3812.2",
+   "needs_review": false,
+   "version": 2,
+   "model": null,
+   "corrected_fields": [],
+   "line_items": [],
+   "issues": [
+    {
+     "key": "f48985153231ac0a",
+     "accepted": false,
+     "code": "missing_line_items",
+     "severity": "warning",
+     "field": "line_items",
+     "message": "No line items were found.",
+     "expected": null,
+     "actual": null
+    }
+   ],
+   "corrections": [],
+   "sources": {
+    "invoice_number": {
+     "evidence": "41962352",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "invoice_date": {
+     "evidence": "2026-07-02",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "supplier_name": {
+     "evidence": "Atelier Vaucresson SARL",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "customer_name": {
+     "evidence": "Steinacker Logistik GmbH",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "currency": {
+     "evidence": "EUR",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "subtotal": {
+     "evidence": "3176.83",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "tax": {
+     "evidence": "635.37",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "discount": {
+     "evidence": null,
+     "page": null,
+     "confidence": 0.0,
+     "grounded": false
+    },
+    "shipping": {
+     "evidence": null,
+     "page": null,
+     "confidence": 0.0,
+     "grounded": false
+    },
+    "total": {
+     "evidence": "3812.20",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    }
+   }
+  },
+  {
+   "id": "abc7b8d7-3f9c-4706-ad80-4ad42d48c355",
+   "document_id": "f960f0a8-c843-4596-a131-0d9ec4109030",
+   "position": 1,
+   "page_start": 1,
+   "page_end": 1,
+   "invoice_number": "INV-095041",
+   "invoice_date": "2025-06-17",
+   "supplier_name": "Copperfen Electrical Wholesale Ltd",
+   "customer_name": "Hollin & Ashdown LLP",
+   "currency": "GBP",
+   "subtotal": "3779.7",
+   "tax": "755.94",
+   "discount": null,
+   "shipping": null,
+   "total": "4535.64",
+   "needs_review": false,
+   "version": 2,
+   "model": null,
+   "corrected_fields": [],
+   "line_items": [],
+   "issues": [
+    {
+     "key": "f48985153231ac0a",
+     "accepted": false,
+     "code": "missing_line_items",
+     "severity": "warning",
+     "field": "line_items",
+     "message": "No line items were found.",
+     "expected": null,
+     "actual": null
+    }
+   ],
+   "corrections": [],
+   "sources": {
+    "invoice_number": {
+     "evidence": "INV-095041",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "invoice_date": {
+     "evidence": "2025-06-17",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "supplier_name": {
+     "evidence": "Copperfen Electrical Wholesale Ltd",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "customer_name": {
+     "evidence": "Hollin & Ashdown LLP",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "currency": {
+     "evidence": "GBP",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "subtotal": {
+     "evidence": "3779.70",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "tax": {
+     "evidence": "755.94",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "discount": {
+     "evidence": null,
+     "page": null,
+     "confidence": 0.0,
+     "grounded": false
+    },
+    "shipping": {
+     "evidence": null,
+     "page": null,
+     "confidence": 0.0,
+     "grounded": false
+    },
+    "total": {
+     "evidence": "4535.64",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    }
+   }
+  },
+  {
+   "id": "f2899aaa-5eb9-407a-b4c3-9146a3dae2df",
+   "document_id": "f960f0a8-c843-4596-a131-0d9ec4109030",
+   "position": 2,
+   "page_start": 1,
+   "page_end": 1,
+   "invoice_number": "2025-30201",
+   "invoice_date": "2025-12-26",
+   "supplier_name": "Atelier Vaucresson SARL",
+   "customer_name": "Hollin & Ashdown LLP",
+   "currency": "EUR",
+   "subtotal": "1796.78",
+   "tax": "359.36",
+   "discount": null,
+   "shipping": null,
+   "total": "2156.14",
+   "needs_review": false,
+   "version": 2,
+   "model": null,
+   "corrected_fields": [],
+   "line_items": [],
+   "issues": [
+    {
+     "key": "f48985153231ac0a",
+     "accepted": false,
+     "code": "missing_line_items",
+     "severity": "warning",
+     "field": "line_items",
+     "message": "No line items were found.",
+     "expected": null,
+     "actual": null
+    }
+   ],
+   "corrections": [],
+   "sources": {
+    "invoice_number": {
+     "evidence": "2025-30201",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "invoice_date": {
+     "evidence": "2025-12-26",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "supplier_name": {
+     "evidence": "Atelier Vaucresson SARL",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "customer_name": {
+     "evidence": "Hollin & Ashdown LLP",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "currency": {
+     "evidence": "EUR",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "subtotal": {
+     "evidence": "1796.78",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "tax": {
+     "evidence": "359.36",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "discount": {
+     "evidence": null,
+     "page": null,
+     "confidence": 0.0,
+     "grounded": false
+    },
+    "shipping": {
+     "evidence": null,
+     "page": null,
+     "confidence": 0.0,
+     "grounded": false
+    },
+    "total": {
+     "evidence": "2156.14",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    }
+   }
+  },
+  {
+   "id": "f6e12d18-670a-4906-8a97-73c81351915b",
+   "document_id": "f960f0a8-c843-4596-a131-0d9ec4109030",
+   "position": 3,
+   "page_start": 1,
+   "page_end": 1,
+   "invoice_number": "7619/26-27",
+   "invoice_date": "2026-05-15",
+   "supplier_name": "Ostrand Facility Care AB",
+   "customer_name": "Hollin & Ashdown LLP",
+   "currency": "SEK",
+   "subtotal": "1601.25",
+   "tax": "400.31",
+   "discount": null,
+   "shipping": null,
+   "total": "2001.56",
+   "needs_review": false,
+   "version": 2,
+   "model": null,
+   "corrected_fields": [],
+   "line_items": [],
+   "issues": [
+    {
+     "key": "f48985153231ac0a",
+     "accepted": false,
+     "code": "missing_line_items",
+     "severity": "warning",
+     "field": "line_items",
+     "message": "No line items were found.",
+     "expected": null,
+     "actual": null
+    }
+   ],
+   "corrections": [],
+   "sources": {
+    "invoice_number": {
+     "evidence": "7619/26-27",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "invoice_date": {
+     "evidence": "2026-05-15",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "supplier_name": {
+     "evidence": "Ostrand Facility Care AB",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "customer_name": {
+     "evidence": "Hollin & Ashdown LLP",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "currency": {
+     "evidence": "SEK",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "subtotal": {
+     "evidence": "1601.25",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "tax": {
+     "evidence": "400.31",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "discount": {
+     "evidence": null,
+     "page": null,
+     "confidence": 0.0,
+     "grounded": false
+    },
+    "shipping": {
+     "evidence": null,
+     "page": null,
+     "confidence": 0.0,
+     "grounded": false
+    },
+    "total": {
+     "evidence": "2001.56",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    }
+   }
+  },
+  {
+   "id": "0591ec0e-9b6a-4eeb-babd-bd26ba553f7f",
+   "document_id": "f960f0a8-c843-4596-a131-0d9ec4109030",
+   "position": 4,
+   "page_start": 1,
+   "page_end": 1,
+   "invoice_number": "RE2683203",
+   "invoice_date": "2026-06-15",
+   "supplier_name": "Saltholm Catering ApS & Co",
+   "customer_name": "Osmund Kjeller Rederi AB",
+   "currency": "EUR",
+   "subtotal": "838.47",
+   "tax": "192.85",
+   "discount": null,
+   "shipping": null,
+   "total": "1031.32",
+   "needs_review": false,
+   "version": 2,
+   "model": null,
+   "corrected_fields": [],
+   "line_items": [],
+   "issues": [
+    {
+     "key": "f48985153231ac0a",
+     "accepted": false,
+     "code": "missing_line_items",
+     "severity": "warning",
+     "field": "line_items",
+     "message": "No line items were found.",
+     "expected": null,
+     "actual": null
+    }
+   ],
+   "corrections": [],
+   "sources": {
+    "invoice_number": {
+     "evidence": "RE2683203",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "invoice_date": {
+     "evidence": "2026-06-15",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "supplier_name": {
+     "evidence": "Saltholm Catering ApS & Co",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "customer_name": {
+     "evidence": "Osmund Kjeller Rederi AB",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "currency": {
+     "evidence": "EUR",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "subtotal": {
+     "evidence": "838.47",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "tax": {
+     "evidence": "192.85",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "discount": {
+     "evidence": null,
+     "page": null,
+     "confidence": 0.0,
+     "grounded": false
+    },
+    "shipping": {
+     "evidence": null,
+     "page": null,
+     "confidence": 0.0,
+     "grounded": false
+    },
+    "total": {
+     "evidence": "1031.32",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    }
+   }
+  },
+  {
+   "id": "0cf709fa-04c9-42a8-acde-7d8b6bdb84d5",
+   "document_id": "f960f0a8-c843-4596-a131-0d9ec4109030",
+   "position": 5,
+   "page_start": 1,
+   "page_end": 1,
+   "invoice_number": "INV-074154",
+   "invoice_date": "2026-02-24",
+   "supplier_name": "Atelier Vaucresson SARL",
+   "customer_name": "Osmund Kjeller Rederi AB",
+   "currency": "EUR",
+   "subtotal": "2834.26",
+   "tax": "566.85",
+   "discount": null,
+   "shipping": null,
+   "total": "3401.11",
+   "needs_review": false,
+   "version": 2,
+   "model": null,
+   "corrected_fields": [],
+   "line_items": [],
+   "issues": [
+    {
+     "key": "f48985153231ac0a",
+     "accepted": false,
+     "code": "missing_line_items",
+     "severity": "warning",
+     "field": "line_items",
+     "message": "No line items were found.",
+     "expected": null,
+     "actual": null
+    }
+   ],
+   "corrections": [],
+   "sources": {
+    "invoice_number": {
+     "evidence": "INV-074154",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "invoice_date": {
+     "evidence": "2026-02-24",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "supplier_name": {
+     "evidence": "Atelier Vaucresson SARL",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "customer_name": {
+     "evidence": "Osmund Kjeller Rederi AB",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "currency": {
+     "evidence": "EUR",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "subtotal": {
+     "evidence": "2834.26",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "tax": {
+     "evidence": "566.85",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "discount": {
+     "evidence": null,
+     "page": null,
+     "confidence": 0.0,
+     "grounded": false
+    },
+    "shipping": {
+     "evidence": null,
+     "page": null,
+     "confidence": 0.0,
+     "grounded": false
+    },
+    "total": {
+     "evidence": "3401.11",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    }
+   }
+  },
+  {
+   "id": "a9dddcf0-61cc-46aa-913e-90034249b276",
+   "document_id": "f960f0a8-c843-4596-a131-0d9ec4109030",
+   "position": 6,
+   "page_start": 1,
+   "page_end": 1,
+   "invoice_number": "RE2561760",
+   "invoice_date": "2025-02-20",
+   "supplier_name": "Quillmoor Digital Services LLC",
+   "customer_name": "Merrowdale School District",
+   "currency": "USD",
+   "subtotal": "2117.69",
+   "tax": "0",
+   "discount": null,
+   "shipping": null,
+   "total": "2117.69",
+   "needs_review": false,
+   "version": 2,
+   "model": null,
+   "corrected_fields": [],
+   "line_items": [],
+   "issues": [
+    {
+     "key": "f48985153231ac0a",
+     "accepted": false,
+     "code": "missing_line_items",
+     "severity": "warning",
+     "field": "line_items",
+     "message": "No line items were found.",
+     "expected": null,
+     "actual": null
+    }
+   ],
+   "corrections": [],
+   "sources": {
+    "invoice_number": {
+     "evidence": "RE2561760",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "invoice_date": {
+     "evidence": "2025-02-20",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "supplier_name": {
+     "evidence": "Quillmoor Digital Services LLC",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "customer_name": {
+     "evidence": "Merrowdale School District",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "currency": {
+     "evidence": "USD",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "subtotal": {
+     "evidence": "2117.69",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "tax": {
+     "evidence": "0.00",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "discount": {
+     "evidence": null,
+     "page": null,
+     "confidence": 0.0,
+     "grounded": false
+    },
+    "shipping": {
+     "evidence": null,
+     "page": null,
+     "confidence": 0.0,
+     "grounded": false
+    },
+    "total": {
+     "evidence": "2117.69",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    }
+   }
+  },
+  {
+   "id": "05c84d7f-6058-459f-a906-d903d5aea4b9",
+   "document_id": "f960f0a8-c843-4596-a131-0d9ec4109030",
+   "position": 7,
+   "page_start": 1,
+   "page_end": 1,
+   "invoice_number": "40623/26-27",
+   "invoice_date": "2026-07-04",
+   "supplier_name": "Quillmoor Digital Services LLC",
+   "customer_name": "Merrowdale School District",
+   "currency": "USD",
+   "subtotal": "3097.8",
+   "tax": "255.57",
+   "discount": null,
+   "shipping": null,
+   "total": "3353.37",
+   "needs_review": false,
+   "version": 2,
+   "model": null,
+   "corrected_fields": [],
+   "line_items": [],
+   "issues": [
+    {
+     "key": "f48985153231ac0a",
+     "accepted": false,
+     "code": "missing_line_items",
+     "severity": "warning",
+     "field": "line_items",
+     "message": "No line items were found.",
+     "expected": null,
+     "actual": null
+    }
+   ],
+   "corrections": [],
+   "sources": {
+    "invoice_number": {
+     "evidence": "40623/26-27",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "invoice_date": {
+     "evidence": "2026-07-04",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "supplier_name": {
+     "evidence": "Quillmoor Digital Services LLC",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "customer_name": {
+     "evidence": "Merrowdale School District",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "currency": {
+     "evidence": "USD",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "subtotal": {
+     "evidence": "3097.80",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "tax": {
+     "evidence": "255.57",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "discount": {
+     "evidence": null,
+     "page": null,
+     "confidence": 0.0,
+     "grounded": false
+    },
+    "shipping": {
+     "evidence": null,
+     "page": null,
+     "confidence": 0.0,
+     "grounded": false
+    },
+    "total": {
+     "evidence": "3353.37",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    }
+   }
+  },
+  {
+   "id": "3419719f-e91e-464c-8a56-aca8322f8961",
+   "document_id": "f960f0a8-c843-4596-a131-0d9ec4109030",
+   "position": 8,
+   "page_start": 1,
+   "page_end": 1,
+   "invoice_number": "INV-068920",
+   "invoice_date": "2025-03-27",
+   "supplier_name": "Ostrand Facility Care AB",
+   "customer_name": "Steinacker Logistik GmbH",
+   "currency": "SEK",
+   "subtotal": "306.95",
+   "tax": "76.74",
+   "discount": null,
+   "shipping": null,
+   "total": "383.69",
+   "needs_review": false,
+   "version": 2,
+   "model": null,
+   "corrected_fields": [],
+   "line_items": [],
+   "issues": [
+    {
+     "key": "f48985153231ac0a",
+     "accepted": false,
+     "code": "missing_line_items",
+     "severity": "warning",
+     "field": "line_items",
+     "message": "No line items were found.",
+     "expected": null,
+     "actual": null
+    }
+   ],
+   "corrections": [],
+   "sources": {
+    "invoice_number": {
+     "evidence": "INV-068920",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "invoice_date": {
+     "evidence": "2025-03-27",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "supplier_name": {
+     "evidence": "Ostrand Facility Care AB",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "customer_name": {
+     "evidence": "Steinacker Logistik GmbH",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "currency": {
+     "evidence": "SEK",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "subtotal": {
+     "evidence": "306.95",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "tax": {
+     "evidence": "76.74",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "discount": {
+     "evidence": null,
+     "page": null,
+     "confidence": 0.0,
+     "grounded": false
+    },
+    "shipping": {
+     "evidence": null,
+     "page": null,
+     "confidence": 0.0,
+     "grounded": false
+    },
+    "total": {
+     "evidence": "383.69",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    }
+   }
+  },
+  {
+   "id": "472c79ed-b2f3-4898-85e7-0c88db5a3085",
+   "document_id": "f960f0a8-c843-4596-a131-0d9ec4109030",
+   "position": 9,
+   "page_start": 1,
+   "page_end": 1,
+   "invoice_number": "INV-043505",
+   "invoice_date": "2026-08-22",
+   "supplier_name": "Brauhner & Söhne Werkzeugbau GmbH",
+   "customer_name": "Merrowdale School District",
+   "currency": "EUR",
+   "subtotal": "780.31",
+   "tax": "148.26",
+   "discount": null,
+   "shipping": null,
+   "total": "928.57",
+   "needs_review": false,
+   "version": 2,
+   "model": null,
+   "corrected_fields": [],
+   "line_items": [],
+   "issues": [
+    {
+     "key": "f48985153231ac0a",
+     "accepted": false,
+     "code": "missing_line_items",
+     "severity": "warning",
+     "field": "line_items",
+     "message": "No line items were found.",
+     "expected": null,
+     "actual": null
+    }
+   ],
+   "corrections": [],
+   "sources": {
+    "invoice_number": {
+     "evidence": "INV-043505",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "invoice_date": {
+     "evidence": "2026-08-22",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "supplier_name": {
+     "evidence": "Brauhner & Söhne Werkzeugbau GmbH",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "customer_name": {
+     "evidence": "Merrowdale School District",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "currency": {
+     "evidence": "EUR",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "subtotal": {
+     "evidence": "780.31",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "tax": {
+     "evidence": "148.26",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "discount": {
+     "evidence": null,
+     "page": null,
+     "confidence": 0.0,
+     "grounded": false
+    },
+    "shipping": {
+     "evidence": null,
+     "page": null,
+     "confidence": 0.0,
+     "grounded": false
+    },
+    "total": {
+     "evidence": "928.57",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    }
+   }
+  },
+  {
+   "id": "e3d9542f-fd53-41a7-adba-115b56ddda23",
+   "document_id": "f960f0a8-c843-4596-a131-0d9ec4109030",
+   "position": 10,
+   "page_start": 1,
+   "page_end": 1,
+   "invoice_number": "34621840",
+   "invoice_date": "2025-11-19",
+   "supplier_name": "Thistlewick Office Supply Co.",
+   "customer_name": "Osmund Kjeller Rederi AB",
+   "currency": "USD",
+   "subtotal": "948.28",
+   "tax": "0",
+   "discount": null,
+   "shipping": null,
+   "total": "948.28",
+   "needs_review": false,
+   "version": 2,
+   "model": null,
+   "corrected_fields": [],
+   "line_items": [],
+   "issues": [
+    {
+     "key": "f48985153231ac0a",
+     "accepted": false,
+     "code": "missing_line_items",
+     "severity": "warning",
+     "field": "line_items",
+     "message": "No line items were found.",
+     "expected": null,
+     "actual": null
+    }
+   ],
+   "corrections": [],
+   "sources": {
+    "invoice_number": {
+     "evidence": "34621840",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "invoice_date": {
+     "evidence": "2025-11-19",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "supplier_name": {
+     "evidence": "Thistlewick Office Supply Co.",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "customer_name": {
+     "evidence": "Osmund Kjeller Rederi AB",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "currency": {
+     "evidence": "USD",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "subtotal": {
+     "evidence": "948.28",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "tax": {
+     "evidence": "0.00",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "discount": {
+     "evidence": null,
+     "page": null,
+     "confidence": 0.0,
+     "grounded": false
+    },
+    "shipping": {
+     "evidence": null,
+     "page": null,
+     "confidence": 0.0,
+     "grounded": false
+    },
+    "total": {
+     "evidence": "948.28",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    }
+   }
+  },
+  {
+   "id": "a1929a4f-78bf-427f-8ff6-780152d6d147",
+   "document_id": "f960f0a8-c843-4596-a131-0d9ec4109030",
+   "position": 11,
+   "page_start": 1,
+   "page_end": 1,
+   "invoice_number": "INV-067930",
+   "invoice_date": "2026-03-16",
+   "supplier_name": "Saltholm Catering ApS & Co",
+   "customer_name": "Peregrine Dental Group",
+   "currency": "EUR",
+   "subtotal": "3258.64",
+   "tax": "749.49",
+   "discount": null,
+   "shipping": null,
+   "total": "4008.13",
+   "needs_review": false,
+   "version": 2,
+   "model": null,
+   "corrected_fields": [],
+   "line_items": [],
+   "issues": [
+    {
+     "key": "f48985153231ac0a",
+     "accepted": false,
+     "code": "missing_line_items",
+     "severity": "warning",
+     "field": "line_items",
+     "message": "No line items were found.",
+     "expected": null,
+     "actual": null
+    }
+   ],
+   "corrections": [],
+   "sources": {
+    "invoice_number": {
+     "evidence": "INV-067930",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "invoice_date": {
+     "evidence": "2026-03-16",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "supplier_name": {
+     "evidence": "Saltholm Catering ApS & Co",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "customer_name": {
+     "evidence": "Peregrine Dental Group",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "currency": {
+     "evidence": "EUR",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "subtotal": {
+     "evidence": "3258.64",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "tax": {
+     "evidence": "749.49",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "discount": {
+     "evidence": null,
+     "page": null,
+     "confidence": 0.0,
+     "grounded": false
+    },
+    "shipping": {
+     "evidence": null,
+     "page": null,
+     "confidence": 0.0,
+     "grounded": false
+    },
+    "total": {
+     "evidence": "4008.13",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    }
+   }
+  },
+  {
+   "id": "4406ec4d-cd7b-4cbc-92f6-f07ed9884db1",
+   "document_id": "f960f0a8-c843-4596-a131-0d9ec4109030",
+   "position": 12,
+   "page_start": 1,
+   "page_end": 1,
+   "invoice_number": "RE2580823",
+   "invoice_date": "2025-04-20",
+   "supplier_name": "Pinecrook Building Materials Inc.",
+   "customer_name": "Larkbridge Community Trust",
+   "currency": "CAD",
+   "subtotal": "3260.53",
+   "tax": "163.03",
+   "discount": null,
+   "shipping": null,
+   "total": "3423.56",
+   "needs_review": false,
+   "version": 2,
+   "model": null,
+   "corrected_fields": [],
+   "line_items": [],
+   "issues": [
+    {
+     "key": "f48985153231ac0a",
+     "accepted": false,
+     "code": "missing_line_items",
+     "severity": "warning",
+     "field": "line_items",
+     "message": "No line items were found.",
+     "expected": null,
+     "actual": null
+    }
+   ],
+   "corrections": [],
+   "sources": {
+    "invoice_number": {
+     "evidence": "RE2580823",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "invoice_date": {
+     "evidence": "2025-04-20",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "supplier_name": {
+     "evidence": "Pinecrook Building Materials Inc.",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "customer_name": {
+     "evidence": "Larkbridge Community Trust",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "currency": {
+     "evidence": "CAD",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "subtotal": {
+     "evidence": "3260.53",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "tax": {
+     "evidence": "163.03",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "discount": {
+     "evidence": null,
+     "page": null,
+     "confidence": 0.0,
+     "grounded": false
+    },
+    "shipping": {
+     "evidence": null,
+     "page": null,
+     "confidence": 0.0,
+     "grounded": false
+    },
+    "total": {
+     "evidence": "3423.56",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    }
+   }
+  }
+ ]
+}

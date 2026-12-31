@@ -1,0 +1,323 @@
+{
+ "id": "png-test-03",
+ "outcome": "needs_review",
+ "error_code": null,
+ "error_message": null,
+ "document": {
+  "id": "ef0b25d6-9028-48ab-88bb-954015c10f3d",
+  "filename": "png-test-03.png",
+  "file_type": "png",
+  "size_bytes": 443916,
+  "status": "needs_review",
+  "stage": "index",
+  "pages_total": 1,
+  "pages_done": 1,
+  "error_code": null,
+  "error_message": null,
+  "attempt": 1,
+  "failed_invoices": 0,
+  "llm_tokens": 7758,
+  "llm_cost_usd": "0.00192",
+  "created_at": "2026-12-31T07:03:27.082529Z",
+  "started_at": "2026-12-31T07:03:27.092517Z",
+  "finished_at": "2026-12-31T07:03:51.900858Z"
+ },
+ "history": [
+  {
+   "attempt": 1,
+   "stage": "read",
+   "status": "started",
+   "message": null,
+   "duration_ms": null,
+   "created_at": "2026-12-31T07:03:27.092666Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "read",
+   "status": "completed",
+   "message": "1 page, 1 by OCR",
+   "duration_ms": 11672,
+   "created_at": "2026-12-31T07:03:38.764212Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "extract",
+   "status": "started",
+   "message": null,
+   "duration_ms": null,
+   "created_at": "2026-12-31T07:03:38.764383Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "extract",
+   "status": "completed",
+   "message": "1 invoice",
+   "duration_ms": 13012,
+   "created_at": "2026-12-31T07:03:51.775964Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "validate",
+   "status": "started",
+   "message": null,
+   "duration_ms": null,
+   "created_at": "2026-12-31T07:03:51.776057Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "validate",
+   "status": "completed",
+   "message": "1 of 1 need review",
+   "duration_ms": 10,
+   "created_at": "2026-12-31T07:03:51.786242Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "index",
+   "status": "started",
+   "message": null,
+   "duration_ms": null,
+   "created_at": "2026-12-31T07:03:51.786278Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "index",
+   "status": "completed",
+   "message": "3 passages",
+   "duration_ms": 113,
+   "created_at": "2026-12-31T07:03:51.900828Z"
+  }
+ ],
+ "invoices": [
+  {
+   "id": "fca91a44-07f9-435c-b7de-3e2f6957bf7f",
+   "document_id": "ef0b25d6-9028-48ab-88bb-954015c10f3d",
+   "position": 0,
+   "page_start": 1,
+   "page_end": 1,
+   "invoice_number": "57774/25-26",
+   "invoice_date": "2025-04-03",
+   "supplier_name": "Tallgrass Lumber & Stone",
+   "customer_name": null,
+   "currency": null,
+   "subtotal": "5731.51",
+   "tax": "472.85",
+   "discount": null,
+   "shipping": null,
+   "total": "6204.36",
+   "needs_review": true,
+   "version": 1,
+   "model": "anthropic/claude-haiku-5.5",
+   "corrected_fields": [],
+   "line_items": [
+    {
+     "description": "Mineral wool insulation 100 mm, type B",
+     "quantity": "3",
+     "unit_price": "36.41",
+     "amount": null
+    },
+    {
+     "description": "Portland cement, 25 kg bag, ref. 2210",
+     "quantity": "48",
+     "unit_price": "9.49",
+     "amount": "455.52"
+    },
+    {
+     "description": "Washed gravel 10-20 mm, grade 2",
+     "quantity": "5.5",
+     "unit_price": "40.65",
+     "amount": "223.58"
+    },
+    {
+     "description": "Mini excavator hire with operator",
+     "quantity": "4",
+     "unit_price": "415.73",
+     "amount": "1662.92"
+    },
+    {
+     "description": "Mini excavator hire with operator, week 16",
+     "quantity": "4",
+     "unit_price": "347.67",
+     "amount": "1390.68"
+    },
+    {
+     "description": "Framing timber 2x4, 8 ft, small",
+     "quantity": "6",
+     "unit_price": "8.51",
+     "amount": "51.06"
+    },
+    {
+     "description": "Mini excavator hire with operator, week 21",
+     "quantity": "4",
+     "unit_price": "459.63",
+     "amount": "1838.52"
+    }
+   ],
+   "issues": [
+    {
+     "key": "37e0bf5a3857780e",
+     "accepted": false,
+     "code": "missing_field",
+     "severity": "warning",
+     "field": "customer_name",
+     "message": "Customer name is missing.",
+     "expected": null,
+     "actual": null
+    },
+    {
+     "key": "9014c28c50907ed1",
+     "accepted": false,
+     "code": "currency_ambiguous",
+     "severity": "error",
+     "field": "currency",
+     "message": "The currency symbol is used by more than one currency.",
+     "expected": null,
+     "actual": "$5,731.51"
+    },
+    {
+     "key": "0bb3a1bac840879c",
+     "accepted": false,
+     "code": "ungrounded_value",
+     "severity": "warning",
+     "field": "invoice_number",
+     "message": "Invoice number could not be confirmed against the document text.",
+     "expected": null,
+     "actual": null
+    },
+    {
+     "key": "919ab111eb674405",
+     "accepted": false,
+     "code": "ungrounded_value",
+     "severity": "warning",
+     "field": "invoice_date",
+     "message": "Invoice date could not be confirmed against the document text.",
+     "expected": null,
+     "actual": null
+    },
+    {
+     "key": "7ee98d22e2937898",
+     "accepted": false,
+     "code": "ungrounded_value",
+     "severity": "warning",
+     "field": "supplier_name",
+     "message": "Supplier name could not be confirmed against the document text.",
+     "expected": null,
+     "actual": null
+    },
+    {
+     "key": "fb37b73468ae8848",
+     "accepted": false,
+     "code": "ungrounded_value",
+     "severity": "warning",
+     "field": "subtotal",
+     "message": "Subtotal could not be confirmed against the document text.",
+     "expected": null,
+     "actual": null
+    },
+    {
+     "key": "fb926be772d79291",
+     "accepted": false,
+     "code": "ungrounded_value",
+     "severity": "warning",
+     "field": "tax",
+     "message": "Tax could not be confirmed against the document text.",
+     "expected": null,
+     "actual": null
+    },
+    {
+     "key": "aa71b7ac0cf3ce97",
+     "accepted": false,
+     "code": "ungrounded_value",
+     "severity": "warning",
+     "field": "total",
+     "message": "Total could not be confirmed against the document text.",
+     "expected": null,
+     "actual": null
+    },
+    {
+     "key": "e1bc6e7c687e10b3",
+     "accepted": false,
+     "code": "ungrounded_line_items",
+     "severity": "warning",
+     "field": "line_items",
+     "message": "Line items could not be confirmed against the document text: 1, 2, 3, 4, 5, 6, 7.",
+     "expected": null,
+     "actual": null
+    },
+    {
+     "key": "4d2b1a5363b26962",
+     "accepted": false,
+     "code": "missing_line_amount",
+     "severity": "warning",
+     "field": "line_items",
+     "message": "Line 1: the amount is missing.",
+     "expected": null,
+     "actual": null
+    }
+   ],
+   "corrections": [],
+   "sources": {
+    "invoice_number": {
+     "evidence": "Inv. No. 57774/25-26",
+     "page": 1,
+     "confidence": 0.6,
+     "grounded": false
+    },
+    "invoice_date": {
+     "evidence": "April 3, 2025",
+     "page": 1,
+     "confidence": 0.7,
+     "grounded": false
+    },
+    "supplier_name": {
+     "evidence": "Tallgrass Lumber & Stone",
+     "page": 1,
+     "confidence": 0.6,
+     "grounded": false
+    },
+    "customer_name": {
+     "evidence": null,
+     "page": null,
+     "confidence": 0.0,
+     "grounded": false
+    },
+    "currency": {
+     "evidence": "$5,731.51",
+     "page": 1,
+     "confidence": 0.0,
+     "grounded": false
+    },
+    "subtotal": {
+     "evidence": "$5,731.51",
+     "page": 1,
+     "confidence": 0.7,
+     "grounded": false
+    },
+    "tax": {
+     "evidence": "$472.85",
+     "page": 1,
+     "confidence": 0.6,
+     "grounded": false
+    },
+    "discount": {
+     "evidence": null,
+     "page": null,
+     "confidence": 0.0,
+     "grounded": false
+    },
+    "shipping": {
+     "evidence": null,
+     "page": null,
+     "confidence": 0.0,
+     "grounded": false
+    },
+    "total": {
+     "evidence": "$6,204.36",
+     "page": 1,
+     "confidence": 0.7,
+     "grounded": false
+    }
+   }
+  }
+ ]
+}

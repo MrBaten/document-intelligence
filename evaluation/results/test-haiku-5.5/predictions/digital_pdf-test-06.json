@@ -1,0 +1,411 @@
+{
+ "id": "digital_pdf-test-06",
+ "outcome": "needs_review",
+ "error_code": null,
+ "error_message": null,
+ "document": {
+  "id": "3562458b-cef5-4029-9055-b97913e0a4a4",
+  "filename": "digital_pdf-test-06.pdf",
+  "file_type": "pdf",
+  "size_bytes": 4512,
+  "status": "needs_review",
+  "stage": "index",
+  "pages_total": 2,
+  "pages_done": 2,
+  "error_code": null,
+  "error_message": null,
+  "attempt": 1,
+  "failed_invoices": 0,
+  "llm_tokens": 8682,
+  "llm_cost_usd": "0.002764",
+  "created_at": "2026-12-31T07:01:34.477794Z",
+  "started_at": "2026-12-31T07:01:34.796910Z",
+  "finished_at": "2026-12-31T07:01:50.578800Z"
+ },
+ "history": [
+  {
+   "attempt": 1,
+   "stage": "read",
+   "status": "started",
+   "message": null,
+   "duration_ms": null,
+   "created_at": "2026-12-31T07:01:34.797161Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "read",
+   "status": "completed",
+   "message": "2 pages",
+   "duration_ms": 150,
+   "created_at": "2026-12-31T07:01:34.947306Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "extract",
+   "status": "started",
+   "message": null,
+   "duration_ms": null,
+   "created_at": "2026-12-31T07:01:34.947467Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "extract",
+   "status": "completed",
+   "message": "1 invoice",
+   "duration_ms": 15446,
+   "created_at": "2026-12-31T07:01:50.393151Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "validate",
+   "status": "started",
+   "message": null,
+   "duration_ms": null,
+   "created_at": "2026-12-31T07:01:50.393203Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "validate",
+   "status": "completed",
+   "message": "1 of 1 need review",
+   "duration_ms": 32,
+   "created_at": "2026-12-31T07:01:50.425486Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "index",
+   "status": "started",
+   "message": null,
+   "duration_ms": null,
+   "created_at": "2026-12-31T07:01:50.425532Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "index",
+   "status": "completed",
+   "message": "6 passages",
+   "duration_ms": 149,
+   "created_at": "2026-12-31T07:01:50.578762Z"
+  }
+ ],
+ "invoices": [
+  {
+   "id": "5654fd2e-79de-47d9-bffe-786d2453858a",
+   "document_id": "3562458b-cef5-4029-9055-b97913e0a4a4",
+   "position": 0,
+   "page_start": 1,
+   "page_end": 2,
+   "invoice_number": null,
+   "invoice_date": "2025-04-06",
+   "supplier_name": "Hexapine Software, Inc.",
+   "customer_name": "Strandvliet Architecten B.V.",
+   "currency": null,
+   "subtotal": "43265.38",
+   "tax": "3570.81",
+   "discount": null,
+   "shipping": "17.14",
+   "total": "46853.33",
+   "needs_review": true,
+   "version": 1,
+   "model": "anthropic/claude-haiku-5.5",
+   "corrected_fields": [],
+   "line_items": [
+    {
+     "description": "Cloud storage, 1 TB block, type B",
+     "quantity": "12",
+     "unit_price": "25.5",
+     "amount": "306"
+    },
+    {
+     "description": "Firewall review and written report, week 20",
+     "quantity": "1",
+     "unit_price": "155.88",
+     "amount": "155.88"
+    },
+    {
+     "description": "Managed backup, per server and month, week 15",
+     "quantity": "5",
+     "unit_price": "43.28",
+     "amount": "216.4"
+    },
+    {
+     "description": "Support plan, business hours, week 19",
+     "quantity": "3",
+     "unit_price": "503.53",
+     "amount": "1510.59"
+    },
+    {
+     "description": "Cloud storage, 1 TB block, recycled",
+     "quantity": "5",
+     "unit_price": "20.96",
+     "amount": "104.8"
+    },
+    {
+     "description": "Firewall review and written report, week 15",
+     "quantity": "8",
+     "unit_price": "114.72",
+     "amount": "917.76"
+    },
+    {
+     "description": "Firewall review and written report, week 19",
+     "quantity": "13.75",
+     "unit_price": "125.1",
+     "amount": "1720.13"
+    },
+    {
+     "description": "Support plan, business hours, week 20",
+     "quantity": "4",
+     "unit_price": "406.93",
+     "amount": "1627.72"
+    },
+    {
+     "description": "Single sign-on configuration",
+     "quantity": "4",
+     "unit_price": "134.13",
+     "amount": "536.52"
+    },
+    {
+     "description": "Senior developer time, week 15",
+     "quantity": "37",
+     "unit_price": "152.23",
+     "amount": "5632.51"
+    },
+    {
+     "description": "Support plan, business hours",
+     "quantity": "2",
+     "unit_price": "259.08",
+     "amount": "518.16"
+    },
+    {
+     "description": "Cloud storage, 1 TB block",
+     "quantity": "2",
+     "unit_price": "24.03",
+     "amount": "48.06"
+    },
+    {
+     "description": "Cloud storage, 1 TB block, type A",
+     "quantity": "6",
+     "unit_price": "37.96",
+     "amount": "227.76"
+    },
+    {
+     "description": "Support plan, business hours, week 16",
+     "quantity": "4",
+     "unit_price": "605.42",
+     "amount": "2421.68"
+    },
+    {
+     "description": "Support plan, business hours, week 21",
+     "quantity": "1",
+     "unit_price": "363.93",
+     "amount": "363.93"
+    },
+    {
+     "description": "Support plan, business hours, week 18",
+     "quantity": "1",
+     "unit_price": "220.35",
+     "amount": "220.35"
+    },
+    {
+     "description": "Single sign-on configuration, week 15",
+     "quantity": "15.5",
+     "unit_price": "130.48",
+     "amount": "2022.44"
+    },
+    {
+     "description": "Cloud storage, 1 TB block, large",
+     "quantity": "20",
+     "unit_price": "26.71",
+     "amount": "534.2"
+    },
+    {
+     "description": "Cloud storage, 1 TB block, grade 2",
+     "quantity": "3",
+     "unit_price": "36.59",
+     "amount": "109.77"
+    },
+    {
+     "description": "Support plan, business hours, week 15",
+     "quantity": "2",
+     "unit_price": "190.82",
+     "amount": "381.64"
+    },
+    {
+     "description": "Firewall review and written report, week 17",
+     "quantity": "4.5",
+     "unit_price": "166.21",
+     "amount": "747.95"
+    },
+    {
+     "description": "Firewall review and written report, week 16",
+     "quantity": "25.5",
+     "unit_price": "151.25",
+     "amount": "3856.88"
+    },
+    {
+     "description": "Managed backup, per server and month, week 17",
+     "quantity": "5",
+     "unit_price": "39.22",
+     "amount": "196.1"
+    },
+    {
+     "description": "Senior developer time, week 20",
+     "quantity": "14.5",
+     "unit_price": "144.28",
+     "amount": "2092.06"
+    },
+    {
+     "description": "Single sign-on configuration, week 20",
+     "quantity": "4.75",
+     "unit_price": "91.95",
+     "amount": "436.76"
+    },
+    {
+     "description": "Single sign-on configuration, week 14",
+     "quantity": "33",
+     "unit_price": "112.93",
+     "amount": "3726.69"
+    },
+    {
+     "description": "Senior developer time",
+     "quantity": "20.5",
+     "unit_price": "110.42",
+     "amount": "2263.61"
+    },
+    {
+     "description": "Support plan, business hours, week 17",
+     "quantity": "1",
+     "unit_price": "637.54",
+     "amount": "637.54"
+    },
+    {
+     "description": "Single sign-on configuration, week 21",
+     "quantity": "33.25",
+     "unit_price": "134.77",
+     "amount": "4481.1"
+    },
+    {
+     "description": "Cloud storage, 1 TB block, ref. 4875",
+     "quantity": "6",
+     "unit_price": "25.64",
+     "amount": "153.84"
+    },
+    {
+     "description": "Managed backup, per server and month, week 14",
+     "quantity": "2",
+     "unit_price": "79.83",
+     "amount": "159.66"
+    },
+    {
+     "description": "Managed backup, per server and month, week 21",
+     "quantity": "1",
+     "unit_price": "39.81",
+     "amount": "39.81"
+    },
+    {
+     "description": "Managed backup, per server and month, week 20",
+     "quantity": "2",
+     "unit_price": "69.34",
+     "amount": "138.68"
+    },
+    {
+     "description": "Managed backup, per server and month, week 16",
+     "quantity": "6",
+     "unit_price": "82.4",
+     "amount": "494.4"
+    },
+    {
+     "description": "Senior developer time, week 21",
+     "quantity": "40",
+     "unit_price": "106.6",
+     "amount": "4264"
+    }
+   ],
+   "issues": [
+    {
+     "key": "9722ae051a92705c",
+     "accepted": false,
+     "code": "missing_field",
+     "severity": "error",
+     "field": "invoice_number",
+     "message": "Invoice number is missing.",
+     "expected": null,
+     "actual": null
+    },
+    {
+     "key": "ef5adefb428ed4fd",
+     "accepted": false,
+     "code": "currency_ambiguous",
+     "severity": "error",
+     "field": "currency",
+     "message": "The currency symbol is used by more than one currency.",
+     "expected": null,
+     "actual": "Total before tax $43,265.38"
+    }
+   ],
+   "corrections": [],
+   "sources": {
+    "invoice_number": {
+     "evidence": null,
+     "page": null,
+     "confidence": 0.0,
+     "grounded": false
+    },
+    "invoice_date": {
+     "evidence": "Dated April 6,2025",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "supplier_name": {
+     "evidence": "Hexapine Software, Inc.",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "customer_name": {
+     "evidence": "Invoiced to Strandvliet Architecten B.V.",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "currency": {
+     "evidence": "Total before tax $43,265.38",
+     "page": 2,
+     "confidence": 0.0,
+     "grounded": false
+    },
+    "subtotal": {
+     "evidence": "Total before tax $43,265.38",
+     "page": 2,
+     "confidence": 0.995,
+     "grounded": true
+    },
+    "tax": {
+     "evidence": "Sales tax 8.25% $3,570.81",
+     "page": 2,
+     "confidence": 0.995,
+     "grounded": true
+    },
+    "discount": {
+     "evidence": null,
+     "page": null,
+     "confidence": 0.0,
+     "grounded": false
+    },
+    "shipping": {
+     "evidence": "Shipping $17.14",
+     "page": 2,
+     "confidence": 0.995,
+     "grounded": true
+    },
+    "total": {
+     "evidence": "Amount payable $46,853.33",
+     "page": 2,
+     "confidence": 0.995,
+     "grounded": true
+    }
+   }
+  }
+ ]
+}

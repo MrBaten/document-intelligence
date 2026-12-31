@@ -1,0 +1,253 @@
+{
+ "id": "scanned_pdf-test-07",
+ "outcome": "needs_review",
+ "error_code": null,
+ "error_message": null,
+ "document": {
+  "id": "332c299c-9238-4415-8aa8-9c205a9f049c",
+  "filename": "scanned_pdf-test-07.pdf",
+  "file_type": "pdf",
+  "size_bytes": 110285,
+  "status": "needs_review",
+  "stage": "index",
+  "pages_total": 1,
+  "pages_done": 1,
+  "error_code": null,
+  "error_message": null,
+  "attempt": 1,
+  "failed_invoices": 0,
+  "llm_tokens": 7449,
+  "llm_cost_usd": "0.001136",
+  "created_at": "2026-12-31T07:02:13.487639Z",
+  "started_at": "2026-12-31T07:02:13.506307Z",
+  "finished_at": "2026-12-31T07:02:20.434297Z"
+ },
+ "history": [
+  {
+   "attempt": 1,
+   "stage": "read",
+   "status": "started",
+   "message": null,
+   "duration_ms": null,
+   "created_at": "2026-12-31T07:02:13.506341Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "read",
+   "status": "completed",
+   "message": "1 page, 1 by OCR",
+   "duration_ms": 1870,
+   "created_at": "2026-12-31T07:02:15.376555Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "extract",
+   "status": "started",
+   "message": null,
+   "duration_ms": null,
+   "created_at": "2026-12-31T07:02:15.376837Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "extract",
+   "status": "completed",
+   "message": "1 invoice",
+   "duration_ms": 4951,
+   "created_at": "2026-12-31T07:02:20.328296Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "validate",
+   "status": "started",
+   "message": null,
+   "duration_ms": null,
+   "created_at": "2026-12-31T07:02:20.328399Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "validate",
+   "status": "completed",
+   "message": "1 of 1 need review",
+   "duration_ms": 12,
+   "created_at": "2026-12-31T07:02:20.340330Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "index",
+   "status": "started",
+   "message": null,
+   "duration_ms": null,
+   "created_at": "2026-12-31T07:02:20.340364Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "index",
+   "status": "completed",
+   "message": "3 passages",
+   "duration_ms": 92,
+   "created_at": "2026-12-31T07:02:20.434260Z"
+  }
+ ],
+ "invoices": [
+  {
+   "id": "b23e3d24-749e-4e5d-b106-2c431adb5753",
+   "document_id": "332c299c-9238-4415-8aa8-9c205a9f049c",
+   "position": 0,
+   "page_start": 1,
+   "page_end": 1,
+   "invoice_number": "INV-029814",
+   "invoice_date": "2026-07-27",
+   "supplier_name": "O'Dwyer-Quill Medical Supplies",
+   "customer_name": "Møllebakken Eiendom AB",
+   "currency": "EUR",
+   "subtotal": null,
+   "tax": null,
+   "discount": "157.3",
+   "shipping": null,
+   "total": "1808.96",
+   "needs_review": true,
+   "version": 1,
+   "model": "anthropic/claude-haiku-5.5",
+   "corrected_fields": [],
+   "line_items": [
+    {
+     "description": "Aneroid blood pressure monitor, small",
+     "quantity": "12",
+     "unit_price": "42.85",
+     "amount": "514.2"
+    },
+    {
+     "description": "Sterile gauze swabs 10 x 10 cm, ref. 4875",
+     "quantity": "6",
+     "unit_price": "4.86",
+     "amount": "29.16"
+    },
+    {
+     "description": "Examination couch roll, 50 m, small",
+     "quantity": "12",
+     "unit_price": "7.59",
+     "amount": "91.08"
+    },
+    {
+     "description": "Digital thermometer, flexible tip, large",
+     "quantity": "12",
+     "unit_price": "8.94",
+     "amount": "107.28"
+    },
+    {
+     "description": "Digital thermometer, flexible tip, grade 2",
+     "quantity": "48",
+     "unit_price": "14.48",
+     "amount": "695.04"
+    },
+    {
+     "description": "Nitrile gloves, size M, box of 100",
+     "quantity": "25",
+     "unit_price": "13.67",
+     "amount": "341.75"
+    },
+    {
+     "description": "Sharps container 5 l, large",
+     "quantity": "25",
+     "unit_price": "7.51",
+     "amount": "187.75"
+    }
+   ],
+   "issues": [
+    {
+     "key": "8bb8b8628e05946e",
+     "accepted": false,
+     "code": "missing_field",
+     "severity": "warning",
+     "field": "subtotal",
+     "message": "Subtotal is missing.",
+     "expected": null,
+     "actual": null
+    },
+    {
+     "key": "c6c1a0048c1d0f9c",
+     "accepted": false,
+     "code": "missing_field",
+     "severity": "warning",
+     "field": "tax",
+     "message": "Tax is missing.",
+     "expected": null,
+     "actual": null
+    },
+    {
+     "key": "55462dd457bc4338",
+     "accepted": false,
+     "code": "ungrounded_value",
+     "severity": "warning",
+     "field": "customer_name",
+     "message": "Customer name could not be confirmed against the document text.",
+     "expected": null,
+     "actual": null
+    }
+   ],
+   "corrections": [],
+   "sources": {
+    "invoice_number": {
+     "evidence": "Inv. No.: INV-029814",
+     "page": 1,
+     "confidence": 0.917,
+     "grounded": true
+    },
+    "invoice_date": {
+     "evidence": "Invoice date: 27 July 2026",
+     "page": 1,
+     "confidence": 0.917,
+     "grounded": true
+    },
+    "supplier_name": {
+     "evidence": "O'Dwyer-Quill Medical Supplies",
+     "page": 1,
+     "confidence": 0.917,
+     "grounded": true
+    },
+    "customer_name": {
+     "evidence": "Billed to Møllebakken Eiendom AB",
+     "page": 1,
+     "confidence": 0.375,
+     "grounded": false
+    },
+    "currency": {
+     "evidence": "Total payable €1,808.96",
+     "page": 1,
+     "confidence": 0.917,
+     "grounded": true
+    },
+    "subtotal": {
+     "evidence": null,
+     "page": null,
+     "confidence": 0.0,
+     "grounded": false
+    },
+    "tax": {
+     "evidence": null,
+     "page": null,
+     "confidence": 0.0,
+     "grounded": false
+    },
+    "discount": {
+     "evidence": "Discount -€157.30",
+     "page": 1,
+     "confidence": 0.959,
+     "grounded": true
+    },
+    "shipping": {
+     "evidence": null,
+     "page": null,
+     "confidence": 0.0,
+     "grounded": false
+    },
+    "total": {
+     "evidence": "Total payable €1,808.96",
+     "page": 1,
+     "confidence": 0.959,
+     "grounded": true
+    }
+   }
+  }
+ ]
+}

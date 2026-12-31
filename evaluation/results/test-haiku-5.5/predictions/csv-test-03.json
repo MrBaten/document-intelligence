@@ -1,0 +1,1056 @@
+{
+ "id": "csv-test-03",
+ "outcome": "needs_review",
+ "error_code": null,
+ "error_message": null,
+ "document": {
+  "id": "f9d0994f-733a-4caa-8b11-23d92833051d",
+  "filename": "csv-test-03.csv",
+  "file_type": "csv",
+  "size_bytes": 1163,
+  "status": "needs_review",
+  "stage": "index",
+  "pages_total": 1,
+  "pages_done": 1,
+  "error_code": null,
+  "error_message": null,
+  "attempt": 1,
+  "failed_invoices": 0,
+  "llm_tokens": 1127,
+  "llm_cost_usd": "0.00019",
+  "created_at": "2026-12-31T07:04:01.579511Z",
+  "started_at": "2026-12-31T07:04:01.593358Z",
+  "finished_at": "2026-12-31T07:04:04.047350Z"
+ },
+ "history": [
+  {
+   "attempt": 1,
+   "stage": "read",
+   "status": "started",
+   "message": null,
+   "duration_ms": null,
+   "created_at": "2026-12-31T07:04:01.593472Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "read",
+   "status": "completed",
+   "message": "1 page",
+   "duration_ms": 10,
+   "created_at": "2026-12-31T07:04:01.603538Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "extract",
+   "status": "started",
+   "message": null,
+   "duration_ms": null,
+   "created_at": "2026-12-31T07:04:01.603590Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "extract",
+   "status": "completed",
+   "message": "9 invoices",
+   "duration_ms": 2002,
+   "created_at": "2026-12-31T07:04:03.605859Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "validate",
+   "status": "started",
+   "message": null,
+   "duration_ms": null,
+   "created_at": "2026-12-31T07:04:03.605914Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "validate",
+   "status": "completed",
+   "message": "9 of 9 need review",
+   "duration_ms": 17,
+   "created_at": "2026-12-31T07:04:03.622731Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "index",
+   "status": "started",
+   "message": null,
+   "duration_ms": null,
+   "created_at": "2026-12-31T07:04:03.622776Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "index",
+   "status": "completed",
+   "message": "10 passages",
+   "duration_ms": 420,
+   "created_at": "2026-12-31T07:04:04.047310Z"
+  }
+ ],
+ "invoices": [
+  {
+   "id": "d07baf70-a114-4776-afb0-ae87ca3ed3a4",
+   "document_id": "f9d0994f-733a-4caa-8b11-23d92833051d",
+   "position": 0,
+   "page_start": 1,
+   "page_end": 1,
+   "invoice_number": "FD-79861",
+   "invoice_date": "2026-04-20",
+   "supplier_name": "Drossel Präzisionsteile KG",
+   "customer_name": "Kestrel Point Marina",
+   "currency": "EUR",
+   "subtotal": "3303.11",
+   "tax": "627.59",
+   "discount": null,
+   "shipping": null,
+   "total": null,
+   "needs_review": true,
+   "version": 1,
+   "model": "anthropic/claude-haiku-5.5",
+   "corrected_fields": [],
+   "line_items": [],
+   "issues": [
+    {
+     "key": "f4a2b07a25ff5828",
+     "accepted": false,
+     "code": "missing_field",
+     "severity": "error",
+     "field": "total",
+     "message": "Total is missing.",
+     "expected": null,
+     "actual": null
+    },
+    {
+     "key": "f48985153231ac0a",
+     "accepted": false,
+     "code": "missing_line_items",
+     "severity": "warning",
+     "field": "line_items",
+     "message": "No line items were found.",
+     "expected": null,
+     "actual": null
+    }
+   ],
+   "corrections": [],
+   "sources": {
+    "invoice_number": {
+     "evidence": "FD-79861",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "invoice_date": {
+     "evidence": "20.04.2026",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "supplier_name": {
+     "evidence": "Drossel Präzisionsteile KG",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "customer_name": {
+     "evidence": "Kestrel Point Marina",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "currency": {
+     "evidence": "EUR",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "subtotal": {
+     "evidence": "3.303,11",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "tax": {
+     "evidence": "627,59",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "discount": {
+     "evidence": null,
+     "page": null,
+     "confidence": 0.0,
+     "grounded": false
+    },
+    "shipping": {
+     "evidence": null,
+     "page": null,
+     "confidence": 0.0,
+     "grounded": false
+    },
+    "total": {
+     "evidence": null,
+     "page": null,
+     "confidence": 0.0,
+     "grounded": false
+    }
+   }
+  },
+  {
+   "id": "50772110-07c7-4e48-b5ed-44df51633ab9",
+   "document_id": "f9d0994f-733a-4caa-8b11-23d92833051d",
+   "position": 1,
+   "page_start": 1,
+   "page_end": 1,
+   "invoice_number": "FB-6325",
+   "invoice_date": "2026-08-20",
+   "supplier_name": "Kaveri Loomworks Private Limited",
+   "customer_name": "Ashgrove & Tarrant Solicitors",
+   "currency": "INR",
+   "subtotal": "5982.96",
+   "tax": "1076.93",
+   "discount": null,
+   "shipping": null,
+   "total": null,
+   "needs_review": true,
+   "version": 1,
+   "model": "anthropic/claude-haiku-5.5",
+   "corrected_fields": [],
+   "line_items": [],
+   "issues": [
+    {
+     "key": "f4a2b07a25ff5828",
+     "accepted": false,
+     "code": "missing_field",
+     "severity": "error",
+     "field": "total",
+     "message": "Total is missing.",
+     "expected": null,
+     "actual": null
+    },
+    {
+     "key": "f48985153231ac0a",
+     "accepted": false,
+     "code": "missing_line_items",
+     "severity": "warning",
+     "field": "line_items",
+     "message": "No line items were found.",
+     "expected": null,
+     "actual": null
+    }
+   ],
+   "corrections": [],
+   "sources": {
+    "invoice_number": {
+     "evidence": "FB-6325",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "invoice_date": {
+     "evidence": "20.08.2026",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "supplier_name": {
+     "evidence": "Kaveri Loomworks Private Limited",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "customer_name": {
+     "evidence": "Ashgrove & Tarrant Solicitors",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "currency": {
+     "evidence": "INR",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "subtotal": {
+     "evidence": "5.982,96",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "tax": {
+     "evidence": "1.076,93",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "discount": {
+     "evidence": null,
+     "page": null,
+     "confidence": 0.0,
+     "grounded": false
+    },
+    "shipping": {
+     "evidence": null,
+     "page": null,
+     "confidence": 0.0,
+     "grounded": false
+    },
+    "total": {
+     "evidence": null,
+     "page": null,
+     "confidence": 0.0,
+     "grounded": false
+    }
+   }
+  },
+  {
+   "id": "be26a4f5-2362-4241-b334-d4b4a8bdb009",
+   "document_id": "f9d0994f-733a-4caa-8b11-23d92833051d",
+   "position": 2,
+   "page_start": 1,
+   "page_end": 1,
+   "invoice_number": "INV-043576",
+   "invoice_date": "2025-01-23",
+   "supplier_name": "O'Dwyer-Quill Medical Supplies",
+   "customer_name": "Ptarmigan Outdoor Gear Ltd",
+   "currency": "EUR",
+   "subtotal": "2531.46",
+   "tax": "582.24",
+   "discount": null,
+   "shipping": null,
+   "total": null,
+   "needs_review": true,
+   "version": 1,
+   "model": "anthropic/claude-haiku-5.5",
+   "corrected_fields": [],
+   "line_items": [],
+   "issues": [
+    {
+     "key": "f4a2b07a25ff5828",
+     "accepted": false,
+     "code": "missing_field",
+     "severity": "error",
+     "field": "total",
+     "message": "Total is missing.",
+     "expected": null,
+     "actual": null
+    },
+    {
+     "key": "f48985153231ac0a",
+     "accepted": false,
+     "code": "missing_line_items",
+     "severity": "warning",
+     "field": "line_items",
+     "message": "No line items were found.",
+     "expected": null,
+     "actual": null
+    }
+   ],
+   "corrections": [],
+   "sources": {
+    "invoice_number": {
+     "evidence": "INV-043576",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "invoice_date": {
+     "evidence": "23.01.2025",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "supplier_name": {
+     "evidence": "O'Dwyer-Quill Medical Supplies",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "customer_name": {
+     "evidence": "Ptarmigan Outdoor Gear Ltd",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "currency": {
+     "evidence": "EUR",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "subtotal": {
+     "evidence": "2.531,46",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "tax": {
+     "evidence": "582,24",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "discount": {
+     "evidence": null,
+     "page": null,
+     "confidence": 0.0,
+     "grounded": false
+    },
+    "shipping": {
+     "evidence": null,
+     "page": null,
+     "confidence": 0.0,
+     "grounded": false
+    },
+    "total": {
+     "evidence": null,
+     "page": null,
+     "confidence": 0.0,
+     "grounded": false
+    }
+   }
+  },
+  {
+   "id": "bb52d1d6-85ed-442e-a3fe-1e9065147aaf",
+   "document_id": "f9d0994f-733a-4caa-8b11-23d92833051d",
+   "position": 3,
+   "page_start": 1,
+   "page_end": 1,
+   "invoice_number": "CB-83256",
+   "invoice_date": "2026-03-29",
+   "supplier_name": "Nordkap Renhold & Drift AB",
+   "customer_name": "Indigo Fort Hospitality Pvt Ltd",
+   "currency": "SEK",
+   "subtotal": "83.1",
+   "tax": "0",
+   "discount": null,
+   "shipping": null,
+   "total": null,
+   "needs_review": true,
+   "version": 1,
+   "model": "anthropic/claude-haiku-5.5",
+   "corrected_fields": [],
+   "line_items": [],
+   "issues": [
+    {
+     "key": "f4a2b07a25ff5828",
+     "accepted": false,
+     "code": "missing_field",
+     "severity": "error",
+     "field": "total",
+     "message": "Total is missing.",
+     "expected": null,
+     "actual": null
+    },
+    {
+     "key": "f48985153231ac0a",
+     "accepted": false,
+     "code": "missing_line_items",
+     "severity": "warning",
+     "field": "line_items",
+     "message": "No line items were found.",
+     "expected": null,
+     "actual": null
+    }
+   ],
+   "corrections": [],
+   "sources": {
+    "invoice_number": {
+     "evidence": "CB-83256",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "invoice_date": {
+     "evidence": "29.03.2026",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "supplier_name": {
+     "evidence": "Nordkap Renhold & Drift AB",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "customer_name": {
+     "evidence": "Indigo Fort Hospitality Pvt Ltd",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "currency": {
+     "evidence": "SEK",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "subtotal": {
+     "evidence": "83,10",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "tax": {
+     "evidence": "0,00",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "discount": {
+     "evidence": null,
+     "page": null,
+     "confidence": 0.0,
+     "grounded": false
+    },
+    "shipping": {
+     "evidence": null,
+     "page": null,
+     "confidence": 0.0,
+     "grounded": false
+    },
+    "total": {
+     "evidence": null,
+     "page": null,
+     "confidence": 0.0,
+     "grounded": false
+    }
+   }
+  },
+  {
+   "id": "30351567-9baf-47c7-bc77-d83e2ed96424",
+   "document_id": "f9d0994f-733a-4caa-8b11-23d92833051d",
+   "position": 4,
+   "page_start": 1,
+   "page_end": 1,
+   "invoice_number": "INV-074528",
+   "invoice_date": "2025-04-16",
+   "supplier_name": "Coolabah Site Services Pty Ltd",
+   "customer_name": "Kestrel Point Marina",
+   "currency": "AUD",
+   "subtotal": "2781.58",
+   "tax": "278.16",
+   "discount": null,
+   "shipping": null,
+   "total": null,
+   "needs_review": true,
+   "version": 1,
+   "model": "anthropic/claude-haiku-5.5",
+   "corrected_fields": [],
+   "line_items": [],
+   "issues": [
+    {
+     "key": "f4a2b07a25ff5828",
+     "accepted": false,
+     "code": "missing_field",
+     "severity": "error",
+     "field": "total",
+     "message": "Total is missing.",
+     "expected": null,
+     "actual": null
+    },
+    {
+     "key": "f48985153231ac0a",
+     "accepted": false,
+     "code": "missing_line_items",
+     "severity": "warning",
+     "field": "line_items",
+     "message": "No line items were found.",
+     "expected": null,
+     "actual": null
+    }
+   ],
+   "corrections": [],
+   "sources": {
+    "invoice_number": {
+     "evidence": "INV-074528",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "invoice_date": {
+     "evidence": "16.04.2025",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "supplier_name": {
+     "evidence": "Coolabah Site Services Pty Ltd",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "customer_name": {
+     "evidence": "Kestrel Point Marina",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "currency": {
+     "evidence": "AUD",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "subtotal": {
+     "evidence": "2.781,58",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "tax": {
+     "evidence": "278,16",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "discount": {
+     "evidence": null,
+     "page": null,
+     "confidence": 0.0,
+     "grounded": false
+    },
+    "shipping": {
+     "evidence": null,
+     "page": null,
+     "confidence": 0.0,
+     "grounded": false
+    },
+    "total": {
+     "evidence": null,
+     "page": null,
+     "confidence": 0.0,
+     "grounded": false
+    }
+   }
+  },
+  {
+   "id": "7c07d547-5b02-42f2-84b7-f7ef9e3b502b",
+   "document_id": "f9d0994f-733a-4caa-8b11-23d92833051d",
+   "position": 5,
+   "page_start": 1,
+   "page_end": 1,
+   "invoice_number": "AL-74274",
+   "invoice_date": "2026-06-30",
+   "supplier_name": "O'Dwyer-Quill Medical Supplies",
+   "customer_name": "Gulf Heron Contracting LLC",
+   "currency": "EUR",
+   "subtotal": "2411.37",
+   "tax": "554.62",
+   "discount": null,
+   "shipping": null,
+   "total": null,
+   "needs_review": true,
+   "version": 1,
+   "model": "anthropic/claude-haiku-5.5",
+   "corrected_fields": [],
+   "line_items": [],
+   "issues": [
+    {
+     "key": "f4a2b07a25ff5828",
+     "accepted": false,
+     "code": "missing_field",
+     "severity": "error",
+     "field": "total",
+     "message": "Total is missing.",
+     "expected": null,
+     "actual": null
+    },
+    {
+     "key": "f48985153231ac0a",
+     "accepted": false,
+     "code": "missing_line_items",
+     "severity": "warning",
+     "field": "line_items",
+     "message": "No line items were found.",
+     "expected": null,
+     "actual": null
+    }
+   ],
+   "corrections": [],
+   "sources": {
+    "invoice_number": {
+     "evidence": "AL-74274",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "invoice_date": {
+     "evidence": "30.06.2026",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "supplier_name": {
+     "evidence": "O'Dwyer-Quill Medical Supplies",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "customer_name": {
+     "evidence": "Gulf Heron Contracting LLC",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "currency": {
+     "evidence": "EUR",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "subtotal": {
+     "evidence": "2.411,37",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "tax": {
+     "evidence": "554,62",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "discount": {
+     "evidence": null,
+     "page": null,
+     "confidence": 0.0,
+     "grounded": false
+    },
+    "shipping": {
+     "evidence": null,
+     "page": null,
+     "confidence": 0.0,
+     "grounded": false
+    },
+    "total": {
+     "evidence": null,
+     "page": null,
+     "confidence": 0.0,
+     "grounded": false
+    }
+   }
+  },
+  {
+   "id": "d74251cc-80c8-4e32-8fb0-2a999a250222",
+   "document_id": "f9d0994f-733a-4caa-8b11-23d92833051d",
+   "position": 6,
+   "page_start": 1,
+   "page_end": 1,
+   "invoice_number": "53664718",
+   "invoice_date": "2026-02-23",
+   "supplier_name": "Deccan Spark Electricals LLP",
+   "customer_name": "Strandvliet Architecten B.V.",
+   "currency": "INR",
+   "subtotal": "101.8",
+   "tax": "18.32",
+   "discount": null,
+   "shipping": null,
+   "total": null,
+   "needs_review": true,
+   "version": 1,
+   "model": "anthropic/claude-haiku-5.5",
+   "corrected_fields": [],
+   "line_items": [],
+   "issues": [
+    {
+     "key": "f4a2b07a25ff5828",
+     "accepted": false,
+     "code": "missing_field",
+     "severity": "error",
+     "field": "total",
+     "message": "Total is missing.",
+     "expected": null,
+     "actual": null
+    },
+    {
+     "key": "f48985153231ac0a",
+     "accepted": false,
+     "code": "missing_line_items",
+     "severity": "warning",
+     "field": "line_items",
+     "message": "No line items were found.",
+     "expected": null,
+     "actual": null
+    }
+   ],
+   "corrections": [],
+   "sources": {
+    "invoice_number": {
+     "evidence": "53664718",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "invoice_date": {
+     "evidence": "23.02.2026",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "supplier_name": {
+     "evidence": "Deccan Spark Electricals LLP",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "customer_name": {
+     "evidence": "Strandvliet Architecten B.V.",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "currency": {
+     "evidence": "INR",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "subtotal": {
+     "evidence": "101,80",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "tax": {
+     "evidence": "18,32",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "discount": {
+     "evidence": null,
+     "page": null,
+     "confidence": 0.0,
+     "grounded": false
+    },
+    "shipping": {
+     "evidence": null,
+     "page": null,
+     "confidence": 0.0,
+     "grounded": false
+    },
+    "total": {
+     "evidence": null,
+     "page": null,
+     "confidence": 0.0,
+     "grounded": false
+    }
+   }
+  },
+  {
+   "id": "4d849180-1e56-4a55-aac5-f61c69c2f22e",
+   "document_id": "f9d0994f-733a-4caa-8b11-23d92833051d",
+   "position": 7,
+   "page_start": 1,
+   "page_end": 1,
+   "invoice_number": "XD-67420",
+   "invoice_date": "2025-09-14",
+   "supplier_name": "Coolabah Site Services Pty Ltd",
+   "customer_name": "Bellweather Clinics, LLC",
+   "currency": "AUD",
+   "subtotal": "5147.45",
+   "tax": "514.75",
+   "discount": null,
+   "shipping": null,
+   "total": null,
+   "needs_review": true,
+   "version": 1,
+   "model": "anthropic/claude-haiku-5.5",
+   "corrected_fields": [],
+   "line_items": [],
+   "issues": [
+    {
+     "key": "f4a2b07a25ff5828",
+     "accepted": false,
+     "code": "missing_field",
+     "severity": "error",
+     "field": "total",
+     "message": "Total is missing.",
+     "expected": null,
+     "actual": null
+    },
+    {
+     "key": "f48985153231ac0a",
+     "accepted": false,
+     "code": "missing_line_items",
+     "severity": "warning",
+     "field": "line_items",
+     "message": "No line items were found.",
+     "expected": null,
+     "actual": null
+    }
+   ],
+   "corrections": [],
+   "sources": {
+    "invoice_number": {
+     "evidence": "XD-67420",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "invoice_date": {
+     "evidence": "14.09.2025",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "supplier_name": {
+     "evidence": "Coolabah Site Services Pty Ltd",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "customer_name": {
+     "evidence": "Bellweather Clinics, LLC",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "currency": {
+     "evidence": "AUD",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "subtotal": {
+     "evidence": "5.147,45",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "tax": {
+     "evidence": "514,75",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "discount": {
+     "evidence": null,
+     "page": null,
+     "confidence": 0.0,
+     "grounded": false
+    },
+    "shipping": {
+     "evidence": null,
+     "page": null,
+     "confidence": 0.0,
+     "grounded": false
+    },
+    "total": {
+     "evidence": null,
+     "page": null,
+     "confidence": 0.0,
+     "grounded": false
+    }
+   }
+  },
+  {
+   "id": "58d50fb8-bf2c-4ac1-a43a-e88b9b41db7b",
+   "document_id": "f9d0994f-733a-4caa-8b11-23d92833051d",
+   "position": 8,
+   "page_start": 1,
+   "page_end": 1,
+   "invoice_number": "AV-94029",
+   "invoice_date": "2025-09-26",
+   "supplier_name": "Bramblecote Fine Foods Ltd.",
+   "customer_name": "St. Aldric's Hospital",
+   "currency": "EUR",
+   "subtotal": "589.83",
+   "tax": "135.66",
+   "discount": null,
+   "shipping": null,
+   "total": null,
+   "needs_review": true,
+   "version": 1,
+   "model": "anthropic/claude-haiku-5.5",
+   "corrected_fields": [],
+   "line_items": [],
+   "issues": [
+    {
+     "key": "f4a2b07a25ff5828",
+     "accepted": false,
+     "code": "missing_field",
+     "severity": "error",
+     "field": "total",
+     "message": "Total is missing.",
+     "expected": null,
+     "actual": null
+    },
+    {
+     "key": "f48985153231ac0a",
+     "accepted": false,
+     "code": "missing_line_items",
+     "severity": "warning",
+     "field": "line_items",
+     "message": "No line items were found.",
+     "expected": null,
+     "actual": null
+    }
+   ],
+   "corrections": [],
+   "sources": {
+    "invoice_number": {
+     "evidence": "AV-94029",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "invoice_date": {
+     "evidence": "26.09.2025",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "supplier_name": {
+     "evidence": "Bramblecote Fine Foods Ltd.",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "customer_name": {
+     "evidence": "St. Aldric's Hospital",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "currency": {
+     "evidence": "EUR",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "subtotal": {
+     "evidence": "589,83",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "tax": {
+     "evidence": "135,66",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "discount": {
+     "evidence": null,
+     "page": null,
+     "confidence": 0.0,
+     "grounded": false
+    },
+    "shipping": {
+     "evidence": null,
+     "page": null,
+     "confidence": 0.0,
+     "grounded": false
+    },
+    "total": {
+     "evidence": null,
+     "page": null,
+     "confidence": 0.0,
+     "grounded": false
+    }
+   }
+  }
+ ]
+}

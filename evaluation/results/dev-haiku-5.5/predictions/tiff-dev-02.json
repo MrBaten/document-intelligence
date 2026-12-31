@@ -1,0 +1,767 @@
+{
+ "id": "tiff-dev-02",
+ "outcome": "needs_review",
+ "error_code": null,
+ "error_message": null,
+ "document": {
+  "id": "87712275-07a4-4df4-b7e8-f812e46333fb",
+  "filename": "tiff-dev-02.tif",
+  "file_type": "tiff",
+  "size_bytes": 55488,
+  "status": "needs_review",
+  "stage": "index",
+  "pages_total": 5,
+  "pages_done": 5,
+  "error_code": null,
+  "error_message": null,
+  "attempt": 1,
+  "failed_invoices": 0,
+  "llm_tokens": 35050,
+  "llm_cost_usd": "0.005511",
+  "created_at": "2026-12-31T07:00:56.788276Z",
+  "started_at": "2026-12-31T07:00:56.811379Z",
+  "finished_at": "2026-12-31T07:01:16.142785Z"
+ },
+ "history": [
+  {
+   "attempt": 1,
+   "stage": "read",
+   "status": "started",
+   "message": null,
+   "duration_ms": null,
+   "created_at": "2026-12-31T07:00:56.811521Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "read",
+   "status": "completed",
+   "message": "5 pages, 5 by OCR",
+   "duration_ms": 12727,
+   "created_at": "2026-12-31T07:01:09.538253Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "extract",
+   "status": "started",
+   "message": null,
+   "duration_ms": null,
+   "created_at": "2026-12-31T07:01:09.538447Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "extract",
+   "status": "completed",
+   "message": "5 invoices",
+   "duration_ms": 6190,
+   "created_at": "2026-12-31T07:01:15.728004Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "validate",
+   "status": "started",
+   "message": null,
+   "duration_ms": null,
+   "created_at": "2026-12-31T07:01:15.728076Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "validate",
+   "status": "completed",
+   "message": "3 of 5 need review",
+   "duration_ms": 47,
+   "created_at": "2026-12-31T07:01:15.775262Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "index",
+   "status": "started",
+   "message": null,
+   "duration_ms": null,
+   "created_at": "2026-12-31T07:01:15.775303Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "index",
+   "status": "completed",
+   "message": "13 passages",
+   "duration_ms": 361,
+   "created_at": "2026-12-31T07:01:16.142743Z"
+  }
+ ],
+ "invoices": [
+  {
+   "id": "29136df8-73bd-4ea3-9a4b-40d04ce50b3a",
+   "document_id": "87712275-07a4-4df4-b7e8-f812e46333fb",
+   "position": 0,
+   "page_start": 1,
+   "page_end": 1,
+   "invoice_number": "RE2597010",
+   "invoice_date": "2025-12-07",
+   "supplier_name": "Ostrand Facility Care AB",
+   "customer_name": "Peregrine Dental Group",
+   "currency": "SEK",
+   "subtotal": "1934.49",
+   "tax": "483.62",
+   "discount": null,
+   "shipping": null,
+   "total": "2418.11",
+   "needs_review": false,
+   "version": 2,
+   "model": "anthropic/claude-haiku-5.5",
+   "corrected_fields": [],
+   "line_items": [
+    {
+     "description": "Microfibre mop heads, pack of 10",
+     "quantity": "4",
+     "unit_price": "32.49",
+     "amount": "129.96"
+    },
+    {
+     "description": "Office cleaning, evening shift",
+     "quantity": "26.25",
+     "unit_price": "40.64",
+     "amount": "1066.8"
+    },
+    {
+     "description": "Carpet shampoo treatment",
+     "quantity": "23",
+     "unit_price": "5.67",
+     "amount": "130.41"
+    },
+    {
+     "description": "Window cleaning, exterior",
+     "quantity": "36",
+     "unit_price": "2.87",
+     "amount": "103.32"
+    },
+    {
+     "description": "Waste sacks 120 l, roll of 25",
+     "quantity": "100",
+     "unit_price": "5.04",
+     "amount": "504"
+    }
+   ],
+   "issues": [],
+   "corrections": [],
+   "sources": {
+    "invoice_number": {
+     "evidence": "Invoice #: RE2597010",
+     "page": 1,
+     "confidence": 0.886,
+     "grounded": true
+    },
+    "invoice_date": {
+     "evidence": "Date of issue: 07 Dec 2025",
+     "page": 1,
+     "confidence": 0.886,
+     "grounded": true
+    },
+    "supplier_name": {
+     "evidence": "Ostrand Facility Care AB",
+     "page": 1,
+     "confidence": 0.886,
+     "grounded": true
+    },
+    "customer_name": {
+     "evidence": "Sold to Peregrine Dental Group",
+     "page": 1,
+     "confidence": 0.886,
+     "grounded": true
+    },
+    "currency": {
+     "evidence": "Grand total 2 418,11 SEK",
+     "page": 1,
+     "confidence": 0.886,
+     "grounded": true
+    },
+    "subtotal": {
+     "evidence": "Net amount 1 934,49 SEK",
+     "page": 1,
+     "confidence": 0.943,
+     "grounded": true
+    },
+    "tax": {
+     "evidence": "VAT 25% 483,62 SEK",
+     "page": 1,
+     "confidence": 0.943,
+     "grounded": true
+    },
+    "discount": {
+     "evidence": null,
+     "page": null,
+     "confidence": 0.0,
+     "grounded": false
+    },
+    "shipping": {
+     "evidence": null,
+     "page": null,
+     "confidence": 0.0,
+     "grounded": false
+    },
+    "total": {
+     "evidence": "Grand total 2 418,11 SEK",
+     "page": 1,
+     "confidence": 0.943,
+     "grounded": true
+    }
+   }
+  },
+  {
+   "id": "711b4661-56f7-4e2f-b812-5e416868f42a",
+   "document_id": "87712275-07a4-4df4-b7e8-f812e46333fb",
+   "position": 1,
+   "page_start": 2,
+   "page_end": 2,
+   "invoice_number": "54432070",
+   "invoice_date": "2025-02-09",
+   "supplier_name": "Ostrand Facility Care AB",
+   "customer_name": "Larkbridge Community Trust",
+   "currency": "SEK",
+   "subtotal": "2741.12",
+   "tax": "685.28",
+   "discount": null,
+   "shipping": null,
+   "total": "3426.4",
+   "needs_review": true,
+   "version": 1,
+   "model": "anthropic/claude-haiku-5.5",
+   "corrected_fields": [],
+   "line_items": [
+    {
+     "description": "Waste sacks 120 l, roll of 25, type B",
+     "quantity": "100",
+     "unit_price": "7.27",
+     "amount": "727"
+    },
+    {
+     "description": "Window cleaning, exterior, ref. 4875",
+     "quantity": "8.5",
+     "unit_price": "2.2",
+     "amount": "18.7"
+    },
+    {
+     "description": "Window cleaning, exterior, ref. 2210",
+     "quantity": "26.25",
+     "unit_price": "2.1",
+     "amount": "55.13"
+    },
+    {
+     "description": "Waste sacks 120 l, roll of 25",
+     "quantity": "8",
+     "unit_price": "6.39",
+     "amount": "51.12"
+    },
+    {
+     "description": "Window cleaning, exterior, small",
+     "quantity": "4.5",
+     "unit_price": "2.38",
+     "amount": "10.71"
+    },
+    {
+     "description": "Hand soap refill 5 l, ref. 2210",
+     "quantity": "2",
+     "unit_price": "18.48",
+     "amount": "36.96"
+    },
+    {
+     "description": "Office cleaning, evening shift, week 21",
+     "quantity": "17",
+     "unit_price": "34.41",
+     "amount": "584.97"
+    },
+    {
+     "description": "Microfibre mop heads, pack of 10",
+     "quantity": "2",
+     "unit_price": "30.79",
+     "amount": "61.58"
+    },
+    {
+     "description": "Office cleaning, evening shift, week 17",
+     "quantity": "28.25",
+     "unit_price": "34.66",
+     "amount": "979.15"
+    },
+    {
+     "description": "Waste sacks 120 l, roll of 25, small",
+     "quantity": "5",
+     "unit_price": "8.48",
+     "amount": "42.4"
+    },
+    {
+     "description": "Microfibre mop heads, pack of 10, ref. 4875",
+     "quantity": "5",
+     "unit_price": "34.68",
+     "amount": "173.4"
+    }
+   ],
+   "issues": [
+    {
+     "key": "0bb3a1bac840879c",
+     "accepted": false,
+     "code": "ungrounded_value",
+     "severity": "warning",
+     "field": "invoice_number",
+     "message": "Invoice number could not be confirmed against the document text.",
+     "expected": null,
+     "actual": null
+    }
+   ],
+   "corrections": [],
+   "sources": {
+    "invoice_number": {
+     "evidence": "INVOICE # 54432070",
+     "page": 2,
+     "confidence": 0.375,
+     "grounded": false
+    },
+    "invoice_date": {
+     "evidence": "09 Feb 2025",
+     "page": 2,
+     "confidence": 0.917,
+     "grounded": true
+    },
+    "supplier_name": {
+     "evidence": "Ostrand Facility Care AB",
+     "page": 2,
+     "confidence": 0.917,
+     "grounded": true
+    },
+    "customer_name": {
+     "evidence": "Larkbridge Community Trust",
+     "page": 2,
+     "confidence": 0.917,
+     "grounded": true
+    },
+    "currency": {
+     "evidence": "Grand total 3 426,40 SEK",
+     "page": 2,
+     "confidence": 0.917,
+     "grounded": true
+    },
+    "subtotal": {
+     "evidence": "Net amount 2 741,12 SEK",
+     "page": 2,
+     "confidence": 0.959,
+     "grounded": true
+    },
+    "tax": {
+     "evidence": "VAT 25% 685,28 SEK",
+     "page": 2,
+     "confidence": 0.959,
+     "grounded": true
+    },
+    "discount": {
+     "evidence": null,
+     "page": null,
+     "confidence": 0.0,
+     "grounded": false
+    },
+    "shipping": {
+     "evidence": null,
+     "page": null,
+     "confidence": 0.0,
+     "grounded": false
+    },
+    "total": {
+     "evidence": "Grand total 3 426,40 SEK",
+     "page": 2,
+     "confidence": 0.959,
+     "grounded": true
+    }
+   }
+  },
+  {
+   "id": "dad928f3-634f-4ea1-b818-51d43ac769e1",
+   "document_id": "87712275-07a4-4df4-b7e8-f812e46333fb",
+   "position": 2,
+   "page_start": 3,
+   "page_end": 3,
+   "invoice_number": "RE2517018",
+   "invoice_date": "2025-05-27",
+   "supplier_name": "Quillmoor Digital Services LLC",
+   "customer_name": "Osmund Kjeller Rederi AB",
+   "currency": null,
+   "subtotal": "564.88",
+   "tax": "53.11",
+   "discount": null,
+   "shipping": "78.91",
+   "total": "696.9",
+   "needs_review": true,
+   "version": 1,
+   "model": "anthropic/claude-haiku-5.5",
+   "corrected_fields": [],
+   "line_items": [
+    {
+     "description": "Support plan, business hours",
+     "quantity": "2",
+     "unit_price": "282.44",
+     "amount": "564.88"
+    }
+   ],
+   "issues": [
+    {
+     "key": "4881086ab122dac1",
+     "accepted": false,
+     "code": "currency_ambiguous",
+     "severity": "error",
+     "field": "currency",
+     "message": "The currency symbol is used by more than one currency.",
+     "expected": null,
+     "actual": "Net amount $564.88"
+    }
+   ],
+   "corrections": [],
+   "sources": {
+    "invoice_number": {
+     "evidence": "Invoice RE2517018",
+     "page": 3,
+     "confidence": 0.926,
+     "grounded": true
+    },
+    "invoice_date": {
+     "evidence": "Date of issue May 27, 2025",
+     "page": 3,
+     "confidence": 0.926,
+     "grounded": true
+    },
+    "supplier_name": {
+     "evidence": "Quillmoor Digital Services LLC",
+     "page": 3,
+     "confidence": 0.926,
+     "grounded": true
+    },
+    "customer_name": {
+     "evidence": "Osmund Kjeller Rederi AB",
+     "page": 3,
+     "confidence": 0.926,
+     "grounded": true
+    },
+    "currency": {
+     "evidence": "Net amount $564.88",
+     "page": 3,
+     "confidence": 0.0,
+     "grounded": false
+    },
+    "subtotal": {
+     "evidence": "Net amount $564.88",
+     "page": 3,
+     "confidence": 0.963,
+     "grounded": true
+    },
+    "tax": {
+     "evidence": "Sales tax 8.25% $53.11",
+     "page": 3,
+     "confidence": 0.963,
+     "grounded": true
+    },
+    "discount": {
+     "evidence": null,
+     "page": null,
+     "confidence": 0.0,
+     "grounded": false
+    },
+    "shipping": {
+     "evidence": "Delivery $78.91",
+     "page": 3,
+     "confidence": 0.963,
+     "grounded": true
+    },
+    "total": {
+     "evidence": "Amount due $696.90",
+     "page": 3,
+     "confidence": 0.963,
+     "grounded": true
+    }
+   }
+  },
+  {
+   "id": "292004f7-e18c-492d-92ee-5453f0f92d1d",
+   "document_id": "87712275-07a4-4df4-b7e8-f812e46333fb",
+   "position": 3,
+   "page_start": 4,
+   "page_end": 4,
+   "invoice_number": "06-59159",
+   "invoice_date": "2026-03-03",
+   "supplier_name": "The Marigold Pantry",
+   "customer_name": null,
+   "currency": "GBP",
+   "subtotal": null,
+   "tax": "6.03",
+   "discount": null,
+   "shipping": null,
+   "total": "36.19",
+   "needs_review": true,
+   "version": 1,
+   "model": "anthropic/claude-haiku-5.5",
+   "corrected_fields": [],
+   "line_items": [
+    {
+     "description": "Mature cheddar",
+     "quantity": "2",
+     "unit_price": "3.7",
+     "amount": "7.4"
+    },
+    {
+     "description": "Honey roast ham",
+     "quantity": "1",
+     "unit_price": "3.44",
+     "amount": "3.44"
+    },
+    {
+     "description": "Free range eggs x12",
+     "quantity": "2",
+     "unit_price": "3.63",
+     "amount": "7.26"
+    },
+    {
+     "description": "Oat drink 1L",
+     "quantity": "3",
+     "unit_price": "1.6",
+     "amount": "4.8"
+    },
+    {
+     "description": "Olive oil 500ml",
+     "quantity": "1",
+     "unit_price": "7.77",
+     "amount": "7.77"
+    },
+    {
+     "description": "Dark chocolate 100g",
+     "quantity": "2",
+     "unit_price": "2.76",
+     "amount": "5.52"
+    }
+   ],
+   "issues": [
+    {
+     "key": "37e0bf5a3857780e",
+     "accepted": false,
+     "code": "missing_field",
+     "severity": "warning",
+     "field": "customer_name",
+     "message": "Customer name is missing.",
+     "expected": null,
+     "actual": null
+    },
+    {
+     "key": "8bb8b8628e05946e",
+     "accepted": false,
+     "code": "missing_field",
+     "severity": "warning",
+     "field": "subtotal",
+     "message": "Subtotal is missing.",
+     "expected": null,
+     "actual": null
+    },
+    {
+     "key": "aa71b7ac0cf3ce97",
+     "accepted": false,
+     "code": "ungrounded_value",
+     "severity": "warning",
+     "field": "total",
+     "message": "Total could not be confirmed against the document text.",
+     "expected": null,
+     "actual": null
+    }
+   ],
+   "corrections": [],
+   "sources": {
+    "invoice_number": {
+     "evidence": "Receipt no. 06-59159",
+     "page": 4,
+     "confidence": 0.834,
+     "grounded": true
+    },
+    "invoice_date": {
+     "evidence": "03/03/2026 14:38",
+     "page": 4,
+     "confidence": 0.834,
+     "grounded": true
+    },
+    "supplier_name": {
+     "evidence": "The Marigold Pantry",
+     "page": 4,
+     "confidence": 0.834,
+     "grounded": true
+    },
+    "customer_name": {
+     "evidence": null,
+     "page": null,
+     "confidence": 0.0,
+     "grounded": false
+    },
+    "currency": {
+     "evidence": "GBP",
+     "page": 4,
+     "confidence": 0.834,
+     "grounded": true
+    },
+    "subtotal": {
+     "evidence": null,
+     "page": null,
+     "confidence": 0.0,
+     "grounded": false
+    },
+    "tax": {
+     "evidence": "Includes VAT 20% GBP 6.03",
+     "page": 4,
+     "confidence": 0.917,
+     "grounded": true
+    },
+    "discount": {
+     "evidence": null,
+     "page": null,
+     "confidence": 0.0,
+     "grounded": false
+    },
+    "shipping": {
+     "evidence": null,
+     "page": null,
+     "confidence": 0.0,
+     "grounded": false
+    },
+    "total": {
+     "evidence": "TOTAL GBP 36.19",
+     "page": 4,
+     "confidence": 0.375,
+     "grounded": false
+    }
+   }
+  },
+  {
+   "id": "7a2af5e7-deb6-4c07-a17f-92f493e4b154",
+   "document_id": "87712275-07a4-4df4-b7e8-f812e46333fb",
+   "position": 4,
+   "page_start": 5,
+   "page_end": 5,
+   "invoice_number": "83267652",
+   "invoice_date": "2026-07-18",
+   "supplier_name": "Atelier Vaucresson SARL",
+   "customer_name": "Osmund Kjeller Rederi AB",
+   "currency": "EUR",
+   "subtotal": "5870.27",
+   "tax": "1065.8",
+   "discount": "587.03",
+   "shipping": "45.76",
+   "total": "6394.8",
+   "needs_review": false,
+   "version": 2,
+   "model": "anthropic/claude-haiku-5.5",
+   "corrected_fields": [],
+   "line_items": [
+    {
+     "description": "Window lettering, cut vinyl, grade 2",
+     "quantity": "38",
+     "unit_price": "60.94",
+     "amount": "2315.72"
+    },
+    {
+     "description": "Roll-up banner 85 x 200 cm, large",
+     "quantity": "10",
+     "unit_price": "77.12",
+     "amount": "771.2"
+    },
+    {
+     "description": "Roll-up banner 85 x 200 cm",
+     "quantity": "2",
+     "unit_price": "54.79",
+     "amount": "109.58"
+    },
+    {
+     "description": "Artwork correction, week 19",
+     "quantity": "38.5",
+     "unit_price": "51.08",
+     "amount": "1966.58"
+    },
+    {
+     "description": "Flyers A5, 135 g gloss, 4/4 colours, type B",
+     "quantity": "1",
+     "unit_price": "44.39",
+     "amount": "44.39"
+    },
+    {
+     "description": "Roll-up banner 85 x 200 cm, type A",
+     "quantity": "8",
+     "unit_price": "63.06",
+     "amount": "504.48"
+    },
+    {
+     "description": "Flyers A5, 135 g gloss, 4/4 colours, type A",
+     "quantity": "1",
+     "unit_price": "48.82",
+     "amount": "48.82"
+    },
+    {
+     "description": "Roll-up banner 85 x 200 cm, grade 2",
+     "quantity": "1",
+     "unit_price": "109.5",
+     "amount": "109.5"
+    }
+   ],
+   "issues": [],
+   "corrections": [],
+   "sources": {
+    "invoice_number": {
+     "evidence": "83267652",
+     "page": 5,
+     "confidence": 0.906,
+     "grounded": true
+    },
+    "invoice_date": {
+     "evidence": "18 July 2026",
+     "page": 5,
+     "confidence": 0.906,
+     "grounded": true
+    },
+    "supplier_name": {
+     "evidence": "Atelier Vaucresson SARL",
+     "page": 5,
+     "confidence": 0.906,
+     "grounded": true
+    },
+    "customer_name": {
+     "evidence": "Osmund Kjeller Rederi AB",
+     "page": 5,
+     "confidence": 0.906,
+     "grounded": true
+    },
+    "currency": {
+     "evidence": "5 870,27 €",
+     "page": 5,
+     "confidence": 0.906,
+     "grounded": true
+    },
+    "subtotal": {
+     "evidence": "Net total 5 870,27 €",
+     "page": 5,
+     "confidence": 0.953,
+     "grounded": true
+    },
+    "tax": {
+     "evidence": "VAT 20% 1 065,80 €",
+     "page": 5,
+     "confidence": 0.953,
+     "grounded": true
+    },
+    "discount": {
+     "evidence": "Discount -587,03 €",
+     "page": 5,
+     "confidence": 0.953,
+     "grounded": true
+    },
+    "shipping": {
+     "evidence": "Delivery 45,76 €",
+     "page": 5,
+     "confidence": 0.953,
+     "grounded": true
+    },
+    "total": {
+     "evidence": "Total 6 394,80 €",
+     "page": 5,
+     "confidence": 0.953,
+     "grounded": true
+    }
+   }
+  }
+ ]
+}

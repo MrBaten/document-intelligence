@@ -1,0 +1,225 @@
+{
+ "id": "jpg-dev-05",
+ "outcome": "needs_review",
+ "error_code": null,
+ "error_message": null,
+ "document": {
+  "id": "1066fdcb-fcd6-4c0a-909f-6cd50eb0ff41",
+  "filename": "jpg-dev-05.jpg",
+  "file_type": "jpg",
+  "size_bytes": 126961,
+  "status": "needs_review",
+  "stage": "index",
+  "pages_total": 1,
+  "pages_done": 1,
+  "error_code": null,
+  "error_message": null,
+  "attempt": 1,
+  "failed_invoices": 0,
+  "llm_tokens": 7311,
+  "llm_cost_usd": "0.001336",
+  "created_at": "2026-12-31T07:00:50.851644Z",
+  "started_at": "2026-12-31T07:00:50.915826Z",
+  "finished_at": "2026-12-31T07:01:08.474348Z"
+ },
+ "history": [
+  {
+   "attempt": 1,
+   "stage": "read",
+   "status": "started",
+   "message": null,
+   "duration_ms": null,
+   "created_at": "2026-12-31T07:00:50.916008Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "read",
+   "status": "completed",
+   "message": "1 page, 1 by OCR",
+   "duration_ms": 10099,
+   "created_at": "2026-12-31T07:01:01.015247Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "extract",
+   "status": "started",
+   "message": null,
+   "duration_ms": null,
+   "created_at": "2026-12-31T07:01:01.015673Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "extract",
+   "status": "completed",
+   "message": "1 invoice",
+   "duration_ms": 7274,
+   "created_at": "2026-12-31T07:01:08.290133Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "validate",
+   "status": "started",
+   "message": null,
+   "duration_ms": null,
+   "created_at": "2026-12-31T07:01:08.290348Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "validate",
+   "status": "completed",
+   "message": "1 of 1 need review",
+   "duration_ms": 48,
+   "created_at": "2026-12-31T07:01:08.338654Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "index",
+   "status": "started",
+   "message": null,
+   "duration_ms": null,
+   "created_at": "2026-12-31T07:01:08.338731Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "index",
+   "status": "completed",
+   "message": "2 passages",
+   "duration_ms": 130,
+   "created_at": "2026-12-31T07:01:08.474289Z"
+  }
+ ],
+ "invoices": [
+  {
+   "id": "ce0e89ed-d04f-4c35-bbdb-f20f9a59874d",
+   "document_id": "1066fdcb-fcd6-4c0a-909f-6cd50eb0ff41",
+   "position": 0,
+   "page_start": 1,
+   "page_end": 1,
+   "invoice_number": "INV-005170",
+   "invoice_date": "2026-08-03",
+   "supplier_name": "Ostrand Facility Care AB",
+   "customer_name": "Merrowdale School District",
+   "currency": "SEK",
+   "subtotal": "1176.21",
+   "tax": "294.05",
+   "discount": null,
+   "shipping": null,
+   "total": "1470.26",
+   "needs_review": true,
+   "version": 1,
+   "model": "anthropic/claude-haiku-5.5",
+   "corrected_fields": [],
+   "line_items": [
+    {
+     "description": "Microfibre mop heads, pack of 10",
+     "quantity": "6",
+     "unit_price": "31.61",
+     "amount": "189.66"
+    },
+    {
+     "description": "Office cleaning, evening shift",
+     "quantity": "16.5",
+     "unit_price": "37.61",
+     "amount": "620.57"
+    },
+    {
+     "description": "Window cleaning, exterior",
+     "quantity": "19",
+     "unit_price": "4.4",
+     "amount": "83.6"
+    },
+    {
+     "description": "Carpet shampoo treatment",
+     "quantity": "27.75",
+     "unit_price": "6.61",
+     "amount": "183.43"
+    }
+   ],
+   "issues": [
+    {
+     "key": "7ee98d22e2937898",
+     "accepted": false,
+     "code": "ungrounded_value",
+     "severity": "warning",
+     "field": "supplier_name",
+     "message": "Supplier name could not be confirmed against the document text.",
+     "expected": null,
+     "actual": null
+    },
+    {
+     "key": "836fa711a2bf954e",
+     "accepted": false,
+     "code": "line_sum_mismatch",
+     "severity": "error",
+     "field": "subtotal",
+     "message": "The line items do not add up to the subtotal.",
+     "expected": "1077.26",
+     "actual": "1176.21"
+    }
+   ],
+   "corrections": [],
+   "sources": {
+    "invoice_number": {
+     "evidence": "INV-005170",
+     "page": 1,
+     "confidence": 0.873,
+     "grounded": true
+    },
+    "invoice_date": {
+     "evidence": "03 Aug 2026",
+     "page": 1,
+     "confidence": 0.873,
+     "grounded": true
+    },
+    "supplier_name": {
+     "evidence": "Ostrand Facility Care AB",
+     "page": 1,
+     "confidence": 0.375,
+     "grounded": false
+    },
+    "customer_name": {
+     "evidence": "Merrowdale School District",
+     "page": 1,
+     "confidence": 0.873,
+     "grounded": true
+    },
+    "currency": {
+     "evidence": "1 176,21 SEK",
+     "page": 1,
+     "confidence": 0.873,
+     "grounded": true
+    },
+    "subtotal": {
+     "evidence": "Net amount 1 176,21 SEK",
+     "page": 1,
+     "confidence": 0.936,
+     "grounded": true
+    },
+    "tax": {
+     "evidence": "VAT 25% 294,05 SEK",
+     "page": 1,
+     "confidence": 0.936,
+     "grounded": true
+    },
+    "discount": {
+     "evidence": null,
+     "page": null,
+     "confidence": 0.0,
+     "grounded": false
+    },
+    "shipping": {
+     "evidence": null,
+     "page": null,
+     "confidence": 0.0,
+     "grounded": false
+    },
+    "total": {
+     "evidence": "Grand total 1 470,26 SEK",
+     "page": 1,
+     "confidence": 0.936,
+     "grounded": true
+    }
+   }
+  }
+ ]
+}

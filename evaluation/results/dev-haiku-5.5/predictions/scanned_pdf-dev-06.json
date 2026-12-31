@@ -1,0 +1,472 @@
+{
+ "id": "scanned_pdf-dev-06",
+ "outcome": "needs_review",
+ "error_code": null,
+ "error_message": null,
+ "document": {
+  "id": "4699c220-3843-4e62-88eb-4061f0242d3f",
+  "filename": "scanned_pdf-dev-06.pdf",
+  "file_type": "pdf",
+  "size_bytes": 179583,
+  "status": "needs_review",
+  "stage": "index",
+  "pages_total": 3,
+  "pages_done": 3,
+  "error_code": null,
+  "error_message": null,
+  "attempt": 1,
+  "failed_invoices": 0,
+  "llm_tokens": 23876,
+  "llm_cost_usd": "0.004169",
+  "created_at": "2026-12-31T07:00:30.521525Z",
+  "started_at": "2026-12-31T07:00:30.553133Z",
+  "finished_at": "2026-12-31T07:00:45.420925Z"
+ },
+ "history": [
+  {
+   "attempt": 1,
+   "stage": "read",
+   "status": "started",
+   "message": null,
+   "duration_ms": null,
+   "created_at": "2026-12-31T07:00:30.553337Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "read",
+   "status": "completed",
+   "message": "3 pages, 3 by OCR",
+   "duration_ms": 6483,
+   "created_at": "2026-12-31T07:00:37.036566Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "extract",
+   "status": "started",
+   "message": null,
+   "duration_ms": null,
+   "created_at": "2026-12-31T07:00:37.036738Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "extract",
+   "status": "completed",
+   "message": "3 invoices",
+   "duration_ms": 8136,
+   "created_at": "2026-12-31T07:00:45.173152Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "validate",
+   "status": "started",
+   "message": null,
+   "duration_ms": null,
+   "created_at": "2026-12-31T07:00:45.173207Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "validate",
+   "status": "completed",
+   "message": "2 of 3 need review",
+   "duration_ms": 28,
+   "created_at": "2026-12-31T07:00:45.201381Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "index",
+   "status": "started",
+   "message": null,
+   "duration_ms": null,
+   "created_at": "2026-12-31T07:00:45.201424Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "index",
+   "status": "completed",
+   "message": "7 passages",
+   "duration_ms": 217,
+   "created_at": "2026-12-31T07:00:45.420863Z"
+  }
+ ],
+ "invoices": [
+  {
+   "id": "3dcb9fb6-4f28-4c2b-887d-84e5a0bf1ba3",
+   "document_id": "4699c220-3843-4e62-88eb-4061f0242d3f",
+   "position": 0,
+   "page_start": 1,
+   "page_end": 1,
+   "invoice_number": "50687056",
+   "invoice_date": "2025-02-24",
+   "supplier_name": "Saltholm Catering ApS & Co",
+   "customer_name": "Hollin & Ashdown LLP",
+   "currency": "EUR",
+   "subtotal": "2841.9",
+   "tax": "653.64",
+   "discount": null,
+   "shipping": null,
+   "total": "3495.54",
+   "needs_review": true,
+   "version": 1,
+   "model": "anthropic/claude-haiku-5.5",
+   "corrected_fields": [],
+   "line_items": [
+    {
+     "description": "Still mineral water 0.75 l",
+     "quantity": "10",
+     "unit_price": "2.19",
+     "amount": "21.9"
+    },
+    {
+     "description": "Coffee and pastry service, per person",
+     "quantity": "250",
+     "unit_price": "6.42",
+     "amount": "1605"
+    },
+    {
+     "description": "Smoked salmon platter, serves 10",
+     "quantity": "10",
+     "unit_price": "47.42",
+     "amount": "474.2"
+    },
+    {
+     "description": "Service staff",
+     "quantity": "29.5",
+     "unit_price": "24.08",
+     "amount": "710.36"
+    },
+    {
+     "description": "Buffet lunch, per person",
+     "quantity": "2",
+     "unit_price": "15.22",
+     "amount": "30.44"
+    }
+   ],
+   "issues": [
+    {
+     "key": "0bb3a1bac840879c",
+     "accepted": false,
+     "code": "ungrounded_value",
+     "severity": "warning",
+     "field": "invoice_number",
+     "message": "Invoice number could not be confirmed against the document text.",
+     "expected": null,
+     "actual": null
+    }
+   ],
+   "corrections": [],
+   "sources": {
+    "invoice_number": {
+     "evidence": "Invoice number 50687056",
+     "page": 1,
+     "confidence": 0.375,
+     "grounded": false
+    },
+    "invoice_date": {
+     "evidence": "Date of issue 24/02/2025",
+     "page": 1,
+     "confidence": 0.814,
+     "grounded": true
+    },
+    "supplier_name": {
+     "evidence": "Saltholm Catering ApS & Co",
+     "page": 1,
+     "confidence": 0.814,
+     "grounded": true
+    },
+    "customer_name": {
+     "evidence": "Sold to Hollin & Ashdown LLP",
+     "page": 1,
+     "confidence": 0.814,
+     "grounded": true
+    },
+    "currency": {
+     "evidence": "EUR 3,495.54",
+     "page": 1,
+     "confidence": 0.814,
+     "grounded": true
+    },
+    "subtotal": {
+     "evidence": "Net amount EUR 2,841.90",
+     "page": 1,
+     "confidence": 0.907,
+     "grounded": true
+    },
+    "tax": {
+     "evidence": "VAT 23% EUR 653.64",
+     "page": 1,
+     "confidence": 0.907,
+     "grounded": true
+    },
+    "discount": {
+     "evidence": null,
+     "page": null,
+     "confidence": 0.0,
+     "grounded": false
+    },
+    "shipping": {
+     "evidence": null,
+     "page": null,
+     "confidence": 0.0,
+     "grounded": false
+    },
+    "total": {
+     "evidence": "Total EUR 3,495.54",
+     "page": 1,
+     "confidence": 0.907,
+     "grounded": true
+    }
+   }
+  },
+  {
+   "id": "82ef5947-0fa1-4beb-a097-496261efe380",
+   "document_id": "4699c220-3843-4e62-88eb-4061f0242d3f",
+   "position": 1,
+   "page_start": 2,
+   "page_end": 2,
+   "invoice_number": "INV-083962",
+   "invoice_date": "2025-09-12",
+   "supplier_name": "Ostrand Facility Care AB",
+   "customer_name": "Larkbridge Community Trust",
+   "currency": "SEK",
+   "subtotal": "824.14",
+   "tax": "203.43",
+   "discount": "65.93",
+   "shipping": "55.52",
+   "total": "1017.16",
+   "needs_review": false,
+   "version": 2,
+   "model": "anthropic/claude-haiku-5.5",
+   "corrected_fields": [],
+   "line_items": [
+    {
+     "description": "Microfibre mop heads, pack of 10",
+     "quantity": "12",
+     "unit_price": "35.93",
+     "amount": "431.16"
+    },
+    {
+     "description": "Office cleaning, evening shift",
+     "quantity": "9.75",
+     "unit_price": "28.48",
+     "amount": "277.68"
+    },
+    {
+     "description": "Hand soap refill 5 l",
+     "quantity": "5",
+     "unit_price": "23.06",
+     "amount": "115.3"
+    }
+   ],
+   "issues": [],
+   "corrections": [],
+   "sources": {
+    "invoice_number": {
+     "evidence": "Invoice #: INV-083962",
+     "page": 2,
+     "confidence": 0.774,
+     "grounded": true
+    },
+    "invoice_date": {
+     "evidence": "Date of issue: 12 Sep 2025",
+     "page": 2,
+     "confidence": 0.774,
+     "grounded": true
+    },
+    "supplier_name": {
+     "evidence": "Ostrand Facility Care AB",
+     "page": 2,
+     "confidence": 0.814,
+     "grounded": true
+    },
+    "customer_name": {
+     "evidence": "Sold to Larkbridge Community Trust",
+     "page": 2,
+     "confidence": 0.814,
+     "grounded": true
+    },
+    "currency": {
+     "evidence": "Net amount 824,14 SEK",
+     "page": 2,
+     "confidence": 0.814,
+     "grounded": true
+    },
+    "subtotal": {
+     "evidence": "Net amount 824,14 SEK",
+     "page": 2,
+     "confidence": 0.907,
+     "grounded": true
+    },
+    "tax": {
+     "evidence": "VAT 25% 203,43 SEK",
+     "page": 2,
+     "confidence": 0.907,
+     "grounded": true
+    },
+    "discount": {
+     "evidence": "Less discount -65,93 SEK",
+     "page": 2,
+     "confidence": 0.907,
+     "grounded": true
+    },
+    "shipping": {
+     "evidence": "Shipping 55,52 SEK",
+     "page": 2,
+     "confidence": 0.907,
+     "grounded": true
+    },
+    "total": {
+     "evidence": "Grand total 1 017,16 SEK",
+     "page": 2,
+     "confidence": 0.907,
+     "grounded": true
+    }
+   }
+  },
+  {
+   "id": "3ed7d9ea-3815-4da1-bb07-9f7527893b72",
+   "document_id": "4699c220-3843-4e62-88eb-4061f0242d3f",
+   "position": 2,
+   "page_start": 3,
+   "page_end": 3,
+   "invoice_number": "CB-55690",
+   "invoice_date": "2025-08-22",
+   "supplier_name": "Saltholm Catering ApS & Co",
+   "customer_name": "Hollin & Ashdown LLP",
+   "currency": "EUR",
+   "subtotal": "2002.74",
+   "tax": "473.17",
+   "discount": null,
+   "shipping": "54.5",
+   "total": "2530.41",
+   "needs_review": true,
+   "version": 1,
+   "model": "anthropic/claude-haiku-5.5",
+   "corrected_fields": [],
+   "line_items": [
+    {
+     "description": "Service staff, week 19",
+     "quantity": "8.5",
+     "unit_price": "21.21",
+     "amount": "180.29"
+    },
+    {
+     "description": "Coffee and pastry service, per person, week 16",
+     "quantity": "6",
+     "unit_price": "8.12",
+     "amount": "48.72"
+    },
+    {
+     "description": "Still mineral water 0.75 l, type A",
+     "quantity": "2",
+     "unit_price": "2.43",
+     "amount": "4.86"
+    },
+    {
+     "description": "Smoked salmon platter, serves 10, type A",
+     "quantity": "3",
+     "unit_price": "53.03",
+     "amount": "159.09"
+    },
+    {
+     "description": "Buffet lunch, per person, week 17",
+     "quantity": "1",
+     "unit_price": "20.81",
+     "amount": "20.81"
+    },
+    {
+     "description": "Smoked salmon platter, serves 10, ref. 2210",
+     "quantity": "12",
+     "unit_price": "46.77",
+     "amount": "561.24"
+    },
+    {
+     "description": "Service staff, week 14",
+     "quantity": "29.5",
+     "unit_price": "30.94",
+     "amount": "912.73"
+    },
+    {
+     "description": "Coffee and pastry service, per person, week 21",
+     "quantity": "20",
+     "unit_price": "5.75",
+     "amount": "115"
+    }
+   ],
+   "issues": [
+    {
+     "key": "7caa877b74db31e5",
+     "accepted": false,
+     "code": "ungrounded_line_items",
+     "severity": "warning",
+     "field": "line_items",
+     "message": "Line items could not be confirmed against the document text: 1.",
+     "expected": null,
+     "actual": null
+    }
+   ],
+   "corrections": [],
+   "sources": {
+    "invoice_number": {
+     "evidence": "CB-55690",
+     "page": 3,
+     "confidence": 0.85,
+     "grounded": true
+    },
+    "invoice_date": {
+     "evidence": "22/08/2025",
+     "page": 3,
+     "confidence": 0.85,
+     "grounded": true
+    },
+    "supplier_name": {
+     "evidence": "Saltholm Catering ApS & Co",
+     "page": 3,
+     "confidence": 0.85,
+     "grounded": true
+    },
+    "customer_name": {
+     "evidence": "Hollin & Ashdown LLP",
+     "page": 3,
+     "confidence": 0.85,
+     "grounded": true
+    },
+    "currency": {
+     "evidence": "Net amount EUR 2,002.74",
+     "page": 3,
+     "confidence": 0.807,
+     "grounded": true
+    },
+    "subtotal": {
+     "evidence": "Net amount EUR 2,002.74",
+     "page": 3,
+     "confidence": 0.903,
+     "grounded": true
+    },
+    "tax": {
+     "evidence": "VAT 23% EUR 473.17",
+     "page": 3,
+     "confidence": 0.925,
+     "grounded": true
+    },
+    "discount": {
+     "evidence": null,
+     "page": null,
+     "confidence": 0.0,
+     "grounded": false
+    },
+    "shipping": {
+     "evidence": "Delivery EUR 54.50",
+     "page": 3,
+     "confidence": 0.925,
+     "grounded": true
+    },
+    "total": {
+     "evidence": "Total EUR 2,530.41",
+     "page": 3,
+     "confidence": 0.925,
+     "grounded": true
+    }
+   }
+  }
+ ]
+}

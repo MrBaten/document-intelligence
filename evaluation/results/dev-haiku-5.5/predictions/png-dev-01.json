@@ -1,0 +1,227 @@
+{
+ "id": "png-dev-01",
+ "outcome": "completed",
+ "error_code": null,
+ "error_message": null,
+ "document": {
+  "id": "2237672f-e3e6-41a0-9b79-d32c9accf0a8",
+  "filename": "png-dev-01.png",
+  "file_type": "png",
+  "size_bytes": 295824,
+  "status": "completed",
+  "stage": "index",
+  "pages_total": 1,
+  "pages_done": 1,
+  "error_code": null,
+  "error_message": null,
+  "attempt": 1,
+  "failed_invoices": 0,
+  "llm_tokens": 7267,
+  "llm_cost_usd": "0.00136",
+  "created_at": "2026-12-31T07:00:51.313907Z",
+  "started_at": "2026-12-31T07:00:51.353429Z",
+  "finished_at": "2026-12-31T07:01:00.651719Z"
+ },
+ "history": [
+  {
+   "attempt": 1,
+   "stage": "read",
+   "status": "started",
+   "message": null,
+   "duration_ms": null,
+   "created_at": "2026-12-31T07:00:51.353632Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "read",
+   "status": "completed",
+   "message": "1 page, 1 by OCR",
+   "duration_ms": 1377,
+   "created_at": "2026-12-31T07:00:52.730428Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "extract",
+   "status": "started",
+   "message": null,
+   "duration_ms": null,
+   "created_at": "2026-12-31T07:00:52.730500Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "extract",
+   "status": "completed",
+   "message": "1 invoice",
+   "duration_ms": 7775,
+   "created_at": "2026-12-31T07:01:00.505841Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "validate",
+   "status": "started",
+   "message": null,
+   "duration_ms": null,
+   "created_at": "2026-12-31T07:01:00.505998Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "validate",
+   "status": "completed",
+   "message": "0 of 1 need review",
+   "duration_ms": 41,
+   "created_at": "2026-12-31T07:01:00.547221Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "index",
+   "status": "started",
+   "message": null,
+   "duration_ms": null,
+   "created_at": "2026-12-31T07:01:00.547289Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "index",
+   "status": "completed",
+   "message": "2 passages",
+   "duration_ms": 99,
+   "created_at": "2026-12-31T07:01:00.651662Z"
+  }
+ ],
+ "invoices": [
+  {
+   "id": "b6869de2-ed26-40f9-921f-607eb1b15742",
+   "document_id": "2237672f-e3e6-41a0-9b79-d32c9accf0a8",
+   "position": 0,
+   "page_start": 1,
+   "page_end": 1,
+   "invoice_number": "099552",
+   "invoice_date": "2026-01-17",
+   "supplier_name": "Fernhollow Hardware",
+   "customer_name": null,
+   "currency": "USD",
+   "subtotal": "62.81",
+   "tax": "5.18",
+   "discount": null,
+   "shipping": null,
+   "total": "67.99",
+   "needs_review": false,
+   "version": 2,
+   "model": "anthropic/claude-haiku-5.5",
+   "corrected_fields": [],
+   "line_items": [
+    {
+     "description": "Paint roller set",
+     "quantity": "1",
+     "unit_price": "6.56",
+     "amount": "6.56"
+    },
+    {
+     "description": "Wood screws 4x40 200pk",
+     "quantity": "2",
+     "unit_price": "5.22",
+     "amount": "10.44"
+    },
+    {
+     "description": "LED bulb E27 9W",
+     "quantity": "2",
+     "unit_price": "3.34",
+     "amount": "6.68"
+    },
+    {
+     "description": "Door hinge pair 75mm",
+     "quantity": "3",
+     "unit_price": "3.97",
+     "amount": "11.91"
+    },
+    {
+     "description": "Sandpaper asst 10pk",
+     "quantity": "2",
+     "unit_price": "4.16",
+     "amount": "8.32"
+    },
+    {
+     "description": "Masonry bit 8mm",
+     "quantity": "3",
+     "unit_price": "6.3",
+     "amount": "18.9"
+    }
+   ],
+   "issues": [
+    {
+     "key": "37e0bf5a3857780e",
+     "accepted": false,
+     "code": "missing_field",
+     "severity": "warning",
+     "field": "customer_name",
+     "message": "Customer name is missing.",
+     "expected": null,
+     "actual": null
+    }
+   ],
+   "corrections": [],
+   "sources": {
+    "invoice_number": {
+     "evidence": "Trans. 099552",
+     "page": 1,
+     "confidence": 0.939,
+     "grounded": true
+    },
+    "invoice_date": {
+     "evidence": "January 17, 2026 13:39",
+     "page": 1,
+     "confidence": 0.939,
+     "grounded": true
+    },
+    "supplier_name": {
+     "evidence": "Fernhollow Hardware",
+     "page": 1,
+     "confidence": 0.939,
+     "grounded": true
+    },
+    "customer_name": {
+     "evidence": null,
+     "page": null,
+     "confidence": 0.0,
+     "grounded": false
+    },
+    "currency": {
+     "evidence": "USD 62.81",
+     "page": 1,
+     "confidence": 0.939,
+     "grounded": true
+    },
+    "subtotal": {
+     "evidence": "Net amount USD 62.81",
+     "page": 1,
+     "confidence": 0.97,
+     "grounded": true
+    },
+    "tax": {
+     "evidence": "Sales tax 8.25% USD 5.18",
+     "page": 1,
+     "confidence": 0.97,
+     "grounded": true
+    },
+    "discount": {
+     "evidence": null,
+     "page": null,
+     "confidence": 0.0,
+     "grounded": false
+    },
+    "shipping": {
+     "evidence": null,
+     "page": null,
+     "confidence": 0.0,
+     "grounded": false
+    },
+    "total": {
+     "evidence": "TOTAL USD 67.99",
+     "page": 1,
+     "confidence": 0.97,
+     "grounded": true
+    }
+   }
+  }
+ ]
+}

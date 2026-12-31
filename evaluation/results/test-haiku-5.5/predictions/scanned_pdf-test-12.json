@@ -1,0 +1,251 @@
+{
+ "id": "scanned_pdf-test-12",
+ "outcome": "needs_review",
+ "error_code": null,
+ "error_message": null,
+ "document": {
+  "id": "6ba4bace-1944-4c31-99dc-aa39a28df884",
+  "filename": "scanned_pdf-test-12.pdf",
+  "file_type": "pdf",
+  "size_bytes": 66179,
+  "status": "needs_review",
+  "stage": "index",
+  "pages_total": 1,
+  "pages_done": 1,
+  "error_code": null,
+  "error_message": null,
+  "attempt": 1,
+  "failed_invoices": 0,
+  "llm_tokens": 8643,
+  "llm_cost_usd": "0.001732",
+  "created_at": "2026-12-31T07:02:25.578667Z",
+  "started_at": "2026-12-31T07:02:25.589254Z",
+  "finished_at": "2026-12-31T07:02:37.419898Z"
+ },
+ "history": [
+  {
+   "attempt": 1,
+   "stage": "read",
+   "status": "started",
+   "message": null,
+   "duration_ms": null,
+   "created_at": "2026-12-31T07:02:25.589301Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "read",
+   "status": "completed",
+   "message": "1 page, 1 by OCR",
+   "duration_ms": 1569,
+   "created_at": "2026-12-31T07:02:27.157863Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "extract",
+   "status": "started",
+   "message": null,
+   "duration_ms": null,
+   "created_at": "2026-12-31T07:02:27.157991Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "extract",
+   "status": "completed",
+   "message": "1 invoice",
+   "duration_ms": 10132,
+   "created_at": "2026-12-31T07:02:37.289521Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "validate",
+   "status": "started",
+   "message": null,
+   "duration_ms": null,
+   "created_at": "2026-12-31T07:02:37.289561Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "validate",
+   "status": "completed",
+   "message": "1 of 1 need review",
+   "duration_ms": 19,
+   "created_at": "2026-12-31T07:02:37.308794Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "index",
+   "status": "started",
+   "message": null,
+   "duration_ms": null,
+   "created_at": "2026-12-31T07:02:37.308828Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "index",
+   "status": "completed",
+   "message": "3 passages",
+   "duration_ms": 109,
+   "created_at": "2026-12-31T07:02:37.419863Z"
+  }
+ ],
+ "invoices": [
+  {
+   "id": "5cea953a-3eb2-45c5-99f7-1a75fb59262a",
+   "document_id": "6ba4bace-1944-4c31-99dc-aa39a28df884",
+   "position": 0,
+   "page_start": 1,
+   "page_end": 1,
+   "invoice_number": null,
+   "invoice_date": "2026-02-07",
+   "supplier_name": "Deccan Spark Electricals LLP",
+   "customer_name": "Indigo Fort Hospitality Pvt Ltd",
+   "currency": "INR",
+   "subtotal": "1523.16",
+   "tax": "270.49",
+   "discount": "76.16",
+   "shipping": "55.73",
+   "total": "1773.22",
+   "needs_review": true,
+   "version": 1,
+   "model": "anthropic/claude-haiku-5.5",
+   "corrected_fields": [],
+   "line_items": [
+    {
+     "description": "Twin and earth cable 2.5 mm2, 100 m drum",
+     "quantity": null,
+     "unit_price": null,
+     "amount": "810.1"
+    },
+    {
+     "description": "Emergency exit luminaire, self test",
+     "quantity": null,
+     "unit_price": null,
+     "amount": "548.16"
+    },
+    {
+     "description": "Cable ties 300 mm, pack of 100",
+     "quantity": null,
+     "unit_price": null,
+     "amount": "14.95"
+    },
+    {
+     "description": "Miniature circuit breaker 32 A type B",
+     "quantity": null,
+     "unit_price": null,
+     "amount": "93.7"
+    },
+    {
+     "description": "Surface pattress box, 2 gang",
+     "quantity": null,
+     "unit_price": null,
+     "amount": "56.25"
+    }
+   ],
+   "issues": [
+    {
+     "key": "9722ae051a92705c",
+     "accepted": false,
+     "code": "missing_field",
+     "severity": "error",
+     "field": "invoice_number",
+     "message": "Invoice number is missing.",
+     "expected": null,
+     "actual": null
+    },
+    {
+     "key": "55462dd457bc4338",
+     "accepted": false,
+     "code": "ungrounded_value",
+     "severity": "warning",
+     "field": "customer_name",
+     "message": "Customer name could not be confirmed against the document text.",
+     "expected": null,
+     "actual": null
+    },
+    {
+     "key": "b9da62c18855f544",
+     "accepted": false,
+     "code": "ungrounded_line_items",
+     "severity": "warning",
+     "field": "line_items",
+     "message": "Line items could not be confirmed against the document text: 1, 2, 3.",
+     "expected": null,
+     "actual": null
+    },
+    {
+     "key": "544fad4512400777",
+     "accepted": false,
+     "code": "date_ambiguous",
+     "severity": "error",
+     "field": "invoice_date",
+     "message": "The day and month could be the other way round. Confirm the invoice date.",
+     "expected": null,
+     "actual": "2026-02-07"
+    }
+   ],
+   "corrections": [],
+   "sources": {
+    "invoice_number": {
+     "evidence": null,
+     "page": null,
+     "confidence": 0.0,
+     "grounded": false
+    },
+    "invoice_date": {
+     "evidence": "Invoice date : 07-02-2026",
+     "page": 1,
+     "confidence": 0.777,
+     "grounded": true
+    },
+    "supplier_name": {
+     "evidence": "Deccan Spark Electricals LLP",
+     "page": 1,
+     "confidence": 0.818,
+     "grounded": true
+    },
+    "customer_name": {
+     "evidence": "Indigo Fort Hospitality Pvt Ltd",
+     "page": 1,
+     "confidence": 0.375,
+     "grounded": false
+    },
+    "currency": {
+     "evidence": "INR 1,523.16",
+     "page": 1,
+     "confidence": 0.818,
+     "grounded": true
+    },
+    "subtotal": {
+     "evidence": "Subtotal INR 1,523.16",
+     "page": 1,
+     "confidence": 0.909,
+     "grounded": true
+    },
+    "tax": {
+     "evidence": "Total GST INR 270.49",
+     "page": 1,
+     "confidence": 0.909,
+     "grounded": true
+    },
+    "discount": {
+     "evidence": "Rebate -INR 76.16",
+     "page": 1,
+     "confidence": 0.889,
+     "grounded": true
+    },
+    "shipping": {
+     "evidence": "Freight INR 55.73",
+     "page": 1,
+     "confidence": 0.909,
+     "grounded": true
+    },
+    "total": {
+     "evidence": "Invoice total INR 1,773.22",
+     "page": 1,
+     "confidence": 0.909,
+     "grounded": true
+    }
+   }
+  }
+ ]
+}

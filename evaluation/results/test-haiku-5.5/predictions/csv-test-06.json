@@ -1,0 +1,939 @@
+{
+ "id": "csv-test-06",
+ "outcome": "completed",
+ "error_code": null,
+ "error_message": null,
+ "document": {
+  "id": "8edb1996-6996-4e78-bc02-9e99233e4954",
+  "filename": "csv-test-06.csv",
+  "file_type": "csv",
+  "size_bytes": 3937,
+  "status": "completed",
+  "stage": "index",
+  "pages_total": 1,
+  "pages_done": 1,
+  "error_code": null,
+  "error_message": null,
+  "attempt": 1,
+  "failed_invoices": 0,
+  "llm_tokens": 1084,
+  "llm_cost_usd": "0.000162",
+  "created_at": "2026-12-31T07:04:03.571408Z",
+  "started_at": "2026-12-31T07:04:03.583351Z",
+  "finished_at": "2026-12-31T07:04:06.768080Z"
+ },
+ "history": [
+  {
+   "attempt": 1,
+   "stage": "read",
+   "status": "started",
+   "message": null,
+   "duration_ms": null,
+   "created_at": "2026-12-31T07:04:03.583442Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "read",
+   "status": "completed",
+   "message": "1 page",
+   "duration_ms": 7,
+   "created_at": "2026-12-31T07:04:03.590688Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "extract",
+   "status": "started",
+   "message": null,
+   "duration_ms": null,
+   "created_at": "2026-12-31T07:04:03.590728Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "extract",
+   "status": "completed",
+   "message": "8 invoices",
+   "duration_ms": 2804,
+   "created_at": "2026-12-31T07:04:06.394678Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "validate",
+   "status": "started",
+   "message": null,
+   "duration_ms": null,
+   "created_at": "2026-12-31T07:04:06.394731Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "validate",
+   "status": "completed",
+   "message": "0 of 8 need review",
+   "duration_ms": 42,
+   "created_at": "2026-12-31T07:04:06.436546Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "index",
+   "status": "started",
+   "message": null,
+   "duration_ms": null,
+   "created_at": "2026-12-31T07:04:06.436613Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "index",
+   "status": "completed",
+   "message": "12 passages",
+   "duration_ms": 324,
+   "created_at": "2026-12-31T07:04:06.768048Z"
+  }
+ ],
+ "invoices": [
+  {
+   "id": "ee2cc4e2-872d-4f7c-9e25-6cefb0d52b3b",
+   "document_id": "8edb1996-6996-4e78-bc02-9e99233e4954",
+   "position": 0,
+   "page_start": 1,
+   "page_end": 1,
+   "invoice_number": "87670/25-26",
+   "invoice_date": "2025-07-29",
+   "supplier_name": "Drossel Präzisionsteile KG",
+   "customer_name": "Fondation Marbeuil",
+   "currency": "EUR",
+   "subtotal": "983",
+   "tax": "186.77",
+   "discount": null,
+   "shipping": null,
+   "total": "1169.77",
+   "needs_review": false,
+   "version": 2,
+   "model": "anthropic/claude-haiku-5.5",
+   "corrected_fields": [],
+   "line_items": [
+    {
+     "description": "Clamping set 58 pieces, T-slot 14 mm",
+     "quantity": "10",
+     "unit_price": "98.3",
+     "amount": "983"
+    }
+   ],
+   "issues": [],
+   "corrections": [],
+   "sources": {
+    "invoice_number": {
+     "evidence": "87670/25-26",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "invoice_date": {
+     "evidence": "2025-07-29",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "supplier_name": {
+     "evidence": "Drossel Präzisionsteile KG",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "customer_name": {
+     "evidence": "Fondation Marbeuil",
+     "page": 1,
+     "confidence": 0.85,
+     "grounded": true
+    },
+    "currency": {
+     "evidence": "EUR",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "subtotal": {
+     "evidence": "983.00",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "tax": {
+     "evidence": "186.77",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "discount": {
+     "evidence": null,
+     "page": null,
+     "confidence": 0.0,
+     "grounded": false
+    },
+    "shipping": {
+     "evidence": null,
+     "page": null,
+     "confidence": 0.0,
+     "grounded": false
+    },
+    "total": {
+     "evidence": "1169.77",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    }
+   }
+  },
+  {
+   "id": "256d673e-b289-4fce-b7dd-68deac12ce64",
+   "document_id": "8edb1996-6996-4e78-bc02-9e99233e4954",
+   "position": 1,
+   "page_start": 1,
+   "page_end": 1,
+   "invoice_number": "RE2563713",
+   "invoice_date": "2025-01-22",
+   "supplier_name": "Zeedijk Grafisch Bedrijf B.V.",
+   "customer_name": "Gulf Heron Contracting LLC",
+   "currency": "EUR",
+   "subtotal": "1476.98",
+   "tax": "0",
+   "discount": null,
+   "shipping": null,
+   "total": "1476.98",
+   "needs_review": false,
+   "version": 2,
+   "model": "anthropic/claude-haiku-5.5",
+   "corrected_fields": [],
+   "line_items": [
+    {
+     "description": "Brochure 16 pages, saddle stitched",
+     "quantity": "48",
+     "unit_price": "2.94",
+     "amount": "141.12"
+    },
+    {
+     "description": "Business cards, matt laminated",
+     "quantity": "6",
+     "unit_price": "31.6",
+     "amount": "189.6"
+    },
+    {
+     "description": "Window lettering, cut vinyl",
+     "quantity": "28.5",
+     "unit_price": "32.81",
+     "amount": "935.09"
+    },
+    {
+     "description": "Flyers A5, 135 g gloss, 4/4 colours",
+     "quantity": "3",
+     "unit_price": "70.39",
+     "amount": "211.17"
+    }
+   ],
+   "issues": [],
+   "corrections": [],
+   "sources": {
+    "invoice_number": {
+     "evidence": "RE2563713",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "invoice_date": {
+     "evidence": "2025-01-22",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "supplier_name": {
+     "evidence": "Zeedijk Grafisch Bedrijf B.V.",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "customer_name": {
+     "evidence": "Gulf Heron Contracting LLC",
+     "page": 1,
+     "confidence": 0.85,
+     "grounded": true
+    },
+    "currency": {
+     "evidence": "EUR",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "subtotal": {
+     "evidence": "1476.98",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "tax": {
+     "evidence": "0.00",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "discount": {
+     "evidence": null,
+     "page": null,
+     "confidence": 0.0,
+     "grounded": false
+    },
+    "shipping": {
+     "evidence": null,
+     "page": null,
+     "confidence": 0.0,
+     "grounded": false
+    },
+    "total": {
+     "evidence": "1476.98",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    }
+   }
+  },
+  {
+   "id": "d5f3a1c3-3a2a-46a5-82b1-00cd1aeff8de",
+   "document_id": "8edb1996-6996-4e78-bc02-9e99233e4954",
+   "position": 2,
+   "page_start": 1,
+   "page_end": 1,
+   "invoice_number": "43684/26-27",
+   "invoice_date": "2026-05-31",
+   "supplier_name": "O'Dwyer-Quill Medical Supplies",
+   "customer_name": "Kestrel Point Marina",
+   "currency": "EUR",
+   "subtotal": "144.09",
+   "tax": "33.14",
+   "discount": null,
+   "shipping": null,
+   "total": "177.23",
+   "needs_review": false,
+   "version": 2,
+   "model": "anthropic/claude-haiku-5.5",
+   "corrected_fields": [],
+   "line_items": [
+    {
+     "description": "Aneroid blood pressure monitor",
+     "quantity": "1",
+     "unit_price": "34.39",
+     "amount": "34.39"
+    },
+    {
+     "description": "Nitrile gloves, size M, box of 100",
+     "quantity": "10",
+     "unit_price": "10.97",
+     "amount": "109.7"
+    }
+   ],
+   "issues": [],
+   "corrections": [],
+   "sources": {
+    "invoice_number": {
+     "evidence": "43684/26-27",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "invoice_date": {
+     "evidence": "2026-05-31",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "supplier_name": {
+     "evidence": "O'Dwyer-Quill Medical Supplies",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "customer_name": {
+     "evidence": "Kestrel Point Marina",
+     "page": 1,
+     "confidence": 0.85,
+     "grounded": true
+    },
+    "currency": {
+     "evidence": "EUR",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "subtotal": {
+     "evidence": "144.09",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "tax": {
+     "evidence": "33.14",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "discount": {
+     "evidence": null,
+     "page": null,
+     "confidence": 0.0,
+     "grounded": false
+    },
+    "shipping": {
+     "evidence": null,
+     "page": null,
+     "confidence": 0.0,
+     "grounded": false
+    },
+    "total": {
+     "evidence": "177.23",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    }
+   }
+  },
+  {
+   "id": "b6555ccb-0329-4e4e-8fc8-abc2f9cfedf2",
+   "document_id": "8edb1996-6996-4e78-bc02-9e99233e4954",
+   "position": 3,
+   "page_start": 1,
+   "page_end": 1,
+   "invoice_number": "2026-05797",
+   "invoice_date": "2026-01-22",
+   "supplier_name": "Coolabah Site Services Pty Ltd",
+   "customer_name": "Bellweather Clinics, LLC",
+   "currency": "AUD",
+   "subtotal": "2282.71",
+   "tax": "228.27",
+   "discount": null,
+   "shipping": null,
+   "total": "2510.98",
+   "needs_review": false,
+   "version": 2,
+   "model": "anthropic/claude-haiku-5.5",
+   "corrected_fields": [],
+   "line_items": [
+    {
+     "description": "Mineral wool insulation 100 mm",
+     "quantity": null,
+     "unit_price": null,
+     "amount": "127.47"
+    },
+    {
+     "description": "Framing timber 2x4, 8 ft",
+     "quantity": null,
+     "unit_price": null,
+     "amount": "691"
+    },
+    {
+     "description": "Plasterboard 12.5 mm, 2400 x 1200",
+     "quantity": null,
+     "unit_price": null,
+     "amount": "1412"
+    },
+    {
+     "description": "Portland cement, 25 kg bag",
+     "quantity": null,
+     "unit_price": null,
+     "amount": "52.24"
+    }
+   ],
+   "issues": [],
+   "corrections": [],
+   "sources": {
+    "invoice_number": {
+     "evidence": "2026-05797",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "invoice_date": {
+     "evidence": "2026-01-22",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "supplier_name": {
+     "evidence": "Coolabah Site Services Pty Ltd",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "customer_name": {
+     "evidence": "Bellweather Clinics, LLC",
+     "page": 1,
+     "confidence": 0.85,
+     "grounded": true
+    },
+    "currency": {
+     "evidence": "AUD",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "subtotal": {
+     "evidence": "2282.71",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "tax": {
+     "evidence": "228.27",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "discount": {
+     "evidence": null,
+     "page": null,
+     "confidence": 0.0,
+     "grounded": false
+    },
+    "shipping": {
+     "evidence": null,
+     "page": null,
+     "confidence": 0.0,
+     "grounded": false
+    },
+    "total": {
+     "evidence": "2510.98",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    }
+   }
+  },
+  {
+   "id": "e432e9e3-3763-4c0d-8241-f058659f1fcd",
+   "document_id": "8edb1996-6996-4e78-bc02-9e99233e4954",
+   "position": 4,
+   "page_start": 1,
+   "page_end": 1,
+   "invoice_number": "76294/25-26",
+   "invoice_date": "2025-07-12",
+   "supplier_name": "Mistral Vallée Équipements SA",
+   "customer_name": "Kestrel Point Marina",
+   "currency": "CHF",
+   "subtotal": "2828.28",
+   "tax": "229.09",
+   "discount": null,
+   "shipping": null,
+   "total": "3057.37",
+   "needs_review": false,
+   "version": 2,
+   "model": "anthropic/claude-haiku-5.5",
+   "corrected_fields": [],
+   "line_items": [
+    {
+     "description": "Milling work according to drawing",
+     "quantity": "18.5",
+     "unit_price": "83.27",
+     "amount": "1540.5"
+    },
+    {
+     "description": "Deep groove ball bearing 6204",
+     "quantity": "48",
+     "unit_price": "9.04",
+     "amount": "433.92"
+    },
+    {
+     "description": "Carbide end mill 8 mm, 4 flute",
+     "quantity": "8",
+     "unit_price": "36.19",
+     "amount": "289.52"
+    },
+    {
+     "description": "Clamping set 58 pieces, T-slot 14 mm",
+     "quantity": "4",
+     "unit_price": "113.95",
+     "amount": "455.8"
+    },
+    {
+     "description": "Cutting fluid concentrate, 20 l",
+     "quantity": "1",
+     "unit_price": "108.54",
+     "amount": "108.54"
+    }
+   ],
+   "issues": [],
+   "corrections": [],
+   "sources": {
+    "invoice_number": {
+     "evidence": "76294/25-26",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "invoice_date": {
+     "evidence": "2025-07-12",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "supplier_name": {
+     "evidence": "Mistral Vallée Équipements SA",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "customer_name": {
+     "evidence": "Kestrel Point Marina",
+     "page": 1,
+     "confidence": 0.85,
+     "grounded": true
+    },
+    "currency": {
+     "evidence": "CHF",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "subtotal": {
+     "evidence": "2828.28",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "tax": {
+     "evidence": "229.09",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "discount": {
+     "evidence": null,
+     "page": null,
+     "confidence": 0.0,
+     "grounded": false
+    },
+    "shipping": {
+     "evidence": null,
+     "page": null,
+     "confidence": 0.0,
+     "grounded": false
+    },
+    "total": {
+     "evidence": "3057.37",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    }
+   }
+  },
+  {
+   "id": "bfd1559b-4d17-4acb-92a6-26357eea3b0a",
+   "document_id": "8edb1996-6996-4e78-bc02-9e99233e4954",
+   "position": 5,
+   "page_start": 1,
+   "page_end": 1,
+   "invoice_number": "INV-028929",
+   "invoice_date": "2025-04-17",
+   "supplier_name": "Sahyadri Office Systems",
+   "customer_name": "Strandvliet Architecten B.V.",
+   "currency": "INR",
+   "subtotal": "2648.32",
+   "tax": "0",
+   "discount": null,
+   "shipping": null,
+   "total": "2648.32",
+   "needs_review": false,
+   "version": 2,
+   "model": "anthropic/claude-haiku-5.5",
+   "corrected_fields": [],
+   "line_items": [
+    {
+     "description": "Self-seal envelopes C5, box of 500",
+     "quantity": null,
+     "unit_price": null,
+     "amount": "437"
+    },
+    {
+     "description": "Gel pens, medium point, pack of 12",
+     "quantity": null,
+     "unit_price": null,
+     "amount": "24.42"
+    },
+    {
+     "description": "A4 copier paper 80 g/m2, box of 5 reams",
+     "quantity": null,
+     "unit_price": null,
+     "amount": "296.4"
+    },
+    {
+     "description": "Whiteboard 120 x 90 cm, magnetic",
+     "quantity": null,
+     "unit_price": null,
+     "amount": "1325.5"
+    },
+    {
+     "description": "Lever arch file, 75 mm spine",
+     "quantity": null,
+     "unit_price": null,
+     "amount": "565"
+    }
+   ],
+   "issues": [],
+   "corrections": [],
+   "sources": {
+    "invoice_number": {
+     "evidence": "INV-028929",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "invoice_date": {
+     "evidence": "2025-04-17",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "supplier_name": {
+     "evidence": "Sahyadri Office Systems",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "customer_name": {
+     "evidence": "Strandvliet Architecten B.V.",
+     "page": 1,
+     "confidence": 0.85,
+     "grounded": true
+    },
+    "currency": {
+     "evidence": "INR",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "subtotal": {
+     "evidence": "2648.32",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "tax": {
+     "evidence": "0.00",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "discount": {
+     "evidence": null,
+     "page": null,
+     "confidence": 0.0,
+     "grounded": false
+    },
+    "shipping": {
+     "evidence": null,
+     "page": null,
+     "confidence": 0.0,
+     "grounded": false
+    },
+    "total": {
+     "evidence": "2648.32",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    }
+   }
+  },
+  {
+   "id": "435c4015-982b-4d5e-abe3-631bcea3f4e3",
+   "document_id": "8edb1996-6996-4e78-bc02-9e99233e4954",
+   "position": 6,
+   "page_start": 1,
+   "page_end": 1,
+   "invoice_number": "99969/26-27",
+   "invoice_date": "2026-08-15",
+   "supplier_name": "Coolabah Site Services Pty Ltd",
+   "customer_name": "Strandvliet Architecten B.V.",
+   "currency": "AUD",
+   "subtotal": "1176.03",
+   "tax": "117.6",
+   "discount": null,
+   "shipping": null,
+   "total": "1293.63",
+   "needs_review": false,
+   "version": 2,
+   "model": "anthropic/claude-haiku-5.5",
+   "corrected_fields": [],
+   "line_items": [
+    {
+     "description": "Mineral wool insulation 100 mm",
+     "quantity": null,
+     "unit_price": null,
+     "amount": "546.48"
+    },
+    {
+     "description": "Plasterboard 12.5 mm, 2400 x 1200",
+     "quantity": null,
+     "unit_price": null,
+     "amount": "43.68"
+    },
+    {
+     "description": "Washed gravel 10-20 mm",
+     "quantity": null,
+     "unit_price": null,
+     "amount": "585.87"
+    }
+   ],
+   "issues": [],
+   "corrections": [],
+   "sources": {
+    "invoice_number": {
+     "evidence": "99969/26-27",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "invoice_date": {
+     "evidence": "2026-08-15",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "supplier_name": {
+     "evidence": "Coolabah Site Services Pty Ltd",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "customer_name": {
+     "evidence": "Strandvliet Architecten B.V.",
+     "page": 1,
+     "confidence": 0.85,
+     "grounded": true
+    },
+    "currency": {
+     "evidence": "AUD",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "subtotal": {
+     "evidence": "1176.03",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "tax": {
+     "evidence": "117.60",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "discount": {
+     "evidence": null,
+     "page": null,
+     "confidence": 0.0,
+     "grounded": false
+    },
+    "shipping": {
+     "evidence": null,
+     "page": null,
+     "confidence": 0.0,
+     "grounded": false
+    },
+    "total": {
+     "evidence": "1293.63",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    }
+   }
+  },
+  {
+   "id": "0a15157f-c192-4892-a192-ce87649e35b5",
+   "document_id": "8edb1996-6996-4e78-bc02-9e99233e4954",
+   "position": 7,
+   "page_start": 1,
+   "page_end": 1,
+   "invoice_number": "RE2699923",
+   "invoice_date": "2026-01-20",
+   "supplier_name": "Kaveri Loomworks Private Limited",
+   "customer_name": "Møllebakken Eiendom AB",
+   "currency": "INR",
+   "subtotal": "3259.73",
+   "tax": "586.75",
+   "discount": null,
+   "shipping": null,
+   "total": "3846.48",
+   "needs_review": false,
+   "version": 2,
+   "model": "anthropic/claude-haiku-5.5",
+   "corrected_fields": [],
+   "line_items": [
+    {
+     "description": "Cotton cambric, bleached, 58 inch",
+     "quantity": "24.5",
+     "unit_price": "133.05",
+     "amount": "3259.73"
+    }
+   ],
+   "issues": [],
+   "corrections": [],
+   "sources": {
+    "invoice_number": {
+     "evidence": "RE2699923",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "invoice_date": {
+     "evidence": "2026-01-20",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "supplier_name": {
+     "evidence": "Kaveri Loomworks Private Limited",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "customer_name": {
+     "evidence": "Møllebakken Eiendom AB",
+     "page": 1,
+     "confidence": 0.85,
+     "grounded": true
+    },
+    "currency": {
+     "evidence": "INR",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "subtotal": {
+     "evidence": "3259.73",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "tax": {
+     "evidence": "586.75",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "discount": {
+     "evidence": null,
+     "page": null,
+     "confidence": 0.0,
+     "grounded": false
+    },
+    "shipping": {
+     "evidence": null,
+     "page": null,
+     "confidence": 0.0,
+     "grounded": false
+    },
+    "total": {
+     "evidence": "3846.48",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    }
+   }
+  }
+ ]
+}

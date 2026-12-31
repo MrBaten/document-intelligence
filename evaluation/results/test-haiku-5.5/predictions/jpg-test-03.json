@@ -1,0 +1,307 @@
+{
+ "id": "jpg-test-03",
+ "outcome": "needs_review",
+ "error_code": null,
+ "error_message": null,
+ "document": {
+  "id": "869ecba5-3f70-40f5-b12a-e6adf0f10ebc",
+  "filename": "jpg-test-03.jpg",
+  "file_type": "jpg",
+  "size_bytes": 85931,
+  "status": "needs_review",
+  "stage": "index",
+  "pages_total": 1,
+  "pages_done": 1,
+  "error_code": null,
+  "error_message": null,
+  "attempt": 1,
+  "failed_invoices": 0,
+  "llm_tokens": 6307,
+  "llm_cost_usd": "0.001279",
+  "created_at": "2026-12-31T07:02:58.556284Z",
+  "started_at": "2026-12-31T07:02:58.589057Z",
+  "finished_at": "2026-12-31T07:03:12.445628Z"
+ },
+ "history": [
+  {
+   "attempt": 1,
+   "stage": "read",
+   "status": "started",
+   "message": null,
+   "duration_ms": null,
+   "created_at": "2026-12-31T07:02:58.589229Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "read",
+   "status": "completed",
+   "message": "1 page, 1 by OCR",
+   "duration_ms": 5389,
+   "created_at": "2026-12-31T07:03:03.978404Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "extract",
+   "status": "started",
+   "message": null,
+   "duration_ms": null,
+   "created_at": "2026-12-31T07:03:03.978678Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "extract",
+   "status": "completed",
+   "message": "1 invoice",
+   "duration_ms": 7899,
+   "created_at": "2026-12-31T07:03:11.877771Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "validate",
+   "status": "started",
+   "message": null,
+   "duration_ms": null,
+   "created_at": "2026-12-31T07:03:11.878406Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "validate",
+   "status": "completed",
+   "message": "1 of 1 need review",
+   "duration_ms": 120,
+   "created_at": "2026-12-31T07:03:11.998877Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "index",
+   "status": "started",
+   "message": null,
+   "duration_ms": null,
+   "created_at": "2026-12-31T07:03:11.999030Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "index",
+   "status": "completed",
+   "message": "2 passages",
+   "duration_ms": 431,
+   "created_at": "2026-12-31T07:03:12.443054Z"
+  }
+ ],
+ "invoices": [
+  {
+   "id": "07533c04-8b3d-4f8a-9fe3-b4c96b45cdf6",
+   "document_id": "869ecba5-3f70-40f5-b12a-e6adf0f10ebc",
+   "position": 0,
+   "page_start": 1,
+   "page_end": 1,
+   "invoice_number": "077809",
+   "invoice_date": "2025-11-22",
+   "supplier_name": "Tin Kettle Diner",
+   "customer_name": null,
+   "currency": null,
+   "subtotal": "50.27",
+   "tax": "4.15",
+   "discount": null,
+   "shipping": null,
+   "total": "54.42",
+   "needs_review": true,
+   "version": 1,
+   "model": "anthropic/claude-haiku-5.5",
+   "corrected_fields": [],
+   "line_items": [
+    {
+     "description": "Soup of the day",
+     "quantity": "1",
+     "unit_price": "6.57",
+     "amount": "6.57"
+    },
+    {
+     "description": "Club sandwich",
+     "quantity": "1",
+     "unit_price": "8.11",
+     "amount": "8.11"
+    },
+    {
+     "description": "Almond croissant",
+     "quantity": "3",
+     "unit_price": "3.22",
+     "amount": "9.66"
+    },
+    {
+     "description": "Carrot cake slice",
+     "quantity": "3",
+     "unit_price": "4.1",
+     "amount": "12.3"
+    },
+    {
+     "description": "Flat white",
+     "quantity": "3",
+     "unit_price": "3.49",
+     "amount": "10.47"
+    },
+    {
+     "description": "Iced tea",
+     "quantity": "1",
+     "unit_price": "3.16",
+     "amount": "3.16"
+    }
+   ],
+   "issues": [
+    {
+     "key": "37e0bf5a3857780e",
+     "accepted": false,
+     "code": "missing_field",
+     "severity": "warning",
+     "field": "customer_name",
+     "message": "Customer name is missing.",
+     "expected": null,
+     "actual": null
+    },
+    {
+     "key": "6e2d10618fd57a46",
+     "accepted": false,
+     "code": "currency_ambiguous",
+     "severity": "error",
+     "field": "currency",
+     "message": "The currency symbol is used by more than one currency.",
+     "expected": null,
+     "actual": "$54.42"
+    },
+    {
+     "key": "0bb3a1bac840879c",
+     "accepted": false,
+     "code": "ungrounded_value",
+     "severity": "warning",
+     "field": "invoice_number",
+     "message": "Invoice number could not be confirmed against the document text.",
+     "expected": null,
+     "actual": null
+    },
+    {
+     "key": "919ab111eb674405",
+     "accepted": false,
+     "code": "ungrounded_value",
+     "severity": "warning",
+     "field": "invoice_date",
+     "message": "Invoice date could not be confirmed against the document text.",
+     "expected": null,
+     "actual": null
+    },
+    {
+     "key": "7ee98d22e2937898",
+     "accepted": false,
+     "code": "ungrounded_value",
+     "severity": "warning",
+     "field": "supplier_name",
+     "message": "Supplier name could not be confirmed against the document text.",
+     "expected": null,
+     "actual": null
+    },
+    {
+     "key": "fb37b73468ae8848",
+     "accepted": false,
+     "code": "ungrounded_value",
+     "severity": "warning",
+     "field": "subtotal",
+     "message": "Subtotal could not be confirmed against the document text.",
+     "expected": null,
+     "actual": null
+    },
+    {
+     "key": "fb926be772d79291",
+     "accepted": false,
+     "code": "ungrounded_value",
+     "severity": "warning",
+     "field": "tax",
+     "message": "Tax could not be confirmed against the document text.",
+     "expected": null,
+     "actual": null
+    },
+    {
+     "key": "aa71b7ac0cf3ce97",
+     "accepted": false,
+     "code": "ungrounded_value",
+     "severity": "warning",
+     "field": "total",
+     "message": "Total could not be confirmed against the document text.",
+     "expected": null,
+     "actual": null
+    },
+    {
+     "key": "cb9b0af30b07fd61",
+     "accepted": false,
+     "code": "ungrounded_line_items",
+     "severity": "warning",
+     "field": "line_items",
+     "message": "Line items could not be confirmed against the document text: 1, 2, 3, 4, 5, 6.",
+     "expected": null,
+     "actual": null
+    }
+   ],
+   "corrections": [],
+   "sources": {
+    "invoice_number": {
+     "evidence": "Receipt no. 077809",
+     "page": 1,
+     "confidence": 0.7,
+     "grounded": false
+    },
+    "invoice_date": {
+     "evidence": "November 22, 2025 18:00",
+     "page": 1,
+     "confidence": 0.7,
+     "grounded": false
+    },
+    "supplier_name": {
+     "evidence": "Tin Kettle Diner",
+     "page": 1,
+     "confidence": 0.7,
+     "grounded": false
+    },
+    "customer_name": {
+     "evidence": null,
+     "page": null,
+     "confidence": 0.0,
+     "grounded": false
+    },
+    "currency": {
+     "evidence": "$54.42",
+     "page": 1,
+     "confidence": 0.0,
+     "grounded": false
+    },
+    "subtotal": {
+     "evidence": "Goods total $50.27",
+     "page": 1,
+     "confidence": 0.7,
+     "grounded": false
+    },
+    "tax": {
+     "evidence": "Sales tax 8.25% $4.15",
+     "page": 1,
+     "confidence": 0.7,
+     "grounded": false
+    },
+    "discount": {
+     "evidence": null,
+     "page": null,
+     "confidence": 0.0,
+     "grounded": false
+    },
+    "shipping": {
+     "evidence": null,
+     "page": null,
+     "confidence": 0.0,
+     "grounded": false
+    },
+    "total": {
+     "evidence": "TOTAL $54.42",
+     "page": 1,
+     "confidence": 0.7,
+     "grounded": false
+    }
+   }
+  }
+ ]
+}

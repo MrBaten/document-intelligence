@@ -1,0 +1,263 @@
+{
+ "id": "scanned_pdf-test-04",
+ "outcome": "needs_review",
+ "error_code": null,
+ "error_message": null,
+ "document": {
+  "id": "f14c72a1-da6e-4641-809a-ec89c4540db3",
+  "filename": "scanned_pdf-test-04.pdf",
+  "file_type": "pdf",
+  "size_bytes": 134412,
+  "status": "needs_review",
+  "stage": "index",
+  "pages_total": 1,
+  "pages_done": 1,
+  "error_code": null,
+  "error_message": null,
+  "attempt": 1,
+  "failed_invoices": 0,
+  "llm_tokens": 9615,
+  "llm_cost_usd": "0.002217",
+  "created_at": "2026-12-31T07:02:05.168570Z",
+  "started_at": "2026-12-31T07:02:05.185797Z",
+  "finished_at": "2026-12-31T07:02:30.780766Z"
+ },
+ "history": [
+  {
+   "attempt": 1,
+   "stage": "read",
+   "status": "started",
+   "message": null,
+   "duration_ms": null,
+   "created_at": "2026-12-31T07:02:05.185853Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "read",
+   "status": "completed",
+   "message": "1 page, 1 by OCR",
+   "duration_ms": 10141,
+   "created_at": "2026-12-31T07:02:15.326516Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "extract",
+   "status": "started",
+   "message": null,
+   "duration_ms": null,
+   "created_at": "2026-12-31T07:02:15.328465Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "extract",
+   "status": "completed",
+   "message": "1 invoice",
+   "duration_ms": 15253,
+   "created_at": "2026-12-31T07:02:30.581042Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "validate",
+   "status": "started",
+   "message": null,
+   "duration_ms": null,
+   "created_at": "2026-12-31T07:02:30.581158Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "validate",
+   "status": "completed",
+   "message": "1 of 1 need review",
+   "duration_ms": 22,
+   "created_at": "2026-12-31T07:02:30.602716Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "index",
+   "status": "started",
+   "message": null,
+   "duration_ms": null,
+   "created_at": "2026-12-31T07:02:30.602830Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "index",
+   "status": "completed",
+   "message": "3 passages",
+   "duration_ms": 174,
+   "created_at": "2026-12-31T07:02:30.780716Z"
+  }
+ ],
+ "invoices": [
+  {
+   "id": "a74c67d9-9527-4aff-a065-bb330d598eed",
+   "document_id": "f14c72a1-da6e-4641-809a-ec89c4540db3",
+   "position": 0,
+   "page_start": 1,
+   "page_end": 1,
+   "invoice_number": "91986/26-27",
+   "invoice_date": "2026-04-08",
+   "supplier_name": "Al Noor Meridian Trading LLC",
+   "customer_name": null,
+   "currency": "AED",
+   "subtotal": "2638.6",
+   "tax": "131.93",
+   "discount": null,
+   "shipping": null,
+   "total": "2770.53",
+   "needs_review": true,
+   "version": 1,
+   "model": "anthropic/claude-haiku-5.5",
+   "corrected_fields": [],
+   "line_items": [
+    {
+     "description": "LED panel 600 x 600, 36 W, 4000 K, ref. 4875",
+     "quantity": "10",
+     "unit_price": "23.4",
+     "amount": "234"
+    },
+    {
+     "description": "Miniature circuit breaker 32 A type B",
+     "quantity": "8",
+     "unit_price": "4.67",
+     "amount": "37.36"
+    },
+    {
+     "description": "Emergency exit luminaire, self test, type A",
+     "quantity": "10",
+     "unit_price": "7.98",
+     "amount": "79.8"
+    },
+    {
+     "description": "Miniature circuit breaker 32 A type B",
+     "quantity": "6",
+     "unit_price": "7.79",
+     "amount": "46.74"
+    },
+    {
+     "description": "Twin and earth cable 2.5 mm2, 100 m drum, large",
+     "quantity": "10",
+     "unit_price": "95.47",
+     "amount": "954.7"
+    },
+    {
+     "description": "Miniature circuit breaker 32 A type B, type A",
+     "quantity": "100",
+     "unit_price": "5.07",
+     "amount": "507"
+    },
+    {
+     "description": "LED panel 600 x 600, 36 W, 4000 K, large",
+     "quantity": "4",
+     "unit_price": "34.75",
+     "amount": "139"
+    }
+   ],
+   "issues": [
+    {
+     "key": "37e0bf5a3857780e",
+     "accepted": false,
+     "code": "missing_field",
+     "severity": "warning",
+     "field": "customer_name",
+     "message": "Customer name is missing.",
+     "expected": null,
+     "actual": null
+    },
+    {
+     "key": "0bb3a1bac840879c",
+     "accepted": false,
+     "code": "ungrounded_value",
+     "severity": "warning",
+     "field": "invoice_number",
+     "message": "Invoice number could not be confirmed against the document text.",
+     "expected": null,
+     "actual": null
+    },
+    {
+     "key": "3b8adcea55c4399e",
+     "accepted": false,
+     "code": "ungrounded_line_items",
+     "severity": "warning",
+     "field": "line_items",
+     "message": "Line items could not be confirmed against the document text: 3, 4, 5.",
+     "expected": null,
+     "actual": null
+    },
+    {
+     "key": "cdc75f52ad4335b0",
+     "accepted": false,
+     "code": "line_sum_mismatch",
+     "severity": "error",
+     "field": "subtotal",
+     "message": "The line items do not add up to the subtotal.",
+     "expected": "1998.60",
+     "actual": "2638.60"
+    }
+   ],
+   "corrections": [],
+   "sources": {
+    "invoice_number": {
+     "evidence": "91986/26-27",
+     "page": 1,
+     "confidence": 0.375,
+     "grounded": false
+    },
+    "invoice_date": {
+     "evidence": "08 Apr 2026",
+     "page": 1,
+     "confidence": 0.937,
+     "grounded": true
+    },
+    "supplier_name": {
+     "evidence": "Al Noor Meridian Trading LLC",
+     "page": 1,
+     "confidence": 0.937,
+     "grounded": true
+    },
+    "customer_name": {
+     "evidence": null,
+     "page": null,
+     "confidence": 0.0,
+     "grounded": false
+    },
+    "currency": {
+     "evidence": "AED 2,770.53",
+     "page": 1,
+     "confidence": 0.937,
+     "grounded": true
+    },
+    "subtotal": {
+     "evidence": "AED 2,638.60",
+     "page": 1,
+     "confidence": 0.969,
+     "grounded": true
+    },
+    "tax": {
+     "evidence": "AED 131.93",
+     "page": 1,
+     "confidence": 0.969,
+     "grounded": true
+    },
+    "discount": {
+     "evidence": null,
+     "page": null,
+     "confidence": 0.0,
+     "grounded": false
+    },
+    "shipping": {
+     "evidence": null,
+     "page": null,
+     "confidence": 0.0,
+     "grounded": false
+    },
+    "total": {
+     "evidence": "AED 2,770.53",
+     "page": 1,
+     "confidence": 0.969,
+     "grounded": true
+    }
+   }
+  }
+ ]
+}

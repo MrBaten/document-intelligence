@@ -1,0 +1,618 @@
+{
+ "id": "csv-dev-03",
+ "outcome": "completed",
+ "error_code": null,
+ "error_message": null,
+ "document": {
+  "id": "a8b3740f-15e4-4723-8ecd-43bc71dd5dab",
+  "filename": "csv-dev-03.csv",
+  "file_type": "csv",
+  "size_bytes": 2417,
+  "status": "completed",
+  "stage": "index",
+  "pages_total": 1,
+  "pages_done": 1,
+  "error_code": null,
+  "error_message": null,
+  "attempt": 1,
+  "failed_invoices": 0,
+  "llm_tokens": 1072,
+  "llm_cost_usd": "0.000162",
+  "created_at": "2026-12-31T07:01:12.004072Z",
+  "started_at": "2026-12-31T07:01:12.016406Z",
+  "finished_at": "2026-12-31T07:01:14.670911Z"
+ },
+ "history": [
+  {
+   "attempt": 1,
+   "stage": "read",
+   "status": "started",
+   "message": null,
+   "duration_ms": null,
+   "created_at": "2026-12-31T07:01:12.016479Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "read",
+   "status": "completed",
+   "message": "1 page",
+   "duration_ms": 8,
+   "created_at": "2026-12-31T07:01:12.024587Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "extract",
+   "status": "started",
+   "message": null,
+   "duration_ms": null,
+   "created_at": "2026-12-31T07:01:12.024639Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "extract",
+   "status": "completed",
+   "message": "5 invoices",
+   "duration_ms": 2418,
+   "created_at": "2026-12-31T07:01:14.442673Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "validate",
+   "status": "started",
+   "message": null,
+   "duration_ms": null,
+   "created_at": "2026-12-31T07:01:14.442743Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "validate",
+   "status": "completed",
+   "message": "0 of 5 need review",
+   "duration_ms": 20,
+   "created_at": "2026-12-31T07:01:14.462769Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "index",
+   "status": "started",
+   "message": null,
+   "duration_ms": null,
+   "created_at": "2026-12-31T07:01:14.462847Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "index",
+   "status": "completed",
+   "message": "8 passages",
+   "duration_ms": 205,
+   "created_at": "2026-12-31T07:01:14.670879Z"
+  }
+ ],
+ "invoices": [
+  {
+   "id": "a2959719-2efa-4400-97bb-3f8e93e2c5a9",
+   "document_id": "a8b3740f-15e4-4723-8ecd-43bc71dd5dab",
+   "position": 0,
+   "page_start": 1,
+   "page_end": 1,
+   "invoice_number": "RE2616210",
+   "invoice_date": "2026-01-19",
+   "supplier_name": "Thistlewick Office Supply Co.",
+   "customer_name": "Larkbridge Community Trust",
+   "currency": "USD",
+   "subtotal": "1339.84",
+   "tax": "110.54",
+   "discount": null,
+   "shipping": null,
+   "total": "1450.38",
+   "needs_review": false,
+   "version": 2,
+   "model": "anthropic/claude-haiku-5.5",
+   "corrected_fields": [],
+   "line_items": [
+    {
+     "description": "Adjustable monitor stand with cable tray",
+     "quantity": "12",
+     "unit_price": "54.41",
+     "amount": "652.92"
+    },
+    {
+     "description": "Lever arch file, 75 mm spine",
+     "quantity": "100",
+     "unit_price": "4.85",
+     "amount": "485"
+    },
+    {
+     "description": "Self-seal envelopes C5, box of 500",
+     "quantity": "8",
+     "unit_price": "25.24",
+     "amount": "201.92"
+    }
+   ],
+   "issues": [],
+   "corrections": [],
+   "sources": {
+    "invoice_number": {
+     "evidence": "RE2616210",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "invoice_date": {
+     "evidence": "2026-01-19",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "supplier_name": {
+     "evidence": "Thistlewick Office Supply Co.",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "customer_name": {
+     "evidence": "Larkbridge Community Trust",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "currency": {
+     "evidence": "USD",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "subtotal": {
+     "evidence": "1339.84",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "tax": {
+     "evidence": "110.54",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "discount": {
+     "evidence": null,
+     "page": null,
+     "confidence": 0.0,
+     "grounded": false
+    },
+    "shipping": {
+     "evidence": null,
+     "page": null,
+     "confidence": 0.0,
+     "grounded": false
+    },
+    "total": {
+     "evidence": "1450.38",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    }
+   }
+  },
+  {
+   "id": "025211c8-2536-4215-a17d-f1a9b4a37121",
+   "document_id": "a8b3740f-15e4-4723-8ecd-43bc71dd5dab",
+   "position": 1,
+   "page_start": 1,
+   "page_end": 1,
+   "invoice_number": "RE2503968",
+   "invoice_date": "2025-08-24",
+   "supplier_name": "Copperfen Electrical Wholesale Ltd",
+   "customer_name": "Peregrine Dental Group",
+   "currency": "GBP",
+   "subtotal": "75.2",
+   "tax": "15.04",
+   "discount": null,
+   "shipping": null,
+   "total": "90.24",
+   "needs_review": false,
+   "version": 2,
+   "model": "anthropic/claude-haiku-5.5",
+   "corrected_fields": [],
+   "line_items": [
+    {
+     "description": "Cable ties 300 mm, pack of 100",
+     "quantity": "10",
+     "unit_price": "2.66",
+     "amount": "26.6"
+    },
+    {
+     "description": "Surface pattress box, 2 gang",
+     "quantity": "20",
+     "unit_price": "2.43",
+     "amount": "48.6"
+    }
+   ],
+   "issues": [],
+   "corrections": [],
+   "sources": {
+    "invoice_number": {
+     "evidence": "RE2503968",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "invoice_date": {
+     "evidence": "2025-08-24",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "supplier_name": {
+     "evidence": "Copperfen Electrical Wholesale Ltd",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "customer_name": {
+     "evidence": "Peregrine Dental Group",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "currency": {
+     "evidence": "GBP",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "subtotal": {
+     "evidence": "75.20",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "tax": {
+     "evidence": "15.04",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "discount": {
+     "evidence": null,
+     "page": null,
+     "confidence": 0.0,
+     "grounded": false
+    },
+    "shipping": {
+     "evidence": null,
+     "page": null,
+     "confidence": 0.0,
+     "grounded": false
+    },
+    "total": {
+     "evidence": "90.24",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    }
+   }
+  },
+  {
+   "id": "df3f79a6-0f47-40c1-b5a9-15c562889dc1",
+   "document_id": "a8b3740f-15e4-4723-8ecd-43bc71dd5dab",
+   "position": 2,
+   "page_start": 1,
+   "page_end": 1,
+   "invoice_number": "2025-69670",
+   "invoice_date": "2025-03-29",
+   "supplier_name": "Quillmoor Digital Services LLC",
+   "customer_name": "Hollin & Ashdown LLP",
+   "currency": "USD",
+   "subtotal": "8113.41",
+   "tax": "669.36",
+   "discount": null,
+   "shipping": null,
+   "total": "8782.77",
+   "needs_review": false,
+   "version": 2,
+   "model": "anthropic/claude-haiku-5.5",
+   "corrected_fields": [],
+   "line_items": [
+    {
+     "description": "Cloud storage, 1 TB block",
+     "quantity": "1",
+     "unit_price": "34.72",
+     "amount": "34.72"
+    },
+    {
+     "description": "Managed backup, per server and month",
+     "quantity": "6",
+     "unit_price": "66.84",
+     "amount": "401.04"
+    },
+    {
+     "description": "Firewall review and written report",
+     "quantity": "32",
+     "unit_price": "163.23",
+     "amount": "5223.36"
+    },
+    {
+     "description": "Single sign-on configuration",
+     "quantity": "17",
+     "unit_price": "144.37",
+     "amount": "2454.29"
+    }
+   ],
+   "issues": [],
+   "corrections": [],
+   "sources": {
+    "invoice_number": {
+     "evidence": "2025-69670",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "invoice_date": {
+     "evidence": "2025-03-29",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "supplier_name": {
+     "evidence": "Quillmoor Digital Services LLC",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "customer_name": {
+     "evidence": "Hollin & Ashdown LLP",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "currency": {
+     "evidence": "USD",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "subtotal": {
+     "evidence": "8113.41",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "tax": {
+     "evidence": "669.36",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "discount": {
+     "evidence": null,
+     "page": null,
+     "confidence": 0.0,
+     "grounded": false
+    },
+    "shipping": {
+     "evidence": null,
+     "page": null,
+     "confidence": 0.0,
+     "grounded": false
+    },
+    "total": {
+     "evidence": "8782.77",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    }
+   }
+  },
+  {
+   "id": "e1404e10-323c-417a-b2da-9c6808764c7b",
+   "document_id": "a8b3740f-15e4-4723-8ecd-43bc71dd5dab",
+   "position": 3,
+   "page_start": 1,
+   "page_end": 1,
+   "invoice_number": "2026-03408",
+   "invoice_date": "2026-04-20",
+   "supplier_name": "Thistlewick Office Supply Co.",
+   "customer_name": "Hollin & Ashdown LLP",
+   "currency": "USD",
+   "subtotal": "231.67",
+   "tax": "0",
+   "discount": null,
+   "shipping": null,
+   "total": "231.67",
+   "needs_review": false,
+   "version": 2,
+   "model": "anthropic/claude-haiku-5.5",
+   "corrected_fields": [],
+   "line_items": [
+    {
+     "description": "A4 copier paper 80 g/m2, box of 5 reams",
+     "quantity": "3",
+     "unit_price": "29.35",
+     "amount": "88.05"
+    },
+    {
+     "description": "Whiteboard 120 x 90 cm, magnetic",
+     "quantity": "2",
+     "unit_price": "71.81",
+     "amount": "143.62"
+    }
+   ],
+   "issues": [],
+   "corrections": [],
+   "sources": {
+    "invoice_number": {
+     "evidence": "2026-03408",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "invoice_date": {
+     "evidence": "2026-04-20",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "supplier_name": {
+     "evidence": "Thistlewick Office Supply Co.",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "customer_name": {
+     "evidence": "Hollin & Ashdown LLP",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "currency": {
+     "evidence": "USD",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "subtotal": {
+     "evidence": "231.67",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "tax": {
+     "evidence": "0.00",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "discount": {
+     "evidence": null,
+     "page": null,
+     "confidence": 0.0,
+     "grounded": false
+    },
+    "shipping": {
+     "evidence": null,
+     "page": null,
+     "confidence": 0.0,
+     "grounded": false
+    },
+    "total": {
+     "evidence": "231.67",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    }
+   }
+  },
+  {
+   "id": "9019e546-dea6-4489-8c84-f4dc0e6e4a6e",
+   "document_id": "a8b3740f-15e4-4723-8ecd-43bc71dd5dab",
+   "position": 4,
+   "page_start": 1,
+   "page_end": 1,
+   "invoice_number": "XD-94907",
+   "invoice_date": "2025-01-02",
+   "supplier_name": "Quillmoor Digital Services LLC",
+   "customer_name": "Osmund Kjeller Rederi AB",
+   "currency": "USD",
+   "subtotal": "5018.1",
+   "tax": "413.99",
+   "discount": null,
+   "shipping": null,
+   "total": "5432.09",
+   "needs_review": false,
+   "version": 2,
+   "model": "anthropic/claude-haiku-5.5",
+   "corrected_fields": [],
+   "line_items": [
+    {
+     "description": "Single sign-on configuration",
+     "quantity": "30.5",
+     "unit_price": "91.09",
+     "amount": "2778.25"
+    },
+    {
+     "description": "Senior developer time",
+     "quantity": "14.75",
+     "unit_price": "117.56",
+     "amount": "1734.01"
+    },
+    {
+     "description": "Managed backup, per server and month",
+     "quantity": "3",
+     "unit_price": "35.99",
+     "amount": "107.97"
+    },
+    {
+     "description": "Support plan, business hours",
+     "quantity": "1",
+     "unit_price": "397.87",
+     "amount": "397.87"
+    }
+   ],
+   "issues": [],
+   "corrections": [],
+   "sources": {
+    "invoice_number": {
+     "evidence": "XD-94907",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "invoice_date": {
+     "evidence": "2025-01-02",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "supplier_name": {
+     "evidence": "Quillmoor Digital Services LLC",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "customer_name": {
+     "evidence": "Osmund Kjeller Rederi AB",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "currency": {
+     "evidence": "USD",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "subtotal": {
+     "evidence": "5018.10",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "tax": {
+     "evidence": "413.99",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "discount": {
+     "evidence": null,
+     "page": null,
+     "confidence": 0.0,
+     "grounded": false
+    },
+    "shipping": {
+     "evidence": null,
+     "page": null,
+     "confidence": 0.0,
+     "grounded": false
+    },
+    "total": {
+     "evidence": "5432.09",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    }
+   }
+  }
+ ]
+}

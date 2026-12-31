@@ -1,0 +1,295 @@
+{
+ "id": "xlsx-test-06",
+ "outcome": "needs_review",
+ "error_code": null,
+ "error_message": null,
+ "document": {
+  "id": "2f299b2d-b2f6-42c1-a664-9ebf144cbbd2",
+  "filename": "xlsx-test-06.xlsx",
+  "file_type": "xlsx",
+  "size_bytes": 5706,
+  "status": "needs_review",
+  "stage": "index",
+  "pages_total": 1,
+  "pages_done": 1,
+  "error_code": null,
+  "error_message": null,
+  "attempt": 1,
+  "failed_invoices": 0,
+  "llm_tokens": 0,
+  "llm_cost_usd": "0",
+  "created_at": "2026-12-31T07:03:55.394967Z",
+  "started_at": "2026-12-31T07:03:55.403660Z",
+  "finished_at": "2026-12-31T07:03:55.500480Z"
+ },
+ "history": [
+  {
+   "attempt": 1,
+   "stage": "read",
+   "status": "started",
+   "message": null,
+   "duration_ms": null,
+   "created_at": "2026-12-31T07:03:55.403705Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "read",
+   "status": "completed",
+   "message": "1 page",
+   "duration_ms": 8,
+   "created_at": "2026-12-31T07:03:55.411778Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "extract",
+   "status": "started",
+   "message": null,
+   "duration_ms": null,
+   "created_at": "2026-12-31T07:03:55.411815Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "extract",
+   "status": "completed",
+   "message": "1 invoice",
+   "duration_ms": 26,
+   "created_at": "2026-12-31T07:03:55.438294Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "validate",
+   "status": "started",
+   "message": null,
+   "duration_ms": null,
+   "created_at": "2026-12-31T07:03:55.438331Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "validate",
+   "status": "completed",
+   "message": "1 of 1 need review",
+   "duration_ms": 10,
+   "created_at": "2026-12-31T07:03:55.448393Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "index",
+   "status": "started",
+   "message": null,
+   "duration_ms": null,
+   "created_at": "2026-12-31T07:03:55.448449Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "index",
+   "status": "completed",
+   "message": "2 passages",
+   "duration_ms": 49,
+   "created_at": "2026-12-31T07:03:55.500446Z"
+  }
+ ],
+ "invoices": [
+  {
+   "id": "ac66c4b2-8acd-4432-a5d6-e5e824a2d4ad",
+   "document_id": "2f299b2d-b2f6-42c1-a664-9ebf144cbbd2",
+   "position": 0,
+   "page_start": 1,
+   "page_end": 1,
+   "invoice_number": "INV-094224",
+   "invoice_date": null,
+   "supplier_name": "Imprimerie Castelroux",
+   "customer_name": "St. Aldric's Hospital",
+   "currency": "EUR",
+   "subtotal": null,
+   "tax": null,
+   "discount": null,
+   "shipping": null,
+   "total": null,
+   "needs_review": true,
+   "version": 1,
+   "model": null,
+   "corrected_fields": [],
+   "line_items": [
+    {
+     "description": "Roll-up banner 85 x 200 cm",
+     "quantity": "8",
+     "unit_price": "71.22",
+     "amount": "569.76"
+    },
+    {
+     "description": "Artwork correction",
+     "quantity": "20.5",
+     "unit_price": "72.07",
+     "amount": "1477.44"
+    },
+    {
+     "description": "Window lettering, cut vinyl",
+     "quantity": "7.5",
+     "unit_price": "37.25",
+     "amount": "279.38"
+    },
+    {
+     "description": "Brochure 16 pages, saddle stitched",
+     "quantity": "250",
+     "unit_price": "3.35",
+     "amount": "837.5"
+    },
+    {
+     "description": "Flyers A5, 135 g gloss, 4/4 colours",
+     "quantity": "20",
+     "unit_price": "50.81",
+     "amount": "1016.2"
+    },
+    {
+     "description": "Business cards, matt laminated",
+     "quantity": "1",
+     "unit_price": "27.98",
+     "amount": "27.98"
+    },
+    {
+     "description": null,
+     "quantity": null,
+     "unit_price": null,
+     "amount": "4208.26"
+    },
+    {
+     "description": null,
+     "quantity": null,
+     "unit_price": null,
+     "amount": "841.65"
+    },
+    {
+     "description": null,
+     "quantity": null,
+     "unit_price": null,
+     "amount": "5049.91"
+    }
+   ],
+   "issues": [
+    {
+     "key": "0993c8e08633748f",
+     "accepted": false,
+     "code": "missing_field",
+     "severity": "error",
+     "field": "invoice_date",
+     "message": "Invoice date is missing.",
+     "expected": null,
+     "actual": null
+    },
+    {
+     "key": "8bb8b8628e05946e",
+     "accepted": false,
+     "code": "missing_field",
+     "severity": "warning",
+     "field": "subtotal",
+     "message": "Subtotal is missing.",
+     "expected": null,
+     "actual": null
+    },
+    {
+     "key": "c6c1a0048c1d0f9c",
+     "accepted": false,
+     "code": "missing_field",
+     "severity": "warning",
+     "field": "tax",
+     "message": "Tax is missing.",
+     "expected": null,
+     "actual": null
+    },
+    {
+     "key": "f4a2b07a25ff5828",
+     "accepted": false,
+     "code": "missing_field",
+     "severity": "error",
+     "field": "total",
+     "message": "Total is missing.",
+     "expected": null,
+     "actual": null
+    },
+    {
+     "key": "e310174931f6248a",
+     "accepted": false,
+     "code": "low_confidence",
+     "severity": "warning",
+     "field": "supplier_name",
+     "message": "Supplier name was read with low confidence (60%).",
+     "expected": null,
+     "actual": null
+    },
+    {
+     "key": "f9c026f86709db7a",
+     "accepted": false,
+     "code": "ungrounded_line_items",
+     "severity": "warning",
+     "field": "line_items",
+     "message": "Line items could not be confirmed against the document text: 7, 8, 9.",
+     "expected": null,
+     "actual": null
+    }
+   ],
+   "corrections": [],
+   "sources": {
+    "invoice_number": {
+     "evidence": "INV-094224",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "invoice_date": {
+     "evidence": null,
+     "page": null,
+     "confidence": 0.0,
+     "grounded": false
+    },
+    "supplier_name": {
+     "evidence": "Imprimerie Castelroux",
+     "page": 1,
+     "confidence": 0.6,
+     "grounded": true
+    },
+    "customer_name": {
+     "evidence": "St. Aldric's Hospital",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "currency": {
+     "evidence": "EUR",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "subtotal": {
+     "evidence": null,
+     "page": null,
+     "confidence": 0.0,
+     "grounded": false
+    },
+    "tax": {
+     "evidence": null,
+     "page": null,
+     "confidence": 0.0,
+     "grounded": false
+    },
+    "discount": {
+     "evidence": null,
+     "page": null,
+     "confidence": 0.0,
+     "grounded": false
+    },
+    "shipping": {
+     "evidence": null,
+     "page": null,
+     "confidence": 0.0,
+     "grounded": false
+    },
+    "total": {
+     "evidence": null,
+     "page": null,
+     "confidence": 0.0,
+     "grounded": false
+    }
+   }
+  }
+ ]
+}

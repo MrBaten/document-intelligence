@@ -1,0 +1,697 @@
+{
+ "id": "mixed_pdf-dev-01",
+ "outcome": "needs_review",
+ "error_code": null,
+ "error_message": null,
+ "document": {
+  "id": "6dfab8ed-199b-40a1-8919-c2cd3ab36f51",
+  "filename": "mixed_pdf-dev-01.pdf",
+  "file_type": "pdf",
+  "size_bytes": 132252,
+  "status": "needs_review",
+  "stage": "index",
+  "pages_total": 4,
+  "pages_done": 4,
+  "error_code": null,
+  "error_message": null,
+  "attempt": 1,
+  "failed_invoices": 0,
+  "llm_tokens": 23680,
+  "llm_cost_usd": "0.004536",
+  "created_at": "2026-12-31T07:00:30.667474Z",
+  "started_at": "2026-12-31T07:00:32.971441Z",
+  "finished_at": "2026-12-31T07:00:43.952219Z"
+ },
+ "history": [
+  {
+   "attempt": 1,
+   "stage": "read",
+   "status": "started",
+   "message": null,
+   "duration_ms": null,
+   "created_at": "2026-12-31T07:00:32.971477Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "read",
+   "status": "completed",
+   "message": "4 pages, 2 by OCR",
+   "duration_ms": 3204,
+   "created_at": "2026-12-31T07:00:36.175032Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "extract",
+   "status": "started",
+   "message": null,
+   "duration_ms": null,
+   "created_at": "2026-12-31T07:00:36.175098Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "extract",
+   "status": "completed",
+   "message": "4 invoices",
+   "duration_ms": 7300,
+   "created_at": "2026-12-31T07:00:43.475354Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "validate",
+   "status": "started",
+   "message": null,
+   "duration_ms": null,
+   "created_at": "2026-12-31T07:00:43.475422Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "validate",
+   "status": "completed",
+   "message": "2 of 4 need review",
+   "duration_ms": 22,
+   "created_at": "2026-12-31T07:00:43.497371Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "index",
+   "status": "started",
+   "message": null,
+   "duration_ms": null,
+   "created_at": "2026-12-31T07:00:43.497530Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "index",
+   "status": "completed",
+   "message": "11 passages",
+   "duration_ms": 451,
+   "created_at": "2026-12-31T07:00:43.952170Z"
+  }
+ ],
+ "invoices": [
+  {
+   "id": "eebebe89-adda-4683-bc33-92425a1cb764",
+   "document_id": "6dfab8ed-199b-40a1-8919-c2cd3ab36f51",
+   "position": 0,
+   "page_start": 1,
+   "page_end": 1,
+   "invoice_number": "RE2697679",
+   "invoice_date": "2026-02-20",
+   "supplier_name": "Quillmoor Digital Services LLC",
+   "customer_name": "Larkbridge Community Trust",
+   "currency": null,
+   "subtotal": "6291.83",
+   "tax": "519.08",
+   "discount": null,
+   "shipping": null,
+   "total": "6810.91",
+   "needs_review": true,
+   "version": 1,
+   "model": "anthropic/claude-haiku-5.5",
+   "corrected_fields": [],
+   "line_items": [
+    {
+     "description": "Managed backup, per server and month, week 19",
+     "quantity": "8",
+     "unit_price": "27.43",
+     "amount": "219.44"
+    },
+    {
+     "description": "Managed backup, per server and month, week 16",
+     "quantity": "10",
+     "unit_price": "80.43",
+     "amount": "804.3"
+    },
+    {
+     "description": "Senior developer time, week 21",
+     "quantity": "2",
+     "unit_price": "159.69",
+     "amount": "319.38"
+    },
+    {
+     "description": "Cloud storage, 1 TB block, large",
+     "quantity": "1",
+     "unit_price": "20.1",
+     "amount": "20.1"
+    },
+    {
+     "description": "Support plan, business hours, week 15",
+     "quantity": "3",
+     "unit_price": "359.91",
+     "amount": "1079.73"
+    },
+    {
+     "description": "Firewall review and written report, week 20",
+     "quantity": "5.25",
+     "unit_price": "164.45",
+     "amount": "863.36"
+    },
+    {
+     "description": "Single sign-on configuration, week 17",
+     "quantity": "11",
+     "unit_price": "142.08",
+     "amount": "1562.88"
+    },
+    {
+     "description": "Senior developer time",
+     "quantity": "5.25",
+     "unit_price": "96.85",
+     "amount": "508.46"
+    },
+    {
+     "description": "Senior developer time, week 17",
+     "quantity": "8.25",
+     "unit_price": "110.81",
+     "amount": "914.18"
+    }
+   ],
+   "issues": [
+    {
+     "key": "4938361e08032945",
+     "accepted": false,
+     "code": "currency_ambiguous",
+     "severity": "error",
+     "field": "currency",
+     "message": "The currency symbol is used by more than one currency.",
+     "expected": null,
+     "actual": "Net amount $6,291.83"
+    }
+   ],
+   "corrections": [],
+   "sources": {
+    "invoice_number": {
+     "evidence": "Invoice RE2697679",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "invoice_date": {
+     "evidence": "Date of issue February 20,2026",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "supplier_name": {
+     "evidence": "Quillmoor Digital Services LLC",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "customer_name": {
+     "evidence": "Larkbridge Community Trust",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "currency": {
+     "evidence": "Net amount $6,291.83",
+     "page": 1,
+     "confidence": 0.0,
+     "grounded": false
+    },
+    "subtotal": {
+     "evidence": "Net amount $6,291.83",
+     "page": 1,
+     "confidence": 0.995,
+     "grounded": true
+    },
+    "tax": {
+     "evidence": "Sales tax 8.25% $519.08",
+     "page": 1,
+     "confidence": 0.995,
+     "grounded": true
+    },
+    "discount": {
+     "evidence": null,
+     "page": null,
+     "confidence": 0.0,
+     "grounded": false
+    },
+    "shipping": {
+     "evidence": null,
+     "page": null,
+     "confidence": 0.0,
+     "grounded": false
+    },
+    "total": {
+     "evidence": "Amount due $6,810.91",
+     "page": 1,
+     "confidence": 0.995,
+     "grounded": true
+    }
+   }
+  },
+  {
+   "id": "1d851f49-8cd2-46d2-bb18-6ad57a5ef3b6",
+   "document_id": "6dfab8ed-199b-40a1-8919-c2cd3ab36f51",
+   "position": 1,
+   "page_start": 2,
+   "page_end": 2,
+   "invoice_number": "033753",
+   "invoice_date": "2025-02-13",
+   "supplier_name": "The Marigold Pantry",
+   "customer_name": null,
+   "currency": "GBP",
+   "subtotal": null,
+   "tax": "6.77",
+   "discount": null,
+   "shipping": null,
+   "total": "40.59",
+   "needs_review": true,
+   "version": 1,
+   "model": "anthropic/claude-haiku-5.5",
+   "corrected_fields": [],
+   "line_items": [
+    {
+     "description": "Free range eggs x12",
+     "quantity": "1",
+     "unit_price": "2.95",
+     "amount": "2.95"
+    },
+    {
+     "description": "Olive oil 500ml",
+     "quantity": "1",
+     "unit_price": "6.39",
+     "amount": "6.39"
+    },
+    {
+     "description": "Honey roast ham",
+     "quantity": "1",
+     "unit_price": "4.36",
+     "amount": "4.36"
+    },
+    {
+     "description": "Oat drink 1L",
+     "quantity": "1",
+     "unit_price": "2.32",
+     "amount": "2.32"
+    },
+    {
+     "description": "Vine tomatoes 500g",
+     "quantity": "2",
+     "unit_price": "1.6",
+     "amount": "3.2"
+    },
+    {
+     "description": "Mature cheddar",
+     "quantity": "1",
+     "unit_price": "4.12",
+     "amount": "4.12"
+    },
+    {
+     "description": "Sourdough loaf",
+     "quantity": "3",
+     "unit_price": "4.03",
+     "amount": "12.09"
+    },
+    {
+     "description": "Dark chocolate 100g",
+     "quantity": "2",
+     "unit_price": "2.58",
+     "amount": "5.16"
+    }
+   ],
+   "issues": [
+    {
+     "key": "37e0bf5a3857780e",
+     "accepted": false,
+     "code": "missing_field",
+     "severity": "warning",
+     "field": "customer_name",
+     "message": "Customer name is missing.",
+     "expected": null,
+     "actual": null
+    },
+    {
+     "key": "8bb8b8628e05946e",
+     "accepted": false,
+     "code": "missing_field",
+     "severity": "warning",
+     "field": "subtotal",
+     "message": "Subtotal is missing.",
+     "expected": null,
+     "actual": null
+    },
+    {
+     "key": "aa71b7ac0cf3ce97",
+     "accepted": false,
+     "code": "ungrounded_value",
+     "severity": "warning",
+     "field": "total",
+     "message": "Total could not be confirmed against the document text.",
+     "expected": null,
+     "actual": null
+    },
+    {
+     "key": "7caa877b74db31e5",
+     "accepted": false,
+     "code": "ungrounded_line_items",
+     "severity": "warning",
+     "field": "line_items",
+     "message": "Line items could not be confirmed against the document text: 1.",
+     "expected": null,
+     "actual": null
+    }
+   ],
+   "corrections": [],
+   "sources": {
+    "invoice_number": {
+     "evidence": "Receipt no. 033753",
+     "page": 2,
+     "confidence": 0.929,
+     "grounded": true
+    },
+    "invoice_date": {
+     "evidence": "13/02/2025 14:01",
+     "page": 2,
+     "confidence": 0.929,
+     "grounded": true
+    },
+    "supplier_name": {
+     "evidence": "The Marigold Pantry",
+     "page": 2,
+     "confidence": 0.929,
+     "grounded": true
+    },
+    "customer_name": {
+     "evidence": null,
+     "page": null,
+     "confidence": 0.0,
+     "grounded": false
+    },
+    "currency": {
+     "evidence": "GBP 40.59",
+     "page": 2,
+     "confidence": 0.929,
+     "grounded": true
+    },
+    "subtotal": {
+     "evidence": null,
+     "page": null,
+     "confidence": 0.0,
+     "grounded": false
+    },
+    "tax": {
+     "evidence": "Includes VAT 20% GBP 6.77",
+     "page": 2,
+     "confidence": 0.965,
+     "grounded": true
+    },
+    "discount": {
+     "evidence": null,
+     "page": null,
+     "confidence": 0.0,
+     "grounded": false
+    },
+    "shipping": {
+     "evidence": null,
+     "page": null,
+     "confidence": 0.0,
+     "grounded": false
+    },
+    "total": {
+     "evidence": "TOTAL GBP 40.59",
+     "page": 2,
+     "confidence": 0.375,
+     "grounded": false
+    }
+   }
+  },
+  {
+   "id": "32652980-d8d9-4362-be20-3d9422c6ada1",
+   "document_id": "6dfab8ed-199b-40a1-8919-c2cd3ab36f51",
+   "position": 2,
+   "page_start": 3,
+   "page_end": 3,
+   "invoice_number": "INV-046106",
+   "invoice_date": "2025-09-22",
+   "supplier_name": "Atelier Vaucresson SARL",
+   "customer_name": "Vantor Mills Inc.",
+   "currency": "EUR",
+   "subtotal": "5067.31",
+   "tax": "0",
+   "discount": null,
+   "shipping": "29.51",
+   "total": "5096.82",
+   "needs_review": false,
+   "version": 2,
+   "model": "anthropic/claude-haiku-5.5",
+   "corrected_fields": [],
+   "line_items": [
+    {
+     "description": "Window lettering, cut vinyl, recycled",
+     "quantity": null,
+     "unit_price": null,
+     "amount": "359.44"
+    },
+    {
+     "description": "Flyers A5, 135 g gloss, 4/4 colours, type B",
+     "quantity": null,
+     "unit_price": null,
+     "amount": "42.68"
+    },
+    {
+     "description": "Flyers A5, 135 g gloss, 4/4 colours, ref. 2210",
+     "quantity": null,
+     "unit_price": null,
+     "amount": "936.72"
+    },
+    {
+     "description": "Business cards, matt laminated",
+     "quantity": null,
+     "unit_price": null,
+     "amount": "371.8"
+    },
+    {
+     "description": "Window lettering, cut vinyl, ref. 2210",
+     "quantity": null,
+     "unit_price": null,
+     "amount": "1230.84"
+    },
+    {
+     "description": "Roll-up banner 85 x 200 cm, type A",
+     "quantity": null,
+     "unit_price": null,
+     "amount": "433.32"
+    },
+    {
+     "description": "Flyers A5, 135 g gloss, 4/4 colours, type A",
+     "quantity": null,
+     "unit_price": null,
+     "amount": "568.72"
+    },
+    {
+     "description": "Roll-up banner 85 x 200 cm",
+     "quantity": null,
+     "unit_price": null,
+     "amount": "348.6"
+    },
+    {
+     "description": "Artwork correction, week 18",
+     "quantity": null,
+     "unit_price": null,
+     "amount": "775.19"
+    }
+   ],
+   "issues": [],
+   "corrections": [],
+   "sources": {
+    "invoice_number": {
+     "evidence": "INV-046106",
+     "page": 3,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "invoice_date": {
+     "evidence": "22 September 2025",
+     "page": 3,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "supplier_name": {
+     "evidence": "Atelier Vaucresson SARL",
+     "page": 3,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "customer_name": {
+     "evidence": "Vantor Mills Inc.",
+     "page": 3,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "currency": {
+     "evidence": "Net total 5 067,31 €",
+     "page": 3,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "subtotal": {
+     "evidence": "Net total 5 067,31 €",
+     "page": 3,
+     "confidence": 0.995,
+     "grounded": true
+    },
+    "tax": {
+     "evidence": "VAT 0% 0,00 €",
+     "page": 3,
+     "confidence": 0.995,
+     "grounded": true
+    },
+    "discount": {
+     "evidence": null,
+     "page": null,
+     "confidence": 0.0,
+     "grounded": false
+    },
+    "shipping": {
+     "evidence": "Delivery 29,51 €",
+     "page": 3,
+     "confidence": 0.995,
+     "grounded": true
+    },
+    "total": {
+     "evidence": "Total 5 096,82 €",
+     "page": 3,
+     "confidence": 0.995,
+     "grounded": true
+    }
+   }
+  },
+  {
+   "id": "7b97659f-ed8a-42b9-8f37-c62d2e668eb3",
+   "document_id": "6dfab8ed-199b-40a1-8919-c2cd3ab36f51",
+   "position": 3,
+   "page_start": 4,
+   "page_end": 4,
+   "invoice_number": "FB-54115",
+   "invoice_date": "2025-08-25",
+   "supplier_name": "Copperfen Electrical Wholesale Ltd",
+   "customer_name": "Peregrine Dental Group",
+   "currency": "GBP",
+   "subtotal": "1248.75",
+   "tax": "249.75",
+   "discount": null,
+   "shipping": null,
+   "total": "1498.5",
+   "needs_review": false,
+   "version": 2,
+   "model": "anthropic/claude-haiku-5.5",
+   "corrected_fields": [],
+   "line_items": [
+    {
+     "description": "Surface pattress box, 2 gang, type B",
+     "quantity": "48",
+     "unit_price": "2.67",
+     "amount": "128.16"
+    },
+    {
+     "description": "Twin and earth cable 2.5 mm2, 100 m drum, type A",
+     "quantity": "8",
+     "unit_price": "76.35",
+     "amount": "610.8"
+    },
+    {
+     "description": "Emergency exit luminaire, self test, grade 2",
+     "quantity": "1",
+     "unit_price": "45.37",
+     "amount": "45.37"
+    },
+    {
+     "description": "Surface pattress box, 2 gang, small",
+     "quantity": "25",
+     "unit_price": "2.26",
+     "amount": "56.5"
+    },
+    {
+     "description": "LED panel 600 x 600, 36 W, 4000 K, large",
+     "quantity": "1",
+     "unit_price": "30.01",
+     "amount": "30.01"
+    },
+    {
+     "description": "Miniature circuit breaker 32 A type B, large",
+     "quantity": "48",
+     "unit_price": "6.67",
+     "amount": "320.16"
+    },
+    {
+     "description": "Miniature circuit breaker 32 A type B, ref. 2210",
+     "quantity": "5",
+     "unit_price": "8.51",
+     "amount": "42.55"
+    },
+    {
+     "description": "Surface pattress box, 2 gang, recycled",
+     "quantity": "10",
+     "unit_price": "1.52",
+     "amount": "15.2"
+    }
+   ],
+   "issues": [],
+   "corrections": [],
+   "sources": {
+    "invoice_number": {
+     "evidence": "Invoice number FB-54115",
+     "page": 4,
+     "confidence": 0.928,
+     "grounded": true
+    },
+    "invoice_date": {
+     "evidence": "Invoice date 25/08/2025",
+     "page": 4,
+     "confidence": 0.928,
+     "grounded": true
+    },
+    "supplier_name": {
+     "evidence": "Copperfen Electrical Wholesale Ltd",
+     "page": 4,
+     "confidence": 0.928,
+     "grounded": true
+    },
+    "customer_name": {
+     "evidence": "Sold to Peregrine Dental Group",
+     "page": 4,
+     "confidence": 0.928,
+     "grounded": true
+    },
+    "currency": {
+     "evidence": "GBP 1,498.50",
+     "page": 4,
+     "confidence": 0.928,
+     "grounded": true
+    },
+    "subtotal": {
+     "evidence": "Net total GBP 1,248.75",
+     "page": 4,
+     "confidence": 0.964,
+     "grounded": true
+    },
+    "tax": {
+     "evidence": "VAT 20% GBP 249.75",
+     "page": 4,
+     "confidence": 0.964,
+     "grounded": true
+    },
+    "discount": {
+     "evidence": null,
+     "page": null,
+     "confidence": 0.0,
+     "grounded": false
+    },
+    "shipping": {
+     "evidence": null,
+     "page": null,
+     "confidence": 0.0,
+     "grounded": false
+    },
+    "total": {
+     "evidence": "Grand total GBP 1,498.50",
+     "page": 4,
+     "confidence": 0.964,
+     "grounded": true
+    }
+   }
+  }
+ ]
+}

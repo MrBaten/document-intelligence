@@ -1,0 +1,15 @@
+{
+ "name": "dev-haiku-5.5",
+ "dataset": "evaluation/dataset/synthetic",
+ "split": "dev",
+ "documents": 42,
+ "concurrency": 6,
+ "started_at": "2026-12-31T07:00:09+00:00",
+ "commit": "0ca2283722c3ec29494054952acf011385b7a872",
+ "uncommitted_changes": false,
+ "machine": "Darwin arm64, 8 CPUs, Python 3.12.16",
+ "models": [
+  "anthropic/claude-haiku-5.5"
+ ],
+ "incomplete": 0
+}

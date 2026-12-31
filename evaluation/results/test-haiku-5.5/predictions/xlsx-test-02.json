@@ -1,0 +1,1076 @@
+{
+ "id": "xlsx-test-02",
+ "outcome": "needs_review",
+ "error_code": null,
+ "error_message": null,
+ "document": {
+  "id": "5e265fd9-c0a5-4ad3-b7f4-af5bc57eb437",
+  "filename": "xlsx-test-02.xlsx",
+  "file_type": "xlsx",
+  "size_bytes": 5799,
+  "status": "needs_review",
+  "stage": "index",
+  "pages_total": 1,
+  "pages_done": 1,
+  "error_code": null,
+  "error_message": null,
+  "attempt": 1,
+  "failed_invoices": 0,
+  "llm_tokens": 1254,
+  "llm_cost_usd": "0.000237",
+  "created_at": "2026-12-31T07:03:53.320011Z",
+  "started_at": "2026-12-31T07:03:53.334347Z",
+  "finished_at": "2026-12-31T07:03:56.728926Z"
+ },
+ "history": [
+  {
+   "attempt": 1,
+   "stage": "read",
+   "status": "started",
+   "message": null,
+   "duration_ms": null,
+   "created_at": "2026-12-31T07:03:53.334419Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "read",
+   "status": "completed",
+   "message": "1 page",
+   "duration_ms": 31,
+   "created_at": "2026-12-31T07:03:53.365790Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "extract",
+   "status": "started",
+   "message": null,
+   "duration_ms": null,
+   "created_at": "2026-12-31T07:03:53.365842Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "extract",
+   "status": "completed",
+   "message": "9 invoices",
+   "duration_ms": 3160,
+   "created_at": "2026-12-31T07:03:56.525907Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "validate",
+   "status": "started",
+   "message": null,
+   "duration_ms": null,
+   "created_at": "2026-12-31T07:03:56.525968Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "validate",
+   "status": "completed",
+   "message": "9 of 9 need review",
+   "duration_ms": 17,
+   "created_at": "2026-12-31T07:03:56.542785Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "index",
+   "status": "started",
+   "message": null,
+   "duration_ms": null,
+   "created_at": "2026-12-31T07:03:56.542828Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "index",
+   "status": "completed",
+   "message": "10 passages",
+   "duration_ms": 184,
+   "created_at": "2026-12-31T07:03:56.728897Z"
+  }
+ ],
+ "invoices": [
+  {
+   "id": "7aa259af-42c5-4c91-9d6f-827a74b4f8a6",
+   "document_id": "5e265fd9-c0a5-4ad3-b7f4-af5bc57eb437",
+   "position": 0,
+   "page_start": 1,
+   "page_end": 1,
+   "invoice_number": "61445123",
+   "invoice_date": "2025-09-21",
+   "supplier_name": null,
+   "customer_name": "Bellweather Clinics, LLC",
+   "currency": "INR",
+   "subtotal": "8259.72",
+   "tax": "1486.75",
+   "discount": null,
+   "shipping": null,
+   "total": "9746.47",
+   "needs_review": true,
+   "version": 1,
+   "model": "anthropic/claude-haiku-5.5",
+   "corrected_fields": [],
+   "line_items": [],
+   "issues": [
+    {
+     "key": "781f698a79dbe1bb",
+     "accepted": false,
+     "code": "missing_field",
+     "severity": "error",
+     "field": "supplier_name",
+     "message": "Supplier name is missing.",
+     "expected": null,
+     "actual": null
+    },
+    {
+     "key": "f48985153231ac0a",
+     "accepted": false,
+     "code": "missing_line_items",
+     "severity": "warning",
+     "field": "line_items",
+     "message": "No line items were found.",
+     "expected": null,
+     "actual": null
+    }
+   ],
+   "corrections": [],
+   "sources": {
+    "invoice_number": {
+     "evidence": "61445123",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "invoice_date": {
+     "evidence": "2025-09-21",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "supplier_name": {
+     "evidence": null,
+     "page": null,
+     "confidence": 0.0,
+     "grounded": false
+    },
+    "customer_name": {
+     "evidence": "Bellweather Clinics, LLC",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "currency": {
+     "evidence": "Amount incl. tax (INR)",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "subtotal": {
+     "evidence": "8259.72",
+     "page": 1,
+     "confidence": 0.85,
+     "grounded": true
+    },
+    "tax": {
+     "evidence": "1486.75",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "discount": {
+     "evidence": null,
+     "page": null,
+     "confidence": 0.0,
+     "grounded": false
+    },
+    "shipping": {
+     "evidence": null,
+     "page": null,
+     "confidence": 0.0,
+     "grounded": false
+    },
+    "total": {
+     "evidence": "9746.47",
+     "page": 1,
+     "confidence": 0.85,
+     "grounded": true
+    }
+   }
+  },
+  {
+   "id": "40a5a4e0-fb8b-4f50-9a41-6b13daf88abb",
+   "document_id": "5e265fd9-c0a5-4ad3-b7f4-af5bc57eb437",
+   "position": 1,
+   "page_start": 1,
+   "page_end": 1,
+   "invoice_number": "RE2684082",
+   "invoice_date": "2026-06-22",
+   "supplier_name": null,
+   "customer_name": "Bellweather Clinics, LLC",
+   "currency": "INR",
+   "subtotal": "35523.91",
+   "tax": "6394.3",
+   "discount": null,
+   "shipping": null,
+   "total": "41918.21",
+   "needs_review": true,
+   "version": 1,
+   "model": "anthropic/claude-haiku-5.5",
+   "corrected_fields": [],
+   "line_items": [],
+   "issues": [
+    {
+     "key": "781f698a79dbe1bb",
+     "accepted": false,
+     "code": "missing_field",
+     "severity": "error",
+     "field": "supplier_name",
+     "message": "Supplier name is missing.",
+     "expected": null,
+     "actual": null
+    },
+    {
+     "key": "f48985153231ac0a",
+     "accepted": false,
+     "code": "missing_line_items",
+     "severity": "warning",
+     "field": "line_items",
+     "message": "No line items were found.",
+     "expected": null,
+     "actual": null
+    }
+   ],
+   "corrections": [],
+   "sources": {
+    "invoice_number": {
+     "evidence": "RE2684082",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "invoice_date": {
+     "evidence": "2026-06-22",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "supplier_name": {
+     "evidence": null,
+     "page": null,
+     "confidence": 0.0,
+     "grounded": false
+    },
+    "customer_name": {
+     "evidence": "Bellweather Clinics, LLC",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "currency": {
+     "evidence": "Amount incl. tax (INR)",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "subtotal": {
+     "evidence": "35523.91",
+     "page": 1,
+     "confidence": 0.85,
+     "grounded": true
+    },
+    "tax": {
+     "evidence": "6394.30",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "discount": {
+     "evidence": null,
+     "page": null,
+     "confidence": 0.0,
+     "grounded": false
+    },
+    "shipping": {
+     "evidence": null,
+     "page": null,
+     "confidence": 0.0,
+     "grounded": false
+    },
+    "total": {
+     "evidence": "41918.21",
+     "page": 1,
+     "confidence": 0.85,
+     "grounded": true
+    }
+   }
+  },
+  {
+   "id": "75544db8-765d-4666-9ad2-4cb37c987a8d",
+   "document_id": "5e265fd9-c0a5-4ad3-b7f4-af5bc57eb437",
+   "position": 2,
+   "page_start": 1,
+   "page_end": 1,
+   "invoice_number": "AV-49229",
+   "invoice_date": "2026-03-21",
+   "supplier_name": null,
+   "customer_name": "Bellweather Clinics, LLC",
+   "currency": "INR",
+   "subtotal": "33435.69",
+   "tax": "6018.42",
+   "discount": null,
+   "shipping": null,
+   "total": "39454.11",
+   "needs_review": true,
+   "version": 1,
+   "model": "anthropic/claude-haiku-5.5",
+   "corrected_fields": [],
+   "line_items": [],
+   "issues": [
+    {
+     "key": "781f698a79dbe1bb",
+     "accepted": false,
+     "code": "missing_field",
+     "severity": "error",
+     "field": "supplier_name",
+     "message": "Supplier name is missing.",
+     "expected": null,
+     "actual": null
+    },
+    {
+     "key": "f48985153231ac0a",
+     "accepted": false,
+     "code": "missing_line_items",
+     "severity": "warning",
+     "field": "line_items",
+     "message": "No line items were found.",
+     "expected": null,
+     "actual": null
+    }
+   ],
+   "corrections": [],
+   "sources": {
+    "invoice_number": {
+     "evidence": "AV-49229",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "invoice_date": {
+     "evidence": "2026-03-21",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "supplier_name": {
+     "evidence": null,
+     "page": null,
+     "confidence": 0.0,
+     "grounded": false
+    },
+    "customer_name": {
+     "evidence": "Bellweather Clinics, LLC",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "currency": {
+     "evidence": "Amount incl. tax (INR)",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "subtotal": {
+     "evidence": "33435.69",
+     "page": 1,
+     "confidence": 0.85,
+     "grounded": true
+    },
+    "tax": {
+     "evidence": "6018.42",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "discount": {
+     "evidence": null,
+     "page": null,
+     "confidence": 0.0,
+     "grounded": false
+    },
+    "shipping": {
+     "evidence": null,
+     "page": null,
+     "confidence": 0.0,
+     "grounded": false
+    },
+    "total": {
+     "evidence": "39454.11",
+     "page": 1,
+     "confidence": 0.85,
+     "grounded": true
+    }
+   }
+  },
+  {
+   "id": "6cd4bc11-b35e-433d-997a-533653019a8f",
+   "document_id": "5e265fd9-c0a5-4ad3-b7f4-af5bc57eb437",
+   "position": 3,
+   "page_start": 1,
+   "page_end": 1,
+   "invoice_number": "INV-045952",
+   "invoice_date": "2026-07-16",
+   "supplier_name": null,
+   "customer_name": "Ptarmigan Outdoor Gear Ltd",
+   "currency": "INR",
+   "subtotal": "21348.94",
+   "tax": "3842.81",
+   "discount": null,
+   "shipping": null,
+   "total": "25191.75",
+   "needs_review": true,
+   "version": 1,
+   "model": "anthropic/claude-haiku-5.5",
+   "corrected_fields": [],
+   "line_items": [],
+   "issues": [
+    {
+     "key": "781f698a79dbe1bb",
+     "accepted": false,
+     "code": "missing_field",
+     "severity": "error",
+     "field": "supplier_name",
+     "message": "Supplier name is missing.",
+     "expected": null,
+     "actual": null
+    },
+    {
+     "key": "f48985153231ac0a",
+     "accepted": false,
+     "code": "missing_line_items",
+     "severity": "warning",
+     "field": "line_items",
+     "message": "No line items were found.",
+     "expected": null,
+     "actual": null
+    }
+   ],
+   "corrections": [],
+   "sources": {
+    "invoice_number": {
+     "evidence": "INV-045952",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "invoice_date": {
+     "evidence": "2026-07-16",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "supplier_name": {
+     "evidence": null,
+     "page": null,
+     "confidence": 0.0,
+     "grounded": false
+    },
+    "customer_name": {
+     "evidence": "Ptarmigan Outdoor Gear Ltd",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "currency": {
+     "evidence": "Amount incl. tax (INR)",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "subtotal": {
+     "evidence": "21348.94",
+     "page": 1,
+     "confidence": 0.85,
+     "grounded": true
+    },
+    "tax": {
+     "evidence": "3842.81",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "discount": {
+     "evidence": null,
+     "page": null,
+     "confidence": 0.0,
+     "grounded": false
+    },
+    "shipping": {
+     "evidence": null,
+     "page": null,
+     "confidence": 0.0,
+     "grounded": false
+    },
+    "total": {
+     "evidence": "25191.75",
+     "page": 1,
+     "confidence": 0.85,
+     "grounded": true
+    }
+   }
+  },
+  {
+   "id": "8bdd7dc9-dc67-455d-b2eb-ef7f44b27161",
+   "document_id": "5e265fd9-c0a5-4ad3-b7f4-af5bc57eb437",
+   "position": 4,
+   "page_start": 1,
+   "page_end": 1,
+   "invoice_number": "55238726",
+   "invoice_date": "2025-02-26",
+   "supplier_name": null,
+   "customer_name": "Wolkenried Verlag GmbH",
+   "currency": "INR",
+   "subtotal": "10496.48",
+   "tax": "1889.37",
+   "discount": null,
+   "shipping": null,
+   "total": "12385.85",
+   "needs_review": true,
+   "version": 1,
+   "model": "anthropic/claude-haiku-5.5",
+   "corrected_fields": [],
+   "line_items": [],
+   "issues": [
+    {
+     "key": "781f698a79dbe1bb",
+     "accepted": false,
+     "code": "missing_field",
+     "severity": "error",
+     "field": "supplier_name",
+     "message": "Supplier name is missing.",
+     "expected": null,
+     "actual": null
+    },
+    {
+     "key": "f48985153231ac0a",
+     "accepted": false,
+     "code": "missing_line_items",
+     "severity": "warning",
+     "field": "line_items",
+     "message": "No line items were found.",
+     "expected": null,
+     "actual": null
+    }
+   ],
+   "corrections": [],
+   "sources": {
+    "invoice_number": {
+     "evidence": "55238726",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "invoice_date": {
+     "evidence": "2025-02-26",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "supplier_name": {
+     "evidence": null,
+     "page": null,
+     "confidence": 0.0,
+     "grounded": false
+    },
+    "customer_name": {
+     "evidence": "Wolkenried Verlag GmbH",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "currency": {
+     "evidence": "Amount incl. tax (INR)",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "subtotal": {
+     "evidence": "10496.48",
+     "page": 1,
+     "confidence": 0.85,
+     "grounded": true
+    },
+    "tax": {
+     "evidence": "1889.37",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "discount": {
+     "evidence": null,
+     "page": null,
+     "confidence": 0.0,
+     "grounded": false
+    },
+    "shipping": {
+     "evidence": null,
+     "page": null,
+     "confidence": 0.0,
+     "grounded": false
+    },
+    "total": {
+     "evidence": "12385.85",
+     "page": 1,
+     "confidence": 0.85,
+     "grounded": true
+    }
+   }
+  },
+  {
+   "id": "f51a4d78-dc91-408e-a3ea-44d3d576a6a4",
+   "document_id": "5e265fd9-c0a5-4ad3-b7f4-af5bc57eb437",
+   "position": 5,
+   "page_start": 1,
+   "page_end": 1,
+   "invoice_number": "RE2693246",
+   "invoice_date": "2026-03-28",
+   "supplier_name": null,
+   "customer_name": "Ashgrove & Tarrant Solicitors",
+   "currency": "INR",
+   "subtotal": "57273.22",
+   "tax": "10309.18",
+   "discount": null,
+   "shipping": null,
+   "total": "67582.4",
+   "needs_review": true,
+   "version": 1,
+   "model": "anthropic/claude-haiku-5.5",
+   "corrected_fields": [],
+   "line_items": [],
+   "issues": [
+    {
+     "key": "781f698a79dbe1bb",
+     "accepted": false,
+     "code": "missing_field",
+     "severity": "error",
+     "field": "supplier_name",
+     "message": "Supplier name is missing.",
+     "expected": null,
+     "actual": null
+    },
+    {
+     "key": "f48985153231ac0a",
+     "accepted": false,
+     "code": "missing_line_items",
+     "severity": "warning",
+     "field": "line_items",
+     "message": "No line items were found.",
+     "expected": null,
+     "actual": null
+    }
+   ],
+   "corrections": [],
+   "sources": {
+    "invoice_number": {
+     "evidence": "RE2693246",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "invoice_date": {
+     "evidence": "2026-03-28",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "supplier_name": {
+     "evidence": null,
+     "page": null,
+     "confidence": 0.0,
+     "grounded": false
+    },
+    "customer_name": {
+     "evidence": "Ashgrove & Tarrant Solicitors",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "currency": {
+     "evidence": "Amount incl. tax (INR)",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "subtotal": {
+     "evidence": "57273.22",
+     "page": 1,
+     "confidence": 0.85,
+     "grounded": true
+    },
+    "tax": {
+     "evidence": "10309.18",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "discount": {
+     "evidence": null,
+     "page": null,
+     "confidence": 0.0,
+     "grounded": false
+    },
+    "shipping": {
+     "evidence": null,
+     "page": null,
+     "confidence": 0.0,
+     "grounded": false
+    },
+    "total": {
+     "evidence": "67582.40",
+     "page": 1,
+     "confidence": 0.85,
+     "grounded": true
+    }
+   }
+  },
+  {
+   "id": "ee6bfffc-0385-43e6-bca6-5779721d5b83",
+   "document_id": "5e265fd9-c0a5-4ad3-b7f4-af5bc57eb437",
+   "position": 6,
+   "page_start": 1,
+   "page_end": 1,
+   "invoice_number": "SD-42404",
+   "invoice_date": "2025-06-04",
+   "supplier_name": null,
+   "customer_name": "Strandvliet Architecten B.V.",
+   "currency": "INR",
+   "subtotal": "138279.59",
+   "tax": "0",
+   "discount": null,
+   "shipping": null,
+   "total": "138279.59",
+   "needs_review": true,
+   "version": 1,
+   "model": "anthropic/claude-haiku-5.5",
+   "corrected_fields": [],
+   "line_items": [],
+   "issues": [
+    {
+     "key": "781f698a79dbe1bb",
+     "accepted": false,
+     "code": "missing_field",
+     "severity": "error",
+     "field": "supplier_name",
+     "message": "Supplier name is missing.",
+     "expected": null,
+     "actual": null
+    },
+    {
+     "key": "f48985153231ac0a",
+     "accepted": false,
+     "code": "missing_line_items",
+     "severity": "warning",
+     "field": "line_items",
+     "message": "No line items were found.",
+     "expected": null,
+     "actual": null
+    }
+   ],
+   "corrections": [],
+   "sources": {
+    "invoice_number": {
+     "evidence": "SD-42404",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "invoice_date": {
+     "evidence": "2025-06-04",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "supplier_name": {
+     "evidence": null,
+     "page": null,
+     "confidence": 0.0,
+     "grounded": false
+    },
+    "customer_name": {
+     "evidence": "Strandvliet Architecten B.V.",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "currency": {
+     "evidence": "Amount incl. tax (INR)",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "subtotal": {
+     "evidence": "138279.59",
+     "page": 1,
+     "confidence": 0.85,
+     "grounded": true
+    },
+    "tax": {
+     "evidence": "0",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "discount": {
+     "evidence": null,
+     "page": null,
+     "confidence": 0.0,
+     "grounded": false
+    },
+    "shipping": {
+     "evidence": null,
+     "page": null,
+     "confidence": 0.0,
+     "grounded": false
+    },
+    "total": {
+     "evidence": "138279.59",
+     "page": 1,
+     "confidence": 0.85,
+     "grounded": true
+    }
+   }
+  },
+  {
+   "id": "6c7777e5-77cb-4b12-8996-83ec6e4486ed",
+   "document_id": "5e265fd9-c0a5-4ad3-b7f4-af5bc57eb437",
+   "position": 7,
+   "page_start": 1,
+   "page_end": 1,
+   "invoice_number": "85548678",
+   "invoice_date": "2025-02-15",
+   "supplier_name": null,
+   "customer_name": "Indigo Fort Hospitality Pvt Ltd",
+   "currency": "INR",
+   "subtotal": "28427.51",
+   "tax": "5116.95",
+   "discount": null,
+   "shipping": null,
+   "total": "33544.46",
+   "needs_review": true,
+   "version": 1,
+   "model": "anthropic/claude-haiku-5.5",
+   "corrected_fields": [],
+   "line_items": [],
+   "issues": [
+    {
+     "key": "781f698a79dbe1bb",
+     "accepted": false,
+     "code": "missing_field",
+     "severity": "error",
+     "field": "supplier_name",
+     "message": "Supplier name is missing.",
+     "expected": null,
+     "actual": null
+    },
+    {
+     "key": "f48985153231ac0a",
+     "accepted": false,
+     "code": "missing_line_items",
+     "severity": "warning",
+     "field": "line_items",
+     "message": "No line items were found.",
+     "expected": null,
+     "actual": null
+    }
+   ],
+   "corrections": [],
+   "sources": {
+    "invoice_number": {
+     "evidence": "85548678",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "invoice_date": {
+     "evidence": "2025-02-15",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "supplier_name": {
+     "evidence": null,
+     "page": null,
+     "confidence": 0.0,
+     "grounded": false
+    },
+    "customer_name": {
+     "evidence": "Indigo Fort Hospitality Pvt Ltd",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "currency": {
+     "evidence": "Amount incl. tax (INR)",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "subtotal": {
+     "evidence": "28427.51",
+     "page": 1,
+     "confidence": 0.85,
+     "grounded": true
+    },
+    "tax": {
+     "evidence": "5116.95",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "discount": {
+     "evidence": null,
+     "page": null,
+     "confidence": 0.0,
+     "grounded": false
+    },
+    "shipping": {
+     "evidence": null,
+     "page": null,
+     "confidence": 0.0,
+     "grounded": false
+    },
+    "total": {
+     "evidence": "33544.46",
+     "page": 1,
+     "confidence": 0.85,
+     "grounded": true
+    }
+   }
+  },
+  {
+   "id": "97afd475-c597-4e91-a0ef-45b95f5cc833",
+   "document_id": "5e265fd9-c0a5-4ad3-b7f4-af5bc57eb437",
+   "position": 8,
+   "page_start": 1,
+   "page_end": 1,
+   "invoice_number": "Total (8 documents)",
+   "invoice_date": null,
+   "supplier_name": null,
+   "customer_name": null,
+   "currency": "INR",
+   "subtotal": "333045.06",
+   "tax": "35057.78",
+   "discount": null,
+   "shipping": null,
+   "total": "368102.84",
+   "needs_review": true,
+   "version": 1,
+   "model": "anthropic/claude-haiku-5.5",
+   "corrected_fields": [],
+   "line_items": [],
+   "issues": [
+    {
+     "key": "0993c8e08633748f",
+     "accepted": false,
+     "code": "missing_field",
+     "severity": "error",
+     "field": "invoice_date",
+     "message": "Invoice date is missing.",
+     "expected": null,
+     "actual": null
+    },
+    {
+     "key": "781f698a79dbe1bb",
+     "accepted": false,
+     "code": "missing_field",
+     "severity": "error",
+     "field": "supplier_name",
+     "message": "Supplier name is missing.",
+     "expected": null,
+     "actual": null
+    },
+    {
+     "key": "37e0bf5a3857780e",
+     "accepted": false,
+     "code": "missing_field",
+     "severity": "warning",
+     "field": "customer_name",
+     "message": "Customer name is missing.",
+     "expected": null,
+     "actual": null
+    },
+    {
+     "key": "f48985153231ac0a",
+     "accepted": false,
+     "code": "missing_line_items",
+     "severity": "warning",
+     "field": "line_items",
+     "message": "No line items were found.",
+     "expected": null,
+     "actual": null
+    }
+   ],
+   "corrections": [],
+   "sources": {
+    "invoice_number": {
+     "evidence": "Total (8 documents)",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "invoice_date": {
+     "evidence": null,
+     "page": null,
+     "confidence": 0.0,
+     "grounded": false
+    },
+    "supplier_name": {
+     "evidence": null,
+     "page": null,
+     "confidence": 0.0,
+     "grounded": false
+    },
+    "customer_name": {
+     "evidence": null,
+     "page": null,
+     "confidence": 0.0,
+     "grounded": false
+    },
+    "currency": {
+     "evidence": "Amount incl. tax (INR)",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "subtotal": {
+     "evidence": "333045.06",
+     "page": 1,
+     "confidence": 0.85,
+     "grounded": true
+    },
+    "tax": {
+     "evidence": "35057.78",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "discount": {
+     "evidence": null,
+     "page": null,
+     "confidence": 0.0,
+     "grounded": false
+    },
+    "shipping": {
+     "evidence": null,
+     "page": null,
+     "confidence": 0.0,
+     "grounded": false
+    },
+    "total": {
+     "evidence": "368102.84",
+     "page": 1,
+     "confidence": 0.85,
+     "grounded": true
+    }
+   }
+  }
+ ]
+}

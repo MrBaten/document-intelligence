@@ -1,0 +1,9 @@
+{
+ "id": "invalid-dev-03",
+ "outcome": "rejected",
+ "error_code": "file_type_mismatch",
+ "error_message": "The file is named .pdf but its content is PNG.",
+ "document": null,
+ "history": [],
+ "invoices": []
+}

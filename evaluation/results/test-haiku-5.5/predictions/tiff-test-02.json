@@ -1,0 +1,526 @@
+{
+ "id": "tiff-test-02",
+ "outcome": "needs_review",
+ "error_code": null,
+ "error_message": null,
+ "document": {
+  "id": "00aa8898-8a92-4a65-a2b3-b01a39d4b30d",
+  "filename": "tiff-test-02.tif",
+  "file_type": "tiff",
+  "size_bytes": 37600,
+  "status": "needs_review",
+  "stage": "index",
+  "pages_total": 3,
+  "pages_done": 3,
+  "error_code": null,
+  "error_message": null,
+  "attempt": 1,
+  "failed_invoices": 0,
+  "llm_tokens": 23954,
+  "llm_cost_usd": "0.004212",
+  "created_at": "2026-12-31T07:03:33.129894Z",
+  "started_at": "2026-12-31T07:03:33.152538Z",
+  "finished_at": "2026-12-31T07:03:48.115096Z"
+ },
+ "history": [
+  {
+   "attempt": 1,
+   "stage": "read",
+   "status": "started",
+   "message": null,
+   "duration_ms": null,
+   "created_at": "2026-12-31T07:03:33.152634Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "read",
+   "status": "completed",
+   "message": "3 pages, 3 by OCR",
+   "duration_ms": 6642,
+   "created_at": "2026-12-31T07:03:39.794593Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "extract",
+   "status": "started",
+   "message": null,
+   "duration_ms": null,
+   "created_at": "2026-12-31T07:03:39.794828Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "extract",
+   "status": "completed",
+   "message": "3 invoices",
+   "duration_ms": 8111,
+   "created_at": "2026-12-31T07:03:47.905545Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "validate",
+   "status": "started",
+   "message": null,
+   "duration_ms": null,
+   "created_at": "2026-12-31T07:03:47.905598Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "validate",
+   "status": "completed",
+   "message": "2 of 3 need review",
+   "duration_ms": 13,
+   "created_at": "2026-12-31T07:03:47.918430Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "index",
+   "status": "started",
+   "message": null,
+   "duration_ms": null,
+   "created_at": "2026-12-31T07:03:47.918464Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "index",
+   "status": "completed",
+   "message": "8 passages",
+   "duration_ms": 195,
+   "created_at": "2026-12-31T07:03:48.115067Z"
+  }
+ ],
+ "invoices": [
+  {
+   "id": "17e72e2a-fe36-4f75-bee9-42d4c0c7a9d3",
+   "document_id": "00aa8898-8a92-4a65-a2b3-b01a39d4b30d",
+   "position": 0,
+   "page_start": 1,
+   "page_end": 1,
+   "invoice_number": "RE2661756",
+   "invoice_date": "2026-01-02",
+   "supplier_name": "Mistral Vallée Équipements SA",
+   "customer_name": "Gulf Heron Contracting LLC",
+   "currency": "CHF",
+   "subtotal": "6344.77",
+   "tax": "0",
+   "discount": "507.58",
+   "shipping": null,
+   "total": "5837.19",
+   "needs_review": true,
+   "version": 1,
+   "model": "anthropic/claude-haiku-5.5",
+   "corrected_fields": [],
+   "line_items": [
+    {
+     "description": "Carbide end mill 8 mm, 4 flute, ref. 4875",
+     "quantity": "4",
+     "unit_price": "52.86",
+     "amount": "211.44"
+    },
+    {
+     "description": "Clamping set 58 pieces, T-slot 14 mm, large",
+     "quantity": "3",
+     "unit_price": "106.63",
+     "amount": "319.89"
+    },
+    {
+     "description": "Cutting fluid concentrate, 20 l, large",
+     "quantity": "1",
+     "unit_price": "87.96",
+     "amount": "87.96"
+    },
+    {
+     "description": "Deep groove ball bearing 6204, grade 2",
+     "quantity": "20",
+     "unit_price": "10.93",
+     "amount": "218.6"
+    },
+    {
+     "description": "Hex bolt M10 x 60, zinc plated, grade 2",
+     "quantity": "25",
+     "unit_price": "0.28",
+     "amount": "7"
+    },
+    {
+     "description": "Carbide end mill 8 mm, 4 flute, recycled",
+     "quantity": "5",
+     "unit_price": "38.12",
+     "amount": "190.6"
+    },
+    {
+     "description": "Deep groove ball bearing 6204, ref. 4875",
+     "quantity": "250",
+     "unit_price": "6.01",
+     "amount": "1502.5"
+    },
+    {
+     "description": "Milling work according to drawing, week 19",
+     "quantity": "3.5",
+     "unit_price": "84.29",
+     "amount": "295.02"
+    },
+    {
+     "description": "Carbide end mill 8 mm, 4 flute, type A",
+     "quantity": "1",
+     "unit_price": "28.87",
+     "amount": "28.87"
+    },
+    {
+     "description": "Milling work according to drawing, week 14",
+     "quantity": "38.5",
+     "unit_price": "90.01",
+     "amount": "3465.39"
+    },
+    {
+     "description": "Hex bolt M10 x 60, zinc plated, recycled",
+     "quantity": "25",
+     "unit_price": "0.7",
+     "amount": "17.5"
+    }
+   ],
+   "issues": [
+    {
+     "key": "7ee98d22e2937898",
+     "accepted": false,
+     "code": "ungrounded_value",
+     "severity": "warning",
+     "field": "supplier_name",
+     "message": "Supplier name could not be confirmed against the document text.",
+     "expected": null,
+     "actual": null
+    },
+    {
+     "key": "aa71b7ac0cf3ce97",
+     "accepted": false,
+     "code": "ungrounded_value",
+     "severity": "warning",
+     "field": "total",
+     "message": "Total could not be confirmed against the document text.",
+     "expected": null,
+     "actual": null
+    }
+   ],
+   "corrections": [],
+   "sources": {
+    "invoice_number": {
+     "evidence": "Document no.: RE2661756",
+     "page": 1,
+     "confidence": 0.929,
+     "grounded": true
+    },
+    "invoice_date": {
+     "evidence": "Invoice date: 2 January 2026",
+     "page": 1,
+     "confidence": 0.929,
+     "grounded": true
+    },
+    "supplier_name": {
+     "evidence": "Mistral Vallée Équipements SA",
+     "page": 1,
+     "confidence": 0.375,
+     "grounded": false
+    },
+    "customer_name": {
+     "evidence": "Gulf Heron Contracting LLC",
+     "page": 1,
+     "confidence": 0.929,
+     "grounded": true
+    },
+    "currency": {
+     "evidence": "Subtotal CHF 6'344.77",
+     "page": 1,
+     "confidence": 0.929,
+     "grounded": true
+    },
+    "subtotal": {
+     "evidence": "Subtotal CHF 6'344.77",
+     "page": 1,
+     "confidence": 0.965,
+     "grounded": true
+    },
+    "tax": {
+     "evidence": "VAT 0% CHF 0.00",
+     "page": 1,
+     "confidence": 0.965,
+     "grounded": true
+    },
+    "discount": {
+     "evidence": "Rebate -CHF 507.58",
+     "page": 1,
+     "confidence": 0.965,
+     "grounded": true
+    },
+    "shipping": {
+     "evidence": null,
+     "page": null,
+     "confidence": 0.0,
+     "grounded": false
+    },
+    "total": {
+     "evidence": "Balance due CHF 5'837.19",
+     "page": 1,
+     "confidence": 0.375,
+     "grounded": false
+    }
+   }
+  },
+  {
+   "id": "dd279fc6-b789-42f2-b1fd-eccc78feafd7",
+   "document_id": "00aa8898-8a92-4a65-a2b3-b01a39d4b30d",
+   "position": 1,
+   "page_start": 2,
+   "page_end": 2,
+   "invoice_number": null,
+   "invoice_date": "2025-11-16",
+   "supplier_name": "Drossel Präzisionsteile KG",
+   "customer_name": "Ashgrove & Tarrant Solicitors",
+   "currency": "EUR",
+   "subtotal": "370.48",
+   "tax": "70.39",
+   "discount": null,
+   "shipping": null,
+   "total": "440.87",
+   "needs_review": true,
+   "version": 1,
+   "model": "anthropic/claude-haiku-5.5",
+   "corrected_fields": [],
+   "line_items": [
+    {
+     "description": "Carbide end mill 8 mm, 4 flute",
+     "quantity": "8",
+     "unit_price": "46.31",
+     "amount": "370.48"
+    }
+   ],
+   "issues": [
+    {
+     "key": "9722ae051a92705c",
+     "accepted": false,
+     "code": "missing_field",
+     "severity": "error",
+     "field": "invoice_number",
+     "message": "Invoice number is missing.",
+     "expected": null,
+     "actual": null
+    },
+    {
+     "key": "7ee98d22e2937898",
+     "accepted": false,
+     "code": "ungrounded_value",
+     "severity": "warning",
+     "field": "supplier_name",
+     "message": "Supplier name could not be confirmed against the document text.",
+     "expected": null,
+     "actual": null
+    },
+    {
+     "key": "55462dd457bc4338",
+     "accepted": false,
+     "code": "ungrounded_value",
+     "severity": "warning",
+     "field": "customer_name",
+     "message": "Customer name could not be confirmed against the document text.",
+     "expected": null,
+     "actual": null
+    }
+   ],
+   "corrections": [],
+   "sources": {
+    "invoice_number": {
+     "evidence": null,
+     "page": null,
+     "confidence": 0.0,
+     "grounded": false
+    },
+    "invoice_date": {
+     "evidence": "Billing date 16.11.2025",
+     "page": 2,
+     "confidence": 0.92,
+     "grounded": true
+    },
+    "supplier_name": {
+     "evidence": "Drossel Präzisionsteile KG",
+     "page": 2,
+     "confidence": 0.375,
+     "grounded": false
+    },
+    "customer_name": {
+     "evidence": "Ashgrove & Tarrant Solicitors",
+     "page": 2,
+     "confidence": 0.375,
+     "grounded": false
+    },
+    "currency": {
+     "evidence": "440,87 €",
+     "page": 2,
+     "confidence": 0.92,
+     "grounded": true
+    },
+    "subtotal": {
+     "evidence": "Net value 370,48 €",
+     "page": 2,
+     "confidence": 0.96,
+     "grounded": true
+    },
+    "tax": {
+     "evidence": "VAT 19% 70,39 €",
+     "page": 2,
+     "confidence": 0.96,
+     "grounded": true
+    },
+    "discount": {
+     "evidence": null,
+     "page": null,
+     "confidence": 0.0,
+     "grounded": false
+    },
+    "shipping": {
+     "evidence": null,
+     "page": null,
+     "confidence": 0.0,
+     "grounded": false
+    },
+    "total": {
+     "evidence": "Invoice total 440,87 €",
+     "page": 2,
+     "confidence": 0.96,
+     "grounded": true
+    }
+   }
+  },
+  {
+   "id": "b95097eb-5c5a-4dd6-a295-7e419ca12c2d",
+   "document_id": "00aa8898-8a92-4a65-a2b3-b01a39d4b30d",
+   "position": 2,
+   "page_start": 3,
+   "page_end": 3,
+   "invoice_number": "CV-76596",
+   "invoice_date": "2026-08-19",
+   "supplier_name": "Zeedijk Grafisch Bedrijf B.V.",
+   "customer_name": "Tarn Hows Brewing Company",
+   "currency": "EUR",
+   "subtotal": "2591.11",
+   "tax": "500.6",
+   "discount": "207.29",
+   "shipping": null,
+   "total": "2884.42",
+   "needs_review": false,
+   "version": 2,
+   "model": "anthropic/claude-haiku-5.5",
+   "corrected_fields": [],
+   "line_items": [
+    {
+     "description": "Brochure 16 pages, saddle stitched, ref. 2210",
+     "quantity": "4",
+     "unit_price": "3.17",
+     "amount": "12.68"
+    },
+    {
+     "description": "Brochure 16 pages, saddle stitched, ref. 4875",
+     "quantity": "12",
+     "unit_price": "2.45",
+     "amount": "29.4"
+    },
+    {
+     "description": "Brochure 16 pages, saddle stitched, type B",
+     "quantity": "6",
+     "unit_price": "2.73",
+     "amount": "16.38"
+    },
+    {
+     "description": "Artwork correction, week 18",
+     "quantity": "14",
+     "unit_price": "57.05",
+     "amount": "798.7"
+    },
+    {
+     "description": "Roll-up banner 85 x 200 cm",
+     "quantity": "2",
+     "unit_price": "104.01",
+     "amount": "208.02"
+    },
+    {
+     "description": "Roll-up banner 85 x 200 cm, ref. 2210",
+     "quantity": "2",
+     "unit_price": "104.1",
+     "amount": "208.2"
+    },
+    {
+     "description": "Window lettering, cut vinyl, small",
+     "quantity": "17.5",
+     "unit_price": "48.33",
+     "amount": "845.78"
+    },
+    {
+     "description": "Roll-up banner 85 x 200 cm, grade 2",
+     "quantity": "5",
+     "unit_price": "94.39",
+     "amount": "471.95"
+    }
+   ],
+   "issues": [],
+   "corrections": [],
+   "sources": {
+    "invoice_number": {
+     "evidence": "CV-76596",
+     "page": 3,
+     "confidence": 0.927,
+     "grounded": true
+    },
+    "invoice_date": {
+     "evidence": "19-08-2026",
+     "page": 3,
+     "confidence": 0.927,
+     "grounded": true
+    },
+    "supplier_name": {
+     "evidence": "Zeedijk Grafisch Bedrijf B.V.",
+     "page": 3,
+     "confidence": 0.927,
+     "grounded": true
+    },
+    "customer_name": {
+     "evidence": "Tarn Hows Brewing Company",
+     "page": 3,
+     "confidence": 0.927,
+     "grounded": true
+    },
+    "currency": {
+     "evidence": "Goods total EUR 2.591,11",
+     "page": 3,
+     "confidence": 0.927,
+     "grounded": true
+    },
+    "subtotal": {
+     "evidence": "Goods total EUR 2.591,11",
+     "page": 3,
+     "confidence": 0.964,
+     "grounded": true
+    },
+    "tax": {
+     "evidence": "VAT 21% EUR 500,60",
+     "page": 3,
+     "confidence": 0.964,
+     "grounded": true
+    },
+    "discount": {
+     "evidence": "Rebate -EUR 207,29",
+     "page": 3,
+     "confidence": 0.964,
+     "grounded": true
+    },
+    "shipping": {
+     "evidence": null,
+     "page": null,
+     "confidence": 0.0,
+     "grounded": false
+    },
+    "total": {
+     "evidence": "Invoice total EUR 2.884,42",
+     "page": 3,
+     "confidence": 0.964,
+     "grounded": true
+    }
+   }
+  }
+ ]
+}

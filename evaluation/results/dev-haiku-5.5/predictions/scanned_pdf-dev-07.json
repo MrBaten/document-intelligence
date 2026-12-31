@@ -1,0 +1,227 @@
+{
+ "id": "scanned_pdf-dev-07",
+ "outcome": "needs_review",
+ "error_code": null,
+ "error_message": null,
+ "document": {
+  "id": "ea96b54c-7d4c-404b-a277-8e1fde809274",
+  "filename": "scanned_pdf-dev-07.pdf",
+  "file_type": "pdf",
+  "size_bytes": 104757,
+  "status": "needs_review",
+  "stage": "index",
+  "pages_total": 1,
+  "pages_done": 1,
+  "error_code": null,
+  "error_message": null,
+  "attempt": 1,
+  "failed_invoices": 0,
+  "llm_tokens": 7308,
+  "llm_cost_usd": "0.001068",
+  "created_at": "2026-12-31T07:00:30.522149Z",
+  "started_at": "2026-12-31T07:00:30.553493Z",
+  "finished_at": "2026-12-31T07:00:37.585824Z"
+ },
+ "history": [
+  {
+   "attempt": 1,
+   "stage": "read",
+   "status": "started",
+   "message": null,
+   "duration_ms": null,
+   "created_at": "2026-12-31T07:00:30.553657Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "read",
+   "status": "completed",
+   "message": "1 page, 1 by OCR",
+   "duration_ms": 2400,
+   "created_at": "2026-12-31T07:00:32.953259Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "extract",
+   "status": "started",
+   "message": null,
+   "duration_ms": null,
+   "created_at": "2026-12-31T07:00:32.953357Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "extract",
+   "status": "completed",
+   "message": "1 invoice",
+   "duration_ms": 4525,
+   "created_at": "2026-12-31T07:00:37.478237Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "validate",
+   "status": "started",
+   "message": null,
+   "duration_ms": null,
+   "created_at": "2026-12-31T07:00:37.478324Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "validate",
+   "status": "completed",
+   "message": "1 of 1 need review",
+   "duration_ms": 19,
+   "created_at": "2026-12-31T07:00:37.496951Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "index",
+   "status": "started",
+   "message": null,
+   "duration_ms": null,
+   "created_at": "2026-12-31T07:00:37.496994Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "index",
+   "status": "completed",
+   "message": "3 passages",
+   "duration_ms": 87,
+   "created_at": "2026-12-31T07:00:37.585793Z"
+  }
+ ],
+ "invoices": [
+  {
+   "id": "c696e3aa-e36b-4d32-a8d6-7cb1d1d279d8",
+   "document_id": "ea96b54c-7d4c-404b-a277-8e1fde809274",
+   "position": 0,
+   "page_start": 1,
+   "page_end": 1,
+   "invoice_number": "RE2534440",
+   "invoice_date": "2025-11-08",
+   "supplier_name": "Atelier Vaucresson SARL",
+   "customer_name": "Larkbridge Community Trust",
+   "currency": "EUR",
+   "subtotal": "2236.51",
+   "tax": "447.3",
+   "discount": null,
+   "shipping": null,
+   "total": "2927.35",
+   "needs_review": true,
+   "version": 1,
+   "model": "anthropic/claude-haiku-5.5",
+   "corrected_fields": [],
+   "line_items": [
+    {
+     "description": "Roll-up banner 85 x 200 cm",
+     "quantity": "8",
+     "unit_price": "86.03",
+     "amount": "688.24"
+    },
+    {
+     "description": "Flyers A5, 135 g gloss, 4/4 colours",
+     "quantity": "6",
+     "unit_price": "54.1",
+     "amount": "324.6"
+    },
+    {
+     "description": "Artwork correction",
+     "quantity": "9.5",
+     "unit_price": "57.89",
+     "amount": "549.96"
+    },
+    {
+     "description": "Brochure 16 pages, saddle stitched",
+     "quantity": "10",
+     "unit_price": "2.43",
+     "amount": "24.3"
+    },
+    {
+     "description": "Window lettering, cut vinyl",
+     "quantity": "8",
+     "unit_price": "62.25",
+     "amount": "498"
+    },
+    {
+     "description": "Business cards, matt laminated",
+     "quantity": "3",
+     "unit_price": "50.47",
+     "amount": "151.41"
+    }
+   ],
+   "issues": [
+    {
+     "key": "d419c385fccdd72d",
+     "accepted": false,
+     "code": "total_mismatch",
+     "severity": "error",
+     "field": "total",
+     "message": "Subtotal less discount plus tax and shipping does not equal the total.",
+     "expected": "2683.81",
+     "actual": "2927.35"
+    }
+   ],
+   "corrections": [],
+   "sources": {
+    "invoice_number": {
+     "evidence": "Invoice #: RE2534440",
+     "page": 1,
+     "confidence": 0.934,
+     "grounded": true
+    },
+    "invoice_date": {
+     "evidence": "Date of issue: 8 November 2025",
+     "page": 1,
+     "confidence": 0.934,
+     "grounded": true
+    },
+    "supplier_name": {
+     "evidence": "Atelier Vaucresson SARL",
+     "page": 1,
+     "confidence": 0.934,
+     "grounded": true
+    },
+    "customer_name": {
+     "evidence": "Larkbridge Community Trust",
+     "page": 1,
+     "confidence": 0.934,
+     "grounded": true
+    },
+    "currency": {
+     "evidence": "2 927,35 €",
+     "page": 1,
+     "confidence": 0.934,
+     "grounded": true
+    },
+    "subtotal": {
+     "evidence": "Net total 2 236,51 €",
+     "page": 1,
+     "confidence": 0.794,
+     "grounded": true
+    },
+    "tax": {
+     "evidence": "VAT 20% 447,30 €",
+     "page": 1,
+     "confidence": 0.794,
+     "grounded": true
+    },
+    "discount": {
+     "evidence": null,
+     "page": null,
+     "confidence": 0.0,
+     "grounded": false
+    },
+    "shipping": {
+     "evidence": null,
+     "page": null,
+     "confidence": 0.0,
+     "grounded": false
+    },
+    "total": {
+     "evidence": "Total 2 927,35 €",
+     "page": 1,
+     "confidence": 0.794,
+     "grounded": true
+    }
+   }
+  }
+ ]
+}

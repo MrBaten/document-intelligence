@@ -1,0 +1,233 @@
+{
+ "id": "jpg-test-07",
+ "outcome": "completed",
+ "error_code": null,
+ "error_message": null,
+ "document": {
+  "id": "082a618d-7fda-4ef3-9443-5b91791a2c71",
+  "filename": "jpg-test-07.jpg",
+  "file_type": "jpg",
+  "size_bytes": 184972,
+  "status": "completed",
+  "stage": "index",
+  "pages_total": 1,
+  "pages_done": 1,
+  "error_code": null,
+  "error_message": null,
+  "attempt": 1,
+  "failed_invoices": 0,
+  "llm_tokens": 8707,
+  "llm_cost_usd": "0.001757",
+  "created_at": "2026-12-31T07:03:06.704341Z",
+  "started_at": "2026-12-31T07:03:06.730199Z",
+  "finished_at": "2026-12-31T07:03:23.035861Z"
+ },
+ "history": [
+  {
+   "attempt": 1,
+   "stage": "read",
+   "status": "started",
+   "message": null,
+   "duration_ms": null,
+   "created_at": "2026-12-31T07:03:06.730395Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "read",
+   "status": "completed",
+   "message": "1 page, 1 by OCR",
+   "duration_ms": 6513,
+   "created_at": "2026-12-31T07:03:13.243723Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "extract",
+   "status": "started",
+   "message": null,
+   "duration_ms": null,
+   "created_at": "2026-12-31T07:03:13.244634Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "extract",
+   "status": "completed",
+   "message": "1 invoice",
+   "duration_ms": 9646,
+   "created_at": "2026-12-31T07:03:22.890899Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "validate",
+   "status": "started",
+   "message": null,
+   "duration_ms": null,
+   "created_at": "2026-12-31T07:03:22.890999Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "validate",
+   "status": "completed",
+   "message": "0 of 1 need review",
+   "duration_ms": 13,
+   "created_at": "2026-12-31T07:03:22.903805Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "index",
+   "status": "started",
+   "message": null,
+   "duration_ms": null,
+   "created_at": "2026-12-31T07:03:22.903844Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "index",
+   "status": "completed",
+   "message": "3 passages",
+   "duration_ms": 129,
+   "created_at": "2026-12-31T07:03:23.035801Z"
+  }
+ ],
+ "invoices": [
+  {
+   "id": "782c50b3-9db3-4268-b38b-6b18449434ea",
+   "document_id": "082a618d-7fda-4ef3-9443-5b91791a2c71",
+   "position": 0,
+   "page_start": 1,
+   "page_end": 1,
+   "invoice_number": "60456533",
+   "invoice_date": "2026-06-18",
+   "supplier_name": "Coolabah Site Services Pty Ltd",
+   "customer_name": null,
+   "currency": "AUD",
+   "subtotal": "5093.04",
+   "tax": "460.67",
+   "discount": "509.3",
+   "shipping": "22.92",
+   "total": "5067.33",
+   "needs_review": false,
+   "version": 2,
+   "model": "anthropic/claude-haiku-5.5",
+   "corrected_fields": [],
+   "line_items": [
+    {
+     "description": "Plasterboard 12.5 mm, 2400 x 1200, large",
+     "quantity": "25",
+     "unit_price": "15.04",
+     "amount": "376"
+    },
+    {
+     "description": "Washed gravel 10-20 mm, grade 2",
+     "quantity": "16",
+     "unit_price": "42.15",
+     "amount": "674.4"
+    },
+    {
+     "description": "Mini excavator hire with operator, week 15",
+     "quantity": "1",
+     "unit_price": "426.75",
+     "amount": "426.75"
+    },
+    {
+     "description": "Washed gravel 10-20 mm, ref. 2210",
+     "quantity": "39.5",
+     "unit_price": "50.69",
+     "amount": "2002.26"
+    },
+    {
+     "description": "Portland cement, 25 kg bag, grade 2",
+     "quantity": "8",
+     "unit_price": "9.58",
+     "amount": "76.64"
+    },
+    {
+     "description": "Plasterboard 12.5 mm, 2400 x 1200, grade 2",
+     "quantity": "48",
+     "unit_price": "10.52",
+     "amount": "504.96"
+    },
+    {
+     "description": "Mini excavator hire with operator, week 20",
+     "quantity": "3",
+     "unit_price": "344.01",
+     "amount": "1032.03"
+    }
+   ],
+   "issues": [
+    {
+     "key": "37e0bf5a3857780e",
+     "accepted": false,
+     "code": "missing_field",
+     "severity": "warning",
+     "field": "customer_name",
+     "message": "Customer name is missing.",
+     "expected": null,
+     "actual": null
+    }
+   ],
+   "corrections": [],
+   "sources": {
+    "invoice_number": {
+     "evidence": "60456533",
+     "page": 1,
+     "confidence": 0.931,
+     "grounded": true
+    },
+    "invoice_date": {
+     "evidence": "18 Jun 2026",
+     "page": 1,
+     "confidence": 0.931,
+     "grounded": true
+    },
+    "supplier_name": {
+     "evidence": "Coolabah Site Services Pty Ltd",
+     "page": 1,
+     "confidence": 0.931,
+     "grounded": true
+    },
+    "customer_name": {
+     "evidence": null,
+     "page": null,
+     "confidence": 0.0,
+     "grounded": false
+    },
+    "currency": {
+     "evidence": "Total before tax AUD 5,093.04",
+     "page": 1,
+     "confidence": 0.931,
+     "grounded": true
+    },
+    "subtotal": {
+     "evidence": "Total before tax AUD 5,093.04",
+     "page": 1,
+     "confidence": 0.966,
+     "grounded": true
+    },
+    "tax": {
+     "evidence": "GST 10% AUD 460.67",
+     "page": 1,
+     "confidence": 0.966,
+     "grounded": true
+    },
+    "discount": {
+     "evidence": "Rebate -AUD 509.30",
+     "page": 1,
+     "confidence": 0.966,
+     "grounded": true
+    },
+    "shipping": {
+     "evidence": "Postage & packing AUD 22.92",
+     "page": 1,
+     "confidence": 0.966,
+     "grounded": true
+    },
+    "total": {
+     "evidence": "Total payable AUD 5,067.33",
+     "page": 1,
+     "confidence": 0.966,
+     "grounded": true
+    }
+   }
+  }
+ ]
+}

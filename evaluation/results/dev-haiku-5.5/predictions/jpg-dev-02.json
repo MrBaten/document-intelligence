@@ -1,0 +1,307 @@
+{
+ "id": "jpg-dev-02",
+ "outcome": "needs_review",
+ "error_code": null,
+ "error_message": null,
+ "document": {
+  "id": "87b1c80c-9104-4b42-a71a-ddcc3993cc9d",
+  "filename": "jpg-dev-02.jpg",
+  "file_type": "jpg",
+  "size_bytes": 107466,
+  "status": "needs_review",
+  "stage": "index",
+  "pages_total": 1,
+  "pages_done": 1,
+  "error_code": null,
+  "error_message": null,
+  "attempt": 1,
+  "failed_invoices": 0,
+  "llm_tokens": 6151,
+  "llm_cost_usd": "0.000901",
+  "created_at": "2026-12-31T07:00:44.814663Z",
+  "started_at": "2026-12-31T07:00:44.827665Z",
+  "finished_at": "2026-12-31T07:00:50.060351Z"
+ },
+ "history": [
+  {
+   "attempt": 1,
+   "stage": "read",
+   "status": "started",
+   "message": null,
+   "duration_ms": null,
+   "created_at": "2026-12-31T07:00:44.827721Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "read",
+   "status": "completed",
+   "message": "1 page, 1 by OCR",
+   "duration_ms": 1262,
+   "created_at": "2026-12-31T07:00:46.090192Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "extract",
+   "status": "started",
+   "message": null,
+   "duration_ms": null,
+   "created_at": "2026-12-31T07:00:46.090312Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "extract",
+   "status": "completed",
+   "message": "1 invoice",
+   "duration_ms": 3771,
+   "created_at": "2026-12-31T07:00:49.861396Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "validate",
+   "status": "started",
+   "message": null,
+   "duration_ms": null,
+   "created_at": "2026-12-31T07:00:49.861682Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "validate",
+   "status": "completed",
+   "message": "1 of 1 need review",
+   "duration_ms": 64,
+   "created_at": "2026-12-31T07:00:49.926184Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "index",
+   "status": "started",
+   "message": null,
+   "duration_ms": null,
+   "created_at": "2026-12-31T07:00:49.926282Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "index",
+   "status": "completed",
+   "message": "2 passages",
+   "duration_ms": 128,
+   "created_at": "2026-12-31T07:00:50.060249Z"
+  }
+ ],
+ "invoices": [
+  {
+   "id": "5a539b98-0e3e-4c0c-b869-a754d0e193b7",
+   "document_id": "87b1c80c-9104-4b42-a71a-ddcc3993cc9d",
+   "position": 0,
+   "page_start": 1,
+   "page_end": 1,
+   "invoice_number": "02-54874",
+   "invoice_date": "2026-07-18",
+   "supplier_name": "Bluebottle Lane Coffee",
+   "customer_name": null,
+   "currency": null,
+   "subtotal": "36.92",
+   "tax": "3.05",
+   "discount": null,
+   "shipping": null,
+   "total": "39.97",
+   "needs_review": true,
+   "version": 1,
+   "model": "anthropic/claude-haiku-5.5",
+   "corrected_fields": [],
+   "line_items": [
+    {
+     "description": "Soup of the day",
+     "quantity": "1",
+     "unit_price": "5.79",
+     "amount": "5.79"
+    },
+    {
+     "description": "Carrot cake slice",
+     "quantity": "1",
+     "unit_price": "4.34",
+     "amount": "4.34"
+    },
+    {
+     "description": "Almond croissant",
+     "quantity": "1",
+     "unit_price": "3.59",
+     "amount": "3.59"
+    },
+    {
+     "description": "Club sandwich",
+     "quantity": "1",
+     "unit_price": "9.42",
+     "amount": "9.42"
+    },
+    {
+     "description": "Flat white",
+     "quantity": "3",
+     "unit_price": "3.6",
+     "amount": "10.8"
+    },
+    {
+     "description": "Iced tea",
+     "quantity": "1",
+     "unit_price": "2.98",
+     "amount": "2.98"
+    }
+   ],
+   "issues": [
+    {
+     "key": "37e0bf5a3857780e",
+     "accepted": false,
+     "code": "missing_field",
+     "severity": "warning",
+     "field": "customer_name",
+     "message": "Customer name is missing.",
+     "expected": null,
+     "actual": null
+    },
+    {
+     "key": "d4efa325f92a1076",
+     "accepted": false,
+     "code": "currency_ambiguous",
+     "severity": "error",
+     "field": "currency",
+     "message": "The currency symbol is used by more than one currency.",
+     "expected": null,
+     "actual": "$36.92"
+    },
+    {
+     "key": "0bb3a1bac840879c",
+     "accepted": false,
+     "code": "ungrounded_value",
+     "severity": "warning",
+     "field": "invoice_number",
+     "message": "Invoice number could not be confirmed against the document text.",
+     "expected": null,
+     "actual": null
+    },
+    {
+     "key": "919ab111eb674405",
+     "accepted": false,
+     "code": "ungrounded_value",
+     "severity": "warning",
+     "field": "invoice_date",
+     "message": "Invoice date could not be confirmed against the document text.",
+     "expected": null,
+     "actual": null
+    },
+    {
+     "key": "7ee98d22e2937898",
+     "accepted": false,
+     "code": "ungrounded_value",
+     "severity": "warning",
+     "field": "supplier_name",
+     "message": "Supplier name could not be confirmed against the document text.",
+     "expected": null,
+     "actual": null
+    },
+    {
+     "key": "fb37b73468ae8848",
+     "accepted": false,
+     "code": "ungrounded_value",
+     "severity": "warning",
+     "field": "subtotal",
+     "message": "Subtotal could not be confirmed against the document text.",
+     "expected": null,
+     "actual": null
+    },
+    {
+     "key": "fb926be772d79291",
+     "accepted": false,
+     "code": "ungrounded_value",
+     "severity": "warning",
+     "field": "tax",
+     "message": "Tax could not be confirmed against the document text.",
+     "expected": null,
+     "actual": null
+    },
+    {
+     "key": "aa71b7ac0cf3ce97",
+     "accepted": false,
+     "code": "ungrounded_value",
+     "severity": "warning",
+     "field": "total",
+     "message": "Total could not be confirmed against the document text.",
+     "expected": null,
+     "actual": null
+    },
+    {
+     "key": "cb9b0af30b07fd61",
+     "accepted": false,
+     "code": "ungrounded_line_items",
+     "severity": "warning",
+     "field": "line_items",
+     "message": "Line items could not be confirmed against the document text: 1, 2, 3, 4, 5, 6.",
+     "expected": null,
+     "actual": null
+    }
+   ],
+   "corrections": [],
+   "sources": {
+    "invoice_number": {
+     "evidence": "Trans. 02-54874",
+     "page": 1,
+     "confidence": 0.7,
+     "grounded": false
+    },
+    "invoice_date": {
+     "evidence": "07/18/2026 12:38",
+     "page": 1,
+     "confidence": 0.7,
+     "grounded": false
+    },
+    "supplier_name": {
+     "evidence": "Bluebottle Lane Coffee",
+     "page": 1,
+     "confidence": 0.7,
+     "grounded": false
+    },
+    "customer_name": {
+     "evidence": null,
+     "page": null,
+     "confidence": 0.0,
+     "grounded": false
+    },
+    "currency": {
+     "evidence": "$36.92",
+     "page": 1,
+     "confidence": 0.0,
+     "grounded": false
+    },
+    "subtotal": {
+     "evidence": "Net total $36.92",
+     "page": 1,
+     "confidence": 0.6,
+     "grounded": false
+    },
+    "tax": {
+     "evidence": "Sales tax 8.25% $3.05",
+     "page": 1,
+     "confidence": 0.6,
+     "grounded": false
+    },
+    "discount": {
+     "evidence": null,
+     "page": null,
+     "confidence": 0.0,
+     "grounded": false
+    },
+    "shipping": {
+     "evidence": null,
+     "page": null,
+     "confidence": 0.0,
+     "grounded": false
+    },
+    "total": {
+     "evidence": "TOTAL $39.97",
+     "page": 1,
+     "confidence": 0.6,
+     "grounded": false
+    }
+   }
+  }
+ ]
+}

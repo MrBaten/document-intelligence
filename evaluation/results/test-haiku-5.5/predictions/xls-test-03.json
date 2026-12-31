@@ -1,0 +1,243 @@
+{
+ "id": "xls-test-03",
+ "outcome": "needs_review",
+ "error_code": null,
+ "error_message": null,
+ "document": {
+  "id": "4ade7a62-80ee-4631-93ee-a6e77ce052f8",
+  "filename": "xls-test-03.xls",
+  "file_type": "xls",
+  "size_bytes": 5632,
+  "status": "needs_review",
+  "stage": "index",
+  "pages_total": 1,
+  "pages_done": 1,
+  "error_code": null,
+  "error_message": null,
+  "attempt": 1,
+  "failed_invoices": 0,
+  "llm_tokens": 0,
+  "llm_cost_usd": "0",
+  "created_at": "2026-12-31T07:03:57.569381Z",
+  "started_at": "2026-12-31T07:03:57.574942Z",
+  "finished_at": "2026-12-31T07:03:57.657285Z"
+ },
+ "history": [
+  {
+   "attempt": 1,
+   "stage": "read",
+   "status": "started",
+   "message": null,
+   "duration_ms": null,
+   "created_at": "2026-12-31T07:03:57.574959Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "read",
+   "status": "completed",
+   "message": "1 page",
+   "duration_ms": 5,
+   "created_at": "2026-12-31T07:03:57.580195Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "extract",
+   "status": "started",
+   "message": null,
+   "duration_ms": null,
+   "created_at": "2026-12-31T07:03:57.580231Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "extract",
+   "status": "completed",
+   "message": "1 invoice",
+   "duration_ms": 15,
+   "created_at": "2026-12-31T07:03:57.595516Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "validate",
+   "status": "started",
+   "message": null,
+   "duration_ms": null,
+   "created_at": "2026-12-31T07:03:57.595549Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "validate",
+   "status": "completed",
+   "message": "1 of 1 need review",
+   "duration_ms": 7,
+   "created_at": "2026-12-31T07:03:57.602141Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "index",
+   "status": "started",
+   "message": null,
+   "duration_ms": null,
+   "created_at": "2026-12-31T07:03:57.602169Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "index",
+   "status": "completed",
+   "message": "2 passages",
+   "duration_ms": 54,
+   "created_at": "2026-12-31T07:03:57.657259Z"
+  }
+ ],
+ "invoices": [
+  {
+   "id": "3ec63c92-c8b4-4f1d-8317-198793af02e9",
+   "document_id": "4ade7a62-80ee-4631-93ee-a6e77ce052f8",
+   "position": 0,
+   "page_start": 1,
+   "page_end": 1,
+   "invoice_number": null,
+   "invoice_date": "2025-01-28",
+   "supplier_name": "Drossel Präzisionsteile KG",
+   "customer_name": "Our reference",
+   "currency": "EUR",
+   "subtotal": "1910.52",
+   "tax": "363",
+   "discount": null,
+   "shipping": null,
+   "total": "2273.52",
+   "needs_review": true,
+   "version": 1,
+   "model": null,
+   "corrected_fields": [],
+   "line_items": [
+    {
+     "description": "Carbide end mill 8 mm, 4 flute, ref. 4875",
+     "quantity": "6",
+     "unit_price": "47.15",
+     "amount": "282.9"
+    },
+    {
+     "description": "Cutting fluid concentrate, 20 l, grade 2",
+     "quantity": "4",
+     "unit_price": "94.77",
+     "amount": "379.08"
+    },
+    {
+     "description": "Carbide end mill 8 mm, 4 flute, type B",
+     "quantity": "8",
+     "unit_price": "42.97",
+     "amount": "343.76"
+    },
+    {
+     "description": "Hex bolt M10 x 60, zinc plated, type A",
+     "quantity": "48",
+     "unit_price": "0.42",
+     "amount": "20.16"
+    },
+    {
+     "description": "Clamping set 58 pieces, T-slot 14 mm, large",
+     "quantity": "2",
+     "unit_price": "138.67",
+     "amount": "277.34"
+    },
+    {
+     "description": "Deep groove ball bearing 6204, grade 2",
+     "quantity": "48",
+     "unit_price": "9.11",
+     "amount": "437.28"
+    },
+    {
+     "description": "Hex bolt M10 x 60, zinc plated, grade 2",
+     "quantity": "250",
+     "unit_price": "0.68",
+     "amount": "170"
+    }
+   ],
+   "issues": [
+    {
+     "key": "9722ae051a92705c",
+     "accepted": false,
+     "code": "missing_field",
+     "severity": "error",
+     "field": "invoice_number",
+     "message": "Invoice number is missing.",
+     "expected": null,
+     "actual": null
+    },
+    {
+     "key": "e310174931f6248a",
+     "accepted": false,
+     "code": "low_confidence",
+     "severity": "warning",
+     "field": "supplier_name",
+     "message": "Supplier name was read with low confidence (60%).",
+     "expected": null,
+     "actual": null
+    }
+   ],
+   "corrections": [],
+   "sources": {
+    "invoice_number": {
+     "evidence": null,
+     "page": null,
+     "confidence": 0.0,
+     "grounded": false
+    },
+    "invoice_date": {
+     "evidence": "2025-01-28",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "supplier_name": {
+     "evidence": "Drossel Präzisionsteile KG",
+     "page": 1,
+     "confidence": 0.6,
+     "grounded": true
+    },
+    "customer_name": {
+     "evidence": "Our reference",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "currency": {
+     "evidence": "EUR",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "subtotal": {
+     "evidence": "1910.52",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "tax": {
+     "evidence": "363",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "discount": {
+     "evidence": null,
+     "page": null,
+     "confidence": 0.0,
+     "grounded": false
+    },
+    "shipping": {
+     "evidence": null,
+     "page": null,
+     "confidence": 0.0,
+     "grounded": false
+    },
+    "total": {
+     "evidence": "2273.52",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    }
+   }
+  }
+ ]
+}

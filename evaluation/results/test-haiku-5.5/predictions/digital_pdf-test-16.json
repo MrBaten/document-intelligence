@@ -1,0 +1,209 @@
+{
+ "id": "digital_pdf-test-16",
+ "outcome": "needs_review",
+ "error_code": null,
+ "error_message": null,
+ "document": {
+  "id": "8aa0ebd6-f5c9-4b4d-baf2-b8254ecdc5cf",
+  "filename": "digital_pdf-test-16.pdf",
+  "file_type": "pdf",
+  "size_bytes": 2825,
+  "status": "needs_review",
+  "stage": "index",
+  "pages_total": 1,
+  "pages_done": 1,
+  "error_code": null,
+  "error_message": null,
+  "attempt": 1,
+  "failed_invoices": 0,
+  "llm_tokens": 4613,
+  "llm_cost_usd": "0.001063",
+  "created_at": "2026-12-31T07:01:57.027761Z",
+  "started_at": "2026-12-31T07:01:57.035036Z",
+  "finished_at": "2026-12-31T07:02:03.200130Z"
+ },
+ "history": [
+  {
+   "attempt": 1,
+   "stage": "read",
+   "status": "started",
+   "message": null,
+   "duration_ms": null,
+   "created_at": "2026-12-31T07:01:57.035091Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "read",
+   "status": "completed",
+   "message": "1 page",
+   "duration_ms": 13,
+   "created_at": "2026-12-31T07:01:57.048094Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "extract",
+   "status": "started",
+   "message": null,
+   "duration_ms": null,
+   "created_at": "2026-12-31T07:01:57.048132Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "extract",
+   "status": "completed",
+   "message": "1 invoice",
+   "duration_ms": 6092,
+   "created_at": "2026-12-31T07:02:03.140237Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "validate",
+   "status": "started",
+   "message": null,
+   "duration_ms": null,
+   "created_at": "2026-12-31T07:02:03.140273Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "validate",
+   "status": "completed",
+   "message": "1 of 1 need review",
+   "duration_ms": 10,
+   "created_at": "2026-12-31T07:02:03.150200Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "index",
+   "status": "started",
+   "message": null,
+   "duration_ms": null,
+   "created_at": "2026-12-31T07:02:03.150244Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "index",
+   "status": "completed",
+   "message": "2 passages",
+   "duration_ms": 47,
+   "created_at": "2026-12-31T07:02:03.200099Z"
+  }
+ ],
+ "invoices": [
+  {
+   "id": "db79adb9-780e-42d4-83f8-4f0347efaa57",
+   "document_id": "8aa0ebd6-f5c9-4b4d-baf2-b8254ecdc5cf",
+   "position": 0,
+   "page_start": 1,
+   "page_end": 1,
+   "invoice_number": "58102833",
+   "invoice_date": "2026-01-04",
+   "supplier_name": "Nordkap Renhold & Drift AB",
+   "customer_name": "Fondation Marbeuil",
+   "currency": "SEK",
+   "subtotal": "890.81",
+   "tax": "200.43",
+   "discount": "89.08",
+   "shipping": null,
+   "total": "1002.16",
+   "needs_review": true,
+   "version": 1,
+   "model": "anthropic/claude-haiku-5.5",
+   "corrected_fields": [],
+   "line_items": [
+    {
+     "description": "Waste sacks 120 l, roll of 25",
+     "quantity": "8",
+     "unit_price": "6.02",
+     "amount": "48.16"
+    },
+    {
+     "description": "Carpet shampoo treatment",
+     "quantity": "22.75",
+     "unit_price": "3.1",
+     "amount": "70.53"
+    },
+    {
+     "description": "Office cleaning, evening shift",
+     "quantity": "24.25",
+     "unit_price": "31.84",
+     "amount": "772.12"
+    }
+   ],
+   "issues": [
+    {
+     "key": "d29c003d63876d8a",
+     "accepted": false,
+     "code": "date_ambiguous",
+     "severity": "error",
+     "field": "invoice_date",
+     "message": "The day and month could be the other way round. Confirm the invoice date.",
+     "expected": null,
+     "actual": "2026-01-04"
+    }
+   ],
+   "corrections": [],
+   "sources": {
+    "invoice_number": {
+     "evidence": "58102833 04/01/2026",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "invoice_date": {
+     "evidence": "58102833 04/01/2026",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "supplier_name": {
+     "evidence": "Nordkap Renhold & Drift AB",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "customer_name": {
+     "evidence": "Fondation Marbeuil",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "currency": {
+     "evidence": "Goods total 890,81 SEK",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "subtotal": {
+     "evidence": "Goods total 890,81 SEK",
+     "page": 1,
+     "confidence": 0.995,
+     "grounded": true
+    },
+    "tax": {
+     "evidence": "VAT 25% 200,43 SEK",
+     "page": 1,
+     "confidence": 0.995,
+     "grounded": true
+    },
+    "discount": {
+     "evidence": "Rebate -89,08 SEK",
+     "page": 1,
+     "confidence": 0.995,
+     "grounded": true
+    },
+    "shipping": {
+     "evidence": null,
+     "page": null,
+     "confidence": 0.0,
+     "grounded": false
+    },
+    "total": {
+     "evidence": "Total 1 002,16 SEK",
+     "page": 1,
+     "confidence": 0.995,
+     "grounded": true
+    }
+   }
+  }
+ ]
+}

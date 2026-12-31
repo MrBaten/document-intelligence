@@ -1,0 +1,319 @@
+{
+ "id": "jpg-dev-03",
+ "outcome": "needs_review",
+ "error_code": null,
+ "error_message": null,
+ "document": {
+  "id": "e9c64079-1b58-4701-beb2-f18950ab4983",
+  "filename": "jpg-dev-03.jpg",
+  "file_type": "jpg",
+  "size_bytes": 100374,
+  "status": "needs_review",
+  "stage": "index",
+  "pages_total": 1,
+  "pages_done": 1,
+  "error_code": null,
+  "error_message": null,
+  "attempt": 1,
+  "failed_invoices": 0,
+  "llm_tokens": 7399,
+  "llm_cost_usd": "0.001714",
+  "created_at": "2026-12-31T07:00:46.857118Z",
+  "started_at": "2026-12-31T07:00:46.958269Z",
+  "finished_at": "2026-12-31T07:01:05.636187Z"
+ },
+ "history": [
+  {
+   "attempt": 1,
+   "stage": "read",
+   "status": "started",
+   "message": null,
+   "duration_ms": null,
+   "created_at": "2026-12-31T07:00:46.958594Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "read",
+   "status": "completed",
+   "message": "1 page, 1 by OCR",
+   "duration_ms": 8842,
+   "created_at": "2026-12-31T07:00:55.800624Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "extract",
+   "status": "started",
+   "message": null,
+   "duration_ms": null,
+   "created_at": "2026-12-31T07:00:55.800900Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "extract",
+   "status": "completed",
+   "message": "1 invoice",
+   "duration_ms": 9637,
+   "created_at": "2026-12-31T07:01:05.437747Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "validate",
+   "status": "started",
+   "message": null,
+   "duration_ms": null,
+   "created_at": "2026-12-31T07:01:05.437823Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "validate",
+   "status": "completed",
+   "message": "1 of 1 need review",
+   "duration_ms": 32,
+   "created_at": "2026-12-31T07:01:05.469639Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "index",
+   "status": "started",
+   "message": null,
+   "duration_ms": null,
+   "created_at": "2026-12-31T07:01:05.469899Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "index",
+   "status": "completed",
+   "message": "2 passages",
+   "duration_ms": 160,
+   "created_at": "2026-12-31T07:01:05.636075Z"
+  }
+ ],
+ "invoices": [
+  {
+   "id": "786e4991-aff4-4354-9ba6-eb4f4eb930a7",
+   "document_id": "e9c64079-1b58-4701-beb2-f18950ab4983",
+   "position": 0,
+   "page_start": 1,
+   "page_end": 1,
+   "invoice_number": "79238/25-26",
+   "invoice_date": "2025-12-21",
+   "supplier_name": "Copperfen Electrical Wholesale Ltd",
+   "customer_name": "Vantor Mills Inc.",
+   "currency": "GBP",
+   "subtotal": "1803.13",
+   "tax": "360.63",
+   "discount": null,
+   "shipping": null,
+   "total": "2163.76",
+   "needs_review": true,
+   "version": 1,
+   "model": "anthropic/claude-haiku-5.5",
+   "corrected_fields": [],
+   "line_items": [
+    {
+     "description": "Twin and earth cable 2.5 mm2, 100 m drum, ref. 4875",
+     "quantity": "8",
+     "unit_price": "91.13",
+     "amount": "729.04"
+    },
+    {
+     "description": "Miniature circuit breaker 32 A type B, type A",
+     "quantity": "48",
+     "unit_price": "5.05",
+     "amount": "242.4"
+    },
+    {
+     "description": "Cable ties 300 mm, pack of 100, type B",
+     "quantity": "12",
+     "unit_price": "3.7",
+     "amount": "44.4"
+    },
+    {
+     "description": "Miniature circuit breaker 32 A type B, large",
+     "quantity": "2",
+     "unit_price": "5.71",
+     "amount": "11.42"
+    },
+    {
+     "description": "Emergency exit luminaire, self test, type A",
+     "quantity": "8",
+     "unit_price": "76.65",
+     "amount": "613.2"
+    },
+    {
+     "description": "Miniature circuit breaker 32 A type B, ref. 2210",
+     "quantity": "6",
+     "unit_price": "6.29",
+     "amount": "37.74"
+    },
+    {
+     "description": "Surface pattress box, 2 gang, large",
+     "quantity": "10",
+     "unit_price": "2.21",
+     "amount": "22.1"
+    },
+    {
+     "description": "Twin and earth cable 2.5 mm2, 100 m drum, large",
+     "quantity": "1",
+     "unit_price": "102.83",
+     "amount": "102.83"
+    }
+   ],
+   "issues": [
+    {
+     "key": "0bb3a1bac840879c",
+     "accepted": false,
+     "code": "ungrounded_value",
+     "severity": "warning",
+     "field": "invoice_number",
+     "message": "Invoice number could not be confirmed against the document text.",
+     "expected": null,
+     "actual": null
+    },
+    {
+     "key": "919ab111eb674405",
+     "accepted": false,
+     "code": "ungrounded_value",
+     "severity": "warning",
+     "field": "invoice_date",
+     "message": "Invoice date could not be confirmed against the document text.",
+     "expected": null,
+     "actual": null
+    },
+    {
+     "key": "7ee98d22e2937898",
+     "accepted": false,
+     "code": "ungrounded_value",
+     "severity": "warning",
+     "field": "supplier_name",
+     "message": "Supplier name could not be confirmed against the document text.",
+     "expected": null,
+     "actual": null
+    },
+    {
+     "key": "55462dd457bc4338",
+     "accepted": false,
+     "code": "ungrounded_value",
+     "severity": "warning",
+     "field": "customer_name",
+     "message": "Customer name could not be confirmed against the document text.",
+     "expected": null,
+     "actual": null
+    },
+    {
+     "key": "8df43e13d87002a8",
+     "accepted": false,
+     "code": "ungrounded_value",
+     "severity": "warning",
+     "field": "currency",
+     "message": "Currency could not be confirmed against the document text.",
+     "expected": null,
+     "actual": null
+    },
+    {
+     "key": "fb37b73468ae8848",
+     "accepted": false,
+     "code": "ungrounded_value",
+     "severity": "warning",
+     "field": "subtotal",
+     "message": "Subtotal could not be confirmed against the document text.",
+     "expected": null,
+     "actual": null
+    },
+    {
+     "key": "fb926be772d79291",
+     "accepted": false,
+     "code": "ungrounded_value",
+     "severity": "warning",
+     "field": "tax",
+     "message": "Tax could not be confirmed against the document text.",
+     "expected": null,
+     "actual": null
+    },
+    {
+     "key": "aa71b7ac0cf3ce97",
+     "accepted": false,
+     "code": "ungrounded_value",
+     "severity": "warning",
+     "field": "total",
+     "message": "Total could not be confirmed against the document text.",
+     "expected": null,
+     "actual": null
+    },
+    {
+     "key": "918a97f554df152d",
+     "accepted": false,
+     "code": "ungrounded_line_items",
+     "severity": "warning",
+     "field": "line_items",
+     "message": "Line items could not be confirmed against the document text: 1, 2, 3, 4, 5, 6, 7, 8.",
+     "expected": null,
+     "actual": null
+    }
+   ],
+   "corrections": [],
+   "sources": {
+    "invoice_number": {
+     "evidence": "Invoice number 79238/25-26",
+     "page": 1,
+     "confidence": 0.6,
+     "grounded": false
+    },
+    "invoice_date": {
+     "evidence": "Invoice date 21/12/2025",
+     "page": 1,
+     "confidence": 0.6,
+     "grounded": false
+    },
+    "supplier_name": {
+     "evidence": "Copperfen Electrical Wholesale Ltd",
+     "page": 1,
+     "confidence": 0.7,
+     "grounded": false
+    },
+    "customer_name": {
+     "evidence": "Sold to Vantor Mills Inc.",
+     "page": 1,
+     "confidence": 0.6,
+     "grounded": false
+    },
+    "currency": {
+     "evidence": "GBP 1,803.13",
+     "page": 1,
+     "confidence": 0.7,
+     "grounded": false
+    },
+    "subtotal": {
+     "evidence": "Net total GBP 1,803.13",
+     "page": 1,
+     "confidence": 0.6,
+     "grounded": false
+    },
+    "tax": {
+     "evidence": "VAT 20% GBP 360.63",
+     "page": 1,
+     "confidence": 0.6,
+     "grounded": false
+    },
+    "discount": {
+     "evidence": null,
+     "page": null,
+     "confidence": 0.0,
+     "grounded": false
+    },
+    "shipping": {
+     "evidence": null,
+     "page": null,
+     "confidence": 0.0,
+     "grounded": false
+    },
+    "total": {
+     "evidence": "GBP 2,163.76",
+     "page": 1,
+     "confidence": 0.7,
+     "grounded": false
+    }
+   }
+  }
+ ]
+}
