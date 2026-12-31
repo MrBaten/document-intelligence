@@ -117,4 +117,8 @@ cd backend && uv run python ../evaluation/run_eval.py --split test --run-name my
   its beginning. Finished invoices are kept.
 - OCR is set up for English and other Latin text. Set `OCR_LANGUAGES` and install the matching
   Tesseract language for others.
+- Large files are not held back for small ones: a small file uploaded right after a long scan can
+  wait several minutes. More workers shorten this; a separate queue for large files would solve it.
+- The invoice list reads more than it needs once there are tens of thousands of invoices. An index
+  on the upload time, with a change to the filtered query, is the next step.
 - There is one kind of user. Roles and separate companies are not implemented.
