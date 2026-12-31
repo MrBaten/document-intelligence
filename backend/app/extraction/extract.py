@@ -14,6 +14,7 @@ from decimal import Decimal
 
 from app.extraction.grounding import (
     Sources,
+    confirm_lines,
     currency_beside_total,
     ground_amount,
     ground_currency,
@@ -65,7 +66,8 @@ _COLUMN_WORDS = re.compile(
 
 @dataclass(frozen=True)
 class _Part:
-    """All or part of one page. A page is sent as an image or as text, never both."""
+    """All or part of one page. If there is an image, the model reads that, and the text from
+    OCR only serves to check the reply."""
 
     page: int
     text: str = ""
@@ -79,15 +81,17 @@ class _Part:
 def extract_invoice(
     pages: list[PageContent], images: dict[int, bytes], client: LlmClient
 ) -> tuple[ExtractedInvoice, LlmUsage]:
-    """`pages` are the pages of one invoice; `images` holds JPEGs of pages with needs_vision.
+    """`pages` are the pages of one invoice; `images` holds JPEGs of the scanned ones.
 
     An invoice whose pages are all blank or failed comes back empty, without a model call.
     """
     pages = sorted(pages, key=lambda page: page.page_number)
     parts = []
     for page in pages:
-        if page.needs_vision and page.page_number in images:
-            parts.append(_Part(page.page_number, image=images[page.page_number]))
+        if page.page_number in images:
+            # Text that OCR could hardly read says nothing about the number of rows.
+            text = "" if page.needs_vision else page.text
+            parts.append(_Part(page.page_number, text, images[page.page_number]))
         elif page.error is None and page.text.strip():
             # Wide gaps still separate columns, without paying for every space.
             parts.append(_Part(page.page_number, text=re.sub(r" {4,}", "   ", page.text)))
@@ -171,7 +175,7 @@ def _fits_one_call(parts: Sequence[_Part]) -> bool:
 
 def _header_parts(parts: Sequence[_Part]) -> list[_Part]:
     """Header fields are on the first pages, totals on the last ones that show a total."""
-    totals = [part for part in parts if part.image is None and has_total(part.text)]
+    totals = [part for part in parts if has_total(part.text)]
     chosen = {part.page: part for part in [*parts[:2], *totals[-2:], parts[-1]]}
     return [replace(chosen[page], text=_ends(chosen[page].text)) for page in sorted(chosen)]
 
@@ -273,6 +277,8 @@ def _split(parts: Sequence[_Part]) -> tuple[list[_Part], list[_Part]] | None:
     if len(parts) > 1:
         middle = len(parts) // 2
         return list(parts[:middle]), list(parts[middle:])
+    if parts[0].image is not None:
+        return None
     lines = parts[0].text.splitlines()
     if len(lines) < _MIN_LINES_TO_SPLIT:
         return None
@@ -310,6 +316,7 @@ def _check(
         "total": ground_amount(header.total, sources),
     }
     lines = [ground_line(reply, sources) for reply in line_replies]
+    confirm_lines(lines, amounts["subtotal"], amounts["total"], sources)
     currency = ground_currency(header.currency, sources)
     if currency.value is None and currency.evidence is None:
         currency = currency_beside_total(amounts["total"], sources)

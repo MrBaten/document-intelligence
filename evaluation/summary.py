@@ -1,5 +1,6 @@
 """Renders metrics.json as Markdown."""
 
+from decimal import Decimal
 from typing import Any
 
 
@@ -111,6 +112,14 @@ def render(run: dict[str, Any], metrics: dict[str, Any]) -> str:
             ),
         ],
     )
+    cost = timing["cost_usd"]
+    if cost["documents"]:
+        average = Decimal(cost["total"]) / cost["documents"]
+        lines += [
+            f"AI cost: ${Decimal(cost['total']):.4f} for {cost['documents']} documents, "
+            f"${average:.5f} each.",
+            "",
+        ]
     for name, groups in metrics["breakdown"].items():
         lines += [f"## By {name.replace('_', ' ')}", ""]
         lines += table(

@@ -474,6 +474,7 @@ def timing_scores(documents: Sequence[Label], predictions: dict[str, Prediction]
     processing: dict[str, list[float]] = defaultdict(list)
     per_page: list[float] = []
     queue: list[float] = []
+    costs: list[Decimal] = []
     stages: dict[str, list[float]] = defaultdict(list)
     for document in documents:
         prediction = predictions.get(document["id"])
@@ -490,6 +491,8 @@ def timing_scores(documents: Sequence[Label], predictions: dict[str, Prediction]
         pages = times.get("pages_total") or document.get("page_count")
         if pages:
             per_page.append(seconds / pages)
+        if times.get("llm_cost_usd") is not None:
+            costs.append(Decimal(times["llm_cost_usd"]))
         if created:
             queue.append((started - created).total_seconds())
         per_stage: Counter[str] = Counter()
@@ -501,6 +504,7 @@ def timing_scores(documents: Sequence[Label], predictions: dict[str, Prediction]
         "processing_seconds": distribution(processing.pop("all", [])),
         "processing_seconds_per_page": distribution(per_page),
         "queue_seconds": distribution(queue),
+        "cost_usd": {"total": str(sum(costs)), "documents": len(costs)},
         "processing_seconds_by_type": {k: distribution(v) for k, v in sorted(processing.items())},
         "work_seconds_by_stage": {k: distribution(v) for k, v in stages.items()},
     }

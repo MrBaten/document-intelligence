@@ -6,6 +6,7 @@ import pytest
 from app.core.config import get_settings
 from app.extraction.grounding import (
     Sources,
+    confirm_lines,
     ground_amount,
     ground_currency,
     ground_date,
@@ -14,6 +15,7 @@ from app.extraction.grounding import (
     ground_text,
 )
 from app.extraction.replies import FieldReply, LineReply
+from app.schemas.pipeline import ExtractedField
 from tests.unit.extraction.helpers import digital, scanned
 
 MINIMUM = get_settings().field_min_confidence
@@ -238,9 +240,28 @@ def test_wide_gap_separates_two_numbers():
     assert not ground_amount(reply("2100.00", "Total 2 100.00"), source).grounded
 
 
-def test_name_with_a_letter_lost_by_ocr():
-    scan = Sources([scanned(1, "Atelier Vaucresson SAR\n\nINVOICE", 0.9)], set())
-    assert ground_text(reply("Atelier Vaucresson SARL"), scan).grounded
+def test_name_that_differs_from_the_ocr_text_by_a_letter():
+    scan = Sources([scanned(1, "Merrowdale Schoo! District\nPinecrook Ltd", 0.9)], {1})
+    assert ground_text(reply("Merrowdale School District"), scan).grounded
+    assert not ground_text(reply("Pinebrook Ltd"), scan).grounded
+
+
+@pytest.mark.parametrize(("subtotal", "confirmed"), [("7.90", True), ("9.90", False)])
+def test_lines_are_confirmed_only_if_they_add_up_to_the_subtotal(subtotal, confirmed):
+    text = f"Free range eggs 1 2.95 2 95\nCoffee beans 1 4.95 4.95\nNet {subtotal}"
+    page = scanned(1, text, 0.9)
+    source = Sources([page], {1})
+    lines = [
+        ground_line(
+            line("eggs", description="Free range eggs", quantity="1", amount="2.95"), source
+        ),
+        ground_line(line("beans", description="Coffee beans", quantity="1", amount="4.95"), source),
+    ]
+    for item, price in zip(lines, ("2.95", "4.95"), strict=True):
+        item.unit_price, item.grounded = Decimal(price), False
+    printed = ground_amount(reply(subtotal, f"Net {subtotal}"), source)
+    confirm_lines(lines, printed, ExtractedField[Decimal](), source)
+    assert [item.grounded for item in lines] == [confirmed, confirmed]
 
 
 def test_ocr_tolerance_does_not_join_table_cells_or_ignore_signs():

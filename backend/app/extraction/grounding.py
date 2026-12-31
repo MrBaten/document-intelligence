@@ -44,6 +44,8 @@ from app.schemas.pipeline import (
 _DIGITAL_CONFIDENCE = 0.99
 _UNKNOWN_OCR_CONFIDENCE = 0.5
 _FUZZY_SCORE = 90
+_DESCRIPTION_SCORE = 75
+_LOOKALIKES = str.maketrans("!1|i0589$", "llllosbgs")
 _FUZZY_QUALITY = 0.95
 _MIN_FUZZY_LENGTH = 6
 _MAX_FIELD_EVIDENCE = 300
@@ -71,7 +73,8 @@ class Match:
 class SourcePage:
     def __init__(self, page: PageContent, *, seen_as_image: bool) -> None:
         self.number = page.page_number
-        self.reliable = not (page.needs_vision or seen_as_image)
+        self.reliable = not page.needs_vision
+        self.seen_as_image = seen_as_image
         self.scanned = page.method is ReadMethod.OCR
         if self.scanned:
             confidence = page.confidence
@@ -108,6 +111,14 @@ class SourcePage:
         start, end = self._widen(*span)
         text = self.shown[start:end]
         return Match(_repair_marks(text) if self.scanned else text, exact)
+
+    def row_of(self, description: str) -> Match | None:
+        """The line with this description and the one below it, where receipts put the price."""
+        needle = _squeeze(_lower(description))[0]
+        for i, line in enumerate(self.lines):
+            if needle and needle in _squeeze(_lower(line.replace("\t", " ")))[0]:
+                return Match(_mark_gaps("\n".join(self.lines[i : i + 2])), exact=True)
+        return None
 
     def lines_with(self, evidence: str) -> list[str]:
         """Lines that hold the evidence. A line without words is given with the one above it."""
@@ -299,7 +310,7 @@ def ground_amount(
             return any(abs(amount.value) == abs(parsed.value) for amount in found)
         return _has_amount(text, parsed, sources)
 
-    return _ground(reply, sources, parsed.value if parsed else None, supported)
+    return _ground(reply, sources, parsed.value if parsed else None, supported, needs_quote=True)
 
 
 def ground_date(reply: FieldReply, sources: Sources) -> tuple[ExtractedField[date], bool]:
@@ -400,21 +411,25 @@ def ground_line(reply: LineReply, sources: Sources) -> ExtractedLineItem:
     evidence = _given(reply.evidence)
     match = sources.locate(evidence, page, _MAX_LINE_EVIDENCE)
     description = _given(reply.description)
+    if match is None and description is not None and page is not None:
+        match = sources.pages[page].row_of(description)
     supported = match is not None and (description is None or _has_text(match.text, description))
     numbers: dict[str, Decimal | None] = {}
+    unseen: list[str] = []
     for name in ("quantity", "unit_price", "amount"):
         printed = _given(getattr(reply, name))
         if printed is not None and name == "quantity":
             printed = re.sub(r"(?<=\d)\s*[^\W\d_][^\d]*$", "", printed)
         parsed = parse_amount(printed, sources.decimal_mark) if printed else None
         numbers[name] = parsed.value if parsed else None
-        if printed is not None and (
-            parsed is None
-            or parsed.ambiguous
-            or match is None
-            or not _has_amount(match.text, parsed, sources, split_spaces=True)
-        ):
+        if printed is None:
+            continue
+        if parsed is None or parsed.ambiguous:
             supported = False
+        elif match is None or not _has_amount(match.text, parsed, sources, split_spaces=True):
+            unseen.append(name)
+    if unseen and not _is_confirmed_by_product(unseen, numbers, sources, page):
+        supported = False
     return ExtractedLineItem(
         description=description,
         **numbers,
@@ -424,13 +439,64 @@ def ground_line(reply: LineReply, sources: Sources) -> ExtractedLineItem:
     )
 
 
+def confirm_lines(
+    lines: Sequence[ExtractedLineItem],
+    subtotal: ExtractedField[Decimal],
+    total: ExtractedField[Decimal],
+    sources: Sources,
+) -> None:
+    """Lines that multiply out and add up to the confirmed subtotal are right, even where OCR
+    missed a digit. The description must still resemble something on the page."""
+    target = subtotal if subtotal.value is not None else total
+    amounts = [line.amount for line in lines if line.amount is not None]
+    if not target.grounded or len(amounts) != len(lines) or sum(amounts) != target.value:
+        return
+    for line in lines:
+        if line.quantity is None or line.unit_price is None or line.page not in sources.pages:
+            continue
+        page = sources.pages[line.page]
+        product = (line.quantity * line.unit_price).quantize(Decimal("0.01"))
+        likeness = fuzz.partial_ratio(_lower(line.description or ""), page.flat)
+        if (
+            page.reliable
+            and line.amount.quantize(Decimal("0.01")) == product
+            and likeness >= _DESCRIPTION_SCORE
+        ):
+            line.grounded = True
+
+
+def _is_confirmed_by_product(
+    unseen: list[str], numbers: dict[str, Decimal | None], sources: Sources, page: int | None
+) -> bool:
+    """OCR often drops a digit that the model reads from the image. One such number is trusted
+    if quantity x price = amount holds with the other two, which OCR did see."""
+    quantity, price, amount = (numbers[name] for name in ("quantity", "unit_price", "amount"))
+    if len(unseen) != 1 or page is None or not sources.pages[page].seen_as_image:
+        return False
+    if quantity is None or price is None or amount is None or not amount:
+        return False
+    return (quantity * price).quantize(Decimal("0.01")) == amount.quantize(Decimal("0.01"))
+
+
 def _ground[T](
-    reply: FieldReply, sources: Sources, value: T | None, supports: Callable[[str], bool]
+    reply: FieldReply,
+    sources: Sources,
+    value: T | None,
+    supports: Callable[[str], bool],
+    *,
+    needs_quote: bool = False,
 ) -> ExtractedField[T]:
     page = sources.page_number(reply.page)
     evidence = _given(reply.evidence)
     match = sources.locate(evidence, page, _MAX_FIELD_EVIDENCE)
     supported = match is not None and supports(match.text)
+    if not supported and not needs_quote:
+        # The quote may be inexact although the value itself is printed on the page. An amount
+        # needs its quote, because the same number can stand for many things.
+        printed = _given(reply.value)
+        found = sources.locate(printed, page, _MAX_FIELD_EVIDENCE)
+        if found is not None and supports(found.text):
+            match, supported, evidence = found, True, printed
     return ExtractedField(
         value=value,
         # What the model copied is kept when it could not be parsed, for the reviewer.
@@ -448,13 +514,15 @@ def _has_amount(
     return any(amount.value == wanted.value for amount in found)
 
 
+def _look_alike(text: str) -> str:
+    return _squeeze(text)[0].translate(_LOOKALIKES)
+
+
 def _has_text(text: str, value: str) -> bool:
     haystack, needle = _lower(text.replace("\t", " ")), _lower(value)
     if _squeeze(needle)[0] in _squeeze(haystack)[0]:
         return True
     if len(needle) < _MIN_FUZZY_LENGTH or len(haystack) < 0.9 * len(needle):
         return False
-    best = fuzz.partial_ratio_alignment(needle, haystack, score_cutoff=_FUZZY_SCORE)
-    return best is not None and _digit_groups(needle) == _digit_groups(
-        haystack[best.dest_start : best.dest_end]
-    )
+    # `Schoo!` is School badly read. `Pinebrook` for `Pinecrook` is a different name.
+    return _look_alike(needle) in _look_alike(haystack)

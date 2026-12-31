@@ -1,8 +1,15 @@
-"""The JSON the model must return. Values stay text: code does all parsing."""
+"""The JSON the model must return. Values stay text: code does all parsing.
 
-from typing import Literal
+Missing values are empty text, or page 0. Nullable fields would be more natural, but some
+providers refuse schemas with more than a few of them.
+"""
 
-from pydantic import BaseModel, ConfigDict
+from typing import Annotated, Literal
+
+from pydantic import BaseModel, BeforeValidator, ConfigDict
+
+Text = Annotated[str, BeforeValidator(lambda value: "" if value is None else value)]
+PageNumber = Annotated[int, BeforeValidator(lambda value: 0 if value is None else value)]
 
 
 class Reply(BaseModel):
@@ -10,18 +17,18 @@ class Reply(BaseModel):
 
 
 class FieldReply(Reply):
-    value: str | None
-    evidence: str | None
-    page: int | None
+    value: Text
+    evidence: Text
+    page: PageNumber
 
 
 class LineReply(Reply):
-    description: str | None
-    quantity: str | None
-    unit_price: str | None
-    amount: str | None
-    evidence: str | None
-    page: int | None
+    description: Text
+    quantity: Text
+    unit_price: Text
+    amount: Text
+    evidence: Text
+    page: PageNumber
 
 
 class FieldsReply(Reply):

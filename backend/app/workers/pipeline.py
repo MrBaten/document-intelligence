@@ -360,7 +360,7 @@ def extract_segment(
     images = {
         page.page_number: render_page(path, file_type, page.page_number, VISION_IMAGE_SIDE)
         for page in pages
-        if page.needs_vision
+        if page.method is ReadMethod.OCR and not page.error and (page.text or page.needs_vision)
     }
     try:
         extracted, usage = extract_invoice(pages, images, MeteredClient(client, document_id))
