@@ -1,0 +1,307 @@
+{
+ "id": "jpg-test-01",
+ "outcome": "needs_review",
+ "error_code": null,
+ "error_message": null,
+ "document": {
+  "id": "e001cb51-9479-41e1-8d96-218211f8a746",
+  "filename": "jpg-test-01.jpg",
+  "file_type": "jpg",
+  "size_bytes": 136703,
+  "status": "needs_review",
+  "stage": "index",
+  "pages_total": 1,
+  "pages_done": 1,
+  "error_code": null,
+  "error_message": null,
+  "attempt": 1,
+  "failed_invoices": 0,
+  "llm_tokens": 4145,
+  "llm_cost_usd": "0.000278",
+  "created_at": "2026-12-31T08:56:25.176255Z",
+  "started_at": "2026-12-31T08:56:34.407701Z",
+  "finished_at": "2026-12-31T08:57:40.253184Z"
+ },
+ "history": [
+  {
+   "attempt": 1,
+   "stage": "read",
+   "status": "started",
+   "message": null,
+   "duration_ms": null,
+   "created_at": "2026-12-31T08:56:34.407958Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "read",
+   "status": "completed",
+   "message": "1 page, 1 by OCR",
+   "duration_ms": 20272,
+   "created_at": "2026-12-31T08:56:54.680853Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "extract",
+   "status": "started",
+   "message": null,
+   "duration_ms": null,
+   "created_at": "2026-12-31T08:56:54.686591Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "extract",
+   "status": "completed",
+   "message": "1 invoice",
+   "duration_ms": 41810,
+   "created_at": "2026-12-31T08:57:36.496638Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "validate",
+   "status": "started",
+   "message": null,
+   "duration_ms": null,
+   "created_at": "2026-12-31T08:57:36.499353Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "validate",
+   "status": "completed",
+   "message": "1 of 1 need review",
+   "duration_ms": 183,
+   "created_at": "2026-12-31T08:57:36.681914Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "index",
+   "status": "started",
+   "message": null,
+   "duration_ms": null,
+   "created_at": "2026-12-31T08:57:36.682200Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "index",
+   "status": "completed",
+   "message": "2 passages",
+   "duration_ms": 3358,
+   "created_at": "2026-12-31T08:57:40.252901Z"
+  }
+ ],
+ "invoices": [
+  {
+   "id": "8852e489-0b03-4aa1-be36-bc65331a5c9c",
+   "document_id": "e001cb51-9479-41e1-8d96-218211f8a746",
+   "position": 0,
+   "page_start": 1,
+   "page_end": 1,
+   "invoice_number": "08-38937",
+   "invoice_date": "2025-06-30",
+   "supplier_name": "Nailhead Bros. DIY",
+   "customer_name": null,
+   "currency": "GBP",
+   "subtotal": null,
+   "tax": "5.85",
+   "discount": null,
+   "shipping": null,
+   "total": "35.12",
+   "needs_review": true,
+   "version": 1,
+   "model": "qwen/qwen4-35b-a3b",
+   "corrected_fields": [],
+   "line_items": [
+    {
+     "description": "Sandpaper asst 10pk",
+     "quantity": "2",
+     "unit_price": "3.11",
+     "amount": "6.22"
+    },
+    {
+     "description": "Paint roller set",
+     "quantity": "1",
+     "unit_price": "7.57",
+     "amount": "7.57"
+    },
+    {
+     "description": "Masonry bit 8mm",
+     "quantity": "2",
+     "unit_price": "3.59",
+     "amount": "7.18"
+    },
+    {
+     "description": "LED bulb E27 9W",
+     "quantity": "1",
+     "unit_price": "3.87",
+     "amount": "3.87"
+    },
+    {
+     "description": "White spirit 2L",
+     "quantity": "1",
+     "unit_price": "6.92",
+     "amount": "6.92"
+    },
+    {
+     "description": "Door hinge pair 75mm",
+     "quantity": "1",
+     "unit_price": "3.36",
+     "amount": "3.36"
+    }
+   ],
+   "issues": [
+    {
+     "key": "37e0bf5a3857780e",
+     "accepted": false,
+     "code": "missing_field",
+     "severity": "warning",
+     "field": "customer_name",
+     "message": "Customer name is missing.",
+     "expected": null,
+     "actual": null
+    },
+    {
+     "key": "8bb8b8628e05946e",
+     "accepted": false,
+     "code": "missing_field",
+     "severity": "warning",
+     "field": "subtotal",
+     "message": "Subtotal is missing.",
+     "expected": null,
+     "actual": null
+    },
+    {
+     "key": "0bb3a1bac840879c",
+     "accepted": false,
+     "code": "ungrounded_value",
+     "severity": "warning",
+     "field": "invoice_number",
+     "message": "Invoice number could not be confirmed against the document text.",
+     "expected": null,
+     "actual": null
+    },
+    {
+     "key": "919ab111eb674405",
+     "accepted": false,
+     "code": "ungrounded_value",
+     "severity": "warning",
+     "field": "invoice_date",
+     "message": "Invoice date could not be confirmed against the document text.",
+     "expected": null,
+     "actual": null
+    },
+    {
+     "key": "7ee98d22e2937898",
+     "accepted": false,
+     "code": "ungrounded_value",
+     "severity": "warning",
+     "field": "supplier_name",
+     "message": "Supplier name could not be confirmed against the document text.",
+     "expected": null,
+     "actual": null
+    },
+    {
+     "key": "8df43e13d87002a8",
+     "accepted": false,
+     "code": "ungrounded_value",
+     "severity": "warning",
+     "field": "currency",
+     "message": "Currency could not be confirmed against the document text.",
+     "expected": null,
+     "actual": null
+    },
+    {
+     "key": "fb926be772d79291",
+     "accepted": false,
+     "code": "ungrounded_value",
+     "severity": "warning",
+     "field": "tax",
+     "message": "Tax could not be confirmed against the document text.",
+     "expected": null,
+     "actual": null
+    },
+    {
+     "key": "aa71b7ac0cf3ce97",
+     "accepted": false,
+     "code": "ungrounded_value",
+     "severity": "warning",
+     "field": "total",
+     "message": "Total could not be confirmed against the document text.",
+     "expected": null,
+     "actual": null
+    },
+    {
+     "key": "cb9b0af30b07fd61",
+     "accepted": false,
+     "code": "ungrounded_line_items",
+     "severity": "warning",
+     "field": "line_items",
+     "message": "Line items could not be confirmed against the document text: 1, 2, 3, 4, 5, 6.",
+     "expected": null,
+     "actual": null
+    }
+   ],
+   "corrections": [],
+   "sources": {
+    "invoice_number": {
+     "evidence": "Receipt # 08-38937",
+     "page": 1,
+     "confidence": 0.7,
+     "grounded": false
+    },
+    "invoice_date": {
+     "evidence": "30/06/2025 12:52",
+     "page": 1,
+     "confidence": 0.7,
+     "grounded": false
+    },
+    "supplier_name": {
+     "evidence": "Nailhead Bros. DIY",
+     "page": 1,
+     "confidence": 0.7,
+     "grounded": false
+    },
+    "customer_name": {
+     "evidence": null,
+     "page": null,
+     "confidence": 0.0,
+     "grounded": false
+    },
+    "currency": {
+     "evidence": "TOTAL GBP 35.12",
+     "page": 1,
+     "confidence": 0.6,
+     "grounded": false
+    },
+    "subtotal": {
+     "evidence": null,
+     "page": null,
+     "confidence": 0.0,
+     "grounded": false
+    },
+    "tax": {
+     "evidence": "Includes VAT 20% GBP 5.85",
+     "page": 1,
+     "confidence": 0.6,
+     "grounded": false
+    },
+    "discount": {
+     "evidence": null,
+     "page": null,
+     "confidence": 0.0,
+     "grounded": false
+    },
+    "shipping": {
+     "evidence": null,
+     "page": null,
+     "confidence": 0.0,
+     "grounded": false
+    },
+    "total": {
+     "evidence": "TOTAL GBP 35.12",
+     "page": 1,
+     "confidence": 0.6,
+     "grounded": false
+    }
+   }
+  }
+ ]
+}

@@ -1,0 +1,467 @@
+{
+ "id": "mixed_pdf-test-01",
+ "outcome": "needs_review",
+ "error_code": null,
+ "error_message": null,
+ "document": {
+  "id": "4a70d14a-4963-4dd3-98f1-80795a948122",
+  "filename": "mixed_pdf-test-01.pdf",
+  "file_type": "pdf",
+  "size_bytes": 113393,
+  "status": "needs_review",
+  "stage": "index",
+  "pages_total": 3,
+  "pages_done": 3,
+  "error_code": null,
+  "error_message": null,
+  "attempt": 1,
+  "failed_invoices": 0,
+  "llm_tokens": 12937,
+  "llm_cost_usd": "0.001386",
+  "created_at": "2026-12-31T09:40:02.502400Z",
+  "started_at": "2026-12-31T09:40:02.611548Z",
+  "finished_at": "2026-12-31T09:40:22.109496Z"
+ },
+ "history": [
+  {
+   "attempt": 1,
+   "stage": "read",
+   "status": "started",
+   "message": null,
+   "duration_ms": null,
+   "created_at": "2026-12-31T09:40:02.611754Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "read",
+   "status": "completed",
+   "message": "3 pages, 1 by OCR",
+   "duration_ms": 6028,
+   "created_at": "2026-12-31T09:40:08.639808Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "extract",
+   "status": "started",
+   "message": null,
+   "duration_ms": null,
+   "created_at": "2026-12-31T09:40:08.640147Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "extract",
+   "status": "completed",
+   "message": "3 invoices",
+   "duration_ms": 8618,
+   "created_at": "2026-12-31T09:40:17.257997Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "validate",
+   "status": "started",
+   "message": null,
+   "duration_ms": null,
+   "created_at": "2026-12-31T09:40:17.258359Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "validate",
+   "status": "completed",
+   "message": "1 of 3 need review",
+   "duration_ms": 1800,
+   "created_at": "2026-12-31T09:40:19.058194Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "index",
+   "status": "started",
+   "message": null,
+   "duration_ms": null,
+   "created_at": "2026-12-31T09:40:19.058344Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "index",
+   "status": "completed",
+   "message": "8 passages",
+   "duration_ms": 3017,
+   "created_at": "2026-12-31T09:40:22.109273Z"
+  }
+ ],
+ "invoices": [
+  {
+   "id": "5ce6b388-1f1a-4196-b5eb-cd7977f323d9",
+   "document_id": "4a70d14a-4963-4dd3-98f1-80795a948122",
+   "position": 0,
+   "page_start": 1,
+   "page_end": 1,
+   "invoice_number": "AL-25799",
+   "invoice_date": "2026-02-28",
+   "supplier_name": "7 Oaks Janitorial Group",
+   "customer_name": "Wolkenried Verlag GmbH",
+   "currency": "USD",
+   "subtotal": "1673.29",
+   "tax": "131.14",
+   "discount": "83.66",
+   "shipping": null,
+   "total": "1720.77",
+   "needs_review": false,
+   "version": 2,
+   "model": "qwen/qwen4-35b-a3b",
+   "corrected_fields": [],
+   "line_items": [
+    {
+     "description": "Window cleaning, exterior",
+     "quantity": "19",
+     "unit_price": "3.15",
+     "amount": "59.85"
+    },
+    {
+     "description": "Waste sacks 120 l, roll of 25",
+     "quantity": "4",
+     "unit_price": "7.01",
+     "amount": "28.04"
+    },
+    {
+     "description": "Carpet shampoo treatment",
+     "quantity": "19.5",
+     "unit_price": "3.72",
+     "amount": "72.54"
+    },
+    {
+     "description": "Hand soap refill 5 l",
+     "quantity": "10",
+     "unit_price": "13.4",
+     "amount": "134"
+    },
+    {
+     "description": "Microfibre mop heads, pack of 10",
+     "quantity": "6",
+     "unit_price": "51.84",
+     "amount": "311.04"
+    },
+    {
+     "description": "Office cleaning, evening shift",
+     "quantity": "27.75",
+     "unit_price": "38.48",
+     "amount": "1067.82"
+    }
+   ],
+   "issues": [],
+   "corrections": [],
+   "sources": {
+    "invoice_number": {
+     "evidence": "AL-25799",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "invoice_date": {
+     "evidence": "02/28/2026",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "supplier_name": {
+     "evidence": "7 Oaks Janitorial Group SALES INVOICE",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "customer_name": {
+     "evidence": "Bill To Place of delivery Wolkenried Verlag GmbH",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "currency": {
+     "evidence": "Total before tax USD 1,673.29",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "subtotal": {
+     "evidence": "Total before tax USD 1,673.29",
+     "page": 1,
+     "confidence": 0.995,
+     "grounded": true
+    },
+    "tax": {
+     "evidence": "Sales tax 8.25% USD 131.14",
+     "page": 1,
+     "confidence": 0.995,
+     "grounded": true
+    },
+    "discount": {
+     "evidence": "Discount -USD 83.66",
+     "page": 1,
+     "confidence": 0.995,
+     "grounded": true
+    },
+    "shipping": {
+     "evidence": null,
+     "page": null,
+     "confidence": 0.0,
+     "grounded": false
+    },
+    "total": {
+     "evidence": "Invoice total USD 1,720.77",
+     "page": 1,
+     "confidence": 0.995,
+     "grounded": true
+    }
+   }
+  },
+  {
+   "id": "7ec3ccbd-833e-4f5b-bad1-e9e630947958",
+   "document_id": "4a70d14a-4963-4dd3-98f1-80795a948122",
+   "position": 1,
+   "page_start": 2,
+   "page_end": 2,
+   "invoice_number": "INV-024363",
+   "invoice_date": "2026-06-21",
+   "supplier_name": "Ravensmoor Lighting PLC",
+   "customer_name": "Gulf Heron Contracting LLC",
+   "currency": "GBP",
+   "subtotal": "698.03",
+   "tax": "128.44",
+   "discount": "55.84",
+   "shipping": null,
+   "total": "770.63",
+   "needs_review": false,
+   "version": 2,
+   "model": "qwen/qwen4-35b-a3b",
+   "corrected_fields": [],
+   "line_items": [
+    {
+     "description": "Cable ties 300 mm, pack of 100, grade 2",
+     "quantity": "2",
+     "unit_price": "4.7",
+     "amount": "9.4"
+    },
+    {
+     "description": "Surface pattress box, 2 gang, small",
+     "quantity": "100",
+     "unit_price": "1.95",
+     "amount": "195"
+    },
+    {
+     "description": "LED panel 600 x 600, 36 W, 4000 K",
+     "quantity": "4",
+     "unit_price": "21.55",
+     "amount": "86.2"
+    },
+    {
+     "description": "Miniature circuit breaker 32 A type B, large",
+     "quantity": "4",
+     "unit_price": "8.52",
+     "amount": "34.08"
+    },
+    {
+     "description": "Miniature circuit breaker 32 A type B, recycled",
+     "quantity": "10",
+     "unit_price": "5.88",
+     "amount": "58.8"
+    },
+    {
+     "description": "Cable ties 300 mm, pack of 100",
+     "quantity": "10",
+     "unit_price": "2.92",
+     "amount": "29.2"
+    },
+    {
+     "description": "Twin and earth cable 2.5 mm2, 100 m drum, grade 2",
+     "quantity": "3",
+     "unit_price": "65.79",
+     "amount": "197.37"
+    },
+    {
+     "description": "Surface pattress box, 2 gang, ref. 2210",
+     "quantity": "2",
+     "unit_price": "2.81",
+     "amount": "5.62"
+    },
+    {
+     "description": "LED panel 600 x 600, 36 W, 4000 K, small",
+     "quantity": "4",
+     "unit_price": "20.59",
+     "amount": "82.36"
+    }
+   ],
+   "issues": [],
+   "corrections": [],
+   "sources": {
+    "invoice_number": {
+     "evidence": "INV-024363",
+     "page": 2,
+     "confidence": 0.938,
+     "grounded": true
+    },
+    "invoice_date": {
+     "evidence": "21 Jun 2026",
+     "page": 2,
+     "confidence": 0.938,
+     "grounded": true
+    },
+    "supplier_name": {
+     "evidence": "Ravensmoor Lighting PLC",
+     "page": 2,
+     "confidence": 0.938,
+     "grounded": true
+    },
+    "customer_name": {
+     "evidence": "Gulf Heron Contracting LLC",
+     "page": 2,
+     "confidence": 0.938,
+     "grounded": true
+    },
+    "currency": {
+     "evidence": "£770.63",
+     "page": 2,
+     "confidence": 0.938,
+     "grounded": true
+    },
+    "subtotal": {
+     "evidence": "Goods total £698.03",
+     "page": 2,
+     "confidence": 0.969,
+     "grounded": true
+    },
+    "tax": {
+     "evidence": "VAT 20% £128.44",
+     "page": 2,
+     "confidence": 0.969,
+     "grounded": true
+    },
+    "discount": {
+     "evidence": "Rebate -£55.84",
+     "page": 2,
+     "confidence": 0.969,
+     "grounded": true
+    },
+    "shipping": {
+     "evidence": null,
+     "page": null,
+     "confidence": 0.0,
+     "grounded": false
+    },
+    "total": {
+     "evidence": "Total £770.63",
+     "page": 2,
+     "confidence": 0.969,
+     "grounded": true
+    }
+   }
+  },
+  {
+   "id": "f6e41a2a-f9c5-4bff-9289-02c0ee0c7795",
+   "document_id": "4a70d14a-4963-4dd3-98f1-80795a948122",
+   "position": 2,
+   "page_start": 3,
+   "page_end": 3,
+   "invoice_number": "2025-01766",
+   "invoice_date": "2025-10-22",
+   "supplier_name": "Hexapine Software, Inc.",
+   "customer_name": "Gulf Heron Contracting LLC",
+   "currency": null,
+   "subtotal": "1781.12",
+   "tax": "0",
+   "discount": null,
+   "shipping": "27.06",
+   "total": "1808.18",
+   "needs_review": true,
+   "version": 1,
+   "model": "qwen/qwen4-35b-a3b",
+   "corrected_fields": [],
+   "line_items": [
+    {
+     "description": "Managed backup, per server and month",
+     "quantity": "4",
+     "unit_price": "41.33",
+     "amount": "165.32"
+    },
+    {
+     "description": "Support plan, business hours",
+     "quantity": "4",
+     "unit_price": "403.95",
+     "amount": "1615.8"
+    }
+   ],
+   "issues": [
+    {
+     "key": "a429bee56c0fc995",
+     "accepted": false,
+     "code": "currency_ambiguous",
+     "severity": "error",
+     "field": "currency",
+     "message": "The currency symbol is used by more than one currency.",
+     "expected": null,
+     "actual": "Amount payable $1,808.18"
+    }
+   ],
+   "corrections": [],
+   "sources": {
+    "invoice_number": {
+     "evidence": "Our reference 2025-01766",
+     "page": 3,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "invoice_date": {
+     "evidence": "Dated October 22,2025",
+     "page": 3,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "supplier_name": {
+     "evidence": "Hexapine Software, Inc.",
+     "page": 3,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "customer_name": {
+     "evidence": "Invoiced to Gulf Heron Contracting LLC",
+     "page": 3,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "currency": {
+     "evidence": "Amount payable $1,808.18",
+     "page": 3,
+     "confidence": 0.0,
+     "grounded": false
+    },
+    "subtotal": {
+     "evidence": "Total before tax $1,781.12",
+     "page": 3,
+     "confidence": 0.995,
+     "grounded": true
+    },
+    "tax": {
+     "evidence": "Sales tax 0% $0.00",
+     "page": 3,
+     "confidence": 0.995,
+     "grounded": true
+    },
+    "discount": {
+     "evidence": null,
+     "page": null,
+     "confidence": 0.0,
+     "grounded": false
+    },
+    "shipping": {
+     "evidence": "Shipping $27.06",
+     "page": 3,
+     "confidence": 0.995,
+     "grounded": true
+    },
+    "total": {
+     "evidence": "Amount payable $1,808.18",
+     "page": 3,
+     "confidence": 0.995,
+     "grounded": true
+    }
+   }
+  }
+ ]
+}

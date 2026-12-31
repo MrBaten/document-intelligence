@@ -1,0 +1,235 @@
+{
+ "id": "scanned_pdf-test-14",
+ "outcome": "needs_review",
+ "error_code": null,
+ "error_message": null,
+ "document": {
+  "id": "8d037bb6-c893-40e7-a75e-cac3e1cc8fc5",
+  "filename": "scanned_pdf-test-14.pdf",
+  "file_type": "pdf",
+  "size_bytes": 88283,
+  "status": "needs_review",
+  "stage": "index",
+  "pages_total": 1,
+  "pages_done": 1,
+  "error_code": null,
+  "error_message": null,
+  "attempt": 1,
+  "failed_invoices": 0,
+  "llm_tokens": 7766,
+  "llm_cost_usd": "0.000846",
+  "created_at": "2026-12-31T08:54:52.659712Z",
+  "started_at": "2026-12-31T08:54:53.047077Z",
+  "finished_at": "2026-12-31T08:56:21.611822Z"
+ },
+ "history": [
+  {
+   "attempt": 1,
+   "stage": "read",
+   "status": "started",
+   "message": null,
+   "duration_ms": null,
+   "created_at": "2026-12-31T08:54:53.047422Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "read",
+   "status": "completed",
+   "message": "1 page, 1 by OCR",
+   "duration_ms": 59409,
+   "created_at": "2026-12-31T08:55:52.456898Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "extract",
+   "status": "started",
+   "message": null,
+   "duration_ms": null,
+   "created_at": "2026-12-31T08:55:52.457616Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "extract",
+   "status": "completed",
+   "message": "1 invoice",
+   "duration_ms": 25906,
+   "created_at": "2026-12-31T08:56:18.363791Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "validate",
+   "status": "started",
+   "message": null,
+   "duration_ms": null,
+   "created_at": "2026-12-31T08:56:18.365125Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "validate",
+   "status": "completed",
+   "message": "1 of 1 need review",
+   "duration_ms": 306,
+   "created_at": "2026-12-31T08:56:18.671093Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "index",
+   "status": "started",
+   "message": null,
+   "duration_ms": null,
+   "created_at": "2026-12-31T08:56:18.698311Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "index",
+   "status": "completed",
+   "message": "2 passages",
+   "duration_ms": 2791,
+   "created_at": "2026-12-31T08:56:21.543366Z"
+  }
+ ],
+ "invoices": [
+  {
+   "id": "e20ca00d-8f66-43cc-82e8-7eca001e88b6",
+   "document_id": "8d037bb6-c893-40e7-a75e-cac3e1cc8fc5",
+   "position": 0,
+   "page_start": 1,
+   "page_end": 1,
+   "invoice_number": "06-91807",
+   "invoice_date": "2026-03-25",
+   "supplier_name": "Nailhead Bros. DIY",
+   "customer_name": null,
+   "currency": "GBP",
+   "subtotal": null,
+   "tax": "6.65",
+   "discount": null,
+   "shipping": null,
+   "total": "39.91",
+   "needs_review": true,
+   "version": 1,
+   "model": "qwen/qwen4-35b-a3b",
+   "corrected_fields": [],
+   "line_items": [
+    {
+     "description": "Wood screws 4x40 200pk",
+     "quantity": "2",
+     "unit_price": "6.53",
+     "amount": "13.06"
+    },
+    {
+     "description": "LED bulb E27 9W",
+     "quantity": "2",
+     "unit_price": "4.31",
+     "amount": "8.62"
+    },
+    {
+     "description": "Door hinge pair 75mm",
+     "quantity": "1",
+     "unit_price": "5.73",
+     "amount": "5.73"
+    },
+    {
+     "description": "Paint roller set",
+     "quantity": "1",
+     "unit_price": "12.5",
+     "amount": "12.5"
+    }
+   ],
+   "issues": [
+    {
+     "key": "37e0bf5a3857780e",
+     "accepted": false,
+     "code": "missing_field",
+     "severity": "warning",
+     "field": "customer_name",
+     "message": "Customer name is missing.",
+     "expected": null,
+     "actual": null
+    },
+    {
+     "key": "8bb8b8628e05946e",
+     "accepted": false,
+     "code": "missing_field",
+     "severity": "warning",
+     "field": "subtotal",
+     "message": "Subtotal is missing.",
+     "expected": null,
+     "actual": null
+    },
+    {
+     "key": "195d5788e13419d1",
+     "accepted": false,
+     "code": "duplicate_invoice",
+     "severity": "error",
+     "field": "invoice_number",
+     "message": "This supplier's invoice number already exists in scanned_pdf-test-01.pdf.",
+     "expected": null,
+     "actual": null
+    }
+   ],
+   "corrections": [],
+   "sources": {
+    "invoice_number": {
+     "evidence": "Receipt #: 06-91807",
+     "page": 1,
+     "confidence": 0.928,
+     "grounded": true
+    },
+    "invoice_date": {
+     "evidence": "Invoice date: 25/03/2026",
+     "page": 1,
+     "confidence": 0.928,
+     "grounded": true
+    },
+    "supplier_name": {
+     "evidence": "Nailhead Bros. DIY",
+     "page": 1,
+     "confidence": 0.928,
+     "grounded": true
+    },
+    "customer_name": {
+     "evidence": null,
+     "page": null,
+     "confidence": 0.0,
+     "grounded": false
+    },
+    "currency": {
+     "evidence": "GBP 39.91",
+     "page": 1,
+     "confidence": 0.928,
+     "grounded": true
+    },
+    "subtotal": {
+     "evidence": null,
+     "page": null,
+     "confidence": 0.0,
+     "grounded": false
+    },
+    "tax": {
+     "evidence": "Includes VAT 20% GBP 6.65",
+     "page": 1,
+     "confidence": 0.964,
+     "grounded": true
+    },
+    "discount": {
+     "evidence": null,
+     "page": null,
+     "confidence": 0.0,
+     "grounded": false
+    },
+    "shipping": {
+     "evidence": null,
+     "page": null,
+     "confidence": 0.0,
+     "grounded": false
+    },
+    "total": {
+     "evidence": "TOTAL GBP 39.91",
+     "page": 1,
+     "confidence": 0.964,
+     "grounded": true
+    }
+   }
+  }
+ ]
+}

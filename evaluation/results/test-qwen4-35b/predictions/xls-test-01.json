@@ -1,0 +1,1056 @@
+{
+ "id": "xls-test-01",
+ "outcome": "needs_review",
+ "error_code": null,
+ "error_message": null,
+ "document": {
+  "id": "5361a2f4-d60e-4774-91f4-224874a5ec05",
+  "filename": "xls-test-01.xls",
+  "file_type": "xls",
+  "size_bytes": 5632,
+  "status": "needs_review",
+  "stage": "index",
+  "pages_total": 1,
+  "pages_done": 1,
+  "error_code": null,
+  "error_message": null,
+  "attempt": 1,
+  "failed_invoices": 0,
+  "llm_tokens": 0,
+  "llm_cost_usd": "0",
+  "created_at": "2026-12-31T09:42:27.700069Z",
+  "started_at": "2026-12-31T09:42:27.758134Z",
+  "finished_at": "2026-12-31T09:42:28.628582Z"
+ },
+ "history": [
+  {
+   "attempt": 1,
+   "stage": "read",
+   "status": "started",
+   "message": null,
+   "duration_ms": null,
+   "created_at": "2026-12-31T09:42:27.758200Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "read",
+   "status": "completed",
+   "message": "1 page",
+   "duration_ms": 49,
+   "created_at": "2026-12-31T09:42:27.807235Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "extract",
+   "status": "started",
+   "message": null,
+   "duration_ms": null,
+   "created_at": "2026-12-31T09:42:27.807307Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "extract",
+   "status": "completed",
+   "message": "9 invoices",
+   "duration_ms": 84,
+   "created_at": "2026-12-31T09:42:27.891663Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "validate",
+   "status": "started",
+   "message": null,
+   "duration_ms": null,
+   "created_at": "2026-12-31T09:42:27.891738Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "validate",
+   "status": "completed",
+   "message": "9 of 9 need review",
+   "duration_ms": 24,
+   "created_at": "2026-12-31T09:42:27.915319Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "index",
+   "status": "started",
+   "message": null,
+   "duration_ms": null,
+   "created_at": "2026-12-31T09:42:27.915377Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "index",
+   "status": "completed",
+   "message": "10 passages",
+   "duration_ms": 707,
+   "created_at": "2026-12-31T09:42:28.628389Z"
+  }
+ ],
+ "invoices": [
+  {
+   "id": "fd2f5212-a553-47a0-8848-fda1100cfc87",
+   "document_id": "5361a2f4-d60e-4774-91f4-224874a5ec05",
+   "position": 0,
+   "page_start": 1,
+   "page_end": 1,
+   "invoice_number": "2026-61111",
+   "invoice_date": "2026-02-17",
+   "supplier_name": null,
+   "customer_name": "St. Aldric's Hospital",
+   "currency": "USD",
+   "subtotal": "1763.14",
+   "tax": "145.46",
+   "discount": null,
+   "shipping": null,
+   "total": "1908.6",
+   "needs_review": true,
+   "version": 1,
+   "model": null,
+   "corrected_fields": [],
+   "line_items": [],
+   "issues": [
+    {
+     "key": "781f698a79dbe1bb",
+     "accepted": false,
+     "code": "missing_field",
+     "severity": "error",
+     "field": "supplier_name",
+     "message": "Supplier name is missing.",
+     "expected": null,
+     "actual": null
+    },
+    {
+     "key": "f48985153231ac0a",
+     "accepted": false,
+     "code": "missing_line_items",
+     "severity": "warning",
+     "field": "line_items",
+     "message": "No line items were found.",
+     "expected": null,
+     "actual": null
+    }
+   ],
+   "corrections": [],
+   "sources": {
+    "invoice_number": {
+     "evidence": "2026-61111",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "invoice_date": {
+     "evidence": "2026-02-17",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "supplier_name": {
+     "evidence": null,
+     "page": null,
+     "confidence": 0.0,
+     "grounded": false
+    },
+    "customer_name": {
+     "evidence": "St. Aldric's Hospital",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "currency": {
+     "evidence": "Payable (USD)",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "subtotal": {
+     "evidence": "1763.14",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "tax": {
+     "evidence": "145.46",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "discount": {
+     "evidence": null,
+     "page": null,
+     "confidence": 0.0,
+     "grounded": false
+    },
+    "shipping": {
+     "evidence": null,
+     "page": null,
+     "confidence": 0.0,
+     "grounded": false
+    },
+    "total": {
+     "evidence": "1908.60",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    }
+   }
+  },
+  {
+   "id": "42c1a607-246a-442b-b66b-57afe25ad011",
+   "document_id": "5361a2f4-d60e-4774-91f4-224874a5ec05",
+   "position": 1,
+   "page_start": 1,
+   "page_end": 1,
+   "invoice_number": "FB-53304",
+   "invoice_date": "2025-10-27",
+   "supplier_name": null,
+   "customer_name": "Tarn Hows Brewing Company",
+   "currency": "USD",
+   "subtotal": "3772.57",
+   "tax": "311.24",
+   "discount": null,
+   "shipping": null,
+   "total": "4083.81",
+   "needs_review": true,
+   "version": 1,
+   "model": null,
+   "corrected_fields": [],
+   "line_items": [],
+   "issues": [
+    {
+     "key": "781f698a79dbe1bb",
+     "accepted": false,
+     "code": "missing_field",
+     "severity": "error",
+     "field": "supplier_name",
+     "message": "Supplier name is missing.",
+     "expected": null,
+     "actual": null
+    },
+    {
+     "key": "f48985153231ac0a",
+     "accepted": false,
+     "code": "missing_line_items",
+     "severity": "warning",
+     "field": "line_items",
+     "message": "No line items were found.",
+     "expected": null,
+     "actual": null
+    }
+   ],
+   "corrections": [],
+   "sources": {
+    "invoice_number": {
+     "evidence": "FB-53304",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "invoice_date": {
+     "evidence": "2025-10-27",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "supplier_name": {
+     "evidence": null,
+     "page": null,
+     "confidence": 0.0,
+     "grounded": false
+    },
+    "customer_name": {
+     "evidence": "Tarn Hows Brewing Company",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "currency": {
+     "evidence": "Payable (USD)",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "subtotal": {
+     "evidence": "3772.57",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "tax": {
+     "evidence": "311.24",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "discount": {
+     "evidence": null,
+     "page": null,
+     "confidence": 0.0,
+     "grounded": false
+    },
+    "shipping": {
+     "evidence": null,
+     "page": null,
+     "confidence": 0.0,
+     "grounded": false
+    },
+    "total": {
+     "evidence": "4083.81",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    }
+   }
+  },
+  {
+   "id": "18d80be8-3223-4d90-8db6-41c77100a30c",
+   "document_id": "5361a2f4-d60e-4774-91f4-224874a5ec05",
+   "position": 2,
+   "page_start": 1,
+   "page_end": 1,
+   "invoice_number": "INV-035464",
+   "invoice_date": "2025-03-14",
+   "supplier_name": null,
+   "customer_name": "Indigo Fort Hospitality Pvt Ltd",
+   "currency": "USD",
+   "subtotal": "1145.09",
+   "tax": "94.47",
+   "discount": null,
+   "shipping": null,
+   "total": "1239.56",
+   "needs_review": true,
+   "version": 1,
+   "model": null,
+   "corrected_fields": [],
+   "line_items": [],
+   "issues": [
+    {
+     "key": "781f698a79dbe1bb",
+     "accepted": false,
+     "code": "missing_field",
+     "severity": "error",
+     "field": "supplier_name",
+     "message": "Supplier name is missing.",
+     "expected": null,
+     "actual": null
+    },
+    {
+     "key": "f48985153231ac0a",
+     "accepted": false,
+     "code": "missing_line_items",
+     "severity": "warning",
+     "field": "line_items",
+     "message": "No line items were found.",
+     "expected": null,
+     "actual": null
+    }
+   ],
+   "corrections": [],
+   "sources": {
+    "invoice_number": {
+     "evidence": "INV-035464",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "invoice_date": {
+     "evidence": "2025-03-14",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "supplier_name": {
+     "evidence": null,
+     "page": null,
+     "confidence": 0.0,
+     "grounded": false
+    },
+    "customer_name": {
+     "evidence": "Indigo Fort Hospitality Pvt Ltd",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "currency": {
+     "evidence": "Payable (USD)",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "subtotal": {
+     "evidence": "1145.09",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "tax": {
+     "evidence": "94.47",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "discount": {
+     "evidence": null,
+     "page": null,
+     "confidence": 0.0,
+     "grounded": false
+    },
+    "shipping": {
+     "evidence": null,
+     "page": null,
+     "confidence": 0.0,
+     "grounded": false
+    },
+    "total": {
+     "evidence": "1239.56",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    }
+   }
+  },
+  {
+   "id": "83e51ac4-a6a3-48c6-81bd-6b8d2e9bdfcf",
+   "document_id": "5361a2f4-d60e-4774-91f4-224874a5ec05",
+   "position": 3,
+   "page_start": 1,
+   "page_end": 1,
+   "invoice_number": "INV-078211",
+   "invoice_date": "2026-02-25",
+   "supplier_name": null,
+   "customer_name": "Bellweather Clinics, LLC",
+   "currency": "USD",
+   "subtotal": "4038.44",
+   "tax": "333.17",
+   "discount": null,
+   "shipping": null,
+   "total": "4371.61",
+   "needs_review": true,
+   "version": 1,
+   "model": null,
+   "corrected_fields": [],
+   "line_items": [],
+   "issues": [
+    {
+     "key": "781f698a79dbe1bb",
+     "accepted": false,
+     "code": "missing_field",
+     "severity": "error",
+     "field": "supplier_name",
+     "message": "Supplier name is missing.",
+     "expected": null,
+     "actual": null
+    },
+    {
+     "key": "f48985153231ac0a",
+     "accepted": false,
+     "code": "missing_line_items",
+     "severity": "warning",
+     "field": "line_items",
+     "message": "No line items were found.",
+     "expected": null,
+     "actual": null
+    }
+   ],
+   "corrections": [],
+   "sources": {
+    "invoice_number": {
+     "evidence": "INV-078211",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "invoice_date": {
+     "evidence": "2026-02-25",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "supplier_name": {
+     "evidence": null,
+     "page": null,
+     "confidence": 0.0,
+     "grounded": false
+    },
+    "customer_name": {
+     "evidence": "Bellweather Clinics, LLC",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "currency": {
+     "evidence": "Payable (USD)",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "subtotal": {
+     "evidence": "4038.44",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "tax": {
+     "evidence": "333.17",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "discount": {
+     "evidence": null,
+     "page": null,
+     "confidence": 0.0,
+     "grounded": false
+    },
+    "shipping": {
+     "evidence": null,
+     "page": null,
+     "confidence": 0.0,
+     "grounded": false
+    },
+    "total": {
+     "evidence": "4371.61",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    }
+   }
+  },
+  {
+   "id": "59e7815d-487e-4f18-8e7f-9b04c03f580b",
+   "document_id": "5361a2f4-d60e-4774-91f4-224874a5ec05",
+   "position": 4,
+   "page_start": 1,
+   "page_end": 1,
+   "invoice_number": "40371/26-27",
+   "invoice_date": "2026-07-19",
+   "supplier_name": null,
+   "customer_name": "St. Aldric's Hospital",
+   "currency": "USD",
+   "subtotal": "11104.34",
+   "tax": "916.11",
+   "discount": null,
+   "shipping": null,
+   "total": "12020.45",
+   "needs_review": true,
+   "version": 1,
+   "model": null,
+   "corrected_fields": [],
+   "line_items": [],
+   "issues": [
+    {
+     "key": "781f698a79dbe1bb",
+     "accepted": false,
+     "code": "missing_field",
+     "severity": "error",
+     "field": "supplier_name",
+     "message": "Supplier name is missing.",
+     "expected": null,
+     "actual": null
+    },
+    {
+     "key": "f48985153231ac0a",
+     "accepted": false,
+     "code": "missing_line_items",
+     "severity": "warning",
+     "field": "line_items",
+     "message": "No line items were found.",
+     "expected": null,
+     "actual": null
+    }
+   ],
+   "corrections": [],
+   "sources": {
+    "invoice_number": {
+     "evidence": "40371/26-27",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "invoice_date": {
+     "evidence": "2026-07-19",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "supplier_name": {
+     "evidence": null,
+     "page": null,
+     "confidence": 0.0,
+     "grounded": false
+    },
+    "customer_name": {
+     "evidence": "St. Aldric's Hospital",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "currency": {
+     "evidence": "Payable (USD)",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "subtotal": {
+     "evidence": "11104.34",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "tax": {
+     "evidence": "916.11",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "discount": {
+     "evidence": null,
+     "page": null,
+     "confidence": 0.0,
+     "grounded": false
+    },
+    "shipping": {
+     "evidence": null,
+     "page": null,
+     "confidence": 0.0,
+     "grounded": false
+    },
+    "total": {
+     "evidence": "12020.45",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    }
+   }
+  },
+  {
+   "id": "7abca2c4-9ae9-428e-8c88-8afe6703ebb2",
+   "document_id": "5361a2f4-d60e-4774-91f4-224874a5ec05",
+   "position": 5,
+   "page_start": 1,
+   "page_end": 1,
+   "invoice_number": "INV-011598",
+   "invoice_date": "2026-05-18",
+   "supplier_name": null,
+   "customer_name": "Ptarmigan Outdoor Gear Ltd",
+   "currency": "USD",
+   "subtotal": "3769.18",
+   "tax": "310.96",
+   "discount": null,
+   "shipping": null,
+   "total": "4080.14",
+   "needs_review": true,
+   "version": 1,
+   "model": null,
+   "corrected_fields": [],
+   "line_items": [],
+   "issues": [
+    {
+     "key": "781f698a79dbe1bb",
+     "accepted": false,
+     "code": "missing_field",
+     "severity": "error",
+     "field": "supplier_name",
+     "message": "Supplier name is missing.",
+     "expected": null,
+     "actual": null
+    },
+    {
+     "key": "f48985153231ac0a",
+     "accepted": false,
+     "code": "missing_line_items",
+     "severity": "warning",
+     "field": "line_items",
+     "message": "No line items were found.",
+     "expected": null,
+     "actual": null
+    }
+   ],
+   "corrections": [],
+   "sources": {
+    "invoice_number": {
+     "evidence": "INV-011598",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "invoice_date": {
+     "evidence": "2026-05-18",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "supplier_name": {
+     "evidence": null,
+     "page": null,
+     "confidence": 0.0,
+     "grounded": false
+    },
+    "customer_name": {
+     "evidence": "Ptarmigan Outdoor Gear Ltd",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "currency": {
+     "evidence": "Payable (USD)",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "subtotal": {
+     "evidence": "3769.18",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "tax": {
+     "evidence": "310.96",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "discount": {
+     "evidence": null,
+     "page": null,
+     "confidence": 0.0,
+     "grounded": false
+    },
+    "shipping": {
+     "evidence": null,
+     "page": null,
+     "confidence": 0.0,
+     "grounded": false
+    },
+    "total": {
+     "evidence": "4080.14",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    }
+   }
+  },
+  {
+   "id": "3dfff281-ea10-4984-9113-29693bc922be",
+   "document_id": "5361a2f4-d60e-4774-91f4-224874a5ec05",
+   "position": 6,
+   "page_start": 1,
+   "page_end": 1,
+   "invoice_number": "74678793",
+   "invoice_date": "2025-12-18",
+   "supplier_name": null,
+   "customer_name": "Wolkenried Verlag GmbH",
+   "currency": "USD",
+   "subtotal": "3129.09",
+   "tax": "258.15",
+   "discount": null,
+   "shipping": null,
+   "total": "3387.24",
+   "needs_review": true,
+   "version": 1,
+   "model": null,
+   "corrected_fields": [],
+   "line_items": [],
+   "issues": [
+    {
+     "key": "781f698a79dbe1bb",
+     "accepted": false,
+     "code": "missing_field",
+     "severity": "error",
+     "field": "supplier_name",
+     "message": "Supplier name is missing.",
+     "expected": null,
+     "actual": null
+    },
+    {
+     "key": "f48985153231ac0a",
+     "accepted": false,
+     "code": "missing_line_items",
+     "severity": "warning",
+     "field": "line_items",
+     "message": "No line items were found.",
+     "expected": null,
+     "actual": null
+    }
+   ],
+   "corrections": [],
+   "sources": {
+    "invoice_number": {
+     "evidence": "74678793",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "invoice_date": {
+     "evidence": "2025-12-18",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "supplier_name": {
+     "evidence": null,
+     "page": null,
+     "confidence": 0.0,
+     "grounded": false
+    },
+    "customer_name": {
+     "evidence": "Wolkenried Verlag GmbH",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "currency": {
+     "evidence": "Payable (USD)",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "subtotal": {
+     "evidence": "3129.09",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "tax": {
+     "evidence": "258.15",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "discount": {
+     "evidence": null,
+     "page": null,
+     "confidence": 0.0,
+     "grounded": false
+    },
+    "shipping": {
+     "evidence": null,
+     "page": null,
+     "confidence": 0.0,
+     "grounded": false
+    },
+    "total": {
+     "evidence": "3387.24",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    }
+   }
+  },
+  {
+   "id": "8619353b-6d28-4f41-9bb7-822d214b631f",
+   "document_id": "5361a2f4-d60e-4774-91f4-224874a5ec05",
+   "position": 7,
+   "page_start": 1,
+   "page_end": 1,
+   "invoice_number": "64906/25-26",
+   "invoice_date": "2025-12-17",
+   "supplier_name": null,
+   "customer_name": "Indigo Fort Hospitality Pvt Ltd",
+   "currency": "USD",
+   "subtotal": "929.02",
+   "tax": "76.64",
+   "discount": null,
+   "shipping": null,
+   "total": "1005.66",
+   "needs_review": true,
+   "version": 1,
+   "model": null,
+   "corrected_fields": [],
+   "line_items": [],
+   "issues": [
+    {
+     "key": "781f698a79dbe1bb",
+     "accepted": false,
+     "code": "missing_field",
+     "severity": "error",
+     "field": "supplier_name",
+     "message": "Supplier name is missing.",
+     "expected": null,
+     "actual": null
+    },
+    {
+     "key": "f48985153231ac0a",
+     "accepted": false,
+     "code": "missing_line_items",
+     "severity": "warning",
+     "field": "line_items",
+     "message": "No line items were found.",
+     "expected": null,
+     "actual": null
+    }
+   ],
+   "corrections": [],
+   "sources": {
+    "invoice_number": {
+     "evidence": "64906/25-26",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "invoice_date": {
+     "evidence": "2025-12-17",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "supplier_name": {
+     "evidence": null,
+     "page": null,
+     "confidence": 0.0,
+     "grounded": false
+    },
+    "customer_name": {
+     "evidence": "Indigo Fort Hospitality Pvt Ltd",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "currency": {
+     "evidence": "Payable (USD)",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "subtotal": {
+     "evidence": "929.02",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "tax": {
+     "evidence": "76.64",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "discount": {
+     "evidence": null,
+     "page": null,
+     "confidence": 0.0,
+     "grounded": false
+    },
+    "shipping": {
+     "evidence": null,
+     "page": null,
+     "confidence": 0.0,
+     "grounded": false
+    },
+    "total": {
+     "evidence": "1005.66",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    }
+   }
+  },
+  {
+   "id": "dc675a25-8b04-42d4-9cbc-0a2b7b6ca7b6",
+   "document_id": "5361a2f4-d60e-4774-91f4-224874a5ec05",
+   "position": 8,
+   "page_start": 1,
+   "page_end": 1,
+   "invoice_number": "FK-97454",
+   "invoice_date": "2025-08-29",
+   "supplier_name": null,
+   "customer_name": "Ashgrove & Tarrant Solicitors",
+   "currency": "USD",
+   "subtotal": "4725.12",
+   "tax": "0",
+   "discount": null,
+   "shipping": null,
+   "total": "4725.12",
+   "needs_review": true,
+   "version": 1,
+   "model": null,
+   "corrected_fields": [],
+   "line_items": [],
+   "issues": [
+    {
+     "key": "781f698a79dbe1bb",
+     "accepted": false,
+     "code": "missing_field",
+     "severity": "error",
+     "field": "supplier_name",
+     "message": "Supplier name is missing.",
+     "expected": null,
+     "actual": null
+    },
+    {
+     "key": "f48985153231ac0a",
+     "accepted": false,
+     "code": "missing_line_items",
+     "severity": "warning",
+     "field": "line_items",
+     "message": "No line items were found.",
+     "expected": null,
+     "actual": null
+    }
+   ],
+   "corrections": [],
+   "sources": {
+    "invoice_number": {
+     "evidence": "FK-97454",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "invoice_date": {
+     "evidence": "2025-08-29",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "supplier_name": {
+     "evidence": null,
+     "page": null,
+     "confidence": 0.0,
+     "grounded": false
+    },
+    "customer_name": {
+     "evidence": "Ashgrove & Tarrant Solicitors",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "currency": {
+     "evidence": "Payable (USD)",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "subtotal": {
+     "evidence": "4725.12",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "tax": {
+     "evidence": "0",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "discount": {
+     "evidence": null,
+     "page": null,
+     "confidence": 0.0,
+     "grounded": false
+    },
+    "shipping": {
+     "evidence": null,
+     "page": null,
+     "confidence": 0.0,
+     "grounded": false
+    },
+    "total": {
+     "evidence": "4725.12",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    }
+   }
+  }
+ ]
+}

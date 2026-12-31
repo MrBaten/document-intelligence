@@ -53,21 +53,9 @@ it("retries server errors but not refusals", () => {
   expect(shouldRetry(2, new ApiError(503, ""))).toBe(false);
 });
 
-it("finds the next invoice to review across a page boundary", async () => {
-  const ids = Array.from({ length: 150 }, (_, index) => ({ id: `inv-${index}` }));
-  stubApi(({ url }) => {
-    const offset = Number(url.searchParams.get("offset"));
-    const limit = Number(url.searchParams.get("limit"));
-    return { body: { items: ids.slice(offset, offset + limit), total: 150, limit, offset } };
-  });
-  const client = new QueryClient();
-  const find = (id: string) => client.fetchQuery(reviewNeighbours({ id, needs_review: true }));
-  expect(await find("inv-99")).toEqual({
-    previous: "inv-98",
-    next: "inv-100",
-    position: 100,
-    total: 150,
-  });
-  expect(await find("inv-149")).toMatchObject({ previous: "inv-148", next: null });
-  expect(await find("inv-0")).toMatchObject({ previous: null, next: "inv-1" });
+it("finds the invoices before and after one with a single request", async () => {
+  const answer = { previous: "inv-98", next: "inv-100", position: 100, total: 150 };
+  const requests = stubApi(() => ({ body: answer }));
+  expect(await new QueryClient().fetchQuery(reviewNeighbours("inv-99"))).toEqual(answer);
+  expect(requests.map((request) => request.path)).toEqual(["/api/v1/invoices/inv-99/neighbours"]);
 });

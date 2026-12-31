@@ -1,0 +1,216 @@
+{
+ "id": "xlsx-test-06",
+ "outcome": "completed",
+ "error_code": null,
+ "error_message": null,
+ "document": {
+  "id": "26b3595e-8294-4fd3-af4f-b443ba0ddb4c",
+  "filename": "xlsx-test-06.xlsx",
+  "file_type": "xlsx",
+  "size_bytes": 5706,
+  "status": "completed",
+  "stage": "index",
+  "pages_total": 1,
+  "pages_done": 1,
+  "error_code": null,
+  "error_message": null,
+  "attempt": 1,
+  "failed_invoices": 0,
+  "llm_tokens": 2489,
+  "llm_cost_usd": "0.000259",
+  "created_at": "2026-12-31T09:42:23.595205Z",
+  "started_at": "2026-12-31T09:42:23.622707Z",
+  "finished_at": "2026-12-31T09:42:26.856161Z"
+ },
+ "history": [
+  {
+   "attempt": 1,
+   "stage": "read",
+   "status": "started",
+   "message": null,
+   "duration_ms": null,
+   "created_at": "2026-12-31T09:42:23.622856Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "read",
+   "status": "completed",
+   "message": "1 page",
+   "duration_ms": 31,
+   "created_at": "2026-12-31T09:42:23.653442Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "extract",
+   "status": "started",
+   "message": null,
+   "duration_ms": null,
+   "created_at": "2026-12-31T09:42:23.653549Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "extract",
+   "status": "completed",
+   "message": "1 invoice",
+   "duration_ms": 2937,
+   "created_at": "2026-12-31T09:42:26.590588Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "validate",
+   "status": "started",
+   "message": null,
+   "duration_ms": null,
+   "created_at": "2026-12-31T09:42:26.590808Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "validate",
+   "status": "completed",
+   "message": "0 of 1 need review",
+   "duration_ms": 28,
+   "created_at": "2026-12-31T09:42:26.618946Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "index",
+   "status": "started",
+   "message": null,
+   "duration_ms": null,
+   "created_at": "2026-12-31T09:42:26.619046Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "index",
+   "status": "completed",
+   "message": "2 passages",
+   "duration_ms": 232,
+   "created_at": "2026-12-31T09:42:26.856072Z"
+  }
+ ],
+ "invoices": [
+  {
+   "id": "155e7d06-93ce-480f-97e1-d6ec566cd06d",
+   "document_id": "26b3595e-8294-4fd3-af4f-b443ba0ddb4c",
+   "position": 0,
+   "page_start": 1,
+   "page_end": 1,
+   "invoice_number": "INV-094224",
+   "invoice_date": "2025-12-18",
+   "supplier_name": "Imprimerie Castelroux",
+   "customer_name": "St. Aldric's Hospital",
+   "currency": "EUR",
+   "subtotal": "4208.26",
+   "tax": "841.65",
+   "discount": null,
+   "shipping": null,
+   "total": "5049.91",
+   "needs_review": false,
+   "version": 2,
+   "model": "qwen/qwen4-35b-a3b",
+   "corrected_fields": [],
+   "line_items": [
+    {
+     "description": "Roll-up banner 85 x 200 cm",
+     "quantity": "8",
+     "unit_price": "71.22",
+     "amount": "569.76"
+    },
+    {
+     "description": "Artwork correction",
+     "quantity": "20.5",
+     "unit_price": "72.07",
+     "amount": "1477.44"
+    },
+    {
+     "description": "Window lettering, cut vinyl",
+     "quantity": "7.5",
+     "unit_price": "37.25",
+     "amount": "279.38"
+    },
+    {
+     "description": "Brochure 16 pages, saddle stitched",
+     "quantity": "250",
+     "unit_price": "3.35",
+     "amount": "837.5"
+    },
+    {
+     "description": "Flyers A5, 135 g gloss, 4/4 colours",
+     "quantity": "20",
+     "unit_price": "50.81",
+     "amount": "1016.2"
+    },
+    {
+     "description": "Business cards, matt laminated",
+     "quantity": "1",
+     "unit_price": "27.98",
+     "amount": "27.98"
+    }
+   ],
+   "issues": [],
+   "corrections": [],
+   "sources": {
+    "invoice_number": {
+     "evidence": "Bill number INV-094224",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "invoice_date": {
+     "evidence": "Dated 2025-12-18",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "supplier_name": {
+     "evidence": "Imprimerie Castelroux Tax Invoice",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "customer_name": {
+     "evidence": "St. Aldric's Hospital",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "currency": {
+     "evidence": "Currency EUR",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "subtotal": {
+     "evidence": "Goods total 4208.26",
+     "page": 1,
+     "confidence": 0.995,
+     "grounded": true
+    },
+    "tax": {
+     "evidence": "VAT 20% 841.65",
+     "page": 1,
+     "confidence": 0.995,
+     "grounded": true
+    },
+    "discount": {
+     "evidence": null,
+     "page": null,
+     "confidence": 0.0,
+     "grounded": false
+    },
+    "shipping": {
+     "evidence": null,
+     "page": null,
+     "confidence": 0.0,
+     "grounded": false
+    },
+    "total": {
+     "evidence": "Invoice total 5049.91",
+     "page": 1,
+     "confidence": 0.995,
+     "grounded": true
+    }
+   }
+  }
+ ]
+}

@@ -1,0 +1,245 @@
+{
+ "id": "digital_pdf-test-14",
+ "outcome": "needs_review",
+ "error_code": null,
+ "error_message": null,
+ "document": {
+  "id": "75dc4f6b-4d25-4795-aac1-63158c1b06eb",
+  "filename": "digital_pdf-test-14.pdf",
+  "file_type": "pdf",
+  "size_bytes": 3262,
+  "status": "needs_review",
+  "stage": "index",
+  "pages_total": 1,
+  "pages_done": 1,
+  "error_code": null,
+  "error_message": null,
+  "attempt": 1,
+  "failed_invoices": 0,
+  "llm_tokens": 2905,
+  "llm_cost_usd": "0.000267",
+  "created_at": "2026-12-31T09:38:06.872770Z",
+  "started_at": "2026-12-31T09:38:07.143479Z",
+  "finished_at": "2026-12-31T09:38:16.760721Z"
+ },
+ "history": [
+  {
+   "attempt": 1,
+   "stage": "read",
+   "status": "started",
+   "message": null,
+   "duration_ms": null,
+   "created_at": "2026-12-31T09:38:07.145063Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "read",
+   "status": "completed",
+   "message": "1 page",
+   "duration_ms": 524,
+   "created_at": "2026-12-31T09:38:07.669537Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "extract",
+   "status": "started",
+   "message": null,
+   "duration_ms": null,
+   "created_at": "2026-12-31T09:38:07.670709Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "extract",
+   "status": "completed",
+   "message": "1 invoice",
+   "duration_ms": 8224,
+   "created_at": "2026-12-31T09:38:15.894551Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "validate",
+   "status": "started",
+   "message": null,
+   "duration_ms": null,
+   "created_at": "2026-12-31T09:38:15.894797Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "validate",
+   "status": "completed",
+   "message": "1 of 1 need review",
+   "duration_ms": 96,
+   "created_at": "2026-12-31T09:38:15.990465Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "index",
+   "status": "started",
+   "message": null,
+   "duration_ms": null,
+   "created_at": "2026-12-31T09:38:15.991879Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "index",
+   "status": "completed",
+   "message": "3 passages",
+   "duration_ms": 757,
+   "created_at": "2026-12-31T09:38:16.760535Z"
+  }
+ ],
+ "invoices": [
+  {
+   "id": "49f99b68-bb50-42e6-9270-3912ae47b4d3",
+   "document_id": "75dc4f6b-4d25-4795-aac1-63158c1b06eb",
+   "position": 0,
+   "page_start": 1,
+   "page_end": 1,
+   "invoice_number": "FL-76330",
+   "invoice_date": "2025-03-17",
+   "supplier_name": "Mistral Vallée Équipements SA",
+   "customer_name": "Tarn Hows Brewing Company",
+   "currency": "CHF",
+   "subtotal": "2835.03",
+   "tax": "230.52",
+   "discount": null,
+   "shipping": "10.86",
+   "total": "3076.41",
+   "needs_review": true,
+   "version": 1,
+   "model": "qwen/qwen4-35b-a3b",
+   "corrected_fields": [],
+   "line_items": [
+    {
+     "description": "Cutting fluid concentrate, 20 l, small",
+     "quantity": "1",
+     "unit_price": "137.67",
+     "amount": "137.67"
+    },
+    {
+     "description": "Clamping set 58 pieces, T-slot 14 mm, small",
+     "quantity": "8",
+     "unit_price": "87.71",
+     "amount": "701.68"
+    },
+    {
+     "description": "Clamping set 58 pieces, T-slot 14 mm",
+     "quantity": "4",
+     "unit_price": "126.55",
+     "amount": "506.2"
+    },
+    {
+     "description": "Cutting fluid concentrate, 20 l, type A",
+     "quantity": "5",
+     "unit_price": "74.51",
+     "amount": "372.55"
+    },
+    {
+     "description": "Carbide end mill 8 mm, 4 flute, ref. 2210",
+     "quantity": "5",
+     "unit_price": "25.65",
+     "amount": "128.25"
+    },
+    {
+     "description": "Deep groove ball bearing 6204, ref. 4875",
+     "quantity": "10",
+     "unit_price": "8.78",
+     "amount": "87.8"
+    },
+    {
+     "description": "Clamping set 58 pieces, T-slot 14 mm, type B",
+     "quantity": "1",
+     "unit_price": "119.74",
+     "amount": "119.74"
+    },
+    {
+     "description": "Cutting fluid concentrate, 20 l, grade 2",
+     "quantity": "4",
+     "unit_price": "128.1",
+     "amount": "512.4"
+    },
+    {
+     "description": "Deep groove ball bearing 6204, recycled",
+     "quantity": "6",
+     "unit_price": "5.47",
+     "amount": "32.82"
+    }
+   ],
+   "issues": [
+    {
+     "key": "45bdd2b37e50ed2e",
+     "accepted": false,
+     "code": "line_sum_mismatch",
+     "severity": "error",
+     "field": "subtotal",
+     "message": "The line items do not add up to the subtotal.",
+     "expected": "2599.11",
+     "actual": "2835.03"
+    }
+   ],
+   "corrections": [],
+   "sources": {
+    "invoice_number": {
+     "evidence": "Document no.: FL-76330",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "invoice_date": {
+     "evidence": "Invoice date: 17 March 2025",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "supplier_name": {
+     "evidence": "Mistral Vallée Équipements SA Tax Invoice",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "customer_name": {
+     "evidence": "Client Ship to Tarn Hows Brewing Company",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "currency": {
+     "evidence": "Subtotal CHF 2'835.03",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "subtotal": {
+     "evidence": "Subtotal CHF 2'835.03",
+     "page": 1,
+     "confidence": 0.995,
+     "grounded": true
+    },
+    "tax": {
+     "evidence": "VAT 8.1% CHF 230.52",
+     "page": 1,
+     "confidence": 0.995,
+     "grounded": true
+    },
+    "discount": {
+     "evidence": null,
+     "page": null,
+     "confidence": 0.0,
+     "grounded": false
+    },
+    "shipping": {
+     "evidence": "Postage & packing CHF 10.86",
+     "page": 1,
+     "confidence": 0.995,
+     "grounded": true
+    },
+    "total": {
+     "evidence": "Balance due CHF 3'076.41",
+     "page": 1,
+     "confidence": 0.995,
+     "grounded": true
+    }
+   }
+  }
+ ]
+}

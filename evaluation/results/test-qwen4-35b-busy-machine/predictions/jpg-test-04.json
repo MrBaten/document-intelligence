@@ -1,0 +1,245 @@
+{
+ "id": "jpg-test-04",
+ "outcome": "needs_review",
+ "error_code": null,
+ "error_message": null,
+ "document": {
+  "id": "0959bac2-e8ca-4a7d-b62c-4f61c93135ae",
+  "filename": "jpg-test-04.jpg",
+  "file_type": "jpg",
+  "size_bytes": 117556,
+  "status": "needs_review",
+  "stage": "index",
+  "pages_total": 1,
+  "pages_done": 1,
+  "error_code": null,
+  "error_message": null,
+  "attempt": 1,
+  "failed_invoices": 0,
+  "llm_tokens": 7069,
+  "llm_cost_usd": "0.000823",
+  "created_at": "2026-12-31T08:56:48.278522Z",
+  "started_at": "2026-12-31T08:57:16.835317Z",
+  "finished_at": "2026-12-31T08:58:06.361288Z"
+ },
+ "history": [
+  {
+   "attempt": 1,
+   "stage": "read",
+   "status": "started",
+   "message": null,
+   "duration_ms": null,
+   "created_at": "2026-12-31T08:57:16.835470Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "read",
+   "status": "completed",
+   "message": "1 page, 1 by OCR",
+   "duration_ms": 14183,
+   "created_at": "2026-12-31T08:57:31.029110Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "extract",
+   "status": "started",
+   "message": null,
+   "duration_ms": null,
+   "created_at": "2026-12-31T08:57:31.077956Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "extract",
+   "status": "completed",
+   "message": "1 invoice",
+   "duration_ms": 19521,
+   "created_at": "2026-12-31T08:57:50.598486Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "validate",
+   "status": "started",
+   "message": null,
+   "duration_ms": null,
+   "created_at": "2026-12-31T08:57:50.598650Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "validate",
+   "status": "completed",
+   "message": "1 of 1 need review",
+   "duration_ms": 12229,
+   "created_at": "2026-12-31T08:58:02.827374Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "index",
+   "status": "started",
+   "message": null,
+   "duration_ms": null,
+   "created_at": "2026-12-31T08:58:02.827656Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "index",
+   "status": "completed",
+   "message": "2 passages",
+   "duration_ms": 3508,
+   "created_at": "2026-12-31T08:58:06.361023Z"
+  }
+ ],
+ "invoices": [
+  {
+   "id": "57719e5b-f129-42cf-91b1-bea0fe462716",
+   "document_id": "0959bac2-e8ca-4a7d-b62c-4f61c93135ae",
+   "position": 0,
+   "page_start": 1,
+   "page_end": 1,
+   "invoice_number": "07-23706",
+   "invoice_date": "2025-11-29",
+   "supplier_name": "Nailhead Bros. DIY",
+   "customer_name": null,
+   "currency": "GBP",
+   "subtotal": null,
+   "tax": "2.91",
+   "discount": null,
+   "shipping": null,
+   "total": "17.46",
+   "needs_review": true,
+   "version": 1,
+   "model": "qwen/qwen4-35b-a3b",
+   "corrected_fields": [],
+   "line_items": [
+    {
+     "description": "Masonry bit 8mm",
+     "quantity": "1",
+     "unit_price": "3.63",
+     "amount": "3.63"
+    },
+    {
+     "description": "Wood screws 4x40 200pk",
+     "quantity": "1",
+     "unit_price": "5.63",
+     "amount": "5.63"
+    },
+    {
+     "description": "White spirit 2L",
+     "quantity": "1",
+     "unit_price": "5.03",
+     "amount": "5.03"
+    },
+    {
+     "description": "LED bulb E27 9W",
+     "quantity": "1",
+     "unit_price": "3.17",
+     "amount": "3.17"
+    }
+   ],
+   "issues": [
+    {
+     "key": "37e0bf5a3857780e",
+     "accepted": false,
+     "code": "missing_field",
+     "severity": "warning",
+     "field": "customer_name",
+     "message": "Customer name is missing.",
+     "expected": null,
+     "actual": null
+    },
+    {
+     "key": "8bb8b8628e05946e",
+     "accepted": false,
+     "code": "missing_field",
+     "severity": "warning",
+     "field": "subtotal",
+     "message": "Subtotal is missing.",
+     "expected": null,
+     "actual": null
+    },
+    {
+     "key": "aa71b7ac0cf3ce97",
+     "accepted": false,
+     "code": "ungrounded_value",
+     "severity": "warning",
+     "field": "total",
+     "message": "Total could not be confirmed against the document text.",
+     "expected": null,
+     "actual": null
+    },
+    {
+     "key": "d6c63c431c4c9fff",
+     "accepted": false,
+     "code": "ungrounded_line_items",
+     "severity": "warning",
+     "field": "line_items",
+     "message": "Line items could not be confirmed against the document text: 2, 3, 4.",
+     "expected": null,
+     "actual": null
+    }
+   ],
+   "corrections": [],
+   "sources": {
+    "invoice_number": {
+     "evidence": "Receipt # 07-23706",
+     "page": 1,
+     "confidence": 0.864,
+     "grounded": true
+    },
+    "invoice_date": {
+     "evidence": "29/11/2025 17:58",
+     "page": 1,
+     "confidence": 0.864,
+     "grounded": true
+    },
+    "supplier_name": {
+     "evidence": "Nailhead Bros. DIY",
+     "page": 1,
+     "confidence": 0.864,
+     "grounded": true
+    },
+    "customer_name": {
+     "evidence": null,
+     "page": null,
+     "confidence": 0.0,
+     "grounded": false
+    },
+    "currency": {
+     "evidence": "GBP",
+     "page": 1,
+     "confidence": 0.864,
+     "grounded": true
+    },
+    "subtotal": {
+     "evidence": null,
+     "page": null,
+     "confidence": 0.0,
+     "grounded": false
+    },
+    "tax": {
+     "evidence": "Includes VAT 20% GBP 2.91",
+     "page": 1,
+     "confidence": 0.932,
+     "grounded": true
+    },
+    "discount": {
+     "evidence": null,
+     "page": null,
+     "confidence": 0.0,
+     "grounded": false
+    },
+    "shipping": {
+     "evidence": null,
+     "page": null,
+     "confidence": 0.0,
+     "grounded": false
+    },
+    "total": {
+     "evidence": "TOTAL GBP 17.46",
+     "page": 1,
+     "confidence": 0.375,
+     "grounded": false
+    }
+   }
+  }
+ ]
+}

@@ -1,0 +1,299 @@
+{
+ "id": "jpg-test-09",
+ "outcome": "needs_review",
+ "error_code": null,
+ "error_message": null,
+ "document": {
+  "id": "fb0ddc4c-70cb-4c06-b9df-32b1c2bfaf95",
+  "filename": "jpg-test-09.jpg",
+  "file_type": "jpg",
+  "size_bytes": 104398,
+  "status": "needs_review",
+  "stage": "index",
+  "pages_total": 1,
+  "pages_done": 1,
+  "error_code": null,
+  "error_message": null,
+  "attempt": 1,
+  "failed_invoices": 0,
+  "llm_tokens": 7190,
+  "llm_cost_usd": "0.000905",
+  "created_at": "2026-12-31T09:00:46.547626Z",
+  "started_at": "2026-12-31T09:00:55.507508Z",
+  "finished_at": "2026-12-31T09:02:55.497969Z"
+ },
+ "history": [
+  {
+   "attempt": 1,
+   "stage": "read",
+   "status": "started",
+   "message": null,
+   "duration_ms": null,
+   "created_at": "2026-12-31T09:00:55.517887Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "read",
+   "status": "completed",
+   "message": "1 page, 1 by OCR",
+   "duration_ms": 84890,
+   "created_at": "2026-12-31T09:02:20.408151Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "extract",
+   "status": "started",
+   "message": null,
+   "duration_ms": null,
+   "created_at": "2026-12-31T09:02:20.409743Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "extract",
+   "status": "completed",
+   "message": "1 invoice",
+   "duration_ms": 20078,
+   "created_at": "2026-12-31T09:02:40.488099Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "validate",
+   "status": "started",
+   "message": null,
+   "duration_ms": null,
+   "created_at": "2026-12-31T09:02:40.488763Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "validate",
+   "status": "completed",
+   "message": "1 of 1 need review",
+   "duration_ms": 5069,
+   "created_at": "2026-12-31T09:02:45.558299Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "index",
+   "status": "started",
+   "message": null,
+   "duration_ms": null,
+   "created_at": "2026-12-31T09:02:45.558572Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "index",
+   "status": "completed",
+   "message": "2 passages",
+   "duration_ms": 9235,
+   "created_at": "2026-12-31T09:02:55.497182Z"
+  }
+ ],
+ "invoices": [
+  {
+   "id": "9710e243-cd02-4685-8584-13fdf9aeca4a",
+   "document_id": "fb0ddc4c-70cb-4c06-b9df-32b1c2bfaf95",
+   "position": 0,
+   "page_start": 1,
+   "page_end": 1,
+   "invoice_number": "RE2579440",
+   "invoice_date": "2025-09-16",
+   "supplier_name": "Deccan Spark Electricals LLP",
+   "customer_name": "Tarn Hows Brewing Company",
+   "currency": "INR",
+   "subtotal": "11110.1",
+   "tax": "1839.83",
+   "discount": "888.81",
+   "shipping": null,
+   "total": null,
+   "needs_review": true,
+   "version": 1,
+   "model": "qwen/qwen4-35b-a3b",
+   "corrected_fields": [],
+   "line_items": [
+    {
+     "description": "LED panel 600 x 600, 36 W, 4000 K",
+     "quantity": "250",
+     "unit_price": "43.66",
+     "amount": "10915"
+    },
+    {
+     "description": "Emergency exit luminaire, self test",
+     "quantity": "4",
+     "unit_price": "45.15",
+     "amount": "180.6"
+    },
+    {
+     "description": "Cable ties 300 mm, pack of 100",
+     "quantity": "5",
+     "unit_price": "2.9",
+     "amount": "14.5"
+    }
+   ],
+   "issues": [
+    {
+     "key": "f4a2b07a25ff5828",
+     "accepted": false,
+     "code": "missing_field",
+     "severity": "error",
+     "field": "total",
+     "message": "Total is missing.",
+     "expected": null,
+     "actual": null
+    },
+    {
+     "key": "0bb3a1bac840879c",
+     "accepted": false,
+     "code": "ungrounded_value",
+     "severity": "warning",
+     "field": "invoice_number",
+     "message": "Invoice number could not be confirmed against the document text.",
+     "expected": null,
+     "actual": null
+    },
+    {
+     "key": "919ab111eb674405",
+     "accepted": false,
+     "code": "ungrounded_value",
+     "severity": "warning",
+     "field": "invoice_date",
+     "message": "Invoice date could not be confirmed against the document text.",
+     "expected": null,
+     "actual": null
+    },
+    {
+     "key": "7ee98d22e2937898",
+     "accepted": false,
+     "code": "ungrounded_value",
+     "severity": "warning",
+     "field": "supplier_name",
+     "message": "Supplier name could not be confirmed against the document text.",
+     "expected": null,
+     "actual": null
+    },
+    {
+     "key": "55462dd457bc4338",
+     "accepted": false,
+     "code": "ungrounded_value",
+     "severity": "warning",
+     "field": "customer_name",
+     "message": "Customer name could not be confirmed against the document text.",
+     "expected": null,
+     "actual": null
+    },
+    {
+     "key": "8df43e13d87002a8",
+     "accepted": false,
+     "code": "ungrounded_value",
+     "severity": "warning",
+     "field": "currency",
+     "message": "Currency could not be confirmed against the document text.",
+     "expected": null,
+     "actual": null
+    },
+    {
+     "key": "fb37b73468ae8848",
+     "accepted": false,
+     "code": "ungrounded_value",
+     "severity": "warning",
+     "field": "subtotal",
+     "message": "Subtotal could not be confirmed against the document text.",
+     "expected": null,
+     "actual": null
+    },
+    {
+     "key": "fb926be772d79291",
+     "accepted": false,
+     "code": "ungrounded_value",
+     "severity": "warning",
+     "field": "tax",
+     "message": "Tax could not be confirmed against the document text.",
+     "expected": null,
+     "actual": null
+    },
+    {
+     "key": "3b41431319ade6c7",
+     "accepted": false,
+     "code": "ungrounded_value",
+     "severity": "warning",
+     "field": "discount",
+     "message": "Discount could not be confirmed against the document text.",
+     "expected": null,
+     "actual": null
+    },
+    {
+     "key": "b9da62c18855f544",
+     "accepted": false,
+     "code": "ungrounded_line_items",
+     "severity": "warning",
+     "field": "line_items",
+     "message": "Line items could not be confirmed against the document text: 1, 2, 3.",
+     "expected": null,
+     "actual": null
+    }
+   ],
+   "corrections": [],
+   "sources": {
+    "invoice_number": {
+     "evidence": "Our reference : RE2579440",
+     "page": 1,
+     "confidence": 0.6,
+     "grounded": false
+    },
+    "invoice_date": {
+     "evidence": "Invoice date : 16-09-2025",
+     "page": 1,
+     "confidence": 0.6,
+     "grounded": false
+    },
+    "supplier_name": {
+     "evidence": "Deccan Spark Electricals LLP",
+     "page": 1,
+     "confidence": 0.7,
+     "grounded": false
+    },
+    "customer_name": {
+     "evidence": "Tarn Hows Brewing Company",
+     "page": 1,
+     "confidence": 0.6,
+     "grounded": false
+    },
+    "currency": {
+     "evidence": "INR",
+     "page": 1,
+     "confidence": 0.7,
+     "grounded": false
+    },
+    "subtotal": {
+     "evidence": "Subtotal INR 11,110.10",
+     "page": 1,
+     "confidence": 0.6,
+     "grounded": false
+    },
+    "tax": {
+     "evidence": "Total GST INR 1,839.83",
+     "page": 1,
+     "confidence": 0.6,
+     "grounded": false
+    },
+    "discount": {
+     "evidence": "Rebate -INR 888.81",
+     "page": 1,
+     "confidence": 0.6,
+     "grounded": false
+    },
+    "shipping": {
+     "evidence": null,
+     "page": null,
+     "confidence": 0.0,
+     "grounded": false
+    },
+    "total": {
+     "evidence": null,
+     "page": null,
+     "confidence": 0.0,
+     "grounded": false
+    }
+   }
+  }
+ ]
+}

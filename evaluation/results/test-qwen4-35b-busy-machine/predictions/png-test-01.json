@@ -1,0 +1,263 @@
+{
+ "id": "png-test-01",
+ "outcome": "needs_review",
+ "error_code": null,
+ "error_message": null,
+ "document": {
+  "id": "971005f8-52c6-49cc-9412-3be9f9ca2485",
+  "filename": "png-test-01.png",
+  "file_type": "png",
+  "size_bytes": 296919,
+  "status": "needs_review",
+  "stage": "index",
+  "pages_total": 1,
+  "pages_done": 1,
+  "error_code": null,
+  "error_message": null,
+  "attempt": 1,
+  "failed_invoices": 0,
+  "llm_tokens": 7863,
+  "llm_cost_usd": "0.000957",
+  "created_at": "2026-12-31T09:01:00.090743Z",
+  "started_at": "2026-12-31T09:01:17.645893Z",
+  "finished_at": "2026-12-31T09:02:13.967729Z"
+ },
+ "history": [
+  {
+   "attempt": 1,
+   "stage": "read",
+   "status": "started",
+   "message": null,
+   "duration_ms": null,
+   "created_at": "2026-12-31T09:01:17.647181Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "read",
+   "status": "completed",
+   "message": "1 page, 1 by OCR",
+   "duration_ms": 36573,
+   "created_at": "2026-12-31T09:01:54.220681Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "extract",
+   "status": "started",
+   "message": null,
+   "duration_ms": null,
+   "created_at": "2026-12-31T09:01:54.224554Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "extract",
+   "status": "completed",
+   "message": "1 invoice",
+   "duration_ms": 13064,
+   "created_at": "2026-12-31T09:02:07.288644Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "validate",
+   "status": "started",
+   "message": null,
+   "duration_ms": null,
+   "created_at": "2026-12-31T09:02:07.292904Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "validate",
+   "status": "completed",
+   "message": "1 of 1 need review",
+   "duration_ms": 1006,
+   "created_at": "2026-12-31T09:02:08.299055Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "index",
+   "status": "started",
+   "message": null,
+   "duration_ms": null,
+   "created_at": "2026-12-31T09:02:08.299429Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "index",
+   "status": "completed",
+   "message": "2 passages",
+   "duration_ms": 5384,
+   "created_at": "2026-12-31T09:02:13.964733Z"
+  }
+ ],
+ "invoices": [
+  {
+   "id": "14528420-992c-4f45-b997-685246108f33",
+   "document_id": "971005f8-52c6-49cc-9412-3be9f9ca2485",
+   "position": 0,
+   "page_start": 1,
+   "page_end": 1,
+   "invoice_number": "07-82520",
+   "invoice_date": "2026-02-17",
+   "supplier_name": "Greenfinch Market",
+   "customer_name": null,
+   "currency": "AUD",
+   "subtotal": null,
+   "tax": "3.92",
+   "discount": null,
+   "shipping": null,
+   "total": "43.13",
+   "needs_review": true,
+   "version": 1,
+   "model": "qwen/qwen4-35b-a3b",
+   "corrected_fields": [],
+   "line_items": [
+    {
+     "description": "Olive oil 500ml",
+     "quantity": "1",
+     "unit_price": "7.64",
+     "amount": "7.64"
+    },
+    {
+     "description": "Oat drink 1L",
+     "quantity": "1",
+     "unit_price": "2.24",
+     "amount": "2.24"
+    },
+    {
+     "description": "Sourdough loaf",
+     "quantity": "3",
+     "unit_price": "4.57",
+     "amount": "13.71"
+    },
+    {
+     "description": "Dark chocolate 100g",
+     "quantity": "2",
+     "unit_price": "3.35",
+     "amount": "6.7"
+    },
+    {
+     "description": "Mature cheddar",
+     "quantity": "1",
+     "unit_price": "4.1",
+     "amount": "4.1"
+    },
+    {
+     "description": "Free range eggs x12",
+     "quantity": "1",
+     "unit_price": "3.1",
+     "amount": "3.1"
+    },
+    {
+     "description": "Vine tomatoes 500g",
+     "quantity": "3",
+     "unit_price": "1.88",
+     "amount": "5.64"
+    }
+   ],
+   "issues": [
+    {
+     "key": "37e0bf5a3857780e",
+     "accepted": false,
+     "code": "missing_field",
+     "severity": "warning",
+     "field": "customer_name",
+     "message": "Customer name is missing.",
+     "expected": null,
+     "actual": null
+    },
+    {
+     "key": "8bb8b8628e05946e",
+     "accepted": false,
+     "code": "missing_field",
+     "severity": "warning",
+     "field": "subtotal",
+     "message": "Subtotal is missing.",
+     "expected": null,
+     "actual": null
+    },
+    {
+     "key": "aa71b7ac0cf3ce97",
+     "accepted": false,
+     "code": "ungrounded_value",
+     "severity": "warning",
+     "field": "total",
+     "message": "Total could not be confirmed against the document text.",
+     "expected": null,
+     "actual": null
+    },
+    {
+     "key": "69a6c380b7ec7575",
+     "accepted": false,
+     "code": "ungrounded_line_items",
+     "severity": "warning",
+     "field": "line_items",
+     "message": "Line items could not be confirmed against the document text: 7.",
+     "expected": null,
+     "actual": null
+    }
+   ],
+   "corrections": [],
+   "sources": {
+    "invoice_number": {
+     "evidence": "Trans. 07-82520",
+     "page": 1,
+     "confidence": 0.922,
+     "grounded": true
+    },
+    "invoice_date": {
+     "evidence": "17/02/2026 13:20",
+     "page": 1,
+     "confidence": 0.922,
+     "grounded": true
+    },
+    "supplier_name": {
+     "evidence": "Greenfinch Market",
+     "page": 1,
+     "confidence": 0.922,
+     "grounded": true
+    },
+    "customer_name": {
+     "evidence": null,
+     "page": null,
+     "confidence": 0.0,
+     "grounded": false
+    },
+    "currency": {
+     "evidence": "AUD",
+     "page": 1,
+     "confidence": 0.922,
+     "grounded": true
+    },
+    "subtotal": {
+     "evidence": null,
+     "page": null,
+     "confidence": 0.0,
+     "grounded": false
+    },
+    "tax": {
+     "evidence": "AUD 3.92",
+     "page": 1,
+     "confidence": 0.961,
+     "grounded": true
+    },
+    "discount": {
+     "evidence": null,
+     "page": null,
+     "confidence": 0.0,
+     "grounded": false
+    },
+    "shipping": {
+     "evidence": null,
+     "page": null,
+     "confidence": 0.0,
+     "grounded": false
+    },
+    "total": {
+     "evidence": "AUD 43.13",
+     "page": 1,
+     "confidence": 0.375,
+     "grounded": false
+    }
+   }
+  }
+ ]
+}

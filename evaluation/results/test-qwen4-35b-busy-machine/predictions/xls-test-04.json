@@ -1,0 +1,198 @@
+{
+ "id": "xls-test-04",
+ "outcome": "completed",
+ "error_code": null,
+ "error_message": null,
+ "document": {
+  "id": "c75a8bd3-7ec0-4e37-bf1f-09b9e9adbdfd",
+  "filename": "xls-test-04.xls",
+  "file_type": "xls",
+  "size_bytes": 5632,
+  "status": "completed",
+  "stage": "index",
+  "pages_total": 1,
+  "pages_done": 1,
+  "error_code": null,
+  "error_message": null,
+  "attempt": 1,
+  "failed_invoices": 0,
+  "llm_tokens": 2436,
+  "llm_cost_usd": "0.000178",
+  "created_at": "2026-12-31T09:06:54.728107Z",
+  "started_at": "2026-12-31T09:06:55.198147Z",
+  "finished_at": "2026-12-31T09:07:02.512166Z"
+ },
+ "history": [
+  {
+   "attempt": 1,
+   "stage": "read",
+   "status": "started",
+   "message": null,
+   "duration_ms": null,
+   "created_at": "2026-12-31T09:06:55.198293Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "read",
+   "status": "completed",
+   "message": "1 page",
+   "duration_ms": 243,
+   "created_at": "2026-12-31T09:06:55.441335Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "extract",
+   "status": "started",
+   "message": null,
+   "duration_ms": null,
+   "created_at": "2026-12-31T09:06:55.441492Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "extract",
+   "status": "completed",
+   "message": "1 invoice",
+   "duration_ms": 6271,
+   "created_at": "2026-12-31T09:07:01.712924Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "validate",
+   "status": "started",
+   "message": null,
+   "duration_ms": null,
+   "created_at": "2026-12-31T09:07:01.713101Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "validate",
+   "status": "completed",
+   "message": "0 of 1 need review",
+   "duration_ms": 245,
+   "created_at": "2026-12-31T09:07:01.958472Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "index",
+   "status": "started",
+   "message": null,
+   "duration_ms": null,
+   "created_at": "2026-12-31T09:07:01.959679Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "index",
+   "status": "completed",
+   "message": "2 passages",
+   "duration_ms": 521,
+   "created_at": "2026-12-31T09:07:02.512055Z"
+  }
+ ],
+ "invoices": [
+  {
+   "id": "2ab67ae8-34e4-4657-bab1-57ca003a552d",
+   "document_id": "c75a8bd3-7ec0-4e37-bf1f-09b9e9adbdfd",
+   "position": 0,
+   "page_start": 1,
+   "page_end": 1,
+   "invoice_number": "91264045",
+   "invoice_date": "2025-06-27",
+   "supplier_name": "Deccan Spark Electricals LLP",
+   "customer_name": "Møllebakken Eiendom AB",
+   "currency": "INR",
+   "subtotal": "435.2",
+   "tax": "78.34",
+   "discount": null,
+   "shipping": null,
+   "total": "513.54",
+   "needs_review": false,
+   "version": 2,
+   "model": "qwen/qwen4-35b-a3b",
+   "corrected_fields": [],
+   "line_items": [
+    {
+     "description": "LED panel 600 x 600, 36 W, 4000 K",
+     "quantity": "10",
+     "unit_price": "40.66",
+     "amount": "406.6"
+    },
+    {
+     "description": "Miniature circuit breaker 32 A type B",
+     "quantity": "2",
+     "unit_price": "7.8",
+     "amount": "15.6"
+    },
+    {
+     "description": "Surface pattress box, 2 gang",
+     "quantity": "10",
+     "unit_price": "1.3",
+     "amount": "13"
+    }
+   ],
+   "issues": [],
+   "corrections": [],
+   "sources": {
+    "invoice_number": {
+     "evidence": "Our reference 91264045",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "invoice_date": {
+     "evidence": "Invoice date 2025-06-27",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "supplier_name": {
+     "evidence": "Deccan Spark Electricals LLP Tax Invoice",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "customer_name": {
+     "evidence": "Client Our reference 91264045 Møllebakken Eiendom AB",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "currency": {
+     "evidence": "Currency INR",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "subtotal": {
+     "evidence": "Subtotal 435.20",
+     "page": 1,
+     "confidence": 0.995,
+     "grounded": true
+    },
+    "tax": {
+     "evidence": "GST 18% 78.34",
+     "page": 1,
+     "confidence": 0.995,
+     "grounded": true
+    },
+    "discount": {
+     "evidence": null,
+     "page": null,
+     "confidence": 0.0,
+     "grounded": false
+    },
+    "shipping": {
+     "evidence": null,
+     "page": null,
+     "confidence": 0.0,
+     "grounded": false
+    },
+    "total": {
+     "evidence": "Invoice total 513.54",
+     "page": 1,
+     "confidence": 0.995,
+     "grounded": true
+    }
+   }
+  }
+ ]
+}

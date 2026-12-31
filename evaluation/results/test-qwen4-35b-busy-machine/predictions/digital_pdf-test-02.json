@@ -1,0 +1,213 @@
+{
+ "id": "digital_pdf-test-02",
+ "outcome": "needs_review",
+ "error_code": null,
+ "error_message": null,
+ "document": {
+  "id": "f615fcb1-31f0-411c-a5b4-7321dd378701",
+  "filename": "digital_pdf-test-02.pdf",
+  "file_type": "pdf",
+  "size_bytes": 1995,
+  "status": "needs_review",
+  "stage": "index",
+  "pages_total": 1,
+  "pages_done": 1,
+  "error_code": null,
+  "error_message": null,
+  "attempt": 1,
+  "failed_invoices": 0,
+  "llm_tokens": 2497,
+  "llm_cost_usd": "0.000269",
+  "created_at": "2026-12-31T08:49:19.039323Z",
+  "started_at": "2026-12-31T08:49:28.944974Z",
+  "finished_at": "2026-12-31T08:50:26.819895Z"
+ },
+ "history": [
+  {
+   "attempt": 1,
+   "stage": "read",
+   "status": "started",
+   "message": null,
+   "duration_ms": null,
+   "created_at": "2026-12-31T08:49:28.945150Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "read",
+   "status": "completed",
+   "message": "1 page",
+   "duration_ms": 3460,
+   "created_at": "2026-12-31T08:49:32.405312Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "extract",
+   "status": "started",
+   "message": null,
+   "duration_ms": null,
+   "created_at": "2026-12-31T08:49:32.406216Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "extract",
+   "status": "completed",
+   "message": "1 invoice",
+   "duration_ms": 32095,
+   "created_at": "2026-12-31T08:50:04.501704Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "validate",
+   "status": "started",
+   "message": null,
+   "duration_ms": null,
+   "created_at": "2026-12-31T08:50:04.501882Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "validate",
+   "status": "completed",
+   "message": "1 of 1 need review",
+   "duration_ms": 2308,
+   "created_at": "2026-12-31T08:50:06.809906Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "index",
+   "status": "started",
+   "message": null,
+   "duration_ms": null,
+   "created_at": "2026-12-31T08:50:06.810155Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "index",
+   "status": "completed",
+   "message": "2 passages",
+   "duration_ms": 19859,
+   "created_at": "2026-12-31T08:50:26.819573Z"
+  }
+ ],
+ "invoices": [
+  {
+   "id": "c55c8b5f-3be3-4a82-830e-7fc207caac79",
+   "document_id": "f615fcb1-31f0-411c-a5b4-7321dd378701",
+   "position": 0,
+   "page_start": 1,
+   "page_end": 1,
+   "invoice_number": "034900",
+   "invoice_date": "2025-06-04",
+   "supplier_name": "Tin Kettle Diner",
+   "customer_name": null,
+   "currency": null,
+   "subtotal": "19.98",
+   "tax": "1.65",
+   "discount": null,
+   "shipping": null,
+   "total": "21.63",
+   "needs_review": true,
+   "version": 1,
+   "model": "qwen/qwen4-35b-a3b",
+   "corrected_fields": [],
+   "line_items": [
+    {
+     "description": "Side salad",
+     "quantity": "2",
+     "unit_price": "5.25",
+     "amount": "10.5"
+    },
+    {
+     "description": "Flat white",
+     "quantity": "2",
+     "unit_price": "4.74",
+     "amount": "9.48"
+    }
+   ],
+   "issues": [
+    {
+     "key": "37e0bf5a3857780e",
+     "accepted": false,
+     "code": "missing_field",
+     "severity": "warning",
+     "field": "customer_name",
+     "message": "Customer name is missing.",
+     "expected": null,
+     "actual": null
+    },
+    {
+     "key": "9245bf95be788e5a",
+     "accepted": false,
+     "code": "currency_ambiguous",
+     "severity": "error",
+     "field": "currency",
+     "message": "The currency symbol is used by more than one currency.",
+     "expected": null,
+     "actual": "TOTAL $21.63"
+    }
+   ],
+   "corrections": [],
+   "sources": {
+    "invoice_number": {
+     "evidence": "Receipt no. 034900",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "invoice_date": {
+     "evidence": "June 4, 2025",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "supplier_name": {
+     "evidence": "Tin Kettle Diner",
+     "page": 1,
+     "confidence": 0.99,
+     "grounded": true
+    },
+    "customer_name": {
+     "evidence": null,
+     "page": null,
+     "confidence": 0.0,
+     "grounded": false
+    },
+    "currency": {
+     "evidence": "TOTAL $21.63",
+     "page": 1,
+     "confidence": 0.0,
+     "grounded": false
+    },
+    "subtotal": {
+     "evidence": "Goods total $19.98",
+     "page": 1,
+     "confidence": 0.995,
+     "grounded": true
+    },
+    "tax": {
+     "evidence": "Sales tax 8.25% $1.65",
+     "page": 1,
+     "confidence": 0.995,
+     "grounded": true
+    },
+    "discount": {
+     "evidence": null,
+     "page": null,
+     "confidence": 0.0,
+     "grounded": false
+    },
+    "shipping": {
+     "evidence": null,
+     "page": null,
+     "confidence": 0.0,
+     "grounded": false
+    },
+    "total": {
+     "evidence": "TOTAL $21.63",
+     "page": 1,
+     "confidence": 0.995,
+     "grounded": true
+    }
+   }
+  }
+ ]
+}

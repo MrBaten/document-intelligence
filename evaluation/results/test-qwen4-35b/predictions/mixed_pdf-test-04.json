@@ -1,0 +1,324 @@
+{
+ "id": "mixed_pdf-test-04",
+ "outcome": "completed",
+ "error_code": null,
+ "error_message": null,
+ "document": {
+  "id": "8d8d8282-7dad-4e11-9194-b8dab1de6249",
+  "filename": "mixed_pdf-test-04.pdf",
+  "file_type": "pdf",
+  "size_bytes": 157739,
+  "status": "completed",
+  "stage": "index",
+  "pages_total": 1,
+  "pages_done": 1,
+  "error_code": null,
+  "error_message": null,
+  "attempt": 1,
+  "failed_invoices": 0,
+  "llm_tokens": 8604,
+  "llm_cost_usd": "0.000996",
+  "created_at": "2026-12-31T09:40:19.369947Z",
+  "started_at": "2026-12-31T09:40:22.503992Z",
+  "finished_at": "2026-12-31T09:40:57.938158Z"
+ },
+ "history": [
+  {
+   "attempt": 1,
+   "stage": "read",
+   "status": "started",
+   "message": null,
+   "duration_ms": null,
+   "created_at": "2026-12-31T09:40:22.504067Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "read",
+   "status": "completed",
+   "message": "1 page, 1 by OCR",
+   "duration_ms": 17752,
+   "created_at": "2026-12-31T09:40:40.256304Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "extract",
+   "status": "started",
+   "message": null,
+   "duration_ms": null,
+   "created_at": "2026-12-31T09:40:40.256742Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "extract",
+   "status": "completed",
+   "message": "1 invoice",
+   "duration_ms": 16348,
+   "created_at": "2026-12-31T09:40:56.604378Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "validate",
+   "status": "started",
+   "message": null,
+   "duration_ms": null,
+   "created_at": "2026-12-31T09:40:56.604554Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "validate",
+   "status": "completed",
+   "message": "0 of 1 need review",
+   "duration_ms": 80,
+   "created_at": "2026-12-31T09:40:56.684316Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "index",
+   "status": "started",
+   "message": null,
+   "duration_ms": null,
+   "created_at": "2026-12-31T09:40:56.684478Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "index",
+   "status": "completed",
+   "message": "5 passages",
+   "duration_ms": 1245,
+   "created_at": "2026-12-31T09:40:57.938067Z"
+  }
+ ],
+ "invoices": [
+  {
+   "id": "18715677-d6f1-4fc8-b4fc-c954c14ca4f6",
+   "document_id": "8d8d8282-7dad-4e11-9194-b8dab1de6249",
+   "position": 0,
+   "page_start": 1,
+   "page_end": 1,
+   "invoice_number": "2026-22309",
+   "invoice_date": "2026-08-13",
+   "supplier_name": "Sahyadri Office Systems",
+   "customer_name": "Wolkenried Verlag GmbH",
+   "currency": "INR",
+   "subtotal": "13932.83",
+   "tax": "2509.9",
+   "discount": null,
+   "shipping": "11.07",
+   "total": "16453.8",
+   "needs_review": false,
+   "version": 2,
+   "model": "qwen/qwen4-35b-a3b",
+   "corrected_fields": [],
+   "line_items": [
+    {
+     "description": "Gel pens, medium point, pack of 12, small",
+     "quantity": "6",
+     "unit_price": "7.12",
+     "amount": "42.72"
+    },
+    {
+     "description": "Lever arch file, 75 mm spine",
+     "quantity": "4",
+     "unit_price": "2.6",
+     "amount": "10.4"
+    },
+    {
+     "description": "Toner cartridge, black, high yield, ref. 2210",
+     "quantity": "20",
+     "unit_price": "115.52",
+     "amount": "2310.4"
+    },
+    {
+     "description": "Toner cartridge, black, high yield, type B",
+     "quantity": "2",
+     "unit_price": "97.56",
+     "amount": "195.12"
+    },
+    {
+     "description": "A4 copier paper 80 g/m2, box of 5 reams, type A",
+     "quantity": "10",
+     "unit_price": "25.48",
+     "amount": "254.8"
+    },
+    {
+     "description": "Self-seal envelopes C5, box of 500, type A",
+     "quantity": "6",
+     "unit_price": "22.91",
+     "amount": "137.46"
+    },
+    {
+     "description": "Lever arch file, 75 mm spine, grade 2",
+     "quantity": "20",
+     "unit_price": "2.34",
+     "amount": "46.8"
+    },
+    {
+     "description": "A4 copier paper 80 g/m2, box of 5 reams, type B",
+     "quantity": "10",
+     "unit_price": "25.68",
+     "amount": "256.8"
+    },
+    {
+     "description": "Whiteboard 120 x 90 cm, magnetic, ref. 4875",
+     "quantity": "25",
+     "unit_price": "49.73",
+     "amount": "1243.25"
+    },
+    {
+     "description": "Self-seal envelopes C5, box of 500",
+     "quantity": "20",
+     "unit_price": "21.62",
+     "amount": "432.4"
+    },
+    {
+     "description": "Lever arch file, 75 mm spine, large",
+     "quantity": "4",
+     "unit_price": "3.05",
+     "amount": "12.2"
+    },
+    {
+     "description": "Gel pens, medium point, pack of 12",
+     "quantity": "250",
+     "unit_price": "8.14",
+     "amount": "2035"
+    },
+    {
+     "description": "Toner cartridge, black, high yield, large",
+     "quantity": "8",
+     "unit_price": "114.59",
+     "amount": "916.72"
+    },
+    {
+     "description": "Adjustable monitor stand with cable tray, small",
+     "quantity": "4",
+     "unit_price": "52.23",
+     "amount": "208.92"
+    },
+    {
+     "description": "Self-seal envelopes C5, box of 500, type B",
+     "quantity": "5",
+     "unit_price": "16.54",
+     "amount": "82.7"
+    },
+    {
+     "description": "Gel pens, medium point, pack of 12, ref. 4875",
+     "quantity": "12",
+     "unit_price": "13.85",
+     "amount": "166.2"
+    },
+    {
+     "description": "Self-seal envelopes C5, box of 500, grade 2",
+     "quantity": "100",
+     "unit_price": "23.67",
+     "amount": "2367"
+    },
+    {
+     "description": "Whiteboard 120 x 90 cm, magnetic, grade 2",
+     "quantity": "5",
+     "unit_price": "85.28",
+     "amount": "426.4"
+    },
+    {
+     "description": "A4 copier paper 80 g/m2, box of 5 reams, small",
+     "quantity": "4",
+     "unit_price": "21.23",
+     "amount": "84.92"
+    },
+    {
+     "description": "Gel pens, medium point, pack of 12, ref. 2210",
+     "quantity": "4",
+     "unit_price": "7.13",
+     "amount": "28.52"
+    },
+    {
+     "description": "Whiteboard 120 x 90 cm, magnetic, type B",
+     "quantity": "12",
+     "unit_price": "80.51",
+     "amount": "966.12"
+    },
+    {
+     "description": "Self-seal envelopes C5, box of 500, recycled",
+     "quantity": "48",
+     "unit_price": "23.73",
+     "amount": "1139.04"
+    },
+    {
+     "description": "Toner cartridge, black, high yield",
+     "quantity": "2",
+     "unit_price": "90.07",
+     "amount": "180.14"
+    },
+    {
+     "description": "Adjustable monitor stand with cable tray, ref. 2210",
+     "quantity": "10",
+     "unit_price": "38.88",
+     "amount": "388.8"
+    }
+   ],
+   "issues": [],
+   "corrections": [],
+   "sources": {
+    "invoice_number": {
+     "evidence": "Our reference : 2026-22309",
+     "page": 1,
+     "confidence": 0.929,
+     "grounded": true
+    },
+    "invoice_date": {
+     "evidence": "Issued on : 13-08-2026",
+     "page": 1,
+     "confidence": 0.929,
+     "grounded": true
+    },
+    "supplier_name": {
+     "evidence": "Sahyadri Office Systems",
+     "page": 1,
+     "confidence": 0.929,
+     "grounded": true
+    },
+    "customer_name": {
+     "evidence": "Wolkenried Verlag GmbH",
+     "page": 1,
+     "confidence": 0.929,
+     "grounded": true
+    },
+    "currency": {
+     "evidence": "Goods total INR 13,932.83",
+     "page": 1,
+     "confidence": 0.929,
+     "grounded": true
+    },
+    "subtotal": {
+     "evidence": "Goods total INR 13,932.83",
+     "page": 1,
+     "confidence": 0.965,
+     "grounded": true
+    },
+    "tax": {
+     "evidence": "Total GST INR 2,509.90",
+     "page": 1,
+     "confidence": 0.965,
+     "grounded": true
+    },
+    "discount": {
+     "evidence": null,
+     "page": null,
+     "confidence": 0.0,
+     "grounded": false
+    },
+    "shipping": {
+     "evidence": "Freight INR 11.07",
+     "page": 1,
+     "confidence": 0.965,
+     "grounded": true
+    },
+    "total": {
+     "evidence": "Total INR 16,453.80",
+     "page": 1,
+     "confidence": 0.965,
+     "grounded": true
+    }
+   }
+  }
+ ]
+}

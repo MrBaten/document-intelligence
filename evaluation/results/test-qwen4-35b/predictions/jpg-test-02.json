@@ -1,0 +1,237 @@
+{
+ "id": "jpg-test-02",
+ "outcome": "completed",
+ "error_code": null,
+ "error_message": null,
+ "document": {
+  "id": "1bfa6a62-0059-4885-99b0-cab10b2694ff",
+  "filename": "jpg-test-02.jpg",
+  "file_type": "jpg",
+  "size_bytes": 107281,
+  "status": "completed",
+  "stage": "index",
+  "pages_total": 1,
+  "pages_done": 1,
+  "error_code": null,
+  "error_message": null,
+  "attempt": 1,
+  "failed_invoices": 0,
+  "llm_tokens": 6420,
+  "llm_cost_usd": "0.000727",
+  "created_at": "2026-12-31T09:40:48.891456Z",
+  "started_at": "2026-12-31T09:40:50.881429Z",
+  "finished_at": "2026-12-31T09:41:08.455019Z"
+ },
+ "history": [
+  {
+   "attempt": 1,
+   "stage": "read",
+   "status": "started",
+   "message": null,
+   "duration_ms": null,
+   "created_at": "2026-12-31T09:40:50.881741Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "read",
+   "status": "completed",
+   "message": "1 page, 1 by OCR",
+   "duration_ms": 6253,
+   "created_at": "2026-12-31T09:40:57.134585Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "extract",
+   "status": "started",
+   "message": null,
+   "duration_ms": null,
+   "created_at": "2026-12-31T09:40:57.134942Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "extract",
+   "status": "completed",
+   "message": "1 invoice",
+   "duration_ms": 9859,
+   "created_at": "2026-12-31T09:41:06.993538Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "validate",
+   "status": "started",
+   "message": null,
+   "duration_ms": null,
+   "created_at": "2026-12-31T09:41:06.993740Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "validate",
+   "status": "completed",
+   "message": "0 of 1 need review",
+   "duration_ms": 67,
+   "created_at": "2026-12-31T09:41:07.060360Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "index",
+   "status": "started",
+   "message": null,
+   "duration_ms": null,
+   "created_at": "2026-12-31T09:41:07.060511Z"
+  },
+  {
+   "attempt": 1,
+   "stage": "index",
+   "status": "completed",
+   "message": "2 passages",
+   "duration_ms": 1354,
+   "created_at": "2026-12-31T09:41:08.454451Z"
+  }
+ ],
+ "invoices": [
+  {
+   "id": "572d0a2d-31d7-4925-8218-6887d0afe3f8",
+   "document_id": "1bfa6a62-0059-4885-99b0-cab10b2694ff",
+   "position": 0,
+   "page_start": 1,
+   "page_end": 1,
+   "invoice_number": "030415",
+   "invoice_date": "2026-04-25",
+   "supplier_name": "Pepperpot & Rye Delicatessen",
+   "customer_name": null,
+   "currency": "GBP",
+   "subtotal": null,
+   "tax": "6.18",
+   "discount": null,
+   "shipping": null,
+   "total": "37.07",
+   "needs_review": false,
+   "version": 2,
+   "model": "qwen/qwen4-35b-a3b",
+   "corrected_fields": [],
+   "line_items": [
+    {
+     "description": "Free range eggs x12",
+     "quantity": "1",
+     "unit_price": "3.37",
+     "amount": "3.37"
+    },
+    {
+     "description": "Mature cheddar",
+     "quantity": "2",
+     "unit_price": "4.43",
+     "amount": "8.86"
+    },
+    {
+     "description": "Honey roast ham",
+     "quantity": "1",
+     "unit_price": "3.76",
+     "amount": "3.76"
+    },
+    {
+     "description": "Olive oil 500ml",
+     "quantity": "2",
+     "unit_price": "6.82",
+     "amount": "13.64"
+    },
+    {
+     "description": "Sourdough loaf",
+     "quantity": "1",
+     "unit_price": "3.48",
+     "amount": "3.48"
+    },
+    {
+     "description": "Oat drink 1L",
+     "quantity": "2",
+     "unit_price": "1.98",
+     "amount": "3.96"
+    }
+   ],
+   "issues": [
+    {
+     "key": "37e0bf5a3857780e",
+     "accepted": false,
+     "code": "missing_field",
+     "severity": "warning",
+     "field": "customer_name",
+     "message": "Customer name is missing.",
+     "expected": null,
+     "actual": null
+    },
+    {
+     "key": "8bb8b8628e05946e",
+     "accepted": false,
+     "code": "missing_field",
+     "severity": "warning",
+     "field": "subtotal",
+     "message": "Subtotal is missing.",
+     "expected": null,
+     "actual": null
+    }
+   ],
+   "corrections": [],
+   "sources": {
+    "invoice_number": {
+     "evidence": "Receipt no. 030415",
+     "page": 1,
+     "confidence": 0.914,
+     "grounded": true
+    },
+    "invoice_date": {
+     "evidence": "25 Apr 2026 08:15",
+     "page": 1,
+     "confidence": 0.914,
+     "grounded": true
+    },
+    "supplier_name": {
+     "evidence": "Pepperpot & Rye Delicatessen",
+     "page": 1,
+     "confidence": 0.914,
+     "grounded": true
+    },
+    "customer_name": {
+     "evidence": null,
+     "page": null,
+     "confidence": 0.0,
+     "grounded": false
+    },
+    "currency": {
+     "evidence": "GBP 37.07",
+     "page": 1,
+     "confidence": 0.914,
+     "grounded": true
+    },
+    "subtotal": {
+     "evidence": null,
+     "page": null,
+     "confidence": 0.0,
+     "grounded": false
+    },
+    "tax": {
+     "evidence": "GBP 6.18",
+     "page": 1,
+     "confidence": 0.957,
+     "grounded": true
+    },
+    "discount": {
+     "evidence": null,
+     "page": null,
+     "confidence": 0.0,
+     "grounded": false
+    },
+    "shipping": {
+     "evidence": null,
+     "page": null,
+     "confidence": 0.0,
+     "grounded": false
+    },
+    "total": {
+     "evidence": "GBP 37.07",
+     "page": 1,
+     "confidence": 0.957,
+     "grounded": true
+    }
+   }
+  }
+ ]
+}
