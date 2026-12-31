@@ -142,6 +142,14 @@ class InvoiceSummary(ApiModel):
     needs_review: bool
 
 
+class ReviewNeighbours(ApiModel):
+    previous: UUID | None
+    next: UUID | None
+    # Counted from 1; null when the invoice does not need review.
+    position: int | None
+    total: int
+
+
 class FieldSource(BaseModel):
     evidence: str | None
     page: int | None

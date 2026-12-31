@@ -23,6 +23,7 @@ Amounts are strings, dates are `YYYY-MM-DD`, timestamps are ISO 8601 with a zone
 | `POST /documents/{id}/reprocess` | `from_start`=false | 202 `DocumentOut`. 409 while queued or processing, or if there is nothing to retry |
 | `GET /invoices` | `document_id`, `needs_review`, filters below, `limit`, `offset` | `ListPage[InvoiceSummary]` |
 | `GET /invoices/{id}` | | `InvoiceDetail` |
+| `GET /invoices/{id}/neighbours` | | `ReviewNeighbours`: the invoices before and after this one in the list with `needs_review=true` |
 | `PATCH /invoices/{id}` | `InvoicePatch` | `InvoiceDetail`. 409 if `version` is stale |
 | `GET /invoices/export` | same filters as the list | `text/csv` |
 | `GET /search` | `q`, `mode`=`keyword`, `semantic` or `hybrid`, filters below, `limit`=20 | `SearchHit[]` |
@@ -42,6 +43,9 @@ Document `status` moves `queued` -> `processing` -> `completed`, `needs_review` 
 `reprocess` continues a failed document, or extracts again only the invoices that failed.
 Finished pages and invoices are kept. With `from_start=true` all invoices and corrections of
 the document are deleted first.
+
+For an invoice that does not need review, `neighbours` has no `previous` and no `position`, and
+`next` is the first invoice that does.
 
 A field sent in `PATCH /invoices/{id}` counts as confirmed, even if its value is unchanged.
 `accepted_issues` replaces the list of issue keys the user accepts. An accepted issue no longer

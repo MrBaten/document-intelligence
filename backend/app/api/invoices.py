@@ -7,7 +7,7 @@ from uuid import UUID
 
 from fastapi import APIRouter, HTTPException, Query, status
 from fastapi.responses import StreamingResponse
-from sqlalchemy import ColumnElement, func, select
+from sqlalchemy import ColumnElement, func, or_, select
 from sqlalchemy.orm import selectinload
 from sqlalchemy.orm.exc import StaleDataError
 
@@ -20,6 +20,7 @@ from app.schemas.api import (
     InvoiceSummary,
     LineItemValues,
     ListPage,
+    ReviewNeighbours,
 )
 from app.search.filters import InvoiceFilters
 from app.search.indexing import index_summary
@@ -33,6 +34,7 @@ EXPORT_COLUMNS = (
     "subtotal", "tax", "discount", "shipping", "total", "needs_review",
 )  # fmt: skip
 SOURCE_FIELDS = EXPORT_COLUMNS[:-1]
+LIST_ORDER = (Document.created_at.desc(), Document.id, Invoice.position)
 
 
 class InvoiceQuery(InvoiceFilters):
@@ -80,7 +82,7 @@ def list_invoices(params: Annotated[InvoicePageQuery, Query()], db: Db, user: Cu
         select(Invoice)
         .join(Document)
         .where(*conditions)
-        .order_by(Document.created_at.desc(), Document.id, Invoice.position)
+        .order_by(*LIST_ORDER)
         .limit(params.limit)
         .offset(params.offset)
     ).all()
@@ -106,7 +108,7 @@ def export_invoices(
         select(Document.filename, Invoice)
         .join(Document)
         .where(*params.conditions())
-        .order_by(Document.created_at.desc(), Document.id, Invoice.position)
+        .order_by(*LIST_ORDER)
         .execution_options(yield_per=500)
     )
 
@@ -149,6 +151,35 @@ def load_invoice(db: Db, invoice_id: UUID) -> Invoice:
 @router.get("/{invoice_id}", response_model=InvoiceDetail)
 def read_invoice(invoice_id: UUID, db: Db, user: CurrentUser) -> InvoiceDetail:
     return to_detail(load_invoice(db, invoice_id))
+
+
+@router.get("/{invoice_id}/neighbours", response_model=ReviewNeighbours)
+def read_neighbours(invoice_id: UUID, db: Db, user: CurrentUser) -> ReviewNeighbours:
+    """An invoice that is not in the review list is followed by the first one that is."""
+    queue = (
+        select(
+            Invoice.id,
+            func.lag(Invoice.id).over(order_by=LIST_ORDER).label("previous"),
+            func.lead(Invoice.id).over(order_by=LIST_ORDER).label("next"),
+            func.row_number().over(order_by=LIST_ORDER).label("position"),
+            func.count().over().label("total"),
+        )
+        .join(Document)
+        .where(Invoice.needs_review)
+        .subquery()
+    )
+    # The first row is a fallback: it carries the total when the invoice itself is not found.
+    row = db.execute(
+        select(queue)
+        .where(or_(queue.c.id == invoice_id, queue.c.position == 1))
+        .order_by(queue.c.position.desc())
+        .limit(1)
+    ).one_or_none()
+    if row is None:
+        return ReviewNeighbours(previous=None, next=None, position=None, total=0)
+    if row.id != invoice_id:
+        return ReviewNeighbours(previous=None, next=row.id, position=None, total=row.total)
+    return ReviewNeighbours.model_validate(row)
 
 
 def line_key(line: object) -> tuple:

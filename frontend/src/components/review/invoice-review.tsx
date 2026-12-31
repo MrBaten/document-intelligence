@@ -8,13 +8,8 @@ import { SourceViewer } from "@/components/source-viewer";
 import { Button, LoadError, Loading, Notice, Panel, Tag, buttonClass } from "@/components/ui";
 import { countChanges } from "@/lib/draft";
 import { fieldLabel, pageRange } from "@/lib/format";
-import {
-  type ReviewNeighbours,
-  documentDetail,
-  invoiceDetail,
-  reviewNeighbours,
-} from "@/lib/queries";
-import type { DocumentRecord, InvoiceDetail } from "@/lib/types";
+import { documentDetail, invoiceDetail, reviewNeighbours } from "@/lib/queries";
+import type { DocumentRecord, InvoiceDetail, ReviewNeighbours } from "@/lib/types";
 import { ConflictNotice } from "./conflict-notice";
 import { CorrectionHistory } from "./correction-history";
 import { FieldList } from "./field-list";
@@ -56,8 +51,7 @@ function ReviewScreen({
   const [page, setPage] = useState(requestedPage > 0 ? requestedPage : base.page_start);
   const [selected, setSelected] = useState<string | null>(null);
   const form = useRef<HTMLFormElement>(null);
-  const [opened] = useState({ id: invoice.id, needs_review: invoice.needs_review });
-  const neighbours = useQuery(reviewNeighbours(opened));
+  const neighbours = useQuery(reviewNeighbours(invoice.id));
   const next = neighbours.data?.next ?? null;
 
   useLeaveGuard(patch !== null, editor.discard);

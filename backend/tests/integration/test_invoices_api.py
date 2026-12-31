@@ -1,6 +1,8 @@
 import csv
 import io
+from datetime import UTC, datetime, timedelta
 from decimal import Decimal
+from uuid import uuid4
 
 from tests.integration.factories import make_document, make_invoice
 
@@ -24,6 +26,50 @@ def test_list_filters(client, db):
     assert client.get(URL, params={"supplier": "desk"}).json()["total"] == 1
     assert client.get(URL, params={"total_max": "10"}).json()["total"] == 1
     assert client.get(URL, params={"document_id": document.id}).json()["total"] == 2
+
+
+def neighbours(client, invoice_id):
+    response = client.get(f"{URL}/{invoice_id}/neighbours")
+    assert response.status_code == 200, response.text
+    return response.json()
+
+
+def test_neighbours_follow_the_review_list(client, db):
+    start = datetime(2026, 3, 1, tzinfo=UTC)
+    everything = []
+    # Two documents share each time, and the positions are not stored in order.
+    for number in range(8):
+        document = make_document(db, created_at=start + timedelta(hours=number // 2))
+        for position in (2, 0, 3, 1)[: number % 4 + 1]:
+            waiting = (number + position) % 3 != 0
+            everything.append(make_invoice(db, document, position, needs_review=waiting).id)
+    page = client.get(URL, params={"needs_review": True, "limit": 200}).json()
+    ids = [item["id"] for item in page["items"]]
+    assert 10 < len(ids) == page["total"] < len(everything)
+
+    for index, invoice_id in enumerate(ids):
+        assert neighbours(client, invoice_id) == {
+            "previous": ids[index - 1] if index > 0 else None,
+            "next": ids[index + 1] if index + 1 < len(ids) else None,
+            "position": index + 1,
+            "total": len(ids),
+        }
+    outside = {"previous": None, "next": ids[0], "position": None, "total": len(ids)}
+    for invoice_id in {str(found) for found in everything} - set(ids) | {str(uuid4())}:
+        assert neighbours(client, invoice_id) == outside
+
+
+def test_neighbours_in_an_empty_or_single_review_list(client, db):
+    document = make_document(db)
+    approved = make_invoice(db, document, 0)
+    nothing = {"previous": None, "next": None, "position": None, "total": 0}
+    assert neighbours(client, approved.id) == nothing
+    only = make_invoice(db, document, 1, needs_review=True)
+    assert neighbours(client, only.id) == {**nothing, "position": 1, "total": 1}
+
+
+def test_neighbours_need_a_session(anonymous):
+    assert anonymous.get(f"{URL}/{uuid4()}/neighbours").status_code == 401
 
 
 def test_export_neutralises_formulas_but_keeps_negative_amounts(client, db):
