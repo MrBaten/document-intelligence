@@ -1,0 +1,9 @@
+node_modules
+.next
+tests
+.git
+.gitignore
+.dockerignore
+Dockerfile
+*.tsbuildinfo
+.env*
