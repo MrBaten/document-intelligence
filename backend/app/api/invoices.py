@@ -105,7 +105,8 @@ def export_invoices(
     params: Annotated[InvoiceQuery, Query()], db: Db, user: CurrentUser
 ) -> StreamingResponse:
     statement = (
-        select(Document.filename, Invoice)
+        select(Document.filename, *(getattr(Invoice, name) for name in EXPORT_COLUMNS))
+        .select_from(Invoice)
         .join(Document)
         .where(*params.conditions())
         .order_by(*LIST_ORDER)
@@ -116,8 +117,7 @@ def export_invoices(
         buffer = io.StringIO()
         writer = csv.writer(buffer)
         writer.writerow(["document", *EXPORT_COLUMNS])
-        for filename, invoice in db.execute(statement):
-            row = [filename, *(getattr(invoice, name) for name in EXPORT_COLUMNS)]
+        for row in db.execute(statement):
             writer.writerow([safe_cell(value) for value in row])
             if buffer.tell() > 64_000:
                 yield buffer.getvalue()
