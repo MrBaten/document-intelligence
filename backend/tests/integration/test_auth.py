@@ -34,6 +34,8 @@ def test_login_is_rate_limited(anonymous, user):
     ]
     assert codes[0] == 401
     assert codes[-1] == 429
+    other = anonymous.post(LOGIN, json={"email": "colleague@example.com", "password": "nope"})
+    assert other.status_code == 401
 
 
 def test_foreign_origin_is_refused(anonymous, user):

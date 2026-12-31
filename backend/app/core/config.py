@@ -24,6 +24,7 @@ class Settings(BaseSettings):
     admin_email: str | None = None
     admin_password: SecretStr | None = None
     login_attempts_per_minute: int = 10
+    login_attempts_per_minute_per_peer: int = 200
     uploads_per_minute: int = 60
 
     openrouter_api_key: SecretStr | None = None

@@ -14,8 +14,11 @@ router = APIRouter(prefix="/auth", tags=["auth"])
 @router.post("/login", response_model=UserOut)
 def login(body: LoginRequest, request: Request, response: Response, db: Db) -> User:
     settings = get_settings()
-    enforce(request, "login", settings.login_attempts_per_minute)
-    user = db.scalar(select(User).where(User.email == body.email.lower()))
+    email = body.email.lower()
+    peer = request.client.host if request.client else "unknown"
+    enforce("login-peer", peer, settings.login_attempts_per_minute_per_peer)
+    enforce("login", email, settings.login_attempts_per_minute)
+    user = db.scalar(select(User).where(User.email == email))
     if not verify_password(body.password, user.password_hash if user else None):
         raise HTTPException(status.HTTP_401_UNAUTHORIZED, "Wrong email or password.")
     response.set_cookie(

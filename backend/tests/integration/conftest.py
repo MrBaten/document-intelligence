@@ -36,7 +36,7 @@ def database():
 
 @pytest.fixture(autouse=True)
 def clean_state():
-    rate_limit._client.flushdb()
+    rate_limit.redis_client.flushdb()
     yield
     tables = ", ".join(Base.metadata.tables)
     with engine.begin() as connection:
