@@ -58,6 +58,32 @@ def test_many_invoices_across_batches_with_every_message_delivered_twice(db, que
 
 
 @pytest.mark.parametrize(
+    ("total", "stored", "sizes"),
+    [
+        (1, 0, [1]),
+        (5, 0, [1] * 5),
+        (20, 0, [2] * 10),
+        (1000, 0, [20] * 50),
+        (1000, 995, [1] * 5),
+    ],
+)
+def test_short_work_is_split_so_that_several_workers_can_share_it(
+    db, queue, monkeypatch, total, stored, sizes
+):
+    monkeypatch.setattr(pipeline, "count_pages", lambda *a: total)
+    document = add_document(db, pdf([]))
+    db.add_all(
+        Page(document_id=document.id, page_number=n, method="digital", text="")
+        for n in range(1, stored + 1)
+    )
+    db.commit()
+    pipeline.start(document.id, document.attempt)
+    ranges = [message[3:] for message in queue.messages]
+    assert [last - first + 1 for first, last in ranges] == sizes
+    assert (ranges[0][0], ranges[-1][1]) == (stored + 1, total)
+
+
+@pytest.mark.parametrize(
     "lost", ["read_batch", "plan_extraction", "extract_segment", "finish_document"]
 )
 def test_lost_messages_are_recovered_by_starting_again(db, queue, lost):
