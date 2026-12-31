@@ -1,4 +1,5 @@
-"""Reads invoices from worksheets. Code copies every value; the model only names columns.
+"""Reads invoices from worksheets. Code copies the values of tables; the model only
+names columns that code cannot. A form with fields missing is read like a digital page.
 
 Four layouts are recognised, on one sheet or spread over several:
 - a register, with one row per invoice;
@@ -26,7 +27,7 @@ from app.extraction.columns import (
     is_ignored,
     is_summary,
 )
-from app.extraction.extract import signed_discount
+from app.extraction.extract import extract_invoice, signed_discount
 from app.extraction.llm import LlmClient, add_usage
 from app.extraction.parsing import (
     DecimalMark,
@@ -46,6 +47,8 @@ from app.schemas.pipeline import (
     ExtractedInvoice,
     ExtractedLineItem,
     LlmUsage,
+    PageContent,
+    ReadMethod,
     SheetTable,
 )
 from app.validation.normalize import number_key, supplier_key
@@ -58,6 +61,8 @@ _MODEL_COLUMN_CONFIDENCE = 0.85
 _LETTERHEAD_CONFIDENCE = 0.6
 _UNSURE_CONFIDENCE = 0.4
 _HEADER_SEARCH_ROWS = 200
+_MIN_ROWS_TO_INFER = 3
+_INFER_SHARE = 0.8
 _SAMPLE_ROWS = 50
 _MAX_INVOICE_NUMBER = 128
 _NUMBER_FIELDS = frozenset({*AMOUNT_FIELDS, "quantity", "unit_price", "amount"})
@@ -175,9 +180,15 @@ def extract_tables(
     by_page = {sheet.page: sheet for sheet in sheets}
     drafts: list[_Draft] = []
     loose_lines: list[_Draft] = []
+    read_as_page: list[ExtractedInvoice] = []
     for sheet in sheets:
         if _is_form(sheet):
             draft = _read_form(sheet)
+            if client is not None and draft.cells and not _is_complete(draft):
+                invoice, more = _read_as_page(sheet, client)
+                usage = add_usage(usage, more) if usage else more
+                read_as_page.append(invoice)
+                continue
             (drafts if draft.cells else loose_lines).append(draft)
         elif _has_line_rows(sheet):
             grouped = _read_line_rows(sheet)
@@ -186,7 +197,20 @@ def extract_tables(
             drafts.extend(_read_register(sheet))
     drafts = _join(drafts)
     _attach_loose_lines(drafts, loose_lines)
-    return [_finish(draft, by_page) for draft in drafts], usage
+    return [*(_finish(draft, by_page) for draft in drafts), *read_as_page], usage
+
+
+def _is_complete(draft: _Draft) -> bool:
+    return {*REQUIRED_FIELDS, "customer_name"} <= draft.cells.keys() and all(
+        cell.confidence >= _MODEL_COLUMN_CONFIDENCE for cell in draft.cells.values()
+    )
+
+
+def _read_as_page(sheet: _Sheet, client: LlmClient) -> tuple[ExtractedInvoice, LlmUsage]:
+    """Forms have as many designs as printed invoices, so they get the same treatment."""
+    text = "\n".join("\t".join(cell for cell in row if cell) for row in sheet.rows if any(row))
+    page = PageContent(page_number=sheet.page, method=ReadMethod.SPREADSHEET, text=text)
+    return extract_invoice([page], {}, client)
 
 
 def _joined(rows: Iterable[Sequence[str]]) -> str:
@@ -227,6 +251,7 @@ def _find_columns(sheet: _Sheet, client: LlmClient | None) -> LlmUsage | None:
             }
         )
     _settle_amount_columns(sheet)
+    _infer_amount_columns(sheet, unknown)
 
     usage = None
     if unknown and client is not None and _is_incomplete(sheet):
@@ -300,6 +325,49 @@ def _settle_amount_columns(sheet: _Sheet) -> None:
             return
 
 
+def _infer_amount_columns(sheet: _Sheet, unknown: dict[int, str]) -> None:
+    """Finds the subtotal or total under a heading nobody listed, because it adds up:
+    subtotal + tax = total in nearly every row. Found columns are taken out of `unknown`."""
+    position = {name: i for i, name in sheet.columns.items()}
+    if "tax" not in position or sheet.fields & LINE_FIELDS:
+        return
+    subtotals = [position["subtotal"]] if "subtotal" in position else list(unknown)
+    totals = [position["total"]] if "total" in position else list(unknown)
+    fits = [
+        (subtotal, total)
+        for subtotal in subtotals
+        for total in totals
+        if subtotal != total and _adds_up(sheet, position, subtotal, total)
+    ]
+    if len(fits) != 1:
+        return
+    for name, column in zip(("subtotal", "total"), fits[0], strict=True):
+        if column in unknown:
+            sheet.columns[column] = name
+            del unknown[column]
+
+
+def _adds_up(sheet: _Sheet, position: Mapping[str, int], subtotal: int, total: int) -> bool:
+    mark = detect_decimal_mark(_joined(sheet.data[:_SAMPLE_ROWS]))
+    checked = matching = 0
+    for row in sheet.data[:_SAMPLE_ROWS]:
+
+        def number(column: int | None, cells: Sequence[str] = row) -> Decimal | None:
+            cell = cells[column] if column is not None and column < len(cells) else ""
+            parsed = parse_amount(cell, mark) if cell else None
+            return parsed.value if parsed else None
+
+        net, tax, gross = number(subtotal), number(position["tax"]), number(total)
+        # Without tax the two columns are equal, which says nothing about which is which.
+        if net is None or gross is None or not tax:
+            continue
+        less = number(position.get("discount")) or Decimal(0)
+        extra = number(position.get("shipping")) or Decimal(0)
+        checked += 1
+        matching += net - abs(less) + extra + tax == gross
+    return checked >= _MIN_ROWS_TO_INFER and matching >= _INFER_SHARE * checked
+
+
 def _numbers_are_unique(sheet: _Sheet, position: Mapping[str, int]) -> bool:
     column = position["invoice_number"]
     numbers = [row[column] for row in sheet.data if column < len(row) and row[column]]
@@ -360,6 +428,8 @@ def _read_register(sheet: _Sheet) -> list[_Draft]:
         if not cells.keys() & IDENTITY_FIELDS or _is_repeated_header(sheet, row):
             continue
         number = cells.get("invoice_number")
+        if number and is_summary(number.text):
+            continue
         if _is_total_row(row) and not (number and any(ch.isdigit() for ch in number.text)):
             continue
         draft = _Draft(sheet.page, pages={sheet.page})

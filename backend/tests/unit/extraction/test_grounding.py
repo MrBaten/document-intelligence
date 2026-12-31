@@ -269,3 +269,18 @@ def test_ocr_tolerance_does_not_join_table_cells_or_ignore_signs():
     assert not ground_amount(reply("1098,91"), scan).grounded
     assert not ground_amount(reply("334,76 EUR"), scan).grounded
     assert ground_amount(reply("-334,76 EUR"), scan).grounded
+
+
+@pytest.mark.parametrize(
+    ("text", "trusted"),
+    [
+        ("Payable by\n2026-12-08", False),
+        ("Due date: 2026-12-08", False),
+        ("INVOICE DATE   DUE DATE\n2026-12-08   2026-12-30", True),
+        ("Dated 2026-12-08\nPayable by 2026-12-30", True),
+        ("2026-12-08 14:01   Till 02", True),
+    ],
+)
+def test_a_due_date_is_not_trusted_as_the_invoice_date(text, trusted):
+    found, _ = ground_date(reply("2026-12-08"), on(text))
+    assert (found.confidence >= get_settings().field_min_confidence) is trusted

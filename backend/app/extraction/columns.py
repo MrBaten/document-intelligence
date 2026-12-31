@@ -117,6 +117,7 @@ def normalize_heading(text: str) -> str:
     text = re.sub(r"@?\s*\d+(?:[.,]\d+)?\s*%", " ", text)
     text = re.sub(r"#|\bno\.|№|n[°º]", " no ", text).replace("%", " percent ")
     text = re.sub(r"(?<=[a-z])\.(?=[a-z])", "", text)
+    text = re.sub(r"\bamts?\b", "amount", text)
     return " ".join(re.findall(r"[^\W_]+", text))
 
 

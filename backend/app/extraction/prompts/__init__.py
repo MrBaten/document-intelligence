@@ -1,9 +1,10 @@
-"""Prompt text, one file per part and version. Change a prompt by adding a new version."""
+"""Prompt text, one file per part and version. A changed prompt gets a new version number, so that
+results can be traced to the text that produced them. Older versions are in the git history."""
 
 from functools import cache
 from pathlib import Path
 
-_VERSIONS = {"rules": 1, "fields": 1, "line_items": 1, "columns": 1}
+_VERSIONS = {"rules": 1, "fields": 2, "line_items": 1, "columns": 1}
 
 
 @cache

@@ -62,6 +62,17 @@ _CURRENCY_USE = re.compile(
 )
 
 
+_OTHER_DATE = re.compile(
+    r"\b(?:due(?: date| on| by)?|pay(?:able|ment)?(?: due)?(?: by| before| on| date)"
+    r"|deliver(?:y|ed)(?: date| on)?|ship(?:ped|ping)?(?: date| on)|order(?: date|ed on)"
+    r"|valid until|expir(?:y|es)(?: date| on)?|fällig(?:keit)?(?: am)?|zahlbar bis|échéance)\b",
+    re.IGNORECASE,
+)
+_ISSUE_DATE = re.compile(
+    r"\b(?:date|dated|issued|invoice|datum|rechnungsdatum|fecha|data)\b", re.IGNORECASE
+)
+
+
 @dataclass(frozen=True)
 class Match:
     """The page's own copy of the evidence. Wide gaps between words are tabs."""
@@ -119,6 +130,15 @@ class SourcePage:
             if needle and needle in _squeeze(_lower(line.replace("\t", " ")))[0]:
                 return Match(_mark_gaps("\n".join(self.lines[i : i + 2])), exact=True)
         return None
+
+    def contexts_of(self, value: str) -> list[str]:
+        """Each line with the value and the two above it, where labels of columns stand."""
+        needle = _squeeze(_lower(value))[0]
+        return [
+            "\n".join(self.lines[max(0, i - 2) : i + 1])
+            for i, line in enumerate(self.lines)
+            if needle and needle in _squeeze(_lower(line))[0]
+        ]
 
     def lines_with(self, evidence: str) -> list[str]:
         """Lines that hold the evidence. A line without words is given with the one above it."""
@@ -332,10 +352,22 @@ def ground_date(reply: FieldReply, sources: Sources) -> tuple[ExtractedField[dat
         )
 
     field = _ground(reply, sources, parsed.value, supported)
+    if _is_another_date(printed, field, sources):
+        field.confidence = min(field.confidence, get_settings().field_min_confidence * 0.8)
     # The model may have rewritten 03/04/2026 as 2026-04-03, which hides the doubt.
     readings = [r for r in find_dates(field.evidence or "") if parsed.value in r]
     hidden = sources.day_first is None and readings and all(len(r) > 1 for r in readings)
     return field, parsed.ambiguous or bool(hidden)
+
+
+def _is_another_date(printed: str, field: ExtractedField[date], sources: Sources) -> bool:
+    """Whether every place with this date names only a due or delivery date nearby."""
+    page = sources.pages.get(field.page) if field.page is not None else None
+    contexts = page.contexts_of(printed) if page else []
+    return bool(contexts) and all(
+        _OTHER_DATE.search(text) and not _ISSUE_DATE.search(_OTHER_DATE.sub(" ", text))
+        for text in contexts
+    )
 
 
 def ground_text(reply: FieldReply, sources: Sources) -> ExtractedField[str]:

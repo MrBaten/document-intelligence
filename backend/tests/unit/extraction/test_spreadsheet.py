@@ -11,7 +11,7 @@ from app.extraction.llm import LlmError
 from app.extraction.spreadsheet import extract_tables
 from app.schemas.pipeline import SheetTable
 from app.validation.rules import InvoiceValues, needs_review, validate_invoice
-from tests.unit.extraction.helpers import answer, failure
+from tests.unit.extraction.helpers import answer, failure, field, invoice_reply
 
 D = Decimal
 
@@ -443,3 +443,54 @@ def test_unclear_headings_with_different_values_go_to_review():
     [same] = read([header, ["INV-1", "2026-03-14", "Northwind", "40.00", "40.00"]])
     assert not differs.total.grounded
     assert same.total.grounded
+
+
+def test_unknown_amount_headings_are_found_because_they_add_up():
+    header = ["Bill no", "Date", "Supplier", "Currency", "Before levy", "GST", "To settle"]
+    rows = [
+        ["A-1", "2026-03-14", "Northwind", "EUR", "100.00", "20.00", "120.00"],
+        ["A-2", "2026-03-15", "Northwind", "EUR", "50.00", "0.00", "50.00"],
+        ["A-3", "2026-03-16", "Contoso", "EUR", "10.00", "2.00", "12.00"],
+        ["A-4", "2026-03-17", "Contoso", "EUR", "30.00", "6.00", "36.00"],
+        ["A-5", "2026-03-18", "Contoso", "EUR", "30.00", "6.00", "36.00"],
+        ["A-6", "2026-03-19", "Contoso", "EUR", "30.00", "6.00", "37.00"],
+    ]
+    invoices = read([header, *rows])
+    assert [str(i.subtotal.value) for i in invoices] == [row[4] for row in rows]
+    assert [str(i.total.value) for i in invoices] == [row[6] for row in rows]
+    assert ["total_mismatch" in codes(i) for i in invoices] == [False] * 5 + [True]
+
+
+def test_amount_headings_that_do_not_add_up_stay_unknown():
+    header = ["Bill no", "Date", "Supplier", "Currency", "Before levy", "GST", "Credit limit"]
+    rows = [
+        [f"A-{n}", "2026-03-14", "Northwind", "EUR", "100.00", "20.00", "5000"] for n in range(5)
+    ]
+    assert all(i.total.value is None and i.subtotal.value is None for i in read([header, *rows]))
+
+
+def test_total_row_that_counts_the_documents_is_not_an_invoice():
+    rows = [*REGISTER, ["Total (2 documents)", "", "", "", "", "300.00", "60.00", "360.00"]]
+    assert [i.invoice_number.value for i in read(rows)] == ["INV-1", "INV-2"]
+
+
+def test_form_with_unknown_labels_is_read_like_a_page(client, route):
+    form = [
+        ["Northwind Traders", "Tax invoice"],
+        ["Billed to", "Our reference", "40761"],
+        ["Contoso", "Dated", "2026-03-14"],
+        ["To settle", "", "EUR 120.00"],
+    ]
+    route.return_value = answer(
+        invoice_reply(
+            invoice_number=field("40761", "Our reference 40761"),
+            invoice_date=field("2026-03-14", "Dated 2026-03-14"),
+            supplier_name=field("Northwind Traders"),
+            customer_name=field("Contoso", "Contoso Dated"),
+            currency=field("EUR", "EUR 120.00"),
+            total=field("EUR 120.00", "To settle EUR 120.00"),
+        )
+    )
+    [invoice] = read(form, client=client)
+    assert (invoice.invoice_number.value, invoice.customer_name.value) == ("40761", "Contoso")
+    assert invoice.invoice_number.grounded and invoice.customer_name.grounded
