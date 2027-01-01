@@ -307,6 +307,15 @@ def test_scanned_pages_have_no_text_layer(documents):
                 assert has_text == (settings is None)
 
 
+def pdf_text(content: bytes) -> list[str] | None:
+    """The text of every page, or None for the files that are meant to be unreadable."""
+    try:
+        with pypdfium2.PdfDocument(content) as pdf:
+            return [page.get_textpage().get_text_bounded() for page in pdf]
+    except pypdfium2.PdfiumError:
+        return None
+
+
 def same_content(made: bytes, committed: bytes) -> bool:
     """Compression and the rounding of pixels differ a little between processors."""
     if made == committed:
@@ -316,6 +325,8 @@ def same_content(made: bytes, committed: bytes) -> bool:
             return a.namelist() == b.namelist() and all(
                 a.read(n) == b.read(n) for n in a.namelist()
             )
+    if made.startswith(b"%PDF") and committed.startswith(b"%PDF"):
+        return pdf_text(made) == pdf_text(committed)
     if not (made.startswith(b"\x89PNG") and committed.startswith(b"\x89PNG")):
         return False
     with Image.open(io.BytesIO(made)) as a, Image.open(io.BytesIO(committed)) as b:
