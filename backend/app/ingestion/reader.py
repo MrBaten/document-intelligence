@@ -12,11 +12,16 @@ from PIL import Image
 from app.core.config import get_settings
 from app.ingestion import images, pdf, spreadsheets
 from app.ingestion.ocr import read_image
-from app.schemas.pipeline import DocumentError, FileType, PageContent, ReadMethod, SheetTable
+from app.schemas.pipeline import (
+    SPREADSHEETS,
+    DocumentError,
+    FileType,
+    PageContent,
+    ReadMethod,
+    SheetTable,
+)
 
 logger = logging.getLogger(__name__)
-
-SPREADSHEETS = {FileType.XLSX, FileType.XLS, FileType.CSV}
 
 # What a damaged page can raise. Worker time limits are deliberately not in this list.
 _PAGE_ERRORS = (

@@ -18,6 +18,9 @@ class FileType(StrEnum):
     CSV = "csv"
 
 
+SPREADSHEETS = {FileType.XLSX, FileType.XLS, FileType.CSV}
+
+
 class ReadMethod(StrEnum):
     DIGITAL = "digital"
     OCR = "ocr"

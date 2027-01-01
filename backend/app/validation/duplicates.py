@@ -7,7 +7,7 @@ from sqlalchemy.dialects.postgresql import distinct_on
 from sqlalchemy.orm import InstrumentedAttribute, Session, aliased
 
 from app.db.models import Document, DocumentStatus, Invoice
-from app.schemas.pipeline import Issue, Severity
+from app.schemas.pipeline import SPREADSHEETS, Issue, Severity
 
 type Columns = tuple[InstrumentedAttribute[Any], ...]
 
@@ -18,7 +18,10 @@ AMOUNT: Columns = (Invoice.supplier_key, Invoice.invoice_date, Invoice.total)
 def find_duplicates(
     db: Session, document: Document, invoices: Sequence[Invoice]
 ) -> dict[UUID, list[Issue]]:
-    """Issues by invoice. Only earlier invoices count, so that the first copy is not flagged."""
+    """Issues by invoice. Only earlier invoices count, so that the first copy is not flagged.
+
+    A register that lists an invoice is not a second invoice, so spreadsheets are only compared
+    with spreadsheets, and PDFs and images with each other."""
     copy = db.scalar(
         select(Document.filename)
         .where(
@@ -67,7 +70,8 @@ def later_documents(db: Session, document: Document) -> list[UUID]:
 
 
 def _matches(document: Document, columns: Columns, only: Invoice | None) -> Subquery:
-    """Stored invoices that share the columns with the document, or with the given invoice of it.
+    """Stored invoices that share the columns with the document, or with the given invoice of it,
+    in documents of the same kind.
 
     The database looks up the values of the document itself. Sending them made a statement that
     grew with the document, and a long register used up the memory of the server."""
@@ -83,6 +87,8 @@ def _matches(document: Document, columns: Columns, only: Invoice | None) -> Subq
         Document.filename,
         Document.created_at,
     ).join(Document)
+    is_sheet = Document.file_type.in_(SPREADSHEETS)
+    rows = rows.where(is_sheet if document.file_type in SPREADSHEETS else ~is_sheet)
     if columns is AMOUNT:
         rows = rows.where(Invoice.invoice_date.is_not(None), Invoice.total != 0)
     if only:

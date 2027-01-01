@@ -22,14 +22,13 @@ from app.schemas.api import (
     Text,
     UploadResult,
 )
-from app.schemas.pipeline import DocumentError, FileType
+from app.schemas.pipeline import SPREADSHEETS, DocumentError, FileType
 from app.workers.celery_app import enqueue_document
 from app.workers.pipeline import remove_failed_invoices
 
 router = APIRouter(prefix="/documents", tags=["documents"])
 
 ACTIVE = (DocumentStatus.QUEUED, DocumentStatus.PROCESSING)
-SPREADSHEETS = {FileType.XLSX, FileType.XLS, FileType.CSV}
 PageNumber = Annotated[int, Path(ge=1, le=1_000_000)]
 
 

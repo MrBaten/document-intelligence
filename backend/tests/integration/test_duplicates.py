@@ -180,3 +180,42 @@ def test_zero_or_missing_values_do_not_make_a_match(db, size, day, total):
     (first, _), (second, invoices) = documents
     assert find_duplicates(db, second, invoices) == {}
     assert later_documents(db, first) == []
+
+
+@pytest.mark.parametrize("size", [1, 3])
+@pytest.mark.parametrize(
+    ("first_type", "second_type", "flagged"),
+    [
+        ("pdf", "xlsx", False),
+        ("csv", "jpg", False),
+        ("pdf", "pdf", True),
+        ("png", "pdf", True),
+        ("xlsx", "csv", True),
+    ],
+)
+@pytest.mark.parametrize("numbered", [True, False])
+def test_a_register_row_is_not_a_copy_of_the_invoice_it_lists(
+    db, first_type, second_type, flagged, size, numbered
+):
+    rows = [(row[0], row[1] if numbered else None, *row[2:]) for row in register(size)]
+    first = make_document(db, file_type=first_type, created_at=START)
+    add_invoices(db, first, rows)
+    second = make_document(db, file_type=second_type, created_at=START + timedelta(days=1))
+    invoices = add_invoices(db, second, rows)
+    found = find_duplicates(db, second, invoices)
+    assert set(found) == ({invoice.id for invoice in invoices} if flagged else set())
+    assert later_documents(db, first) == ([second.id] if flagged else [])
+
+
+def test_a_register_between_two_copies_does_not_hide_the_first(db):
+    documents = []
+    for day, file_type in enumerate(("pdf", "xlsx", "pdf")):
+        name = f"{day}.{file_type}"
+        document = make_document(
+            db, filename=name, file_type=file_type, created_at=START + timedelta(days=day)
+        )
+        documents.append((document, add_invoices(db, document, register(2))))
+    (first, _), _, (last, invoices) = documents
+    text = "This supplier's invoice number already exists in 0.pdf."
+    assert messages(find_duplicates(db, last, invoices)) == {i.id: [text] for i in invoices}
+    assert later_documents(db, first) == [last.id]
