@@ -7,13 +7,15 @@ real PostgreSQL, Redis and Tesseract:
 [latest runs](https://github.com/MrBaten/document-intelligence/actions). The AI model is replaced by
 fixed answers, so the tests cost nothing.
 
-| Suite | What it covers |
-|---|---|
-| Backend, unit | File checks, PDF text, OCR of skewed, noisy and shadowed pages, spreadsheets, extraction, evidence checks, validation, comparison |
-| Backend, integration | API, login, pipeline, search and corrections on a real database |
-| Evaluation | Scoring rules worked out by hand, labels against documents |
-| Frontend | Amounts, corrections, conflicts, uploads, polling |
-| Whole system | Starts everything with Docker as the README describes, uploads a file and checks the invoices |
+| Suite | Tests | What it covers |
+|---|---|---|
+| Backend, unit | 467 | File checks, PDF text, OCR of skewed, noisy and shadowed pages, spreadsheets, extraction, evidence checks, validation, comparison |
+| Backend, integration | 119 | API, login, pipeline, search, duplicates and corrections on a real database |
+| Evaluation | 67 | Scoring rules worked out by hand, labels against documents |
+| Frontend | 104 | Amounts, corrections, conflicts, uploads, polling |
+| Whole system | 2 | Starts everything as the README describes, with Docker on Linux and without it on macOS, uploads a file and checks the invoices |
+
+All 757 tests and both system checks pass. The backend tests run 95% of the backend code.
 
 Failure cases include corrupted, encrypted, empty and mislabelled files, zip bombs, a damaged page
 inside a good PDF, AI timeouts and invalid answers, lost and repeated queue messages, late messages

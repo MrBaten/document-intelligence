@@ -66,7 +66,8 @@ that remain, and about forms.
 ### Validation
 
 Missing fields, impossible or ambiguous dates, unknown currencies, line totals, sums, grand total,
-and duplicates. An invoice needs review if it has an error or a value that is not confirmed. A
+and duplicates. A register that lists an invoice is not a second invoice, so spreadsheets are only
+checked against spreadsheets, and PDFs and images against each other. An invoice needs review if it has an error or a value that is not confirmed. A
 reviewer can correct a value, confirm it, or accept an issue, for example a total that really is
 printed wrong. The first extraction is kept unchanged, and every correction is recorded.
 
