@@ -9,6 +9,8 @@ that cannot be confirmed against the document goes to a person for review.
 
 ## Run it
 
+### With Docker
+
 You need Docker with Compose, about 8 GB of memory for it, and an
 [OpenRouter](https://openrouter.ai/keys) API key.
 
@@ -22,6 +24,20 @@ Fill in the empty values in `.env`. `openssl rand -hex 32` gives a good `SECRET_
 ```bash
 docker compose up --build
 ```
+
+### On a Mac without Docker
+
+You need [Homebrew](https://brew.sh) and the same API key. The script installs PostgreSQL, Redis,
+Tesseract, uv and Node, creates `.env` with new passwords, and starts everything:
+
+```bash
+./run-local.sh
+```
+
+Put the API key into `.env` and start the script again. It uses the same ports as Docker, so only one
+of the two can run at a time.
+
+### Use it
 
 - Web interface: http://localhost:3000. Sign in with `ADMIN_EMAIL` and `ADMIN_PASSWORD`.
 - API documentation: http://localhost:8080/docs
@@ -112,6 +128,8 @@ cd backend && uv run python ../evaluation/run_eval.py --split test --run-name my
 - Values on pages that OCR can hardly read always go to review, even if the model read them well.
 - Photos taken at more than about 15 degrees of tilt are not straightened. OCR can lose numbers on
   photos taken from the side; those values then go to review.
+- An invoice that arrives both as a PDF and in a spreadsheet is not reported as a duplicate.
+  Comparing the two documents finds it.
 - Excel formulas without a saved result are read as empty cells.
 - If the AI service fails in the middle of a very long invoice, that invoice starts again from
   its beginning. Finished invoices are kept.
