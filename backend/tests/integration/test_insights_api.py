@@ -204,7 +204,7 @@ def test_largest_invoice_in_each_currency(db, ask):
     body = ask("The biggest invoice?", operation="list", limit=1).json()
     assert body["rows"] == []
     assert [invoice["total"] for invoice in body["invoices"]] == ["200.2", "9000"]
-    assert body["understood"][-1] == "the first 1 in each currency"
+    assert body["understood"][-1] == "one in each currency"
 
 
 def test_groups_that_are_cut_off_are_mentioned_unless_a_number_was_asked_for(db, ask, monkeypatch):
@@ -215,9 +215,7 @@ def test_groups_that_are_cut_off_are_mentioned_unless_a_number_was_asked_for(db,
     everything = ask("By supplier", group_by="supplier").json()
     assert everything["understood"][-1] == "only the first 1 shown"
     assert (
-        ask("Best", group_by="supplier", limit=1)
-        .json()["understood"][-1]
-        .startswith("the first 1 in")
+        ask("Best", group_by="supplier", limit=1).json()["understood"][-1] == "one in each currency"
     )
 
 

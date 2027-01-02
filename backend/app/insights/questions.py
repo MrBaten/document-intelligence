@@ -337,7 +337,11 @@ def describe(lookup: Lookup) -> list[str]:
     by_amount = reply.operation in ("sum", "average") or reply.order in ("highest", "lowest")
     if reply.limit > 0 and reply.operation != "count" and by_amount and not filters.currency:
         if reply.operation == "list" or reply.group_by != "none":
-            parts.append(f"the first {lookup.limit} in each currency")
+            parts.append(
+                f"first {lookup.limit} in each currency"
+                if lookup.limit > 1
+                else "one in each currency"
+            )
     return parts
 
 
