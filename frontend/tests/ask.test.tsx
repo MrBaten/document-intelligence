@@ -2,30 +2,39 @@ import { screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { vi } from "vitest";
 import { AskView } from "@/components/ask/ask-view";
-import type { Answer } from "@/lib/types";
+import type { Answer, AnswerPart } from "@/lib/types";
 import { makeInvoice, renderPage, stubApi } from "./helpers";
 
 vi.mock("next/navigation", () => ({ useRouter: () => ({ replace: vi.fn() }) }));
 
-function makeAnswer(changes: Partial<Answer> = {}): Answer {
+type Changes = Partial<Omit<Answer, "parts">> & Partial<AnswerPart>;
+
+function makePart(changes: Partial<AnswerPart> = {}): AnswerPart {
   return {
-    answered: true,
-    kind: "amount",
-    understood: ["Sum of total"],
-    rows: [{ label: null, currency: "GBP", value: "1440.5", invoices: 1 }],
+    currency: "GBP",
+    rows: [{ label: null, value: "1440.5", invoices: 1 }],
     invoices: [makeInvoice({ needs_review: false })],
     total_invoices: 1,
     needs_review: 0,
     copies: 0,
-    without_amount: 0,
     ...changes,
   };
 }
 
+/** An answer in one currency; none when there are neither figures nor invoices. */
+function makeAnswer(changes: Changes = {}): Answer {
+  const { answered = true, kind = "amount", understood = ["Sum of total"], ...rest } = changes;
+  const { without_amount = 0, ...part } = rest;
+  const made = makePart(part);
+  const parts = made.rows.length + made.invoices.length > 0 ? [made] : [];
+  return { answered, kind, understood, parts, without_amount };
+}
+
 const input = () => screen.getByLabelText("Question about your invoices");
 
-async function askFor(changes: Partial<Answer>) {
-  stubApi(() => ({ body: makeAnswer(changes) }));
+async function askFor(changes: Changes | Answer) {
+  const body = "parts" in changes ? changes : makeAnswer(changes);
+  stubApi(() => ({ body }));
   renderPage(<AskView />);
   await userEvent.type(input(), "What did we spend?{Enter}");
   return screen.findByRole("region", { name: "Answer" });
@@ -53,32 +62,66 @@ it("fills in and submits an example question", async () => {
   ]);
 });
 
-it("shows one figure for each currency and never adds them", async () => {
+it("shows one currency at a time and lets the reader change it", async () => {
   const region = await askFor({
-    understood: ["Sum of total", "currency GBP"],
-    rows: [
-      {
-        label: null,
-        currency: "GBP",
-        value: "12345678901234.5678",
-        invoices: 2,
-      },
-      { label: null, currency: "JPY", value: "900", invoices: 1 },
+    answered: true,
+    kind: "amount",
+    understood: ["Sum of total"],
+    parts: [
+      makePart({ rows: [{ label: null, value: "12345678901234.5678", invoices: 2 }] }),
+      makePart({
+        currency: "JPY",
+        rows: [{ label: null, value: "900", invoices: 1 }],
+        invoices: [makeInvoice({ id: "yen", invoice_number: "J-1", currency: "JPY" })],
+      }),
     ],
+    without_amount: 0,
   });
+  expect(region).toHaveTextContent("What did we spend?Looked up: Sum of total");
   expect(within(region).getByText("GBP 12,345,678,901,234.5678")).toBeInTheDocument();
-  expect(within(region).getByText("JPY 900")).toBeInTheDocument();
   expect(within(region).getByText("from 2 invoices")).toBeInTheDocument();
-  expect(within(region).getByText("from 1 invoice")).toBeInTheDocument();
-  expect(region).toHaveTextContent("What did we spend?Looked up: Sum of total, currency GBP");
-  expect(within(region).queryByRole("table")).not.toBeInTheDocument();
+  expect(region).not.toHaveTextContent("900");
+  expect(screen.queryByRole("link", { name: "J-1" })).not.toBeInTheDocument();
+  await userEvent.selectOptions(within(region).getByLabelText("Currency"), "JPY");
+  expect(within(region).getByText("JPY 900")).toBeInTheDocument();
+  expect(region).not.toHaveTextContent("GBP 12");
+  expect(screen.getByRole("link", { name: "J-1" })).toBeInTheDocument();
+});
+
+it("offers no choice when there is only one currency", async () => {
+  const region = await askFor({});
+  expect(within(region).queryByLabelText("Currency")).not.toBeInTheDocument();
+});
+
+it("lists only the invoices of the chosen currency", async () => {
+  const five = (currency: string) =>
+    [1, 2, 3, 4, 5].map((n) =>
+      makeInvoice({ id: `${currency}${n}`, invoice_number: `${currency}-${n}`, currency }),
+    );
+  await askFor({
+    answered: true,
+    kind: "list",
+    understood: ["Invoices", "only the first 5"],
+    parts: ["EUR", "GBP"].map((currency) =>
+      makePart({ currency, rows: [], invoices: five(currency), total_invoices: 9 }),
+    ),
+    without_amount: 0,
+  });
+  const names = screen.getAllByRole("link").map((link) => link.textContent);
+  expect(names).toEqual(["EUR-1", "EUR-2", "EUR-3", "EUR-4", "EUR-5"]);
+  expect(screen.getByText("Showing 5 of 9")).toBeInTheDocument();
+});
+
+it.each(["count", "list"] as const)("does not warn that a %s may change after review", async (kind) => {
+  const region = await askFor({ kind, currency: null, needs_review: 2 });
+  expect(region).not.toHaveTextContent("may change");
 });
 
 it("shows several groups as a table in the order received", async () => {
   const region = await askFor({
     rows: [
-      { label: "2026-03", currency: "GBP", value: "20", invoices: 2 },
-      { label: "2026-01", currency: "GBP", value: "10", invoices: 1 },
+      { label: "2026-03", value: "20", invoices: 2 },
+      { label: "2026-01", value: "10", invoices: 1 },
     ],
     total_invoices: 3,
   });
@@ -90,7 +133,7 @@ it("shows several groups as a table in the order received", async () => {
 it("shows a count as a whole number", async () => {
   const region = await askFor({
     kind: "count",
-    rows: [{ label: null, currency: null, value: "7", invoices: 7 }],
+    rows: [{ label: null, value: "7", invoices: 7 }],
   });
   expect(within(region).getByText("7")).toBeInTheDocument();
 });
@@ -139,16 +182,16 @@ it.each([
   [
     1,
     [
-      "1 of these invoices still needs review, so the figure may change.",
-      "1 copy counted once.",
+      "1 invoice behind this figure still needs review, so it may change.",
+      "1 copy of these invoices is not counted again.",
       "1 invoice left out because the amount or currency is missing.",
     ],
   ],
   [
     2,
     [
-      "2 of these invoices still need review, so the figure may change.",
-      "2 copies counted once.",
+      "2 invoices behind this figure still need review, so it may change.",
+      "2 copies of these invoices are not counted again.",
       "2 invoices left out because the amount or currency is missing.",
     ],
   ],
@@ -185,31 +228,20 @@ it("shows each count once in a table of counts", async () => {
   const region = await askFor({
     kind: "count",
     rows: [
-      { label: "Acme", currency: null, value: "4", invoices: 4 },
-      { label: "Birch", currency: null, value: "2", invoices: 2 },
+      { label: "Acme", value: "4", invoices: 4 },
+      { label: "Birch", value: "2", invoices: 2 },
     ],
   });
   const rows = within(region).getAllByRole("row");
-  expect(rows.map((row) => row.textContent)).toEqual(["GroupCount", "Acme4", "Birch2"]);
+  expect(rows.map((row) => row.textContent)).toEqual(["GroupInvoices", "Acme4", "Birch2"]);
 });
 
 it("does not repeat a single count as the number of invoices behind it", async () => {
   const region = await askFor({
     kind: "count",
-    rows: [{ label: null, currency: null, value: "7", invoices: 7 }],
+    rows: [{ label: null, value: "7", invoices: 7 }],
   });
   expect(region).not.toHaveTextContent("from 7 invoices");
-});
-
-it("shows amounts by currency in a browser without Map.groupBy", async () => {
-  const groupBy = Map.groupBy;
-  Reflect.deleteProperty(Map, "groupBy");
-  try {
-    const region = await askFor({});
-    expect(within(region).getByText("GBP 1,440.50")).toBeInTheDocument();
-  } finally {
-    Map.groupBy = groupBy;
-  }
 });
 
 it("does not send a question that is too short once spaces are removed", async () => {

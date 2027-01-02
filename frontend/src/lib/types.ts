@@ -196,16 +196,27 @@ export interface Dashboard {
   ai_cost_usd: string;
   /** The currency with the most invoices first. */
   currencies: CurrencyTotals[];
-  issues: { code: string; invoices: number }[];
+  issues: { code: string; severity: Issue["severity"]; invoices: number }[];
 }
 
 export interface AnswerRow {
   /** Null when the answer is one figure for all invoices. */
   label: string | null;
-  /** Null for counts. */
-  currency: string | null;
   value: string;
   invoices: number;
+}
+
+/** The answer in one currency. Amounts in different currencies cannot be compared. */
+export interface AnswerPart {
+  /** Null when the answer does not depend on the currency. */
+  currency: string | null;
+  /** In the order asked for. Empty for a list. */
+  rows: AnswerRow[];
+  /** Invoices behind the answer, at most 50 of them. */
+  invoices: InvoiceSummary[];
+  total_invoices: number;
+  needs_review: number;
+  copies: number;
 }
 
 export interface Answer {
@@ -214,13 +225,8 @@ export interface Answer {
   kind: "list" | "count" | "amount";
   /** What was looked up, in words. */
   understood: string[];
-  /** Ordered by currency, then in the order asked for. Empty for a list. */
-  rows: AnswerRow[];
-  /** Invoices behind the answer, at most 50 of them. */
-  invoices: InvoiceSummary[];
-  total_invoices: number;
-  needs_review: number;
-  copies: number;
+  /** The currency with the most invoices first. */
+  parts: AnswerPart[];
   /** Invoices that match but lack the amount or the currency. */
   without_amount: number;
 }

@@ -56,6 +56,7 @@ forces review. Its key changes with its numbers, so a new problem is never hidde
 In `/dashboard` and `/questions` an invoice that is stored several times counts once: same supplier,
 number and year. Amounts of different currencies are never added. `answered` is false if a question
 cannot be answered from the invoice fields; `understood` says in words what was looked up.
+`parts` holds one answer for each currency, the one with the most invoices first.
 
 Comparisons keep the values the invoices had when they were compared.
 

@@ -21,7 +21,7 @@ from app.extraction.prompts import load_prompt
 from app.extraction.replies import Reply
 from app.insights.totals import unique_invoices
 from app.schemas.api import InvoiceSummary
-from app.schemas.insights import Answer, AnswerRow
+from app.schemas.insights import Answer, AnswerPart, AnswerRow
 from app.schemas.pipeline import LlmUsage
 from app.search.filters import InvoiceFilters
 from app.validation.currencies import CURRENCY_CODES
@@ -151,38 +151,57 @@ def find_answer(db: Session, lookup: Lookup) -> Answer:
     )
     usable = and_(measure.is_not(None), unique.c.currency.is_not(None)) if by_amount else None
 
-    answer = Answer(
-        answered=True,
-        kind={"list": "list", "count": "count"}.get(reply.operation, "amount"),
-        understood=describe(lookup),
-        copies=db.scalar(select(func.coalesce(func.sum(unique.c.copies), 0))),
+    currency = literal("") if usable is None else unique.c.currency
+    matching = select(currency.label("currency")).where(*_given(usable)).subquery()
+    sizes = dict(
+        db.execute(select(matching.c.currency, func.count()).group_by(matching.c.currency)).all()
     )
     if reply.operation == "list":
-        chosen = _listed(unique, lookup, usable)
-        answer.total_invoices = db.scalar(
-            select(func.count()).select_from(unique).where(*_given(usable))
-        )
+        rows, chosen, cut = {}, _listed(unique, lookup, usable), False
+        totals = sizes
     else:
-        answer.rows, chosen, cut = _figures(db, unique, lookup, usable)
-        if cut and reply.limit != lookup.limit:
-            answer.understood.append(f"only the first {lookup.limit} shown")
-        answer.total_invoices = sum(row.invoices for row in answer.rows)
-    answer.without_amount = (
-        db.scalar(select(func.count()).select_from(unique).where(~usable)) if by_amount else 0
-    )
-    answer.invoices = [
-        InvoiceSummary.model_validate(invoice)
-        for invoice in db.scalars(
-            select(Invoice)
-            .join(chosen, chosen.c.id == Invoice.id)
-            .order_by(chosen.c.currency, chosen.c.place)
-            .limit(MAX_INVOICES)
+        rows, chosen, cut = _figures(db, unique, lookup, usable)
+        totals = {name: sum(row.invoices for row in found) for name, found in rows.items()}
+    behind = {
+        row.currency: row
+        for row in db.execute(
+            select(
+                chosen.c.currency,
+                func.count().filter(chosen.c.needs_review).label("needs_review"),
+                func.sum(chosen.c.copies).label("copies"),
+            ).group_by(chosen.c.currency)
         )
-    ]
-    answer.needs_review = db.scalar(
-        select(func.count()).select_from(chosen).where(chosen.c.needs_review)
+    }
+    invoices: dict[str, list[InvoiceSummary]] = {name: [] for name in totals}
+    for name, invoice in db.execute(
+        select(chosen.c.currency, Invoice)
+        .join(chosen, chosen.c.id == Invoice.id)
+        .where(chosen.c.place <= MAX_INVOICES)
+        .order_by(chosen.c.currency, chosen.c.place)
+    ):
+        invoices[name].append(InvoiceSummary.model_validate(invoice))
+
+    understood = describe(lookup)
+    if cut and reply.limit != lookup.limit:
+        understood.append(f"only the first {lookup.limit} shown")
+    missing = select(func.count()).select_from(unique).where(~usable) if by_amount else None
+    return Answer(
+        answered=True,
+        kind={"list": "list", "count": "count"}.get(reply.operation, "amount"),
+        understood=understood,
+        parts=[
+            AnswerPart(
+                currency=name or None,
+                rows=rows.get(name, []),
+                invoices=invoices[name],
+                total_invoices=total,
+                needs_review=behind[name].needs_review,
+                copies=behind[name].copies,
+            )
+            for name, total in sorted(totals.items(), key=lambda item: (-sizes[item[0]], item[0]))
+        ],
+        without_amount=db.scalar(missing) if missing is not None else 0,
     )
-    return answer
 
 
 def _given(condition: ColumnElement[bool] | None) -> Sequence[ColumnElement[bool]]:
@@ -206,6 +225,7 @@ def _listed(unique: Subquery, lookup: Lookup, usable: ColumnElement[bool] | None
         select(
             unique.c.id,
             unique.c.needs_review,
+            unique.c.copies,
             (literal("") if usable is None else unique.c.currency).label("currency"),
             place.label("place"),
         )
@@ -217,8 +237,8 @@ def _listed(unique: Subquery, lookup: Lookup, usable: ColumnElement[bool] | None
 
 def _figures(
     db: Session, unique: Subquery, lookup: Lookup, usable: ColumnElement[bool] | None
-) -> tuple[list[AnswerRow], Subquery, bool]:
-    """One figure for each group and currency, the invoices behind the figures shown, and whether
+) -> tuple[dict[str, list[AnswerRow]], Subquery, bool]:
+    """The figures for each currency, the invoices behind the figures shown, and whether
     there are more groups."""
     reply = lookup.reply
     key, name = {
@@ -234,6 +254,7 @@ def _figures(
             unique.c.id,
             unique.c.invoice_date,
             unique.c.needs_review,
+            unique.c.copies,
             unique.c[reply.measure].label("amount"),
             func.coalesce(key, "").label("key"),
             name.label("name"),
@@ -271,23 +292,20 @@ def _figures(
 
     cut = bool(db.scalar(select(func.max(ranked.c.place)).where(ranked.c.place > lookup.limit)))
     missing = "No date" if reply.group_by in ("month", "year") else f"No {reply.group_by}"
-    found = [
-        AnswerRow(
-            label=None if reply.group_by == "none" else row.name or missing,
-            currency=row.currency or None,
-            value=row.value,
-            invoices=row.invoices,
-        )
-        for row in shown
-    ]
+    found: dict[str, list[AnswerRow]] = {}
+    for row in shown:
+        label = None if reply.group_by == "none" else row.name or missing
+        figure = AnswerRow(label=label, value=row.value, invoices=row.invoices)
+        found.setdefault(row.currency, []).append(figure)
     first = marked.c.invoice_date if usable is None else marked.c.amount
     chosen = (
         select(
             marked.c.id,
             marked.c.needs_review,
+            marked.c.copies,
             marked.c.currency,
             func.row_number()
-            .over(order_by=(first.desc().nulls_last(), marked.c.id))
+            .over(partition_by=marked.c.currency, order_by=(first.desc().nulls_last(), marked.c.id))
             .label("place"),
         )
         .where(tuple_(marked.c.key, marked.c.currency).in_([(r.key, r.currency) for r in shown]))
@@ -334,14 +352,8 @@ def describe(lookup: Lookup) -> list[str]:
             "highest", "lowest",
         ) else ""  # fmt: skip
         parts.append(f"{reply.order}{sorted_by} first")
-    by_amount = reply.operation in ("sum", "average") or reply.order in ("highest", "lowest")
-    if reply.limit > 0 and reply.operation != "count" and by_amount and not filters.currency:
-        if reply.operation == "list" or reply.group_by != "none":
-            parts.append(
-                f"first {lookup.limit} in each currency"
-                if lookup.limit > 1
-                else "one in each currency"
-            )
+    if reply.limit > 0 and (reply.operation == "list" or reply.group_by != "none"):
+        parts.append("only the first one" if reply.limit == 1 else f"only the first {lookup.limit}")
     return parts
 
 

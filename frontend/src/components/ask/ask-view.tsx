@@ -8,7 +8,7 @@ import { Button, Empty, Loading, Notice, PageHeading } from "@/components/ui";
 import { formatAmount, formatQuantity } from "@/lib/amount";
 import { sendJson } from "@/lib/api";
 import { formatDate } from "@/lib/dates";
-import type { Answer, AnswerRow } from "@/lib/types";
+import type { Answer, AnswerPart } from "@/lib/types";
 
 const EXAMPLES = [
   "Which supplier cost us the most?",
@@ -86,13 +86,9 @@ export function AskView() {
 }
 
 function Result({ question, answer }: { question: string; answer: Answer }) {
-  const { answered, kind, understood, rows, invoices, total_invoices } = answer;
-  const nothing = rows.length === 0 && invoices.length === 0;
-  const perCurrency = new Map<string | null, AnswerRow[]>();
-  for (const row of rows) {
-    perCurrency.set(row.currency, [...(perCurrency.get(row.currency) ?? []), row]);
-  }
-  const single = [...perCurrency.values()].every((group) => group.length === 1);
+  const { answered, kind, understood, parts, without_amount } = answer;
+  const [chosen, setChosen] = useState<string | null>(null);
+  const part = parts.find(({ currency }) => currency === chosen) ?? parts[0];
 
   return (
     <div className="space-y-3">
@@ -118,94 +114,133 @@ function Result({ question, answer }: { question: string; answer: Answer }) {
               .
             </p>
           </div>
-        ) : nothing ? (
+        ) : !part ? (
           // Invoices can match and still give no figure, when all of them lack the amount.
           <Empty>
-            {answer.without_amount === 0
+            {without_amount === 0
               ? "No invoices match."
               : kind === "list"
                 ? "No invoice can be listed."
                 : "No figure can be given."}
           </Empty>
-        ) : kind === "list" ? null : single ? (
-          <div className="flex flex-wrap gap-x-10 gap-y-3 px-3 py-3">
-            {rows.map((row) => (
-              <div key={row.currency} className="min-w-0 wrap-anywhere">
-                {row.label !== null && <p className="font-medium">{groupName(row.label)}</p>}
-                <p className="text-3xl font-semibold tabular-nums">{figure(kind, row)}</p>
-                {kind !== "count" && (
-                  <p className="text-muted">from {plural(row.invoices, "invoice")}</p>
-                )}
-              </div>
-            ))}
-          </div>
         ) : (
-          [...perCurrency].map(([currency, group]) => (
-            <table key={currency} className="data-table">
-              {currency && (
-                <caption className="px-3 pt-2 text-left font-semibold">{currency}</caption>
-              )}
-              <thead>
-                <tr>
-                  <th scope="col">Group</th>
-                  {kind !== "count" && (
-                    <th scope="col" className="number">
-                      Invoices
-                    </th>
-                  )}
-                  <th scope="col" className="number">
-                    {kind === "count" ? "Count" : "Amount"}
-                  </th>
-                </tr>
-              </thead>
-              <tbody>
-                {group.map((row, index) => (
-                  <tr key={index}>
-                    <td className="wrap-anywhere">{groupName(row.label ?? "All")}</td>
-                    {kind !== "count" && <td className="number">{row.invoices}</td>}
-                    <td className="number">
-                      {kind === "count"
-                        ? formatQuantity(row.value)
-                        : formatAmount(row.value, row.currency)}
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          ))
+          <>
+            {parts.length > 1 && (
+              <div className="flex flex-wrap items-center gap-x-3 gap-y-1 border-b border-line px-3 py-2">
+                <label className="flex items-center gap-2">
+                  <span className="text-muted">Currency</span>
+                  <select
+                    className="control"
+                    value={part.currency ?? ""}
+                    onChange={(event) => setChosen(event.target.value)}
+                  >
+                    {parts.map(({ currency }) => (
+                      <option key={currency}>{currency}</option>
+                    ))}
+                  </select>
+                </label>
+                <span className="text-muted">
+                  Different currencies cannot be compared, so one is shown at a time.
+                </span>
+              </div>
+            )}
+            {kind !== "list" && <Figures kind={kind} part={part} />}
+          </>
         )}
-        {answered && <Caveats answer={answer} />}
+        {answered && <Caveats kind={kind} part={part} withoutAmount={without_amount} />}
       </section>
 
-      {answered && invoices.length > 0 && (
+      {part && part.invoices.length > 0 && (
         <section aria-label="Invoices" className="border border-line bg-surface">
           <div className="flex flex-wrap items-center justify-between gap-2 border-b border-line px-3 py-2">
             <h2 className="font-semibold">
               {kind === "list" ? "Invoices" : "Invoices behind this answer"}
             </h2>
-            {total_invoices > invoices.length && (
+            {part.total_invoices > part.invoices.length && (
               <span className="text-muted">
-                Showing {invoices.length} of {total_invoices}
+                Showing {part.invoices.length} of {part.total_invoices}
               </span>
             )}
           </div>
-          <InvoiceTable invoices={invoices} />
+          <InvoiceTable invoices={part.invoices} />
         </section>
       )}
     </div>
   );
 }
 
-function Caveats({ answer }: { answer: Answer }) {
-  const { kind, needs_review, copies, without_amount } = answer;
+function Figures({ kind, part }: { kind: Answer["kind"]; part: AnswerPart }) {
+  const { currency, rows } = part;
+  const [only] = rows;
+  if (rows.length === 1 && only) {
+    return (
+      <div className="px-3 py-3 wrap-anywhere">
+        {only.label !== null && <p className="font-medium">{groupName(only.label)}</p>}
+        <p className="text-3xl font-semibold tabular-nums">
+          {kind === "count"
+            ? formatQuantity(only.value)
+            : `${currency ?? ""} ${formatAmount(only.value, currency)}`.trim()}
+        </p>
+        {kind !== "count" && (
+          <p className="text-muted">from {plural(only.invoices, "invoice")}</p>
+        )}
+      </div>
+    );
+  }
+  return (
+    <table className="data-table">
+      <thead>
+        <tr>
+          <th scope="col">Group</th>
+          {kind !== "count" && (
+            <th scope="col" className="number">
+              Invoices
+            </th>
+          )}
+          <th scope="col" className="number">
+            {kind === "count" ? "Invoices" : `Amount (${currency})`}
+          </th>
+        </tr>
+      </thead>
+      <tbody>
+        {rows.map((row, index) => (
+          <tr key={index}>
+            <td className="wrap-anywhere">{groupName(row.label ?? "All")}</td>
+            {kind !== "count" && <td className="number">{row.invoices}</td>}
+            <td className="number">
+              {kind === "count" ? formatQuantity(row.value) : formatAmount(row.value, currency)}
+            </td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  );
+}
+
+function Caveats({
+  kind,
+  part,
+  withoutAmount,
+}: {
+  kind: Answer["kind"];
+  part: AnswerPart | undefined;
+  withoutAmount: number;
+}) {
+  const waiting = part?.needs_review ?? 0;
+  const copies = part?.copies ?? 0;
   const notes = [
-    needs_review > 0 &&
-      `${needs_review} of these invoices still ${
-        needs_review === 1 ? "needs" : "need"
-      } review, so the ${kind === "list" ? "list" : "figure"} may change.`,
-    copies > 0 && `${plural(copies, "copy", "copies")} counted once.`,
-    without_amount > 0 &&
-      `${plural(without_amount, "invoice")} left out because the amount or currency is missing.`,
+    // In a list every invoice carries its own mark, and a count does not change with a correction.
+    kind === "amount" &&
+      waiting > 0 &&
+      `${plural(waiting, "invoice")} behind this figure still ${
+        waiting === 1 ? "needs" : "need"
+      } review, so it may change.`,
+    copies > 0 &&
+      `${plural(copies, "copy", "copies")} of these invoices ${
+        copies === 1 ? "is" : "are"
+      } not counted again.`,
+    withoutAmount > 0 &&
+      `${plural(withoutAmount, "invoice")} left out because the amount or currency is missing.`,
   ].filter((note) => note !== false);
 
   if (notes.length === 0) return null;
@@ -222,11 +257,6 @@ function Caveats({ answer }: { answer: Answer }) {
 
 function plural(count: number, one: string, many = `${one}s`): string {
   return `${count} ${count === 1 ? one : many}`;
-}
-
-function figure(kind: Answer["kind"], { value, currency }: AnswerRow): string {
-  if (kind === "count") return formatQuantity(value);
-  return `${currency ?? ""} ${formatAmount(value, currency)}`.trim();
 }
 
 /** Months arrive as YYYY-MM. */
