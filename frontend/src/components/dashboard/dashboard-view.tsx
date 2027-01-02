@@ -3,11 +3,11 @@
 import { useQuery } from "@tanstack/react-query";
 import Link from "next/link";
 import type { ReactNode } from "react";
-import { Empty, LoadError, Loading, PageHeading, Panel } from "@/components/ui";
+import { Empty, LoadError, Loading, PageHeading, Panel, Tag } from "@/components/ui";
 import { formatAmount } from "@/lib/amount";
 import { queryString } from "@/lib/api";
 import { formatDate } from "@/lib/dates";
-import { sentenceCase } from "@/lib/format";
+import { issueLabel } from "@/lib/format";
 import { dashboard } from "@/lib/queries";
 import type { CurrencyTotals, Dashboard, TotalRow } from "@/lib/types";
 import { useUrlState } from "@/lib/use-url-state";
@@ -172,7 +172,7 @@ function Figures({
                   {row.label}
                 </Link>
               )}
-              note="A supplier link searches by name, so its list can differ from this row."
+              note={data.copies > 0 ? "The list behind a supplier also shows the copies." : ""}
             />
             <Breakdown
               title="Spending by month"
@@ -191,7 +191,7 @@ function Figures({
         </Panel>
       )}
 
-      <Panel title="Open problems">
+      <Panel title="Problems found in invoices">
         {data.issues.length === 0 ? (
           <Empty>No open problems.</Empty>
         ) : (
@@ -199,6 +199,7 @@ function Figures({
             <thead>
               <tr>
                 <th scope="col">Problem</th>
+                <th scope="col">Kind</th>
                 <th scope="col" className="number">
                   Invoices
                 </th>
@@ -206,8 +207,13 @@ function Figures({
             </thead>
             <tbody>
               {data.issues.map((issue) => (
-                <tr key={issue.code}>
-                  <td className="wrap-anywhere">{sentenceCase(issue.code)}</td>
+                <tr key={`${issue.code} ${issue.severity}`}>
+                  <td className="w-full wrap-anywhere">{issueLabel(issue.code)}</td>
+                  <td>
+                    <Tag tone={issue.severity === "error" ? "bad" : "warn"}>
+                      {issue.severity === "error" ? "Error" : "Warning"}
+                    </Tag>
+                  </td>
                   <td className="number">{issue.invoices}</td>
                 </tr>
               ))}
@@ -305,11 +311,13 @@ function Breakdown({
               ))}
             </tbody>
           </table>
-          <p className="border-t border-line px-3 py-2 text-muted">
-            {covered < totals.invoices &&
-              `Shows ${covered} of ${invoiceCount(totals.invoices)}. `}
-            {note}
-          </p>
+          {(covered < totals.invoices || note) && (
+            <p className="border-t border-line px-3 py-2 text-muted">
+              {covered < totals.invoices &&
+                `Shows ${covered} of ${invoiceCount(totals.invoices)}. `}
+              {note}
+            </p>
+          )}
         </>
       )}
     </Panel>

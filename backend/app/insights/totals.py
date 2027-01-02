@@ -10,7 +10,7 @@ from app.schemas.insights import CurrencyTotals, Dashboard, IssueCount, TotalRow
 
 TOP_SUPPLIERS = 8
 MONTHS = 12
-TOP_ISSUES = 6
+TOP_ISSUES = 10
 
 
 def unique_invoices(
@@ -103,11 +103,13 @@ def build_dashboard(db: Session) -> Dashboard:
         row = TotalRow(label=name, total=total, invoices=invoices)
         currencies[currency].months.insert(0, row)
 
+    affected = func.count(ValidationIssue.invoice_id.distinct())
     issues = (
-        select(ValidationIssue.code, func.count(ValidationIssue.invoice_id.distinct()).label("n"))
+        select(ValidationIssue.code, ValidationIssue.severity, affected)
         .where(ValidationIssue.accepted.is_(False))
-        .group_by(ValidationIssue.code)
-        .order_by(func.count(ValidationIssue.invoice_id.distinct()).desc(), ValidationIssue.code)
+        .group_by(ValidationIssue.code, ValidationIssue.severity)
+        # "error" comes before "warning".
+        .order_by(ValidationIssue.severity, affected.desc(), ValidationIssue.code)
         .limit(TOP_ISSUES)
     )
     return Dashboard(
@@ -118,7 +120,10 @@ def build_dashboard(db: Session) -> Dashboard:
         without_amount=distinct - counted,
         ai_cost_usd=db.scalar(select(func.coalesce(func.sum(Document.llm_cost_usd), 0))),
         currencies=list(currencies.values()),
-        issues=[IssueCount(code=code, invoices=count) for code, count in db.execute(issues)],
+        issues=[
+            IssueCount(code=code, severity=severity, invoices=count)
+            for code, severity, count in db.execute(issues)
+        ],
     )
 
 

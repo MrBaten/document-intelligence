@@ -23,6 +23,7 @@ class CurrencyTotals(BaseModel):
 
 class IssueCount(BaseModel):
     code: str
+    severity: Literal["error", "warning"]
     invoices: int
 
 
@@ -48,10 +49,23 @@ class QuestionRequest(BaseModel):
 class AnswerRow(BaseModel):
     # Null when the answer is one figure for all invoices.
     label: str | None
-    # Null when invoices are counted, because a count does not depend on the currency.
-    currency: str | None
     value: Amount
     invoices: int
+
+
+class AnswerPart(BaseModel):
+    """The answer in one currency. Amounts in different currencies cannot be compared."""
+
+    # Null when the answer does not depend on the currency: a count, or a list by date.
+    currency: str | None
+    # Figures in the order asked for. Empty for a list.
+    rows: list[AnswerRow]
+    # Invoices behind the answer, at most `MAX_INVOICES` of them.
+    invoices: list[InvoiceSummary]
+    total_invoices: int
+    # Among the invoices behind the answer, including those that are not sent.
+    needs_review: int
+    copies: int
 
 
 class Answer(BaseModel):
@@ -59,11 +73,7 @@ class Answer(BaseModel):
     kind: Literal["list", "count", "amount"] = "list"
     # What was looked up, in words, so that the user can see whether the question was understood.
     understood: list[str] = []
-    rows: list[AnswerRow] = []
-    # Invoices behind the answer, at most `MAX_INVOICES` of them.
-    invoices: list[InvoiceSummary] = []
-    total_invoices: int = 0
-    needs_review: int = 0
-    copies: int = 0
+    # The currency with the most invoices first.
+    parts: list[AnswerPart] = []
     # Invoices that match but lack the amount or the currency.
     without_amount: int = 0

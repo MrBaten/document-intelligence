@@ -40,6 +40,25 @@ const STAGE_LABELS: Record<string, string> = {
   index: "Index for search",
 };
 
+const ISSUE_LABELS: Record<string, string> = {
+  currency_ambiguous: "Currency is not clear",
+  date_ambiguous: "Date can be read in two ways",
+  duplicate_file: "Same file uploaded before",
+  duplicate_invoice: "Invoice number already exists",
+  extraction_failed: "AI could not read the invoice",
+  line_amount_mismatch: "Line amount does not match quantity and price",
+  line_sum_mismatch: "Lines do not add up",
+  low_confidence: "Value is hard to read",
+  missing_field: "A field is missing",
+  missing_line_amount: "A line has no amount",
+  missing_line_items: "No line items found",
+  several_invoices: "Several invoices on one page",
+  tax_included: "Tax is already in the prices",
+  total_mismatch: "Total does not add up",
+  ungrounded_line_items: "Line items not found in the text",
+  ungrounded_value: "Value not found in the text",
+};
+
 function sentenceCase(name: string): string {
   const words = name.replace(/[_.]+/g, " ").trim();
   return words.charAt(0).toUpperCase() + words.slice(1);
@@ -47,6 +66,10 @@ function sentenceCase(name: string): string {
 
 export function fieldLabel(field: string): string {
   return FIELD_LABELS[field] ?? sentenceCase(field);
+}
+
+export function issueLabel(code: string): string {
+  return ISSUE_LABELS[code] ?? sentenceCase(code);
 }
 
 export function stageLabel(stage: string): string {

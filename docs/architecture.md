@@ -78,6 +78,7 @@ lookup with fixed choices: what to add up, how to group it, which filters. Code 
 name to filter by must appear in the question, and a date or amount that cannot be read makes the
 model try once more. If the lookup cannot be used, the page says so instead of leaving a filter out.
 The database does the arithmetic, and the page shows what was looked up and the invoices behind it.
+Amounts in different currencies cannot be compared, so the page shows one currency at a time.
 
 The dashboard uses the same totals. An invoice that is stored twice, or as a PDF and in a register,
 counts once.

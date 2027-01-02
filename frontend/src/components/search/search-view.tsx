@@ -92,6 +92,11 @@ export function SearchView() {
           <Empty>Nothing matches “{q}” with these filters.</Empty>
         ) : (
           <>
+            {mode !== "keyword" && (
+              <p className="border-b border-line px-3 py-2 text-muted">
+                Best matches first. Later results may be only loosely related.
+              </p>
+            )}
             <ol className="divide-y divide-line">
               {results.data.map((hit, index) => (
                 <Hit key={index} hit={hit} query={q} />

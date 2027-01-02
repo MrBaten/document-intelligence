@@ -51,7 +51,7 @@ function makeDashboard(changes: Partial<Dashboard> = {}): Dashboard {
         months: [],
       },
     ],
-    issues: [{ code: "total_mismatch", invoices: 2 }],
+    issues: [{ code: "total_mismatch", severity: "error", invoices: 2 }],
     ...changes,
   };
 }

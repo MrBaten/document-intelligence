@@ -52,7 +52,11 @@ def ask(client):
 def figures(response):
     assert response.status_code == 200, response.text
     body = response.json()
-    return [(row["label"], row["currency"], row["value"], row["invoices"]) for row in body["rows"]]
+    return [
+        (row["label"], part["currency"], row["value"], row["invoices"])
+        for part in body["parts"]
+        for row in part["rows"]
+    ]
 
 
 def fill(db):
@@ -111,14 +115,14 @@ def test_an_invoice_that_is_also_in_a_register_counts_once(client, db, ask):
     assert body["currencies"][0]["total"] == "122"
     answer = ask()
     assert figures(answer) == [(None, "EUR", "122", 3)]
-    assert answer.json()["copies"] == 1
+    assert answer.json()["parts"][0]["copies"] == 1
 
 
 def test_an_amount_filter_does_not_bring_back_the_wrong_copy(db, ask):
     make_invoice(db, make_document(db), total=Decimal("120"))
     make_invoice(db, make_document(db), total=Decimal("999"), needs_review=True)
     body = ask("Spent on invoices over 500", total_min="500").json()
-    assert (body["rows"], body["copies"]) == ([], 0)
+    assert body["parts"] == []
     waiting = ask("How many need review?", operation="count", review="needed")
     assert figures(waiting) == [(None, None, "1", 1)]
 
@@ -147,7 +151,7 @@ def test_dashboard_reports_what_it_left_out(client, db):
     body = client.get("/api/v1/dashboard").json()
     assert body["without_amount"] == 2
     assert body["currencies"] == []
-    assert body["issues"] == [{"code": "missing_field", "invoices": 1}]
+    assert body["issues"] == [{"code": "missing_field", "severity": "error", "invoices": 1}]
 
 
 def test_dashboard_and_questions_need_a_session(anonymous):
@@ -160,16 +164,21 @@ def test_sum_is_given_for_each_currency(db, ask):
     answer = ask("How much did we spend?")
     assert figures(answer) == [(None, "EUR", "350.3", 3), (None, "JPY", "9000", 1)]
     body = answer.json()
-    assert (body["kind"], body["needs_review"], len(body["invoices"])) == ("amount", 1, 4)
+    assert body["kind"] == "amount"
+    assert [(part["needs_review"], len(part["invoices"])) for part in body["parts"]] == [
+        (1, 3),
+        (0, 1),
+    ]
 
 
 def test_best_supplier_with_the_invoices_behind_it(db, ask):
     fill(db)
     answer = ask("Which supplier cost most in EUR?", group_by="supplier", limit=1, currency="EUR")
     assert figures(answer) == [("Northwind Traders", "EUR", "300.3", 2)]
-    assert [invoice["total"] for invoice in answer.json()["invoices"]] == ["200.2", "100.1"]
+    [part] = answer.json()["parts"]
+    assert [invoice["total"] for invoice in part["invoices"]] == ["200.2", "100.1"]
     assert answer.json()["understood"] == [
-        "Sum of total by supplier", "currency EUR", "highest first",
+        "Sum of total by supplier", "currency EUR", "highest first", "only the first one",
     ]  # fmt: skip
 
 
@@ -199,12 +208,24 @@ def test_average_by_other_groups(db, ask, group):
     assert figures(answer) == [(label, "EUR", "116.77", 3)]
 
 
-def test_largest_invoice_in_each_currency(db, ask):
+def test_largest_invoices_are_listed_one_currency_at_a_time(db, ask):
     fill(db)
-    body = ask("The biggest invoice?", operation="list", limit=1).json()
-    assert body["rows"] == []
-    assert [invoice["total"] for invoice in body["invoices"]] == ["200.2", "9000"]
-    assert body["understood"][-1] == "one in each currency"
+    body = ask("The two largest?", operation="list", limit=2).json()
+    euro, yen = body["parts"]
+    assert (euro["currency"], euro["rows"], euro["total_invoices"]) == ("EUR", [], 3)
+    assert [invoice["total"] for invoice in euro["invoices"]] == ["200.2", "100.1"]
+    assert [invoice["total"] for invoice in yen["invoices"]] == ["9000"]
+    assert body["understood"][-1] == "only the first 2"
+
+
+def test_every_currency_keeps_its_invoices_when_there_are_many(db, ask, monkeypatch):
+    from app.insights import questions
+
+    fill(db)
+    monkeypatch.setattr(questions, "MAX_INVOICES", 1)
+    parts = ask("How much?").json()["parts"]
+    assert [len(part["invoices"]) for part in parts] == [1, 1]
+    assert [part["total_invoices"] for part in parts] == [3, 1]
 
 
 def test_groups_that_are_cut_off_are_mentioned_unless_a_number_was_asked_for(db, ask, monkeypatch):
@@ -215,7 +236,7 @@ def test_groups_that_are_cut_off_are_mentioned_unless_a_number_was_asked_for(db,
     everything = ask("By supplier", group_by="supplier").json()
     assert everything["understood"][-1] == "only the first 1 shown"
     assert (
-        ask("Best", group_by="supplier", limit=1).json()["understood"][-1] == "one in each currency"
+        ask("Best", group_by="supplier", limit=1).json()["understood"][-1] == "only the first one"
     )
 
 
@@ -225,14 +246,16 @@ def test_list_of_invoices_to_review(db, ask):
         "What from desk supply needs review?",
         operation="list", order="newest", supplier="desk supply", review="needed",
     ).json()  # fmt: skip
-    assert [invoice["supplier_name"] for invoice in body["invoices"]] == ["Desk Supply Ltd"]
-    assert (body["total_invoices"], body["needs_review"]) == (1, 1)
+    [part] = body["parts"]
+    assert part["currency"] is None
+    assert [invoice["supplier_name"] for invoice in part["invoices"]] == ["Desk Supply Ltd"]
+    assert (part["total_invoices"], part["needs_review"]) == (1, 1)
 
 
 def test_nothing_found_is_not_a_zero_amount(db, ask):
     fill(db)
     body = ask("How much to Acme?", supplier="Acme").json()
-    assert (body["answered"], body["rows"], body["total_invoices"]) == (True, [], 0)
+    assert (body["answered"], body["parts"]) == (True, [])
 
 
 def test_invoices_without_the_amount_are_reported(db, ask):
@@ -258,7 +281,7 @@ def test_a_lookup_that_cannot_be_trusted_gives_no_answer(db, ask, values):
     fill(db)
     body = ask("How much did we spend?", **values).json()
     assert body["answered"] is False
-    assert body["rows"] == body["invoices"] == []
+    assert body["parts"] == []
 
 
 @pytest.mark.parametrize(
