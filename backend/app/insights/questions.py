@@ -151,12 +151,14 @@ def find_answer(db: Session, lookup: Lookup) -> Answer:
     )
     usable = and_(measure.is_not(None), unique.c.currency.is_not(None)) if by_amount else None
 
+    currency = literal("") if usable is None else unique.c.currency
+    matching = select(currency.label("currency")).where(*_given(usable)).subquery()
+    sizes = dict(
+        db.execute(select(matching.c.currency, func.count()).group_by(matching.c.currency)).all()
+    )
     if reply.operation == "list":
-        chosen = _listed(unique, lookup, usable)
-        currency = literal("") if usable is None else unique.c.currency
-        matching = select(unique.c.id, currency.label("currency")).where(*_given(usable)).subquery()
-        count = select(matching.c.currency, func.count()).group_by(matching.c.currency)
-        rows, totals, cut = {}, {name: total for name, total in db.execute(count)}, False
+        rows, chosen, cut = {}, _listed(unique, lookup, usable), False
+        totals = sizes
     else:
         rows, chosen, cut = _figures(db, unique, lookup, usable)
         totals = {name: sum(row.invoices for row in found) for name, found in rows.items()}
@@ -196,7 +198,7 @@ def find_answer(db: Session, lookup: Lookup) -> Answer:
                 needs_review=behind[name].needs_review,
                 copies=behind[name].copies,
             )
-            for name, total in sorted(totals.items(), key=lambda item: (-item[1], item[0]))
+            for name, total in sorted(totals.items(), key=lambda item: (-sizes[item[0]], item[0]))
         ],
         without_amount=db.scalar(missing) if missing is not None else 0,
     )

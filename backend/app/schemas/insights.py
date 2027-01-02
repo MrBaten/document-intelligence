@@ -73,7 +73,7 @@ class Answer(BaseModel):
     kind: Literal["list", "count", "amount"] = "list"
     # What was looked up, in words, so that the user can see whether the question was understood.
     understood: list[str] = []
-    # The currency with the most invoices first.
+    # The currency with the most matching invoices first, as on the dashboard.
     parts: list[AnswerPart] = []
     # Invoices that match but lack the amount or the currency.
     without_amount: int = 0

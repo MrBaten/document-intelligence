@@ -10,12 +10,12 @@ fixed answers, so the tests cost nothing.
 | Suite | Tests | What it covers |
 |---|---|---|
 | Backend, unit | 467 | File checks, PDF text, OCR of skewed, noisy and shadowed pages, spreadsheets, extraction, evidence checks, validation, comparison |
-| Backend, integration | 158 | API, login, pipeline, search, duplicates, corrections, dashboard, questions and Excel export on a real database |
+| Backend, integration | 159 | API, login, pipeline, search, duplicates, corrections, dashboard, questions and Excel export on a real database |
 | Evaluation | 67 | Scoring rules worked out by hand, labels against documents |
 | Frontend | 140 | Amounts, corrections, conflicts, uploads, polling, dashboard, questions |
 | Whole system | 2 | Starts everything as the README describes, with Docker on Linux and without it on macOS, uploads a file and checks the invoices |
 
-All 832 tests and both system checks pass there. The backend tests run 95% of the backend code. On a
+All 833 tests and both system checks pass there. The backend tests run 95% of the backend code. On a
 Mac with Tesseract 5.5.6 from Homebrew one OCR test fails: of a page tilted by 20 degrees, that version
 skips some text and the page is not marked as hard to read.
 

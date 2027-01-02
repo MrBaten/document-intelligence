@@ -218,6 +218,19 @@ def test_largest_invoices_are_listed_one_currency_at_a_time(db, ask):
     assert body["understood"][-1] == "only the first 2"
 
 
+def test_the_order_of_currencies_does_not_depend_on_the_groups_shown(db, ask):
+    document = make_document(db)
+    for position, (supplier, currency) in enumerate(
+        [("A", "EUR"), ("B", "EUR"), ("C", "EUR"), ("D", "AUD"), ("D", "AUD")]
+    ):
+        make_invoice(db, document, position, supplier_name=supplier, currency=currency)
+    parts = ask("Best supplier?", group_by="supplier", limit=1).json()["parts"]
+    assert [(part["currency"], part["total_invoices"]) for part in parts] == [
+        ("EUR", 1),
+        ("AUD", 2),
+    ]
+
+
 def test_every_currency_keeps_its_invoices_when_there_are_many(db, ask, monkeypatch):
     from app.insights import questions
 

@@ -134,10 +134,8 @@ function Result({ question, answer }: { question: string; answer: Answer }) {
                     value={part.currency ?? ""}
                     onChange={(event) => setChosen(event.target.value)}
                   >
-                    {parts.map(({ currency, total_invoices }) => (
-                      <option key={currency} value={currency ?? ""}>
-                        {currency} ({plural(total_invoices, "invoice")})
-                      </option>
+                    {parts.map(({ currency }) => (
+                      <option key={currency}>{currency}</option>
                     ))}
                   </select>
                 </label>
