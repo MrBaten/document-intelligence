@@ -19,13 +19,16 @@ export function InvoicesView() {
   return (
     <>
       <PageHeading title="Invoices">
-        <a
-          className={buttonClass()}
-          href={`${API_BASE}/invoices/export${queryString(applied)}`}
-          download
-        >
-          Export CSV
-        </a>
+        {(["xlsx", "csv"] as const).map((format) => (
+          <a
+            key={format}
+            className={buttonClass()}
+            href={`${API_BASE}/invoices/export${queryString({ ...applied, format })}`}
+            download
+          >
+            {format === "xlsx" ? "Export Excel" : "Export CSV"}
+          </a>
+        ))}
       </PageHeading>
       <section aria-label="Invoice list" className="border border-line bg-surface">
         <div className="border-b border-line p-3">

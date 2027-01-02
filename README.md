@@ -3,6 +3,8 @@
 Reads invoices and receipts from PDF, JPG, PNG, TIFF, XLSX, XLS and CSV files, extracts the
 fields as structured data, checks them, and makes them searchable through an API and a web
 interface. Two documents can be compared invoice by invoice (PDF with PDF, or PDF with Excel).
+A dashboard adds up the spending, the invoices can be downloaded as an Excel file, and questions such
+as "Which supplier cost us the most in March?" are answered with the invoices behind the figure.
 
 The guiding rule is that a value is never invented: a missing value stays empty, and a value
 that cannot be confirmed against the document goes to a person for review.
@@ -79,6 +81,7 @@ backend/app/extraction      page grouping, prompts, LLM client, evidence checks
 backend/app/validation      rules, duplicates
 backend/app/reconciliation  comparing two documents
 backend/app/search          indexing, keyword and semantic search
+backend/app/insights        dashboard, questions, Excel file
 backend/app/workers         background pipeline
 backend/app/api             REST endpoints
 frontend/src                web interface
@@ -122,6 +125,10 @@ cd backend && uv run python ../evaluation/run_eval.py --split test --run-name my
 
 ## Known limits
 
+- Questions can only use the stored invoice fields, not products, payments or due dates. The page
+  shows what was looked up, because the AI can misunderstand a question.
+- Amounts are never converted, so each currency has its own total.
+- An Excel file of 50,000 invoices with 250,000 lines takes about 23 s to create.
 - Several invoices on one page are read as one. The page is sent to review, but the other
   invoices have to be entered by hand.
 - A bare `$` or `Rs.` does not say which currency it is. The field stays empty and goes to review.

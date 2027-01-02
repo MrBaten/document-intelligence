@@ -2,8 +2,8 @@ import { ApiError } from "./api";
 
 /** Only paths inside this site are accepted, so a crafted link cannot send the user elsewhere. */
 export function safeReturnPath(next: string | null): string {
-  if (!next || !/^\/(?![/\\])/.test(next) || /[\t\r\n]/.test(next)) return "/documents";
-  return next.startsWith("/login") ? "/documents" : next;
+  if (!next || !/^\/(?![/\\])/.test(next) || /[\t\r\n]/.test(next)) return "/dashboard";
+  return next.startsWith("/login") ? "/dashboard" : next;
 }
 
 export function loginPath(current: string): string {

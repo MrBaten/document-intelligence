@@ -153,6 +153,22 @@ tuning documents, the models needed about the same time per invoice: Qwen 6.4 s,
 The AI cost for 78 documents was $0.139 with Claude Haiku and $0.051 with Qwen. Most of the time is spent waiting for
 the model. For the 1000-page document see [test results](test-results.md).
 
+## Questions
+
+`run_questions.py` measures how often the model turns a question into the right lookup, with the
+expected lookup written down beforehand in `questions.json`. Every part has to be right.
+
+| Questions | Right |
+|---|---|
+| 24 used to write the prompt, first run | 21 |
+| The same 24 after the changes | 24 |
+| 18 new ones, run once | 16 |
+
+Only the last row is a result on unseen questions. Neither of the two errors gives a wrong figure:
+one asked for a single result where there is only one, and "What will we spend next year?" finds no
+invoices instead of being refused. An answer takes 1.5 s (median) and costs about $0.0001. Four of
+the 42 questions are in Bangla, in Bangla or Latin script.
+
 ## Limits of this evaluation
 
 - No real documents, as said above.

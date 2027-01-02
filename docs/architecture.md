@@ -71,6 +71,17 @@ checked against spreadsheets, and PDFs and images against each other. An invoice
 reviewer can correct a value, confirm it, or accept an issue, for example a total that really is
 printed wrong. The first extraction is kept unchanged, and every correction is recorded.
 
+### Questions
+
+The AI model never sees an invoice here and never returns a figure. It turns the question into a
+lookup with fixed choices: what to add up, how to group it, which filters. Code checks the lookup: a
+name to filter by must appear in the question, and a date or amount that cannot be read makes the
+model try once more. If the lookup cannot be used, the page says so instead of leaving a filter out.
+The database does the arithmetic, and the page shows what was looked up and the invoices behind it.
+
+The dashboard uses the same totals. An invoice that is stored twice, or as a PDF and in a register,
+counts once.
+
 ## Reliability
 
 - Pages and invoices are stored as they finish. A retry continues from there.
@@ -92,7 +103,7 @@ Tested by killing both workers during a 1000-page document: see [test results](t
 - Document text is untrusted: it is delimited with random tags, the model has no tools, and its
   answer has to match a schema and the page.
 - OpenRouter is told to use only providers that keep no data (`zdr`).
-- CSV export neutralises formulas. Containers run without root, and only on localhost by default.
+- CSV and Excel exports neutralise formulas. Questions are limited per user and minute. Containers run without root, and only on localhost by default.
   Set `COOKIE_SECURE=true` behind HTTPS.
 
 ## Scaling
@@ -111,6 +122,7 @@ Docker volume to shared or object storage; only `app/core/storage.py` and the ca
 | PostgreSQL with pgvector | A separate vector database | One store; filters and vector search work in one query |
 | Tesseract | A cloud OCR service | Runs locally and reports confidence per word |
 | Qwen4 35B through OpenRouter | Claude Haiku 5.5 and others | About the same accuracy and speed for roughly a third of the cost; see the evaluation report |
+| A lookup chosen by the model | SQL or an answer written by the model | It cannot invent a figure, change data or read other tables |
 | Local embedding model | An embedding API | No cost per call, and search text stays on the server |
 | Embedding words without numbers | Embedding the full text | Indexing small files took 25 to 40 s with it, 2 to 5 s without; keyword search covers numbers |
 | Polling every 2 s | WebSockets | Simpler, and enough for progress that changes every few seconds |

@@ -1,7 +1,7 @@
 from fastapi import FastAPI, Request
 from fastapi.responses import JSONResponse
 
-from app.api import auth, documents, invoices, reconciliations, search, system
+from app.api import auth, documents, insights, invoices, reconciliations, search, system
 from app.core.body_limit import BodyLimitMiddleware
 from app.core.config import get_settings
 
@@ -27,5 +27,5 @@ async def check_origin_and_set_headers(request: Request, call_next):
     return response
 
 
-for module in (auth, documents, invoices, search, reconciliations, system):
+for module in (auth, documents, invoices, insights, search, reconciliations, system):
     app.include_router(module.router, prefix="/api/v1")

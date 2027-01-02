@@ -26,6 +26,7 @@ class Settings(BaseSettings):
     login_attempts_per_minute: int = 10
     login_attempts_per_minute_per_peer: int = 200
     uploads_per_minute: int = 60
+    questions_per_minute: int = 20
 
     openrouter_api_key: SecretStr | None = None
     openrouter_base_url: str = "https://openrouter.ai/api/v1"

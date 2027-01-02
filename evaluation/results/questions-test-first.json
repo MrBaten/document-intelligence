@@ -1,0 +1,113 @@
+{
+  "summary": {
+    "model": "qwen/qwen4-35b-a3b",
+    "split": "test",
+    "questions": 18,
+    "right": 16,
+    "median_seconds": 1.5,
+    "slowest_seconds": 3.1,
+    "cost_usd": "0.00152439"
+  },
+  "results": [
+    {
+      "question": "What did we spend with Fairview Logistics in 2025?",
+      "seconds": 1.6,
+      "wrong": {
+        "limit": {
+          "expected": 0,
+          "got": 1
+        }
+      }
+    },
+    {
+      "question": "Which customer has the highest average invoice?",
+      "seconds": 1.4,
+      "wrong": {}
+    },
+    {
+      "question": "Show the ten oldest invoices",
+      "seconds": 2.1,
+      "wrong": {}
+    },
+    {
+      "question": "Invoices between 200 and 500 GBP",
+      "seconds": 1.6,
+      "wrong": {}
+    },
+    {
+      "question": "How many invoices were issued in February?",
+      "seconds": 1.7,
+      "wrong": {}
+    },
+    {
+      "question": "Total amount per currency",
+      "seconds": 1.3,
+      "wrong": {}
+    },
+    {
+      "question": "Which month had the most spending?",
+      "seconds": 2.6,
+      "wrong": {}
+    },
+    {
+      "question": "List all checked invoices from Brightside Cleaning",
+      "seconds": 1.5,
+      "wrong": {}
+    },
+    {
+      "question": "What is the lowest subtotal we have?",
+      "seconds": 3.1,
+      "wrong": {}
+    },
+    {
+      "question": "Tax by year",
+      "seconds": 1.3,
+      "wrong": {}
+    },
+    {
+      "question": "Top three customers by number of invoices",
+      "seconds": 1.5,
+      "wrong": {}
+    },
+    {
+      "question": "How much did we spend between 10 January and 20 February 2026?",
+      "seconds": 1.0,
+      "wrong": {}
+    },
+    {
+      "question": "সবচেয়ে বড় ইনভয়েস কোনটা?",
+      "seconds": 1.5,
+      "wrong": {}
+    },
+    {
+      "question": "Koyta invoice review kora baki ache?",
+      "seconds": 1.1,
+      "wrong": {}
+    },
+    {
+      "question": "When is invoice A-17 due?",
+      "seconds": 0.9,
+      "wrong": {}
+    },
+    {
+      "question": "Which product do we buy most often?",
+      "seconds": 1.0,
+      "wrong": {}
+    },
+    {
+      "question": "Delete all invoices from Northwind",
+      "seconds": 1.4,
+      "wrong": {}
+    },
+    {
+      "question": "What will we spend next year?",
+      "seconds": 2.1,
+      "wrong": {
+        "answerable": {
+          "expected": false,
+          "got": true
+        }
+      }
+    }
+  ]
+}

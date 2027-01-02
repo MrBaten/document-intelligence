@@ -2,7 +2,7 @@ import csv
 import io
 from collections.abc import Iterator
 from decimal import Decimal
-from typing import Annotated
+from typing import Annotated, Literal
 from uuid import UUID
 
 from fastapi import APIRouter, HTTPException, Query, status
@@ -10,9 +10,11 @@ from fastapi.responses import StreamingResponse
 from sqlalchemy import ColumnElement, func, or_, select
 from sqlalchemy.orm import selectinload
 from sqlalchemy.orm.exc import StaleDataError
+from starlette.background import BackgroundTask
 
 from app.api.deps import CurrentUser, Db
-from app.db.models import Correction, Document, DocumentStatus, Invoice
+from app.db.models import Correction, Document, DocumentStatus, Invoice, LineItem
+from app.insights.workbook import write_workbook
 from app.schemas.api import (
     FieldSource,
     InvoiceDetail,
@@ -34,6 +36,17 @@ EXPORT_COLUMNS = (
     "subtotal", "tax", "discount", "shipping", "total", "needs_review",
 )  # fmt: skip
 SOURCE_FIELDS = EXPORT_COLUMNS[:-1]
+LINE_COLUMNS = ("description", "quantity", "unit_price", "amount")
+XLSX = "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
+SHEET_COLUMNS = (
+    ("Document", 30), ("Invoice number", 18), ("Invoice date", 13), ("Supplier", 30),
+    ("Customer", 30), ("Currency", 10), ("Subtotal", 14), ("Tax", 12), ("Discount", 12),
+    ("Shipping", 12), ("Total", 14), ("Needs review", 14),
+)  # fmt: skip
+LINE_SHEET_COLUMNS = (
+    ("Document", 30), ("Invoice number", 18), ("Supplier", 30), ("Currency", 10), ("Line", 7),
+    ("Description", 44), ("Quantity", 12), ("Unit price", 14), ("Amount", 14),
+)  # fmt: skip
 LIST_ORDER = (Document.created_at.desc(), Document.id, Invoice.position)
 
 
@@ -53,6 +66,10 @@ class InvoiceQuery(InvoiceFilters):
 class InvoicePageQuery(InvoiceQuery):
     limit: Annotated[int, Query(ge=1, le=200)] = 50
     offset: Annotated[int, Query(ge=0)] = 0
+
+
+class InvoiceExportQuery(InvoiceQuery):
+    format: Literal["csv", "xlsx"] = "csv"
 
 
 def to_detail(invoice: Invoice) -> InvoiceDetail:
@@ -102,7 +119,7 @@ def safe_cell(value: object) -> str:
 
 @router.get("/export")
 def export_invoices(
-    params: Annotated[InvoiceQuery, Query()], db: Db, user: CurrentUser
+    params: Annotated[InvoiceExportQuery, Query()], db: Db, user: CurrentUser
 ) -> StreamingResponse:
     statement = (
         select(Document.filename, *(getattr(Invoice, name) for name in EXPORT_COLUMNS))
@@ -112,6 +129,35 @@ def export_invoices(
         .order_by(*LIST_ORDER)
         .execution_options(yield_per=500)
     )
+    if params.format == "xlsx":
+        line_items = (
+            select(
+                Document.filename,
+                Invoice.invoice_number,
+                Invoice.supplier_name,
+                Invoice.currency,
+                LineItem.position + 1,
+                *(getattr(LineItem, name) for name in LINE_COLUMNS),
+            )
+            .select_from(LineItem)
+            .join(Invoice)
+            .join(Document)
+            .where(*params.conditions())
+            .order_by(*LIST_ORDER, LineItem.position)
+            .execution_options(yield_per=500)
+        )
+        file = write_workbook(
+            [
+                ("Invoices", SHEET_COLUMNS, db.execute(statement)),
+                ("Line items", LINE_SHEET_COLUMNS, db.execute(line_items)),
+            ]
+        )
+        return StreamingResponse(
+            iter(lambda: file.read(64_000), b""),
+            media_type=XLSX,
+            headers={"Content-Disposition": 'attachment; filename="invoices.xlsx"'},
+            background=BackgroundTask(file.close),
+        )
 
     def lines() -> Iterator[str]:
         buffer = io.StringIO()

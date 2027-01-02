@@ -4,7 +4,7 @@ results can be traced to the text that produced them. Older versions are in the 
 from functools import cache
 from pathlib import Path
 
-_VERSIONS = {"rules": 1, "fields": 2, "line_items": 1, "columns": 1}
+_VERSIONS = {"rules": 1, "fields": 2, "line_items": 1, "columns": 1, "question": 1}
 
 
 @cache

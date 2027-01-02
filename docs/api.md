@@ -1,7 +1,7 @@
 # API
 
 Base path `/api/v1`. Bodies are JSON unless noted. Shapes are defined in
-`backend/app/schemas/api.py`; the running server serves OpenAPI docs at `/docs`.
+`backend/app/schemas/api.py` and `insights.py`; the running server serves OpenAPI docs at `/docs`.
 
 Authentication is an httpOnly `session` cookie set by login. Errors are
 `{"detail": "message"}`; request validation errors (422) carry a list in `detail`.
@@ -25,7 +25,9 @@ Amounts are strings, dates are `YYYY-MM-DD`, timestamps are ISO 8601 with a zone
 | `GET /invoices/{id}` | | `InvoiceDetail` |
 | `GET /invoices/{id}/neighbours` | | `ReviewNeighbours`: the invoices before and after this one in the list with `needs_review=true` |
 | `PATCH /invoices/{id}` | `InvoicePatch` | `InvoiceDetail`. 409 if `version` is stale |
-| `GET /invoices/export` | same filters as the list | `text/csv` |
+| `GET /invoices/export` | `format`=`csv` or `xlsx`, same filters as the list | `text/csv`, or an Excel file with the sheets Invoices and Line items |
+| `GET /dashboard` | | `Dashboard`: counts, totals by currency, supplier and month, open problems |
+| `POST /questions` | `QuestionRequest` | `Answer`. 429, 503 if the AI service fails |
 | `GET /search` | `q`, `mode`=`keyword`, `semantic` or `hybrid`, filters below, `limit`=20 | `SearchHit[]` |
 | `POST /reconciliations` | `ReconciliationRequest` | 201 `ReconciliationOut`. 409 if a document is not finished |
 | `GET /reconciliations/{id}` | | `ReconciliationOut` |
@@ -50,6 +52,10 @@ For an invoice that does not need review, `neighbours` has no `previous` and no 
 A field sent in `PATCH /invoices/{id}` counts as confirmed, even if its value is unchanged.
 `accepted_issues` replaces the list of issue keys the user accepts. An accepted issue no longer
 forces review. Its key changes with its numbers, so a new problem is never hidden.
+
+In `/dashboard` and `/questions` an invoice that is stored several times counts once: same supplier,
+number and year. Amounts of different currencies are never added. `answered` is false if a question
+cannot be answered from the invoice fields; `understood` says in words what was looked up.
 
 Comparisons keep the values the invoices had when they were compared.
 
