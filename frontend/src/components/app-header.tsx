@@ -7,10 +7,12 @@ import { api } from "@/lib/api";
 import { currentUser } from "@/lib/queries";
 
 const SECTIONS = [
+  { href: "/dashboard", label: "Dashboard" },
   { href: "/documents", label: "Documents" },
   { href: "/invoices", label: "Invoices" },
   { href: "/search", label: "Search" },
   { href: "/compare", label: "Compare" },
+  { href: "/ask", label: "Ask" },
 ];
 
 export function AppHeader() {
@@ -30,7 +32,7 @@ export function AppHeader() {
   return (
     <header className="border-b border-edge bg-surface">
       <div className="mx-auto flex max-w-[110rem] flex-wrap items-center justify-between gap-x-2 px-3 sm:px-4">
-        <nav aria-label="Main" className="-ml-1.5 flex sm:-ml-3">
+        <nav aria-label="Main" className="-ml-1.5 flex flex-wrap sm:-ml-3">
           {SECTIONS.map(({ href, label }) => {
             const current = pathname === href || pathname.startsWith(`${href}/`);
             return (

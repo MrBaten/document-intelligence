@@ -1,6 +1,7 @@
 import { keepPreviousData, queryOptions } from "@tanstack/react-query";
 import { ApiError, api, queryString } from "./api";
 import type {
+  Dashboard,
   DocumentRecord,
   DocumentStatus,
   InvoiceDetail,
@@ -158,3 +159,8 @@ export function reconciliation(id: string) {
     queryFn: ({ signal }) => api<Reconciliation>(`/reconciliations/${id}`, { signal }),
   });
 }
+
+export const dashboard = queryOptions({
+  queryKey: ["dashboard"],
+  queryFn: ({ signal }) => api<Dashboard>("/dashboard", { signal }),
+});

@@ -4,12 +4,12 @@ import { redirectIfSignedOut, safeReturnPath } from "@/lib/session";
 
 it.each([
   ["/invoices/1?page=2", "/invoices/1?page=2"],
-  ["//evil.example", "/documents"],
-  ["/\\evil.example", "/documents"],
-  ["/\t/evil.example", "/documents"],
-  ["https://evil.example", "/documents"],
-  ["/login?next=/login", "/documents"],
-  [null, "/documents"],
+  ["//evil.example", "/dashboard"],
+  ["/\\evil.example", "/dashboard"],
+  ["/\t/evil.example", "/dashboard"],
+  ["https://evil.example", "/dashboard"],
+  ["/login?next=/login", "/dashboard"],
+  [null, "/dashboard"],
 ])("returns from %s to %s", (next, expected) => {
   expect(safeReturnPath(next)).toBe(expected);
 });

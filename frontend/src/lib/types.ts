@@ -168,3 +168,59 @@ export interface Reconciliation {
   counts: Partial<Record<ReconciliationResult, number>>;
   items: ReconciliationItem[];
 }
+
+export interface TotalRow {
+  label: string;
+  total: string;
+  invoices: number;
+}
+
+export interface CurrencyTotals {
+  currency: string;
+  total: string;
+  invoices: number;
+  /** Highest first. */
+  suppliers: TotalRow[];
+  /** Labels are YYYY-MM, oldest first. Months without invoices are left out. */
+  months: TotalRow[];
+}
+
+export interface Dashboard {
+  documents: Record<DocumentStatus, number>;
+  invoices: number;
+  needs_review: number;
+  /** Stored invoices that repeat another one. They are left out of the amounts. */
+  copies: number;
+  /** Invoices that are in no amount because their total or currency is missing. */
+  without_amount: number;
+  ai_cost_usd: string;
+  /** The currency with the most invoices first. */
+  currencies: CurrencyTotals[];
+  issues: { code: string; invoices: number }[];
+}
+
+export interface AnswerRow {
+  /** Null when the answer is one figure for all invoices. */
+  label: string | null;
+  /** Null for counts. */
+  currency: string | null;
+  value: string;
+  invoices: number;
+}
+
+export interface Answer {
+  /** False when the question cannot be answered from the stored fields. */
+  answered: boolean;
+  kind: "list" | "count" | "amount";
+  /** What was looked up, in words. */
+  understood: string[];
+  /** Ordered by currency, then in the order asked for. Empty for a list. */
+  rows: AnswerRow[];
+  /** Invoices behind the answer, at most 50 of them. */
+  invoices: InvoiceSummary[];
+  total_invoices: number;
+  needs_review: number;
+  copies: number;
+  /** Invoices that match but lack the amount or the currency. */
+  without_amount: number;
+}
